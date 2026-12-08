@@ -1,0 +1,10 @@
+{
+  "name": "西班牙语全栈学习工作站",
+  "short_name": "西语工作站",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f4ee",
+  "theme_color": "#c84b2c",
+  "icons": [{ "src": "assets/app_icon.png", "sizes": "512x512", "type": "image/png" }]
+}
