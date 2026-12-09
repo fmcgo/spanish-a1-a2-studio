@@ -614,4 +614,249 @@
       if (fb) { fb.style.borderColor = 'var(--error)'; fb.innerHTML = `❌ ${escHtml(fbText)}`; }
     }
   };
+
+  // ==================== 5. 🎧 STEP ② PER-LESSON INTERACTIVE BLIND LISTENING QUIZ (ALL A1 & A2 UNITS!) ====================
+  const unitListenState = {}; // uid -> { items, idx, score, locked }
+  function stripAccents(s) {
+    return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[¡!¿?.,;:()"]/g, '').replace(/\s+/g, ' ').trim();
+  }
+  function cleanEsTarget(raw) {
+    return String(raw || '').split(' / ')[0].split('（')[0].split(' (')[0].replace(/^[0-9.º]+\s*/, '').trim();
+  }
+  function buildUnitCorePairs(u, lvl) {
+    const pairs = [];
+    const seen = new Set();
+    const pushPair = (es, zh, note) => {
+      const cEs = cleanEsTarget(es);
+      const cZh = String(zh || '').trim();
+      if (!cEs || !cZh || cEs.length < 2 || cEs.length > 52) return;
+      const k = cEs.toLowerCase();
+      if (seen.has(k)) return;
+      seen.add(k);
+      pairs.push({ es: cEs, zh: cZh, note: note || '' });
+    };
+    (u.audio || []).forEach(a => pushPair(a.es, a.zh, a.note));
+    (u.vocab || []).forEach(v => pushPair(v.es, v.zh, '本课核心词汇'));
+    if (u.refTable && Array.isArray(u.refTable.items)) {
+      u.refTable.items.slice(0, 8).forEach(it => pushPair(it.es, it.zh, u.refTable.title));
+    }
+    // Pull matching Obsidian cards if unit has < 4 items
+    if (pairs.length < 4 && window.OBSIDIAN_VAULT_DATA && Array.isArray(window.OBSIDIAN_VAULT_DATA.decks)) {
+      const decks = window.OBSIDIAN_VAULT_DATA.decks.filter(d =>
+        (u.obsidianDecks || []).some(dn => (d.title || d.name || '').includes(dn)) || d.level === lvl
+      );
+      decks.forEach(d => {
+        (d.cards || []).slice(0, 6).forEach(c => {
+          if (c.tts && c.q) pushPair(c.tts, c.q.replace(/^[A-Z0-9]+｜/, '').slice(0, 28), d.title || d.name);
+        });
+      });
+    }
+    // Final fallback from Encyclopedia
+    if (pairs.length < 4) {
+      (window.ENCYCLOPEDIA_ITEMS || []).filter(x => (x.level || '').includes(lvl)).slice(0, 6).forEach(x => pushPair(x.es, x.zh, '全库扩展'));
+    }
+    return pairs;
+  }
+
+  window.renderUnitBlindListenQuiz = function (u, lvl) {
+    if (!unitListenState[u.id]) {
+      const pairs = buildUnitCorePairs(u, lvl);
+      const chosen = pairs.slice(0, 4);
+      const globalZh = (window.ENCYCLOPEDIA_ITEMS || []).map(x => x.zh).filter(Boolean);
+      const items = chosen.map(item => {
+        const dists = pairs.filter(p => p.zh !== item.zh).map(p => p.zh);
+        while (dists.length < 3) {
+          const g = globalZh[Math.floor(Math.random() * globalZh.length)] || '你好，请问去车站怎么走？';
+          if (g !== item.zh && !dists.includes(g)) dists.push(g);
+        }
+        return { ...item, opts: [item.zh, ...dists.slice(0, 3)].sort(() => Math.random() - 0.5) };
+      });
+      unitListenState[u.id] = { items, idx: 0, score: 0, locked: false };
+    }
+    const st = unitListenState[u.id];
+    const total = st.items.length;
+    if (!total) return '';
+    const done = st.idx >= total;
+    const cur = st.items[Math.min(st.idx, total - 1)];
+
+    return `
+      <div id="unit-blind-quiz-${u.id}" class="p-3.5 rounded-2xl bg-[var(--content)] border-2 border-[var(--primary)]/35 space-y-3 text-xs">
+        <div class="flex items-center justify-between gap-2">
+          <span class="px-2.5 py-0.5 rounded-full bg-[var(--primary)] text-white font-black">🎧 本课互动盲听小测</span>
+          <span class="font-mono font-bold text-[var(--primary)]">${Math.min(st.idx + 1, total)}/${total} · 命中 ${st.score}</span>
+        </div>
+        ${done ? `
+          <div class="p-3.5 rounded-xl bg-[#dcfce7] border border-[#16a34a] text-center space-y-2">
+            <div class="text-sm font-black text-[#15803d]">🎉 本课盲听小测完成！命中 ${st.score}/${total} 题！</div>
+            <button type="button" onclick="window._resetUnitListen('${u.id}')" class="px-3.5 py-1.5 rounded-xl duo-btn-ghost font-bold cursor-pointer">🔄 再盲听一遍</button>
+          </div>
+        ` : `
+          <div class="text-center space-y-2 py-1">
+            <button type="button" onclick="speakES('${escJs(cur.es)}')" class="tap-card px-5 py-2.5 rounded-2xl duo-btn font-black text-xs sm:text-sm cursor-pointer">🔊 点我盲听本课语音（0.5× 慢速）</button>
+            <div class="text-[11px] text-[var(--muted-foreground)]">先盲听发音，选出对应中文含义，选后揭晓西语原文！</div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            ${cur.opts.map(o => `
+              <button type="button" onclick="window._pickUnitListen('${u.id}', this, '${escJs(o)}')" class="tap-card p-2.5 rounded-xl bg-[var(--card)] border-2 border-[var(--border)] hover:border-[var(--primary)] font-bold text-left cursor-pointer">${escHtml(o)}</button>
+            `).join('')}
+          </div>
+          <div id="unit-lis-fb-${u.id}" class="hidden p-2.5 rounded-xl bg-[var(--card)] border font-bold leading-relaxed"></div>
+        `}
+      </div>
+    `;
+  };
+  window._resetUnitListen = uid => { delete unitListenState[uid]; renderLessonDetail(uid); };
+  window._pickUnitListen = (uid, btn, picked) => {
+    const st = unitListenState[uid];
+    if (!st || st.locked) return;
+    st.locked = true;
+    const cur = st.items[st.idx];
+    const fb = document.getElementById('unit-lis-fb-' + uid);
+    if (fb) fb.classList.remove('hidden');
+    if (picked === cur.zh) {
+      st.score++; addXP(8); playSfx('ok');
+      btn.style.background = 'var(--success)'; btn.style.color = '#fff'; btn.style.borderColor = 'var(--success)';
+      if (fb) { fb.style.borderColor = 'var(--success)'; fb.innerHTML = `✅ 听懂了！西语原文：<strong>${escHtml(cur.es)}</strong>（🇨🇳 ${escHtml(cur.zh)}）`; }
+    } else {
+      playSfx('err');
+      btn.style.borderColor = 'var(--error)'; btn.classList.add('anim-shake');
+      if (fb) { fb.style.borderColor = 'var(--error)'; fb.innerHTML = `❌ 原文是 <strong>${escHtml(cur.es)}</strong> → <strong>${escHtml(cur.zh)}</strong>`; }
+    }
+    setTimeout(() => { st.locked = false; st.idx++; renderLessonDetail(uid); }, 1450);
+  };
+
+  // ==================== 6. ✍️ STEP ④ PER-LESSON SPANISH SPELLING & ACCENT KEYBOARD DRILL ====================
+  const unitSpellState = {}; // uid -> { items, idx, okCount, hintUsed }
+  const ES_ACCENT_KEYS = ['á', 'é', 'í', 'ó', 'ú', 'ñ', 'ü', '¿', '¡'];
+
+  window.renderUnitWritingSpellBox = function (u, lvl) {
+    if (!unitSpellState[u.id]) {
+      // Pick concise, pure spellable Spanish words/phrases (no grammar "+ inf." shorthand!) from this unit
+      const raw = buildUnitCorePairs(u, lvl)
+        .map(p => ({ ...p, es: p.es.replace(/\s*\+\s*[^,;]+$/g, '').trim() }))
+        .filter(p => p.es.length >= 2 && p.es.length <= 28 && !/[+=]/.test(p.es));
+      const items = (raw.length ? raw : [{ es: 'buenos días', zh: '早上好' }, { es: 'gracias', zh: '谢谢' }]).slice(0, 4);
+      unitSpellState[u.id] = { items, idx: 0, okCount: 0, hintUsed: false };
+    }
+    const st = unitSpellState[u.id];
+    const total = st.items.length;
+    const done = st.idx >= total;
+    const cur = st.items[Math.min(st.idx, total - 1)];
+    const inputId = `unit-spell-inp-${u.id}`;
+
+    return `
+      <div class="card-elevated rounded-3xl p-4 sm:p-5 space-y-3 text-xs border-2 border-[var(--primary)]/30">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="px-2.5 py-0.5 rounded-full bg-[var(--primary)] text-white font-black">✍️ 写 · 本课西语手写拼写打卡</span>
+            <div class="text-[11px] text-[var(--muted-foreground)] mt-0.5">看中文 + 听 0.5× 发音，亲手拼出本课核心西语（附重音符号快捷键盘！）</div>
+          </div>
+          <span class="px-2.5 py-1 rounded-xl bg-[var(--content)] border border-[var(--border)] font-mono font-bold text-[var(--primary)]">${Math.min(st.idx + 1, total)}/${total} · 拼对 ${st.okCount}</span>
+        </div>
+
+        ${done ? `
+          <div class="p-4 rounded-2xl bg-[#dcfce7] border-2 border-[#16a34a] text-center space-y-2">
+            <div class="text-base font-black text-[#15803d]">✍️🏆 本课核心词拼写全部通关！（拼对 ${st.okCount}/${total}）</div>
+            <div class="text-[var(--muted-foreground)]">听说读写四项全能！继续完成下方练习册真题即可点亮 100% 金星~</div>
+            <button type="button" onclick="window._resetUnitSpell('${u.id}')" class="px-4 py-1.5 rounded-xl duo-btn-ghost font-bold cursor-pointer">🔄 再拼一遍巩固</button>
+          </div>
+        ` : `
+          <div class="p-3.5 rounded-2xl bg-[var(--content)] border border-[var(--border)] space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <div class="text-[11px] text-[var(--muted-foreground)]">请拼写出对应西语：</div>
+                <div class="text-base font-black text-[var(--foreground)] mt-0.5">🇨🇳 ${escHtml(cur.zh)}</div>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" onclick="speakES('${escJs(cur.es)}')" class="px-2.5 py-1.5 rounded-xl duo-btn font-black cursor-pointer">🔊 听读</button>
+                <button type="button" onclick="window._spellHint('${u.id}')" class="px-2.5 py-1.5 rounded-xl bg-[var(--card)] border border-[var(--border)] font-bold cursor-pointer">💡 提示</button>
+              </div>
+            </div>
+
+            <input id="${inputId}" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
+              placeholder="在此输入西语拼写（可点下方重音键）…"
+              onkeydown="if(event.key==='Enter'){event.preventDefault();window._checkUnitSpell('${u.id}');}"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-[var(--card)] border-2 border-[var(--border)] focus:border-[var(--primary)] focus:outline-none text-sm font-black text-[var(--primary)]"/>
+
+            <!-- Spanish Special Accented Character Soft Keyboard -->
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="text-[10px] font-bold text-[var(--muted-foreground)] mr-0.5">重音键盘:</span>
+              ${ES_ACCENT_KEYS.map(ch => `
+                <button type="button" onclick="window._insEsChar('${inputId}', '${ch}')" class="w-8 h-8 rounded-lg bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] font-black text-sm text-[var(--primary)] shadow-sm cursor-pointer flex items-center justify-center">${ch}</button>
+              `).join('')}
+            </div>
+
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="window._checkUnitSpell('${u.id}')" class="flex-1 py-2.5 rounded-xl duo-btn-green font-black text-xs sm:text-sm cursor-pointer">✅ 提交批改拼写</button>
+              <button type="button" onclick="window._skipUnitSpell('${u.id}')" class="px-3 py-2.5 rounded-xl duo-btn-ghost font-bold cursor-pointer">👀 看答案跳过</button>
+            </div>
+            <div id="unit-spell-fb-${u.id}" class="hidden p-2.5 rounded-xl bg-[var(--card)] border font-bold leading-relaxed"></div>
+          </div>
+        `}
+      </div>
+    `;
+  };
+
+  window._insEsChar = (inputId, ch) => {
+    const el = document.getElementById(inputId);
+    if (!el) return;
+    const s = el.selectionStart != null ? el.selectionStart : el.value.length;
+    const e = el.selectionEnd != null ? el.selectionEnd : el.value.length;
+    el.value = el.value.slice(0, s) + ch + el.value.slice(e);
+    el.focus();
+    el.setSelectionRange(s + ch.length, s + ch.length);
+  };
+  window._spellHint = uid => {
+    const st = unitSpellState[uid]; if (!st) return;
+    const cur = st.items[st.idx]; if (!cur) return;
+    const fb = document.getElementById('unit-spell-fb-' + uid);
+    const masked = cur.es.split(' ').map(w => w.length <= 2 ? w : w[0] + '·'.repeat(Math.min(w.length - 1, 6))).join(' ');
+    if (fb) {
+      fb.classList.remove('hidden');
+      fb.style.borderColor = 'var(--warning)';
+      fb.innerHTML = `💡 拼写提示：<strong>${escHtml(masked)}</strong>（共 ${cur.es.length} 个字符，点 🔊 再听一遍！）`;
+    }
+    speakES(cur.es);
+  };
+  window._checkUnitSpell = uid => {
+    const st = unitSpellState[uid]; if (!st) return;
+    const cur = st.items[st.idx]; if (!cur) return;
+    const el = document.getElementById('unit-spell-inp-' + uid);
+    const fb = document.getElementById('unit-spell-fb-' + uid);
+    if (!el || !fb) return;
+    const rawVal = el.value.trim();
+    if (!rawVal) { el.focus(); return; }
+    fb.classList.remove('hidden');
+    const exactOk = rawVal.toLowerCase().replace(/[¡!¿?.,]/g, '').replace(/\s+/g, ' ') === cur.es.toLowerCase().replace(/[¡!¿?.,]/g, '').replace(/\s+/g, ' ');
+    const looseOk = !exactOk && stripAccents(rawVal) === stripAccents(cur.es);
+
+    if (exactOk || looseOk) {
+      st.okCount++; addXP(10); playSfx('ok'); speakES(cur.es);
+      fb.style.borderColor = exactOk ? 'var(--success)' : 'var(--warning)';
+      fb.innerHTML = exactOk
+        ? `🎉 完美拼写！<strong>${escHtml(cur.es)}</strong>（重音符号也分毫不差，+10 XP！）`
+        : `🟡 字母全对！记得加上重音符号哦 → 标准写法：<strong>${escHtml(cur.es)}</strong>（+10 XP）`;
+      if (st.idx + 1 >= st.items.length) { addXP(15); burstConfetti(); }
+      setTimeout(() => { st.idx++; renderLessonDetail(uid); }, 1350);
+    } else {
+      playSfx('err');
+      el.classList.add('anim-shake');
+      setTimeout(() => el.classList.remove('anim-shake'), 450);
+      fb.style.borderColor = 'var(--error)';
+      fb.innerHTML = `❌ 差一点点！再听一遍，或点「💡 提示」看首字母（你输入了：${escHtml(rawVal)}）`;
+    }
+  };
+  window._skipUnitSpell = uid => {
+    const st = unitSpellState[uid]; if (!st) return;
+    const cur = st.items[st.idx]; if (!cur) return;
+    const fb = document.getElementById('unit-spell-fb-' + uid);
+    if (fb) {
+      fb.classList.remove('hidden');
+      fb.style.borderColor = 'var(--primary)';
+      fb.innerHTML = `👀 标准拼写：<strong>${escHtml(cur.es)}</strong>（🇨🇳 ${escHtml(cur.zh)}）`;
+    }
+    speakES(cur.es);
+    setTimeout(() => { st.idx++; renderLessonDetail(uid); }, 1400);
+  };
+  window._resetUnitSpell = uid => { delete unitSpellState[uid]; renderLessonDetail(uid); };
 })();
