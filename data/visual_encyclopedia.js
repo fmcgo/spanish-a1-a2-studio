@@ -1,4 +1,78 @@
-window.ENCYCLOPEDIA_CATS = [{"id": "veg", "icon": "🥬", "label": "蔬菜", "level": "A1/A2"}, {"id": "fruit", "icon": "🍎", "label": "水果", "level": "A1/A2"}, {"id": "sausage", "icon": "🌭", "label": "香肠火腿", "level": "A2L3"}, {"id": "meatfish", "icon": "🐟", "label": "海鲜肉类", "level": "A2L3"}, {"id": "dish", "icon": "🥘", "label": "特色小吃", "level": "A2L3"}, {"id": "drinkware", "icon": "🍽️", "label": "饮品餐具", "level": "A1/A2"}, {"id": "clothes", "icon": "👗", "label": "服装穿搭", "level": "A2L6"}, {"id": "homecity", "icon": "🏠", "label": "家居城市", "level": "A1L7-10"}];
+window.ENCYCLOPEDIA_CATS = [
+  {
+    "id": "veg",
+    "icon": "🥬",
+    "label": "蔬菜",
+    "desc": "15 种高频菜市场蔬菜"
+  },
+  {
+    "id": "fruit",
+    "icon": "🍎",
+    "label": "水果",
+    "desc": "15 种热带与温带水果"
+  },
+  {
+    "id": "sausage",
+    "icon": "🌭",
+    "label": "香肠火腿",
+    "desc": "7 大西班牙经典肠与火腿"
+  },
+  {
+    "id": "meat",
+    "icon": "🐟",
+    "label": "海鲜肉类",
+    "desc": "10 种常见海鲜与肉蛋"
+  },
+  {
+    "id": "tapas",
+    "icon": "🥘",
+    "label": "特色美食",
+    "desc": "12 道西班牙国民菜与甜点"
+  },
+  {
+    "id": "drink",
+    "icon": "🍽️",
+    "label": "饮品餐具",
+    "desc": "10 项餐厅饮品与餐桌词"
+  },
+  {
+    "id": "clothes",
+    "icon": "👗",
+    "label": "服装穿搭",
+    "desc": "12 件四季衣鞋配饰"
+  },
+  {
+    "id": "home",
+    "icon": "🏠",
+    "label": "家居房间",
+    "desc": "12 项户型家具与家电"
+  },
+  {
+    "id": "city",
+    "icon": "🏙️",
+    "label": "城市交通",
+    "desc": "12 个城市地标与出行工具"
+  },
+  {
+    "id": "jobs",
+    "icon": "💼",
+    "label": "常见职业",
+    "desc": "10 大高频职业表达"
+  },
+  {
+    "id": "nature",
+    "icon": "🐾",
+    "label": "动物自然",
+    "desc": "12 种常见动物与山海自然"
+  },
+  {
+    "id": "weather",
+    "icon": "🌦️",
+    "label": "天气运动",
+    "desc": "10 项气候与文体爱好"
+  }
+];
+
 window.ENCYCLOPEDIA_ITEMS = [
   {
     "cat": "veg",
@@ -391,7 +465,7 @@ window.ENCYCLOPEDIA_ITEMS = [
     "zhSent": "能给我切 100 克伊比利亚火腿薄片吗？"
   },
   {
-    "cat": "meatfish",
+    "cat": "meat",
     "id": "merluza",
     "img": "assets/merluza.jpg",
     "es": "la merluza",
@@ -404,7 +478,7 @@ window.ENCYCLOPEDIA_ITEMS = [
     "zhSent": "我想要两块鳕鱼圆段，能帮我去刺吗？"
   },
   {
-    "cat": "meatfish",
+    "cat": "meat",
     "id": "salmon",
     "img": "assets/salmon.jpg",
     "es": "el salmón",
@@ -417,7 +491,7 @@ window.ENCYCLOPEDIA_ITEMS = [
     "zhSent": "主菜我点铁板三文鱼配蔬菜。"
   },
   {
-    "cat": "meatfish",
+    "cat": "meat",
     "id": "sardinas",
     "img": "assets/sardinas.jpg",
     "es": "las sardinas",
@@ -430,7 +504,7 @@ window.ENCYCLOPEDIA_ITEMS = [
     "zhSent": "今天的沙丁鱼新鲜吗？称半公斤。"
   },
   {
-    "cat": "meatfish",
+    "cat": "meat",
     "id": "atun",
     "img": "assets/atun.jpg",
     "es": "el atún",
@@ -443,7 +517,7 @@ window.ENCYCLOPEDIA_ITEMS = [
     "zhSent": "我要两罐橄榄油金枪鱼罐头。"
   },
   {
-    "cat": "meatfish",
+    "cat": "meat",
     "id": "cordero",
     "img": "assets/cordero.jpg",
     "es": "el cordero",
@@ -456,7 +530,7 @@ window.ENCYCLOPEDIA_ITEMS = [
     "zhSent": "我要烤羊肉配炉烤土豆。"
   },
   {
-    "cat": "meatfish",
+    "cat": "meat",
     "id": "pollo",
     "img": "assets/pollo.jpg",
     "es": "el pollo",
@@ -469,7 +543,7 @@ window.ENCYCLOPEDIA_ITEMS = [
     "zhSent": "请给我切四片鸡胸肉排好吗？"
   },
   {
-    "cat": "meatfish",
+    "cat": "meat",
     "id": "ternera",
     "img": "assets/ternera.jpg",
     "es": "la ternera",
@@ -482,7 +556,7 @@ window.ENCYCLOPEDIA_ITEMS = [
     "zhSent": "我要一份铁板小牛排，五分熟。"
   },
   {
-    "cat": "dish",
+    "cat": "tapas",
     "id": "arroz_cubana",
     "img": "assets/arroz_cubana.jpg",
     "es": "el arroz a la cubana",
@@ -495,7 +569,7 @@ window.ENCYCLOPEDIA_ITEMS = [
     "zhSent": "里面有米饭、番茄酱、煎蛋和炸香蕉。"
   },
   {
-    "cat": "dish",
+    "cat": "tapas",
     "id": "gambas_ajillo",
     "img": "assets/gambas_ajillo.jpg",
     "es": "las gambas al ajillo",
@@ -508,7 +582,7 @@ window.ENCYCLOPEDIA_ITEMS = [
     "zhSent": "分享菜来一份蒜香虾和一点面包。"
   },
   {
-    "cat": "dish",
+    "cat": "tapas",
     "id": "calamares_romana",
     "img": "assets/calamares_romana.jpg",
     "es": "los calamares a la romana",
@@ -521,7 +595,7 @@ window.ENCYCLOPEDIA_ITEMS = [
     "zhSent": "请来一份罗马式炸鱿鱼圈好吗？"
   },
   {
-    "cat": "dish",
+    "cat": "tapas",
     "id": "jamon_melon",
     "img": "assets/jamon_melon.jpg",
     "es": "el jamón con melón",
@@ -534,7 +608,7 @@ window.ENCYCLOPEDIA_ITEMS = [
     "zhSent": "头盘我要火腿配哈密瓜，非常清爽。"
   },
   {
-    "cat": "dish",
+    "cat": "tapas",
     "id": "tortilla",
     "img": "assets/tortilla.jpg",
     "es": "la tortilla de patatas",
@@ -547,7 +621,7 @@ window.ENCYCLOPEDIA_ITEMS = [
     "zhSent": "请给我来一块加洋葱的土豆蛋饼？"
   },
   {
-    "cat": "dish",
+    "cat": "tapas",
     "id": "paella",
     "img": "assets/paella.jpg",
     "es": "la paella",
@@ -560,7 +634,7 @@ window.ENCYCLOPEDIA_ITEMS = [
     "zhSent": "我们要一份两人份的海鲜饭。"
   },
   {
-    "cat": "dish",
+    "cat": "tapas",
     "id": "churros",
     "img": "assets/churros.jpg",
     "es": "los churros con chocolate",
@@ -573,7 +647,7 @@ window.ENCYCLOPEDIA_ITEMS = [
     "zhSent": "下午我们去吃吉事果配热巧克力。"
   },
   {
-    "cat": "dish",
+    "cat": "tapas",
     "id": "gazpacho",
     "img": "assets/gazpacho.jpg",
     "es": "el gazpacho",
@@ -586,7 +660,7 @@ window.ENCYCLOPEDIA_ITEMS = [
     "zhSent": "夏天我总要点一份冰冰凉的冷汤。"
   },
   {
-    "cat": "dish",
+    "cat": "tapas",
     "id": "croquetas",
     "img": "assets/croquetas.jpg",
     "es": "las croquetas",
@@ -599,7 +673,7 @@ window.ENCYCLOPEDIA_ITEMS = [
     "zhSent": "我们要一份自制火腿炸丸子。"
   },
   {
-    "cat": "drinkware",
+    "cat": "drink",
     "id": "vaso",
     "img": "assets/vaso.jpg",
     "es": "el vaso",
@@ -612,7 +686,7 @@ window.ENCYCLOPEDIA_ITEMS = [
     "zhSent": "请给我端一杯冰水好吗？"
   },
   {
-    "cat": "drinkware",
+    "cat": "drink",
     "id": "taza",
     "img": "assets/taza.jpg",
     "es": "la taza",
@@ -625,7 +699,7 @@ window.ENCYCLOPEDIA_ITEMS = [
     "zhSent": "我每天早上喝一杯牛奶咖啡。"
   },
   {
-    "cat": "drinkware",
+    "cat": "drink",
     "id": "cafe_leche",
     "img": "assets/cafe_leche.jpg",
     "es": "el café con leche",
@@ -638,7 +712,7 @@ window.ENCYCLOPEDIA_ITEMS = [
     "zhSent": "早上好，我想要一杯牛奶咖啡和一份烤面包。"
   },
   {
-    "cat": "drinkware",
+    "cat": "drink",
     "id": "tostadas",
     "img": "assets/tostadas.jpg",
     "es": "la tostada",
@@ -651,7 +725,7 @@ window.ENCYCLOPEDIA_ITEMS = [
     "zhSent": "早餐我要一份番茄橄榄油烤面包。"
   },
   {
-    "cat": "drinkware",
+    "cat": "drink",
     "id": "pan",
     "img": "assets/pan.jpg",
     "es": "el pan (una barra de pan)",
@@ -664,7 +738,7 @@ window.ENCYCLOPEDIA_ITEMS = [
     "zhSent": "我去面包房买一根法棍面包。"
   },
   {
-    "cat": "drinkware",
+    "cat": "drink",
     "id": "huevo",
     "img": "assets/huevo.jpg",
     "es": "el huevo (una docena)",
@@ -677,7 +751,7 @@ window.ENCYCLOPEDIA_ITEMS = [
     "zhSent": "我需要半打鸡蛋来做土豆蛋饼。"
   },
   {
-    "cat": "drinkware",
+    "cat": "drink",
     "id": "mayonesa",
     "img": "assets/mayonesa.jpg",
     "es": "la mayonesa",
@@ -794,7 +868,7 @@ window.ENCYCLOPEDIA_ITEMS = [
     "zhSent": "这个真皮包多少钱？"
   },
   {
-    "cat": "homecity",
+    "cat": "home",
     "id": "sofa",
     "img": "assets/sofa.jpg",
     "es": "el sofá",
@@ -807,7 +881,7 @@ window.ENCYCLOPEDIA_ITEMS = [
     "zhSent": "我客厅里有一张非常舒服的沙发。"
   },
   {
-    "cat": "homecity",
+    "cat": "home",
     "id": "cama",
     "img": "assets/cama.jpg",
     "es": "la cama",
@@ -820,7 +894,7 @@ window.ENCYCLOPEDIA_ITEMS = [
     "zhSent": "我上床睡觉去了，因为我好困。"
   },
   {
-    "cat": "homecity",
+    "cat": "home",
     "id": "frigorifico",
     "img": "assets/frigorifico.jpg",
     "es": "el frigorífico / la nevera",
@@ -833,7 +907,7 @@ window.ENCYCLOPEDIA_ITEMS = [
     "zhSent": "牛奶在冰箱里面。"
   },
   {
-    "cat": "homecity",
+    "cat": "home",
     "id": "catedral",
     "img": "assets/catedral.jpg",
     "es": "la catedral",
@@ -846,7 +920,7 @@ window.ENCYCLOPEDIA_ITEMS = [
     "zhSent": "这座大教堂很古老，位于市中心。"
   },
   {
-    "cat": "homecity",
+    "cat": "home",
     "id": "metro",
     "img": "assets/metro.jpg",
     "es": "el metro",
@@ -859,7 +933,7 @@ window.ENCYCLOPEDIA_ITEMS = [
     "zhSent": "我坐地铁上班，因为更快。"
   },
   {
-    "cat": "homecity",
+    "cat": "home",
     "id": "playa",
     "img": "assets/playa.jpg",
     "es": "la playa",
@@ -870,5 +944,920 @@ window.ENCYCLOPEDIA_ITEMS = [
     "visual": "阳光海岸（la costa），如圣塞巴斯蒂安贝壳海滩。",
     "esSent": "Mi pueblo está en la costa y tiene una playa preciosa.",
     "zhSent": "我家乡在海边，有一片绝美的海滩。"
+  },
+  {
+    "id": "p_brocoli",
+    "cat": "veg",
+    "level": "A1",
+    "badge": "绿色菜",
+    "es": "el brócoli",
+    "zh": "西蓝花",
+    "img": "assets/brocoli.jpg",
+    "memory": "和英语 broccoli 读音几乎一样！重音在第一音节 bró-，阳性 el。",
+    "ex": "El brócoli al vapor es muy sano.",
+    "exZh": "清蒸西蓝花非常健康。"
+  },
+  {
+    "id": "p_coliflor",
+    "cat": "veg",
+    "level": "A2",
+    "badge": "白色菜",
+    "es": "la coliflor",
+    "zh": "花菜 / 菜花",
+    "img": "assets/coliflor.jpg",
+    "memory": "col（卷心菜）+ flor（花）= 像花一样的卷心菜 → 花菜！因为 flor 阴性所以是 la coliflor。",
+    "ex": "Hoy comemos crema de coliflor.",
+    "exZh": "今天我们吃花菜浓汤。"
+  },
+  {
+    "id": "p_calabaza",
+    "cat": "veg",
+    "level": "A2",
+    "badge": "秋季菜",
+    "es": "la calabaza",
+    "zh": "南瓜",
+    "img": "assets/calabaza.jpg",
+    "memory": "对比 calabacín（小西葫芦）：小家伙是阳性 -ín，胖嘟嘟的大南瓜是阴性 la calabaza！",
+    "ex": "Me encanta la crema de calabaza en otoño.",
+    "exZh": "我超爱秋天喝南瓜浓汤。"
+  },
+  {
+    "id": "p_kiwi",
+    "cat": "fruit",
+    "level": "A1",
+    "badge": "酸甜果",
+    "es": "el kiwi",
+    "zh": "猕猴桃 / 奇异果",
+    "img": "assets/kiwi.jpg",
+    "memory": "国际通用词 kiwi，阳性 el kiwi，早上配酸奶超棒！",
+    "ex": "Desayuno yogur con kiwi y avena.",
+    "exZh": "我早餐吃酸奶配猕猴桃和燕麦。"
+  },
+  {
+    "id": "p_mango",
+    "cat": "fruit",
+    "level": "A1",
+    "badge": "热带果",
+    "es": "el mango",
+    "zh": "芒果",
+    "img": "assets/mango.jpg",
+    "memory": "拼写与英语 mango 完全一样！-o 结尾标准阳性 el mango。",
+    "ex": "Este mango está muy dulce y maduro.",
+    "exZh": "这个芒果又甜又熟。"
+  },
+  {
+    "id": "p_melon",
+    "cat": "fruit",
+    "level": "A2",
+    "badge": "夏日瓜",
+    "es": "el melón",
+    "zh": "哈密瓜 / 甜瓜",
+    "img": "assets/melon.jpg",
+    "memory": "西班牙经典名菜 melón con jamón（甜瓜配生火腿）！记住 -ón 阳性 el melón。",
+    "ex": "En verano comemos melón con jamón.",
+    "exZh": "夏天我们吃甜瓜配生火腿。"
+  },
+  {
+    "id": "p_salchicha",
+    "cat": "sausage",
+    "level": "A1",
+    "badge": "日常肠",
+    "es": "la salchicha",
+    "zh": "小香肠 / 热狗肠",
+    "img": "assets/salchicha.jpg",
+    "memory": "sal（盐）+ chicha（肉的俗称）= 腌肉小香肠！和 salchichón（粗风干肠）区分：短细的是 la salchicha。",
+    "ex": "A los niños les gustan las salchichas.",
+    "exZh": "孩子们喜欢吃小香肠。"
+  },
+  {
+    "id": "p_cordero",
+    "cat": "meat",
+    "level": "A2",
+    "badge": "烤肉硬菜",
+    "es": "el cordero",
+    "zh": "羊肉 / 小羊排",
+    "img": "assets/cordero.jpg",
+    "memory": "西班牙卡斯蒂利亚圣诞节必吃烤乳羊 cordero asado！谐音“烤得肉”→烤羊肉！",
+    "ex": "En Segovia el cordero asado es famoso.",
+    "exZh": "塞戈维亚的烤羊肉非常出名。"
+  },
+  {
+    "id": "p_pavo",
+    "cat": "meat",
+    "level": "A2",
+    "badge": "低脂肉",
+    "es": "el pavo",
+    "zh": "火鸡肉",
+    "img": "assets/pavo.jpg",
+    "memory": "超市三明治切片最常见低脂肉 pechuga de pavo（火鸡胸肉），谐音“怕我肥”→吃低脂火鸡！",
+    "ex": "Ceno un sándwich de pavo y queso.",
+    "exZh": "我晚饭吃火鸡奶酪三明治。"
+  },
+  {
+    "id": "p_mejillones",
+    "cat": "meat",
+    "level": "A2",
+    "badge": "海鲜贝",
+    "es": "los mejillones",
+    "zh": "青口贝 / 贻贝",
+    "img": "assets/mejillones.jpg",
+    "memory": "西班牙 Tapas 常见 mejillones al vapor（清蒸青口贝）配柠檬！词尾 -ones 阳性复数。",
+    "ex": "Pedimos unos mejillones al vapor.",
+    "exZh": "我们点了一份清蒸青口贝。"
+  },
+  {
+    "id": "p_churros",
+    "cat": "tapas",
+    "level": "A1",
+    "badge": "国民早餐",
+    "es": "los churros",
+    "zh": "西班牙油条",
+    "img": "assets/churros.jpg",
+    "memory": "马德里百年老店标配 chocolate con churros（热巧克力蘸油条）！谐音“出炉丝”！",
+    "ex": "Los domingos tomamos chocolate con churros.",
+    "exZh": "周日我们喝热巧克力配西班牙油条。"
+  },
+  {
+    "id": "p_flan",
+    "cat": "tapas",
+    "level": "A2",
+    "badge": "经典甜点",
+    "es": "el flan",
+    "zh": "焦糖鸡蛋布丁",
+    "img": "assets/flan.jpg",
+    "memory": "餐厅甜点单（postres）十家有九家都有 flan casero（自制焦糖布丁）！",
+    "ex": "De postre quiero un flan casero.",
+    "exZh": "甜点我要一份自制焦糖布丁。"
+  },
+  {
+    "id": "p_empanada",
+    "cat": "tapas",
+    "level": "A2",
+    "badge": "咸派小吃",
+    "es": "la empanada",
+    "zh": "西式馅饼 / 肉馅饺",
+    "img": "assets/empanada.jpg",
+    "memory": "en-（包进）+ pan（面包皮）= 面包皮包馅 → 馅饼！加利西亚和阿根廷国民美食。",
+    "ex": "Compramos una empanada de atún.",
+    "exZh": "我们买了一个金枪鱼馅饼。"
+  },
+  {
+    "id": "p_leche",
+    "cat": "drink",
+    "level": "A1",
+    "badge": "日常饮品",
+    "es": "la leche",
+    "zh": "牛奶",
+    "img": "assets/leche.jpg",
+    "memory": "⚠️ -e 结尾高频阴性词！记住 café con leche（牛奶咖啡）与 la leche entera（全脂奶）。",
+    "ex": "Tomo la leche fría en verano.",
+    "exZh": "夏天我喝冰牛奶。"
+  },
+  {
+    "id": "p_zumo",
+    "cat": "drink",
+    "level": "A1",
+    "badge": "鲜榨果汁",
+    "es": "el zumo de naranja",
+    "zh": "鲜榨橙汁",
+    "img": "assets/zumo_naranja.jpg",
+    "memory": "西班牙本土说 zumo（z 发咬舌音），拉美说 jugo！早餐必点 un zumo de naranja natural。",
+    "ex": "Un café y un zumo de naranja, por favor.",
+    "exZh": "请来一杯咖啡和一杯橙汁。"
+  },
+  {
+    "id": "p_plato",
+    "cat": "drink",
+    "level": "A1",
+    "badge": "餐具/菜肴",
+    "es": "el plato",
+    "zh": "盘子 / 一道菜",
+    "img": "assets/plato.jpg",
+    "memory": "既指餐具“盘子”，也指菜单里的 primer plato（头盘）和 segundo plato（主菜）！",
+    "ex": "El primer plato es sopa de verduras.",
+    "exZh": "第一道菜是蔬菜汤。"
+  },
+  {
+    "id": "p_camisa",
+    "cat": "clothes",
+    "level": "A1",
+    "badge": "正装上衣",
+    "es": "la camisa",
+    "zh": "衬衫",
+    "img": "assets/camisa.jpg",
+    "memory": "对比 camiseta（T恤 = 小号 camisa + -eta）：带扣子领子的正式衬衫是 la camisa！",
+    "ex": "Lleva una camisa blanca muy elegante.",
+    "exZh": "他穿着一件很优雅的白衬衫。"
+  },
+  {
+    "id": "p_falda",
+    "cat": "clothes",
+    "level": "A1",
+    "badge": "下装裙子",
+    "es": "la falda",
+    "zh": "半身裙",
+    "img": "assets/falda.jpg",
+    "memory": "对比 el vestido（连衣裙，居然阳性！），半身裙是标准阴性 la falda！",
+    "ex": "Esta falda roja me queda muy bien.",
+    "exZh": "这条红裙子我穿很合身。"
+  },
+  {
+    "id": "p_jersey",
+    "cat": "clothes",
+    "level": "A2",
+    "badge": "秋冬针织",
+    "es": "el jersey",
+    "zh": "毛衣 / 针织衫",
+    "img": "assets/jersey.jpg",
+    "memory": "来自英语 jersey，复数很特别：los jerséis（注意重音和变 i）！",
+    "ex": "Hace frío, ponte un jersey de lana.",
+    "exZh": "天冷了，穿件羊毛毛衣吧。"
+  },
+  {
+    "id": "p_zapatillas",
+    "cat": "clothes",
+    "level": "A2",
+    "badge": "休闲鞋",
+    "es": "las zapatillas",
+    "zh": "运动鞋 / 拖鞋",
+    "img": "assets/zapatillas.jpg",
+    "memory": "zapato（皮鞋）+ -illa（轻便小巧）= 轻便运动鞋 zapatillas de deporte！",
+    "ex": "Camino mucho con estas zapatillas.",
+    "exZh": "我穿这双运动鞋走很多路。"
+  },
+  {
+    "id": "p_cocina",
+    "cat": "home",
+    "level": "A1",
+    "badge": "功能房间",
+    "es": "la cocina",
+    "zh": "厨房 / 烹饪",
+    "img": "assets/cocina.jpg",
+    "memory": "衍生词一串记：la cocina（厨房）→ cocinar（做饭）→ el cocinero（厨师）！",
+    "ex": "Mi cocina es pequeña pero luminosa.",
+    "exZh": "我的厨房虽小但很明亮。"
+  },
+  {
+    "id": "p_bano",
+    "cat": "home",
+    "level": "A1",
+    "badge": "功能房间",
+    "es": "el baño",
+    "zh": "浴室 / 洗手间",
+    "img": "assets/bano.jpg",
+    "memory": "餐厅/商场问洗手间必用：¿Dónde está el baño / el servicio?",
+    "ex": "El piso tiene dos dormitorios y un baño.",
+    "exZh": "这套公寓有两个卧室和一个卫生间。"
+  },
+  {
+    "id": "p_mesa",
+    "cat": "home",
+    "level": "A1",
+    "badge": "核心家具",
+    "es": "la mesa",
+    "zh": "桌子",
+    "img": "assets/mesa.jpg",
+    "memory": "超级高频词！餐厅订座 una mesa para dos（两人桌）；方位演练 encima/debajo de la mesa！",
+    "ex": "Pon los platos encima de la mesa.",
+    "exZh": "把盘子放到桌子上。"
+  },
+  {
+    "id": "p_silla",
+    "cat": "home",
+    "level": "A1",
+    "badge": "核心家具",
+    "es": "la silla",
+    "zh": "椅子",
+    "img": "assets/silla.jpg",
+    "memory": "双写 ll 读作 y 音“西亚”！谐音“席呀”→ 请入席坐椅子！",
+    "ex": "Hay cuatro sillas alrededor de la mesa.",
+    "exZh": "桌子周围有四把椅子。"
+  },
+  {
+    "id": "p_lampara",
+    "cat": "home",
+    "level": "A1",
+    "badge": "照明家具",
+    "es": "la lámpara",
+    "zh": "灯 / 台灯",
+    "img": "assets/lampara.jpg",
+    "memory": "像英语 lamp + -ara，注意倒数第三音节重音 lám-！",
+    "ex": "Enciende la lámpara, por favor.",
+    "exZh": "请把灯打开。"
+  },
+  {
+    "id": "p_televisor",
+    "cat": "home",
+    "level": "A1",
+    "badge": "常用家电",
+    "es": "la televisión / el televisor",
+    "zh": "电视机",
+    "img": "assets/televisor.jpg",
+    "memory": "日常口语常简称为 la tele（阴性！ver la tele 看电视）。",
+    "ex": "Por la noche vemos un rato la tele.",
+    "exZh": "晚上我们看一会儿电视。"
+  },
+  {
+    "id": "p_aeropuerto",
+    "cat": "city",
+    "level": "A1",
+    "badge": "交通枢纽",
+    "es": "el aeropuerto",
+    "zh": "机场",
+    "img": "assets/aeropuerto.jpg",
+    "memory": "aero（航空）+ puerto（港口）= 航空港 → 机场！",
+    "ex": "El aeropuerto está a media hora en taxi.",
+    "exZh": "机场坐出租车半小时就到。"
+  },
+  {
+    "id": "p_estacion",
+    "cat": "city",
+    "level": "A1",
+    "badge": "交通枢纽",
+    "es": "la estación de tren",
+    "zh": "火车站",
+    "img": "assets/estacion_tren.jpg",
+    "memory": "estación 一词双义：既指“车站”，也指“季节”！-ción 结尾 100% 阴性。",
+    "ex": "El tren sale de la estación de Atocha.",
+    "exZh": "火车从阿托查车站发车。"
+  },
+  {
+    "id": "p_hospital",
+    "cat": "city",
+    "level": "A1",
+    "badge": "医疗机构",
+    "es": "el hospital",
+    "zh": "医院",
+    "img": "assets/hospital.jpg",
+    "memory": "⚠️ 西语字母 h 永远不发音！读作 “os-pi-tal”！",
+    "ex": "El hospital está cerca de mi casa.",
+    "exZh": "医院离我家很近。"
+  },
+  {
+    "id": "p_farmacia",
+    "cat": "city",
+    "level": "A1",
+    "badge": "街区必备",
+    "es": "la farmacia",
+    "zh": "药店",
+    "img": "assets/farmacia.jpg",
+    "memory": "西班牙街头亮绿色十字灯牌的就是 la farmacia（24 小时值班药店叫 farmacia de guardia）。",
+    "ex": "Compro las pastillas en la farmacia.",
+    "exZh": "我在药店买药片。"
+  },
+  {
+    "id": "p_museo",
+    "cat": "city",
+    "level": "A1",
+    "badge": "文化地标",
+    "es": "el museo",
+    "zh": "博物馆",
+    "img": "assets/museo.jpg",
+    "memory": "马德里必去 el Museo del Prado（普拉多博物馆）！-o 阳性。",
+    "ex": "Visitamos el Museo del Prado ayer.",
+    "exZh": "昨天我们参观了普拉多博物馆。"
+  },
+  {
+    "id": "p_parque",
+    "cat": "city",
+    "level": "A1",
+    "badge": "休闲地点",
+    "es": "el parque",
+    "zh": "公园",
+    "img": "assets/parque.jpg",
+    "memory": "que 读作“ke”，像英语 park 加尾巴！马德里丽池公园 el Parque del Retiro。",
+    "ex": "Paseo por el parque los domingos.",
+    "exZh": "我周日去公园散步。"
+  },
+  {
+    "id": "p_autobus",
+    "cat": "city",
+    "level": "A1",
+    "badge": "公共交通",
+    "es": "el autobús",
+    "zh": "公交车 / 大巴",
+    "img": "assets/autobus.jpg",
+    "memory": "重音在末尾 -bús！坐公交固定用 en autobús（绝不用 por）。",
+    "ex": "Voy al trabajo en autobús.",
+    "exZh": "我坐公交车去上班。"
+  },
+  {
+    "id": "p_avion",
+    "cat": "city",
+    "level": "A1",
+    "badge": "长途交通",
+    "es": "el avión",
+    "zh": "飞机",
+    "img": "assets/avion.jpg",
+    "memory": "重音在 -ón（非 -ción，所以阳性 el avión！），复数 los aviones 去掉重音。",
+    "ex": "Viajamos en avión a Barcelona.",
+    "exZh": "我们坐飞机去巴塞罗那。"
+  },
+  {
+    "id": "p_bicicleta",
+    "cat": "city",
+    "level": "A1",
+    "badge": "绿色出行",
+    "es": "la bicicleta (la bici)",
+    "zh": "自行车",
+    "img": "assets/bicicleta.jpg",
+    "memory": "bi（两个）+ cicleta（轮子）= 自行车！口语爱简称 la bici，骑车 ir en bici。",
+    "ex": "Me gusta montar en bicicleta.",
+    "exZh": "我喜欢骑自行车。"
+  },
+  {
+    "id": "p_taxi",
+    "cat": "city",
+    "level": "A1",
+    "badge": "城市交通",
+    "es": "el taxi",
+    "zh": "出租车",
+    "img": "assets/taxi.jpg",
+    "memory": "国际通用词，阳性 el taxi；打车说 coger un taxi（拉美用 tomar un taxi）。",
+    "ex": "Vamos a coger un taxi al aeropuerto.",
+    "exZh": "我们打辆出租车去机场吧。"
+  },
+  {
+    "id": "p_hotel",
+    "cat": "city",
+    "level": "A1",
+    "badge": "旅行住宿",
+    "es": "el hotel",
+    "zh": "酒店 / 旅馆",
+    "img": "assets/hotel.jpg",
+    "memory": "⚠️ h 依然哑音！读作 “o-tel”，重音在后！",
+    "ex": "Reservamos una habitación en el hotel.",
+    "exZh": "我们在酒店订了一间房。"
+  },
+  {
+    "id": "p_biblioteca",
+    "cat": "city",
+    "level": "A1",
+    "badge": "公共建筑",
+    "es": "la biblioteca",
+    "zh": "图书馆",
+    "img": "assets/biblioteca.jpg",
+    "memory": "⚠️ 别和 librería（书店）搞混！biblioteca 是借书的图书馆，librería 是买书的书店！",
+    "ex": "Estudio español en la biblioteca.",
+    "exZh": "我在图书馆学西班牙语。"
+  },
+  {
+    "id": "p_medico",
+    "cat": "jobs",
+    "level": "A1",
+    "badge": "医疗职业",
+    "es": "el médico / la médica",
+    "zh": "医生",
+    "img": "assets/medico.jpg",
+    "memory": "重音在第一音节 mé-！介绍职业不加冠词：Soy médico / médica。",
+    "ex": "Voy al médico porque tengo fiebre.",
+    "exZh": "我去看医生因为我发烧了。"
+  },
+  {
+    "id": "p_profesor",
+    "cat": "jobs",
+    "level": "A1",
+    "badge": "教育职业",
+    "es": "el profesor / la profesora",
+    "zh": "老师 / 教授",
+    "img": "assets/profesor.jpg",
+    "memory": "辅音 -r 结尾的职业变阴性直接加 -a：profesor → profesora！口语常亲切叫 el/la profe。",
+    "ex": "Mi profesora de español es muy simpática.",
+    "exZh": "我的西语老师非常和蔼。"
+  },
+  {
+    "id": "p_cocinero",
+    "cat": "jobs",
+    "level": "A1",
+    "badge": "餐饮职业",
+    "es": "el cocinero / la cocinera",
+    "zh": "厨师",
+    "img": "assets/cocinero.jpg",
+    "memory": "cocina（厨房）+ -ero（从业者后缀）= 厨师！同理 panadero 面包师、camarero 服务员。",
+    "ex": "Mi hermano trabaja de cocinero.",
+    "exZh": "我哥哥做厨师工作。"
+  },
+  {
+    "id": "p_abogado",
+    "cat": "jobs",
+    "level": "A1",
+    "badge": "法律职业",
+    "es": "el abogado / la abogada",
+    "zh": "律师",
+    "img": "assets/abogado.jpg",
+    "memory": "⚠️ 别和牛油果 aguacate 搞混！abogado 是律师，aguacate 才是牛油果！",
+    "ex": "Ella es abogada en una empresa grande.",
+    "exZh": "她在一家大公司当律师。"
+  },
+  {
+    "id": "p_ingeniero",
+    "cat": "jobs",
+    "level": "A1",
+    "badge": "理工职业",
+    "es": "el ingeniero / la ingeniera",
+    "zh": "工程师",
+    "img": "assets/ingeniero.jpg",
+    "memory": "类似英语 engineer，注意 ge 读作喉音“喝”：in-je-nie-ro！",
+    "ex": "Soy ingeniero informático.",
+    "exZh": "我是计算机工程师。"
+  },
+  {
+    "id": "p_programador",
+    "cat": "jobs",
+    "level": "A2",
+    "badge": "科技职业",
+    "es": "el programador / la programadora",
+    "zh": "程序员",
+    "img": "assets/programador.jpg",
+    "memory": "programa（程序，阳性！）+ -dor（执行者）= 程序员！",
+    "ex": "Trabaja como programador desde casa.",
+    "exZh": "他在家做程序员远程办公。"
+  },
+  {
+    "id": "p_camarero",
+    "cat": "jobs",
+    "level": "A1",
+    "badge": "服务职业",
+    "es": "el camarero / la camarera",
+    "zh": "服务员",
+    "img": "assets/camarero.jpg",
+    "memory": "在西班牙餐厅叫服务员可以说 ¡Perdone! 或 ¡Disculpe!，比直喊 camarero 更客气！",
+    "ex": "El camarero nos trajo la cuenta.",
+    "exZh": "服务员给我们拿来了账单。"
+  },
+  {
+    "id": "p_periodista",
+    "cat": "jobs",
+    "level": "A2",
+    "badge": "传媒职业",
+    "es": "el / la periodista",
+    "zh": "记者",
+    "img": "assets/periodista.jpg",
+    "memory": "periódico（报纸）+ -ista（职业后缀，男女同形！）→ el periodista / la periodista！",
+    "ex": "Mi tía es periodista de televisión.",
+    "exZh": "我姑姑是电视台记者。"
+  },
+  {
+    "id": "p_policia",
+    "cat": "jobs",
+    "level": "A1",
+    "badge": "公共安全",
+    "es": "el / la policía",
+    "zh": "警察",
+    "img": "assets/policia.jpg",
+    "memory": "注意重音在 í：la policía 指“警察局/警方整体”，el/la policía 指“男/女警官”！",
+    "ex": "Llamamos a la policía si hay una emergencia.",
+    "exZh": "遇到紧急情况我们报警。"
+  },
+  {
+    "id": "p_enfermero",
+    "cat": "jobs",
+    "level": "A2",
+    "badge": "医疗职业",
+    "es": "el enfermero / la enfermera",
+    "zh": "护士",
+    "img": "assets/enfermero.jpg",
+    "memory": "enfermo（生病的）+ -ero（照护者）= 照顾病人的人 → 护士！",
+    "ex": "La enfermera es muy amable.",
+    "exZh": "这位护士非常友善。"
+  },
+  {
+    "id": "p_perro",
+    "cat": "nature",
+    "level": "A1",
+    "badge": "常见宠物",
+    "es": "el perro",
+    "zh": "狗",
+    "img": "assets/perro.jpg",
+    "memory": "⚠️ 大舌音双 r（rr）超级重要！perro（狗）vs pero（但是），颤音决定词义！",
+    "ex": "Tengo un perro muy cariñoso.",
+    "exZh": "我有一只非常粘人的小狗。"
+  },
+  {
+    "id": "p_gato",
+    "cat": "nature",
+    "level": "A1",
+    "badge": "常见宠物",
+    "es": "el gato",
+    "zh": "猫",
+    "img": "assets/gato.jpg",
+    "memory": "语法剧场方位盒里的主角小猫！马德里土著也自称 gatos（夜猫子）！",
+    "ex": "El gato duerme encima del sofá.",
+    "exZh": "小猫正睡在沙发上面。"
+  },
+  {
+    "id": "p_pajaro",
+    "cat": "nature",
+    "level": "A1",
+    "badge": "常见动物",
+    "es": "el pájaro",
+    "zh": "小鸟",
+    "img": "assets/pajaro.jpg",
+    "memory": "重音在第一音节 pá-，j 发喉音“哈”→“帕哈罗”！",
+    "ex": "Los pájaros cantan por la mañana.",
+    "exZh": "小鸟们在早晨歌唱。"
+  },
+  {
+    "id": "p_caballo",
+    "cat": "nature",
+    "level": "A2",
+    "badge": "动物",
+    "es": "el caballo",
+    "zh": "马",
+    "img": "assets/caballo.jpg",
+    "memory": "montar a caballo（骑马）！西班牙安达卢西亚骏马世界闻名。",
+    "ex": "Me gustaría aprender a montar a caballo.",
+    "exZh": "我想学骑马。"
+  },
+  {
+    "id": "p_vaca",
+    "cat": "nature",
+    "level": "A1",
+    "badge": "农场动物",
+    "es": "la vaca",
+    "zh": "奶牛 / 母牛",
+    "img": "assets/vaca.jpg",
+    "memory": "注意 v 在西语里读作 b！谐音“巴卡”→ 产牛奶（leche de vaca）和牛肉（carne de vaca）！",
+    "ex": "En el norte de España hay muchas vacas.",
+    "exZh": "西班牙北部有很多奶牛。"
+  },
+  {
+    "id": "p_montana",
+    "cat": "nature",
+    "level": "A1",
+    "badge": "自然地貌",
+    "es": "la montaña",
+    "zh": "山 / 山脉",
+    "img": "assets/montana.jpg",
+    "memory": "带有西班牙标志字母 ñ（读 ni 音）！去爬山：ir a la montaña / hacer senderismo。",
+    "ex": "El sábado fuimos de excursión a la montaña.",
+    "exZh": "周六我们去山里郊游了。"
+  },
+  {
+    "id": "p_rio",
+    "cat": "nature",
+    "level": "A1",
+    "badge": "自然水系",
+    "es": "el río",
+    "zh": "河流",
+    "img": "assets/rio.jpg",
+    "memory": "重音符号在 í 上（río 拆成两个音节 rí-o），也是巴西名城里约热内卢的 Rio！",
+    "ex": "El río pasa por el centro de la ciudad.",
+    "exZh": "这条河穿过市中心。"
+  },
+  {
+    "id": "p_bosque",
+    "cat": "nature",
+    "level": "A2",
+    "badge": "自然生态",
+    "es": "el bosque",
+    "zh": "森林",
+    "img": "assets/bosque.jpg",
+    "memory": "词尾 -que 读“ke”，阳性 el bosque！联想保护森林 proteger los bosques。",
+    "ex": "Caminamos por un bosque tranquilo.",
+    "exZh": "我们在静谧的森林里徒步。"
+  },
+  {
+    "id": "p_sol",
+    "cat": "nature",
+    "level": "A1",
+    "badge": "天体天气",
+    "es": "el sol",
+    "zh": "太阳 / 阳光",
+    "img": "assets/sol.jpg",
+    "memory": "太阳门广场 Puerta del Sol！天气出太阳固定用 hace sol，晒太阳 tomar el sol。",
+    "ex": "Hoy hace mucho sol, vamos a la playa.",
+    "exZh": "今天阳光灿烂，我们去海滩吧。"
+  },
+  {
+    "id": "p_luna",
+    "cat": "nature",
+    "level": "A1",
+    "badge": "天体",
+    "es": "la luna",
+    "zh": "月亮",
+    "img": "assets/luna.jpg",
+    "memory": "周一 el lunes 就源自月亮 la luna（月曜日）！蜜月叫 luna de miel。",
+    "ex": "Esta noche hay luna llena.",
+    "exZh": "今晚是满月。"
+  },
+  {
+    "id": "p_flor",
+    "cat": "nature",
+    "level": "A1",
+    "badge": "植物",
+    "es": "la flor",
+    "zh": "花",
+    "img": "assets/flor.jpg",
+    "memory": "⚠️ 辅音 -or 结尾的著名阴性特例！记住 la flor roja（红花）和 la coliflor（花菜）。",
+    "ex": "Le regalé unas flores por su cumpleaños.",
+    "exZh": "她生日时我送了她一束花。"
+  },
+  {
+    "id": "p_mar",
+    "cat": "nature",
+    "level": "A1",
+    "badge": "自然水系",
+    "es": "el mar",
+    "zh": "大海",
+    "img": "assets/mar.jpg",
+    "memory": "地中海 el mar Mediterráneo！日常用阳性 el mar（诗歌和水手有时用 la mar）。",
+    "ex": "Me encanta nadar en el mar.",
+    "exZh": "我超爱在大海里游泳。"
+  },
+  {
+    "id": "p_lluvia",
+    "cat": "weather",
+    "level": "A1",
+    "badge": "天气现象",
+    "es": "la lluvia / llover",
+    "zh": "雨 / 下雨",
+    "img": "assets/lluvia.jpg",
+    "memory": "名词是 la lluvia，动词是 llover（o→ue，三单 llueve）！",
+    "ex": "Lleva paraguas porque hoy hay lluvia.",
+    "exZh": "带把伞吧，因为今天有雨。"
+  },
+  {
+    "id": "p_nieve",
+    "cat": "weather",
+    "level": "A1",
+    "badge": "天气现象",
+    "es": "la nieve / nevar",
+    "zh": "雪 / 下雪",
+    "img": "assets/nieve.jpg",
+    "memory": "名词 la nieve，动词 nevar（e→ie，三单 nieva）！格拉纳达雪山叫 Sierra Nevada。",
+    "ex": "En invierno nieva mucho en las montañas.",
+    "exZh": "冬天山里下很多雪。"
+  },
+  {
+    "id": "p_soleado",
+    "cat": "weather",
+    "level": "A1",
+    "badge": "天气状态",
+    "es": "soleado / hace calor",
+    "zh": "晴朗的 / 天气热",
+    "img": "assets/soleado.jpg",
+    "memory": "sol（太阳）→ soleado（晴朗的，配 estar）；说天气热用 hace calor！",
+    "ex": "Está soleado y hace veintiocho grados.",
+    "exZh": "天气晴朗，气温二十八度。"
+  },
+  {
+    "id": "p_futbol",
+    "cat": "weather",
+    "level": "A1",
+    "badge": "热门运动",
+    "es": "el fútbol",
+    "zh": "足球",
+    "img": "assets/futbol.jpg",
+    "memory": "玩球类运动固定用 jugar al + 运动：jugar al fútbol（记得 a+el=al！）。",
+    "ex": "Los sábados juego al fútbol con amigos.",
+    "exZh": "我每周六和朋友踢足球。"
+  },
+  {
+    "id": "p_natacion",
+    "cat": "weather",
+    "level": "A1",
+    "badge": "水上运动",
+    "es": "la natación / nadar",
+    "zh": "游泳",
+    "img": "assets/natacion.jpg",
+    "memory": "-ción 必阴性 la natación；做非球类运动用 hacer（hacer natación / hacer yoga）！",
+    "ex": "Hago natación dos veces a la semana.",
+    "exZh": "我每周游泳两次。"
+  },
+  {
+    "id": "p_tenis",
+    "cat": "weather",
+    "level": "A1",
+    "badge": "球类运动",
+    "es": "el tenis",
+    "zh": "网球",
+    "img": "assets/tenis.jpg",
+    "memory": "西班牙网球天王纳达尔/阿尔卡拉斯！打网球：jugar al tenis。",
+    "ex": "¿Te apetece jugar al tenis esta tarde?",
+    "exZh": "今天下午想打网球吗？"
+  },
+  {
+    "id": "p_guitarra",
+    "cat": "weather",
+    "level": "A1",
+    "badge": "音乐爱好",
+    "es": "la guitarra",
+    "zh": "吉他",
+    "img": "assets/guitarra.jpg",
+    "memory": "⚠️ 弹奏乐器固定用动词 tocar（绝不用 jugar！）：tocar la guitarra / el piano！",
+    "ex": "Mi primo toca la guitarra española.",
+    "exZh": "我表哥会弹西班牙古典吉他。"
+  },
+  {
+    "id": "p_cine",
+    "cat": "weather",
+    "level": "A1",
+    "badge": "休闲娱乐",
+    "es": "el cine",
+    "zh": "电影院 / 电影艺术",
+    "img": "assets/cine.jpg",
+    "memory": "ir al cine（去看电影）；具体一部电影叫 una película！",
+    "ex": "El viernes vamos al cine a ver una comedia.",
+    "exZh": "周五我们去电影院看一部喜剧片。"
+  },
+  {
+    "id": "p_viajar",
+    "cat": "weather",
+    "level": "A1",
+    "badge": "兴趣爱好",
+    "es": "viajar / el viaje",
+    "zh": "旅行",
+    "img": "assets/viajar.jpg",
+    "memory": "词尾 -aje 100% 阳性：el viaje（旅行）、el equipaje（行李）！",
+    "ex": "Lo que más me gusta es viajar por el mundo.",
+    "exZh": "我最喜欢的就是环游世界。"
+  },
+  {
+    "id": "p_leer",
+    "cat": "weather",
+    "level": "A1",
+    "badge": "兴趣爱好",
+    "es": "leer / el libro",
+    "zh": "阅读 / 书",
+    "img": "assets/leer.jpg",
+    "memory": "记住 leer 的两处变 y：正在读 leyendo，他读了 leyó！",
+    "ex": "Antes de dormir leo veinte minutos.",
+    "exZh": "睡觉前我读二十分钟书。"
+  }
+];
+
+window.VISUAL_COLORS_REF = [
+  {
+    "es": "rojo / roja",
+    "zh": "红色",
+    "hex": "#dc2626",
+    "ex": "una manzana roja"
+  },
+  {
+    "es": "azul",
+    "zh": "蓝色（男女同形）",
+    "hex": "#2563eb",
+    "ex": "el cielo azul"
+  },
+  {
+    "es": "verde",
+    "zh": "绿色（男女同形）",
+    "hex": "#16a34a",
+    "ex": "una hoja verde"
+  },
+  {
+    "es": "amarillo / amarilla",
+    "zh": "黄色",
+    "hex": "#eab308",
+    "ex": "un limón amarillo"
+  },
+  {
+    "es": "naranja",
+    "zh": "橙色（常不变形）",
+    "hex": "#ea580c",
+    "ex": "una camiseta naranja"
+  },
+  {
+    "es": "morado / morada",
+    "zh": "紫色",
+    "hex": "#7c3aed",
+    "ex": "una berenjena morada"
+  },
+  {
+    "es": "rosa",
+    "zh": "粉色（常不变形）",
+    "hex": "#ec4899",
+    "ex": "una flor rosa"
+  },
+  {
+    "es": "marrón",
+    "zh": "棕色（复 marrones）",
+    "hex": "#78350f",
+    "ex": "un abrigo marrón"
+  },
+  {
+    "es": "blanco / blanca",
+    "zh": "白色",
+    "hex": "#f8fafc",
+    "ex": "una camisa blanca"
+  },
+  {
+    "es": "negro / negra",
+    "zh": "黑色",
+    "hex": "#18181b",
+    "ex": "unos zapatos negros"
+  },
+  {
+    "es": "gris",
+    "zh": "灰色（男女同形）",
+    "hex": "#64748b",
+    "ex": "un día gris"
+  },
+  {
+    "es": "beige",
+    "zh": "米色",
+    "hex": "#d6c5a9",
+    "ex": "un pantalón beige"
   }
 ];

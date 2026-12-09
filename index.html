@@ -11,13 +11,13 @@
   <link rel="apple-touch-icon" href="assets/app_icon.png" />
   <title>西语闯关工作站 · A1 / A2 趣味图文与云同步</title>
   <script src="assets/tailwindcss.min.js"></script>
-  <script src="data/a1_curriculum.js"></script>
-  <script src="data/a2_textbook_full.js"></script>
-  <script src="data/obsidian_vault_sync.js"></script>
-  <script src="data/daily_vocab.js"></script>
-  <script src="data/visual_encyclopedia.js"></script>
-  <script src="data/grammar_theater.js"></script>
-  <script src="data/games_pack.js"></script>
+  <script src="data/a1_curriculum.js?v=5.1"></script>
+  <script src="data/a2_textbook_full.js?v=5.1"></script>
+  <script src="data/obsidian_vault_sync.js?v=5.1"></script>
+  <script src="data/daily_vocab.js?v=5.1"></script>
+  <script src="data/visual_encyclopedia.js?v=5.1"></script>
+  <script src="data/grammar_theater.js?v=5.1"></script>
+  <script src="data/games_pack.js?v=5.1"></script>
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
@@ -225,10 +225,17 @@
     <!-- ==================== TAB 2: 🎬 趣味语法剧场 (10 ANIMATED MINI-TOYS + ACTION SVGS) ==================== -->
     <section id="tab-grammar" class="app-tab hidden space-y-5">
       <div class="card-elevated rounded-3xl p-4 sm:p-5 space-y-3">
-        <div>
-          <span class="px-2.5 py-0.5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-extrabold">告别枯燥背规则 · 玩动图记语法</span>
-          <h2 class="text-base sm:text-lg font-black mt-1">🎬 西语 A1–A2 趣味语法剧场（10 个互动魔法机关）</h2>
-          <p class="text-xs text-[var(--muted-foreground)] mt-0.5">点魔镜、移小猫、射箭矢、拉时光轴——把最容易忘的语法做成看得见、摸得着的趣味画面！</p>
+        <div class="flex flex-wrap items-start justify-between gap-2">
+          <div>
+            <span class="px-2.5 py-0.5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-extrabold">A1 + A2 全语法体系 · 20 个互动动画机关</span>
+            <h2 class="text-base sm:text-lg font-black mt-1">🎬 西语 A1–A2 全景语法剧场（20 机关 + 41 组 Obsidian 笔记）</h2>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">涵盖基数/序数词、时钟星期月份、4时态变位、自复动词、过去双雄、por/para、命令式、虚拟式等全部 A1–A2 核心语法！</p>
+          </div>
+          <div class="flex items-center gap-1 text-xs font-bold shrink-0">
+            <button type="button" data-gtlvl="all" class="gtlvl-btn px-2.5 py-1 rounded-xl border cursor-pointer">全部20</button>
+            <button type="button" data-gtlvl="A1" class="gtlvl-btn px-2.5 py-1 rounded-xl border cursor-pointer">A1基础</button>
+            <button type="button" data-gtlvl="A2" class="gtlvl-btn px-2.5 py-1 rounded-xl border cursor-pointer">A2进阶</button>
+          </div>
         </div>
         <div id="grammar-toy-pills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1"></div>
       </div>
@@ -289,6 +296,25 @@
 
       <details class="card-elevated rounded-2xl p-4" open>
         <summary class="flex items-center justify-between cursor-pointer list-none text-sm font-extrabold">
+          <span>📚 你的 Obsidian 全套 41 组语法专题卡库（1,165 张 · 点击直刷）</span>
+          <span class="text-xs text-[var(--primary)]">展开 / 收起 ▾</span>
+        </summary>
+        <div class="mt-3 pt-3 border-t border-[var(--border)] space-y-3 text-xs">
+          <div class="flex flex-wrap items-center gap-2">
+            <input id="gt-vault-q" type="text" placeholder="🔍 搜任意语法/词组（如 过去未完成、虚拟式、基数词、por、命令式…）" class="flex-1 min-w-[180px] px-3 py-2 rounded-xl bg-[var(--content)] border border-[var(--border)] font-medium"/>
+            <div class="flex gap-1 font-bold">
+              <button type="button" data-gtvlvl="all" class="gtvlvl-btn px-2.5 py-1.5 rounded-xl border cursor-pointer">全部41组</button>
+              <button type="button" data-gtvlvl="A1" class="gtvlvl-btn px-2.5 py-1.5 rounded-xl border cursor-pointer">A1专题</button>
+              <button type="button" data-gtvlvl="A2" class="gtvlvl-btn px-2.5 py-1.5 rounded-xl border cursor-pointer">A2专题</button>
+            </div>
+          </div>
+          <div id="gt-vault-decks" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1"></div>
+          <div id="gt-vault-cards" class="space-y-2 max-h-[420px] overflow-y-auto pr-1"></div>
+        </div>
+      </details>
+
+      <details class="card-elevated rounded-2xl p-4">
+        <summary class="flex items-center justify-between cursor-pointer list-none text-sm font-extrabold">
           <span>🏃 高频动作 SVG 动图馆（8 组会动的动词画面）</span>
           <span class="text-xs text-[var(--primary)]">展开 / 收起 ▾</span>
         </summary>
@@ -301,10 +327,10 @@
       <div class="card-elevated rounded-3xl p-4 sm:p-5 space-y-3">
         <div class="flex items-center justify-between gap-2">
           <div>
-            <span class="px-2.5 py-0.5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-extrabold">67 张实拍 + 联想记忆口诀</span>
-            <h2 class="text-base sm:text-lg font-black mt-1">🖼️ 分类视觉百科图鉴（蔬菜12 · 水果12 · 服装8 · 美食 · 人体）</h2>
+            <span class="px-2.5 py-0.5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-extrabold">137 张实拍 + 联想记忆 + 速查图谱</span>
+            <h2 class="text-base sm:text-lg font-black mt-1">🖼️ A1–A2 全域视觉百科（12 大分类实拍 · 颜色数字时间 · 人体）</h2>
           </div>
-          <span id="atlas-learned-pill" class="px-2.5 py-1 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs font-mono font-bold shrink-0">0/67</span>
+          <span id="atlas-learned-pill" class="px-2.5 py-1 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs font-mono font-bold shrink-0">0/137</span>
         </div>
         <!-- Clean Horizontal Category Pills -->
         <div id="enc-cat-pills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 text-xs"></div>
@@ -392,6 +418,18 @@
           <button type="button" onclick="speakES('una rodaja de pescado')" class="p-2.5 rounded-xl bg-[var(--content)] border border-[var(--border)] cursor-pointer"><div class="font-extrabold text-[var(--primary)]">una rodaja 🔊</div><div class="text-[var(--muted-foreground)]">带骨圆段</div></button>
         </div>
       </div>
+
+      <!-- NEW: 🎨 Visual Colors + Cardinal/Ordinal Numbers + Weekdays/Months/Seasons Quick Atlas -->
+      <div id="enc-refchart-panel" class="hidden space-y-4">
+        <div class="card-elevated rounded-3xl p-4 sm:p-5 space-y-3">
+          <div class="text-sm font-extrabold text-[var(--primary)]">🎨 12 大西语核心颜色视觉色卡（点击听读 + 例句）</div>
+          <div id="enc-colors-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5 text-xs"></div>
+        </div>
+        <div class="card-elevated rounded-3xl p-4 sm:p-5 space-y-3">
+          <div class="text-sm font-extrabold text-[var(--primary)]">📅 星期 · 月份 · 四季 & 🔢 基数词 / 序数词一图速查（点击 0.5× 朗读）</div>
+          <div id="enc-numcal-grid" class="space-y-3 text-xs"></div>
+        </div>
+      </div>
     </section>
 
     <!-- ==================== TAB 4: 🎮 游戏大厅 & 智能查漏补缺雷达 ==================== -->
@@ -403,21 +441,25 @@
             <span class="px-2.5 py-0.5 rounded-full text-white text-xs font-extrabold" style="background:var(--chart-2)">多游戏互动 + 智能查漏补缺</span>
             <h2 class="text-base sm:text-lg font-black mt-1">🎮 玩游戏涨经验 · 一键清零薄弱项</h2>
           </div>
-          <span id="radar-stars-pill" class="px-2.5 py-1 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs font-bold text-[var(--warning)]">⭐ 0/6</span>
+          <span id="radar-stars-pill" class="px-2.5 py-1 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs font-bold text-[var(--warning)]">⭐ 0/10</span>
         </div>
         <!-- Leak-Plugging Quick Action Strip -->
         <div id="leak-radar-strip" class="grid grid-cols-3 gap-2 text-xs"></div>
-        <!-- Game + Drill Selector Pills -->
+        <!-- 10 Games + 3 Leak-Plugging Drills Selector Pills -->
         <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-2 border-t border-[var(--border)] text-xs">
           <button type="button" data-gmode="memory" class="gmode-btn shrink-0 px-3 py-1.5 rounded-xl font-extrabold border cursor-pointer">🃏 翻牌连连看</button>
-          <button type="button" data-gmode="blitz" class="gmode-btn shrink-0 px-3 py-1.5 rounded-xl font-extrabold border cursor-pointer">⚡ 语法快闪26题</button>
-          <button type="button" data-gmode="puzzle" class="gmode-btn shrink-0 px-3 py-1.5 rounded-xl font-extrabold border cursor-pointer">🧩 句子积木24题</button>
-          <button type="button" data-gmode="photoquiz" class="gmode-btn shrink-0 px-3 py-1.5 rounded-xl font-extrabold border cursor-pointer">🔍 67图秒认战</button>
+          <button type="button" data-gmode="blitz" class="gmode-btn shrink-0 px-3 py-1.5 rounded-xl font-extrabold border cursor-pointer">⚡ 语法快闪60题</button>
+          <button type="button" data-gmode="conj" class="gmode-btn shrink-0 px-3 py-1.5 rounded-xl font-extrabold border cursor-pointer">🎰 变位老虎机</button>
+          <button type="button" data-gmode="gender" class="gmode-btn shrink-0 px-3 py-1.5 rounded-xl font-extrabold border cursor-pointer">⚖️ 阴阳性分拣</button>
+          <button type="button" data-gmode="listen" class="gmode-btn shrink-0 px-3 py-1.5 rounded-xl font-extrabold border cursor-pointer">🎧 盲听数字词句</button>
+          <button type="button" data-gmode="match" class="gmode-btn shrink-0 px-3 py-1.5 rounded-xl font-extrabold border cursor-pointer">🔗 西汉消消乐</button>
+          <button type="button" data-gmode="puzzle" class="gmode-btn shrink-0 px-3 py-1.5 rounded-xl font-extrabold border cursor-pointer">🧩 句子积木44句</button>
+          <button type="button" data-gmode="photoquiz" class="gmode-btn shrink-0 px-3 py-1.5 rounded-xl font-extrabold border cursor-pointer">🔍 137图秒认</button>
           <button type="button" data-gmode="bodygame" class="gmode-btn shrink-0 px-3 py-1.5 rounded-xl font-extrabold border cursor-pointer">🎯 人体点名</button>
-          <button type="button" data-gmode="chat" class="gmode-btn shrink-0 px-3 py-1.5 rounded-xl font-extrabold border cursor-pointer">🗣️ 实景对话RPG</button>
-          <button type="button" data-gmode="cards" class="gmode-btn shrink-0 px-3 py-1.5 rounded-xl font-extrabold border cursor-pointer">🗂️ 42张语音闪卡</button>
-          <button type="button" data-gmode="quiz" class="gmode-btn shrink-0 px-3 py-1.5 rounded-xl font-extrabold border cursor-pointer">🚨 22题错题排雷</button>
-          <button type="button" data-gmode="audio" class="gmode-btn shrink-0 px-3 py-1.5 rounded-xl font-extrabold border cursor-pointer">🎧 全册盲听站</button>
+          <button type="button" data-gmode="chat" class="gmode-btn shrink-0 px-3 py-1.5 rounded-xl font-extrabold border cursor-pointer">🗣️ 8场景RPG</button>
+          <button type="button" data-gmode="cards" class="gmode-btn shrink-0 px-3 py-1.5 rounded-xl font-extrabold border cursor-pointer">🗂️ 1165张全卡刷</button>
+          <button type="button" data-gmode="quiz" class="gmode-btn shrink-0 px-3 py-1.5 rounded-xl font-extrabold border cursor-pointer">🚨 55题排雷</button>
+          <button type="button" data-gmode="audio" class="gmode-btn shrink-0 px-3 py-1.5 rounded-xl font-extrabold border cursor-pointer">📻 A2教材听写</button>
         </div>
       </div>
 
@@ -430,13 +472,19 @@
           </div>
           <div class="flex items-center gap-1.5 flex-wrap text-xs">
             <select id="mem-theme-sel" class="px-2.5 py-1.5 rounded-xl bg-[var(--content)] border border-[var(--border)] font-bold">
-              <option value="veg">🥬 蔬菜局</option>
-              <option value="fruit">🍎 水果局</option>
-              <option value="sausage">🌭 香肠火腿局</option>
-              <option value="dish">🥘 特色小吃局</option>
-              <option value="clothes">👗 服装穿搭局</option>
-              <option value="homecity">🏠 家居城市局</option>
-              <option value="all">🌈 全图随机混战</option>
+              <option value="all">🌈 全137图随机混战</option>
+              <option value="veg">🥬 蔬菜局 (15)</option>
+              <option value="fruit">🍎 水果局 (15)</option>
+              <option value="sausage">🌭 香肠火腿局 (7)</option>
+              <option value="meat">🐟 海鲜肉类局 (10)</option>
+              <option value="tapas">🥘 特色美食局 (12)</option>
+              <option value="drink">🍽️ 饮品餐具局 (10)</option>
+              <option value="clothes">👗 服装穿搭局 (12)</option>
+              <option value="home">🏠 家居房间局 (12)</option>
+              <option value="city">🏙️ 城市交通局 (12)</option>
+              <option value="jobs">💼 常见职业局 (10)</option>
+              <option value="nature">🐾 动物自然局 (12)</option>
+              <option value="weather">🌦️ 天气运动局 (10)</option>
             </select>
             <button id="mem-restart" type="button" class="px-3 py-1.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] font-extrabold cursor-pointer">洗牌重来</button>
           </div>
@@ -445,19 +493,92 @@
         <div id="mem-win" class="hidden p-4 rounded-2xl bg-[var(--content)] border-2 border-[var(--success)] text-center space-y-1 text-xs"></div>
       </div>
 
-      <!-- GAME 2: ⚡ GRAMMAR BLITZ (26 FAST A1+A2 TRAPS) -->
+      <!-- GAME 2: ⚡ GRAMMAR BLITZ (60 FAST A1+A2 TRAPS) -->
       <div id="gpanel-blitz" class="gpanel hidden card-elevated rounded-3xl p-4 sm:p-5 space-y-4">
-        <div class="flex items-center justify-between gap-2 text-xs">
-          <div class="font-extrabold text-sm">⚡ A1–A2 语法快闪排雷（2选1秒决断）</div>
-          <div class="font-mono">连击 <strong id="blz-streak" class="text-[var(--primary)]">0</strong> · 得分 <strong id="blz-score" class="text-[var(--success)]">0</strong></div>
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div class="font-extrabold text-sm">⚡ A1–A2 语法快闪排雷（60 题 · 2选1秒决断）</div>
+          <div class="flex items-center gap-1.5 font-mono">
+            <select id="blz-lvl-sel" class="px-2 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)] font-bold">
+              <option value="all">全部60题</option>
+              <option value="A1">只刷 A1</option>
+              <option value="A2">只刷 A2</option>
+            </select>
+            <span>连击 <strong id="blz-streak" class="text-[var(--primary)]">0</strong> · 得分 <strong id="blz-score" class="text-[var(--success)]">0</strong></span>
+          </div>
         </div>
         <div id="blitz-stage" class="p-4 rounded-2xl bg-[var(--content)] border border-[var(--border)] space-y-4 text-center"></div>
+      </div>
+
+      <!-- NEW GAME 5: 🎰 VERB CONJUGATION SLOT MACHINE (42 ROUNDS A1+A2) -->
+      <div id="gpanel-conj" class="gpanel hidden card-elevated rounded-3xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div class="font-extrabold text-sm">🎰 动词变位老虎机（现在时 / 简单过去 / 未完成 / 完成时 / 虚拟式）</div>
+          <div class="flex items-center gap-1.5 font-mono">
+            <select id="conj-lvl-sel" class="px-2 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)] font-bold">
+              <option value="all">A1+A2 (42题)</option>
+              <option value="A1">只练 A1 (20题)</option>
+              <option value="A2">只练 A2 (22题)</option>
+            </select>
+            <span>连击 <strong id="conj-streak" class="text-[var(--primary)]">0</strong> · 命中 <strong id="conj-score" class="text-[var(--success)]">0</strong></span>
+          </div>
+        </div>
+        <div id="conj-stage" class="p-4 rounded-2xl bg-[var(--content)] border border-[var(--border)] space-y-4 text-center"></div>
+      </div>
+
+      <!-- NEW GAME 6: ⚖️ EL vs LA GENDER FAST SORTER (44 CARDS WITH TRAPS) -->
+      <div id="gpanel-gender" class="gpanel hidden card-elevated rounded-3xl p-4 sm:p-5 space-y-4">
+        <div class="flex items-center justify-between gap-2 text-xs">
+          <div class="font-extrabold text-sm">⚖️ 阴阳性极速分拣（专治 el idioma / la mano / el agua 陷阱！）</div>
+          <div class="font-mono">连击 <strong id="gen-streak" class="text-[var(--primary)]">0</strong> · 得分 <strong id="gen-score" class="text-[var(--success)]">0</strong></div>
+        </div>
+        <div id="gender-stage" class="p-4 rounded-2xl bg-[var(--content)] border border-[var(--border)] space-y-4 text-center"></div>
+      </div>
+
+      <!-- NEW GAME 7: 🎧 BLIND AUDIO LISTENING CHALLENGE (NUMBERS, CLOCK, DAYS, SENTENCES) -->
+      <div id="gpanel-listen" class="gpanel hidden card-elevated rounded-3xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div class="font-extrabold text-sm">🎧 盲听数字 · 钟点 · 星期 · A1–A2 实战句（先听 0.5× 再选答案！）</div>
+          <div class="flex items-center gap-1.5 font-mono">
+            <select id="lis-lvl-sel" class="px-2 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)] font-bold">
+              <option value="all">全部26题</option>
+              <option value="A1">A1 数字时间词句</option>
+              <option value="A2">A2 场景句型</option>
+            </select>
+            <span>得分 <strong id="lis-score" class="text-[var(--success)]">0</strong></span>
+          </div>
+        </div>
+        <div id="listen-stage" class="p-4 rounded-2xl bg-[var(--content)] border border-[var(--border)] space-y-4 text-center"></div>
+      </div>
+
+      <!-- NEW GAME 8: 🔗 SPANISH-CHINESE MATCH COLUMNS (DRAWS FROM 1,165 OBSIDIAN CARDS & 137 PHOTOS!) -->
+      <div id="gpanel-match" class="gpanel hidden card-elevated rounded-3xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div class="font-extrabold text-sm">🔗 西汉连线消消乐（从 137 图鉴 + 1,165 张笔记卡动态抽题！）</div>
+          <div class="flex items-center gap-1.5">
+            <select id="mat-pool-sel" class="px-2 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)] font-bold">
+              <option value="atlas">🖼️ 137 图鉴高频词</option>
+              <option value="a1">🟢 A1 全册核心词</option>
+              <option value="a2">🟠 A2 全册核心词</option>
+              <option value="obsidian">📚 Obsidian 笔记库词组</option>
+            </select>
+            <button id="mat-restart" type="button" class="px-2.5 py-1 rounded-lg bg-[var(--primary)] text-white font-bold cursor-pointer">换一批</button>
+          </div>
+        </div>
+        <div class="text-xs text-[var(--muted-foreground)] flex justify-between">
+          <span>先点左侧西语，再点右侧对应中文即可消除并朗读！</span>
+          <span class="font-mono">本局已消 <strong id="mat-cleared" class="text-[var(--success)]">0/5</strong></span>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div id="mat-left" class="space-y-2"></div>
+          <div id="mat-right" class="space-y-2"></div>
+        </div>
+        <div id="mat-fb" class="hidden p-3 rounded-xl bg-[var(--content)] border text-xs text-center font-bold"></div>
       </div>
 
       <!-- GAME 3: 🧩 SENTENCE PUZZLE BUILDER (24 A1+A2 SENTENCES) -->
       <div id="gpanel-puzzle" class="gpanel hidden card-elevated rounded-3xl p-4 sm:p-5 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
-          <div class="font-extrabold text-sm">🧩 句子积木拼装（A1+A2 共24句）</div>
+          <div class="font-extrabold text-sm">🧩 句子积木拼装（A1+A2 共44句）</div>
           <div class="flex items-center gap-2 font-mono whitespace-nowrap shrink-0">
             <span class="whitespace-nowrap"><strong id="pz-num">1/24</strong> · 对 <strong id="pz-score" class="text-[var(--success)]">0</strong></span>
             <button id="pz-restart" type="button" class="whitespace-nowrap px-2.5 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)] cursor-pointer">重开</button>
@@ -483,7 +604,7 @@
       <!-- GAME 4: 🔍 67-PHOTO RECOGNITION STREAK -->
       <div id="gpanel-photoquiz" class="gpanel hidden card-elevated rounded-3xl p-4 sm:p-5 space-y-3">
         <div class="flex items-center justify-between gap-2 flex-wrap">
-          <div class="text-sm font-extrabold">🔍 67 张实拍图看图秒认连击战</div>
+          <div class="text-sm font-extrabold">🔍 137 张实拍图看图秒认连击战</div>
           <div id="pq-cat-bar" class="flex items-center gap-1 overflow-x-auto no-scrollbar text-xs"></div>
         </div>
         <div id="food-photo-quiz" class="p-4 rounded-2xl bg-[var(--content)] border border-[var(--border)] space-y-3"></div>
@@ -511,21 +632,17 @@
         </div>
       </div>
 
-      <!-- GAME 6: 🗣️ REAL-TIME LIVE CHAT RPG -->
+      <!-- GAME 10: 🗣️ REAL-TIME LIVE CHAT RPG (8 A1+A2 SCENARIOS!) -->
       <div id="gpanel-chat" class="gpanel hidden card-elevated rounded-3xl p-4 sm:p-5 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <div class="text-sm font-extrabold">🗣️ 实景互动对话 RPG（0.5× 语音 + 中文拆解）</div>
+          <div class="text-sm font-extrabold">🗣️ A1–A2 实景互动对话 RPG（8 大生活场景 · 0.5× 语音）</div>
           <div class="flex gap-1.5 text-xs">
             <button type="button" id="chat-blind-toggle" class="px-2.5 py-1 rounded-xl bg-[var(--content)] border border-[var(--border)] font-bold cursor-pointer">👁️ 显/隐文字</button>
             <button type="button" id="chat-restart-btn" class="px-2.5 py-1 rounded-xl bg-[var(--content)] border border-[var(--border)] font-bold cursor-pointer">🔄 重聊</button>
           </div>
         </div>
-        <div class="flex flex-wrap gap-1.5 text-xs">
-          <button type="button" data-chat="charcuteria" class="chat-sc-btn px-3 py-1.5 rounded-xl font-bold border cursor-pointer">🍖 熟食店</button>
-          <button type="button" data-chat="clinica" class="chat-sc-btn px-3 py-1.5 rounded-xl font-bold border cursor-pointer">🏥 诊所看病</button>
-          <button type="button" data-chat="restaurante" class="chat-sc-btn px-3 py-1.5 rounded-xl font-bold border cursor-pointer">🍽️ 西餐厅买单</button>
-        </div>
-        <div id="chat-visual-bar" class="p-2.5 rounded-xl bg-[var(--content)] border border-[var(--border)]"></div>
+        <div id="rpg-v5-pills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 text-xs"></div>
+        <div id="chat-visual-bar" class="hidden"></div>
         <div id="chat-history" class="space-y-2.5 max-h-[340px] overflow-y-auto p-3 rounded-xl bg-[var(--content)] border border-[var(--border)]"></div>
         <div id="chat-controls" class="p-3.5 rounded-xl bg-[var(--content)] border-2 border-[var(--primary)] space-y-2.5"></div>
       </div>
@@ -533,11 +650,9 @@
       <!-- DRILL A: 🗂️ 42 CORE VOICE FLASHCARDS -->
       <div id="gpanel-cards" class="gpanel hidden card-elevated rounded-3xl p-4 sm:p-5 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
-          <div class="flex flex-wrap gap-1">
-            <button data-cf="all" class="cf-btn px-2.5 py-1 rounded-lg font-bold border cursor-pointer">全部42</button>
-            <button data-cf="L1" class="cf-btn px-2.5 py-1 rounded-lg font-bold border cursor-pointer">L1</button>
-            <button data-cf="L2" class="cf-btn px-2.5 py-1 rounded-lg font-bold border cursor-pointer">L2</button>
-            <button data-cf="L3" class="cf-btn px-2.5 py-1 rounded-lg font-bold border cursor-pointer">L3</button>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <select id="fc-deck-sel" class="max-w-[210px] px-2.5 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)] font-extrabold text-[var(--primary)]"></select>
+            <button data-cf="all" class="cf-btn px-2.5 py-1 rounded-lg font-bold border cursor-pointer">全部</button>
             <button data-cf="weak" class="cf-btn px-2.5 py-1 rounded-lg font-bold border cursor-pointer">🔁 薄弱/未掌握</button>
           </div>
           <span id="card-pos" class="font-mono text-[var(--muted-foreground)]">1/42</span>
@@ -579,12 +694,11 @@
       <!-- DRILL B: 🚨 22-Q TRAP-BUSTER QUIZ & WRONG NOTEBOOK -->
       <div id="gpanel-quiz" class="gpanel hidden card-elevated rounded-3xl p-4 sm:p-5 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
-          <div class="text-sm font-extrabold">🚨 22 题高频踩雷查漏补缺（错题自动入本）</div>
+          <div class="text-sm font-extrabold">🚨 A1+A2 全册 55 题高频排雷（错题自动入本）</div>
           <div class="flex flex-wrap gap-1">
-            <button data-qf="all" class="qf-btn px-2.5 py-1 rounded-lg font-bold border cursor-pointer">全部22</button>
-            <button data-qf="L1" class="qf-btn px-2.5 py-1 rounded-lg font-bold border cursor-pointer">L1</button>
-            <button data-qf="L2" class="qf-btn px-2.5 py-1 rounded-lg font-bold border cursor-pointer">L2</button>
-            <button data-qf="L3" class="qf-btn px-2.5 py-1 rounded-lg font-bold border cursor-pointer">L3</button>
+            <button data-qf="all" class="qf-btn px-2.5 py-1 rounded-lg font-bold border cursor-pointer">全部55</button>
+            <button data-qf="A1" class="qf-btn px-2.5 py-1 rounded-lg font-bold border cursor-pointer">🟢 A1 (15)</button>
+            <button data-qf="A2" class="qf-btn px-2.5 py-1 rounded-lg font-bold border cursor-pointer">🟠 A2 (40)</button>
             <button data-qf="wrong" class="qf-btn px-2.5 py-1 rounded-lg font-bold border cursor-pointer">🚨 错题本(<span id="wrong-count">0</span>)</button>
           </div>
         </div>
@@ -1562,25 +1676,30 @@
       const wc = document.getElementById('wrong-count');
       if (wc) wc.textContent = state.quizWrong.length;
       const stPill = document.getElementById('radar-stars-pill');
-      if (stPill) stPill.textContent = `⭐ ${state.gameStars.length}/6`;
+      if (stPill) stPill.textContent = `⭐ ${state.gameStars.length}/10`;
       renderLeakRadar();
     }
     function updateHeaderStats() { updateAllUI(); }
 
     // ===================== TAB 1: DUOLINGO S-CURVE 15-UNIT PATH + FUSED OBSIDIAN LESSON SHEET =====================
-    function matchObsidianForLesson(lvl, idx1) {
+    function matchObsidianForLesson(lvl, idx1, u) {
       const ob = window.OBSIDIAN_VAULT_DATA || { notes: [], decks: [] };
-      const notes = ob.notes.filter(n => n.level === lvl);
-      // Keyword match by lesson number ("第1课" / "第 1 课" / "第一课")
-      const cnNums = ['','一','二','三','四','五','六','七','八','九','十','十一','十二','十三','十四','十五'];
-      const pat = new RegExp(`第\s*(${idx1}|${cnNums[idx1] || idx1})\s*课`);
-      let matchedNotes = notes.filter(n => pat.test(n.title) || pat.test(n.file));
-      if (!matchedNotes.length && lvl === 'A2' && idx1 <= 3) {
-        const dates = { 1: '2026-11-24', 2: '2026-11-28', 3: '2026-12-05' };
-        matchedNotes = notes.filter(n => n.date === dates[idx1]);
+      // Explicit note keyword matching first (covers all 28 classroom notes cleanly!)
+      let matchedNotes = [];
+      if (u && u.obsidianNoteKeys && u.obsidianNoteKeys.length) {
+        matchedNotes = ob.notes.filter(n => u.obsidianNoteKeys.some(kw => (n.title || '').includes(kw) || (n.file || '').includes(kw)));
       }
-      // Match decks by level
-      const matchedDecks = ob.decks.filter(d => d.level.includes(lvl));
+      if (!matchedNotes.length) {
+        const cnNums = ['','一','二','三','四','五','六','七','八','九','十','十一','十二','十三','十四','十五'];
+        const pat = new RegExp(`第\s*(${idx1}|${cnNums[idx1] || idx1})\s*课`);
+        matchedNotes = ob.notes.filter(n => n.level === lvl && (pat.test(n.title) || pat.test(n.file)));
+      }
+      // Explicit Obsidian deck mapping (all 41 decks / 1,165 cards mapped cleanly to A1 & A2 units!)
+      let matchedDecks = [];
+      if (u && u.obsidianDecks && u.obsidianDecks.length) {
+        matchedDecks = ob.decks.filter(d => u.obsidianDecks.some(dn => (d.title || d.name || '').includes(dn)));
+      }
+      if (!matchedDecks.length) matchedDecks = ob.decks.filter(d => (d.level || '').includes(lvl));
       return { matchedNotes, matchedDecks };
     }
 
@@ -1609,7 +1728,7 @@
         const dashOffset = (175.93 * (1 - pct / 100)).toFixed(1);
         const ringColor = isFull ? 'var(--success)' : pct > 0 ? 'var(--primary)' : isNext ? 'var(--primary)' : 'var(--border)';
         const labelShort = lvl === 'A1' ? (i < 14 ? `L${i + 1}` : '可选') : `L${i + 1}`;
-        const isHot = (lvl === 'A2' && i < 3);
+        const isHot = (u.status === 'full');
 
         const row = document.createElement('div');
         row.className = `flex flex-col items-center ${offsetCls} transition`;
@@ -1625,7 +1744,7 @@
                 <span class="text-sm font-black ${isFull ? 'text-[var(--success)]' : 'text-[var(--primary)]'}">${isFull ? '🏆' : labelShort}</span>
                 <span class="text-xs font-mono font-bold text-[var(--muted-foreground)]">${pct}%</span>
               </div>
-              ${isHot ? '<span class="absolute -top-1 -right-1 px-1.5 py-0.5 rounded-full bg-[var(--warning)] text-white text-[10px] font-black shadow">满配</span>' : ''}
+              ${isFull ? '<span class="absolute -top-1 -right-1 px-1.5 py-0.5 rounded-full bg-[var(--success)] text-white text-[10px] font-black shadow">通关</span>' : isHot ? '<span class="absolute -top-1 -right-1 px-1.5 py-0.5 rounded-full bg-[var(--primary)]/90 text-white text-[10px] font-black shadow">全套</span>' : ''}
             </div>
             <div class="mt-1.5 text-center max-w-[180px]">
               <div class="text-xs font-extrabold text-[var(--foreground)] leading-tight">${u.title}</div>
@@ -1677,7 +1796,7 @@
       const wbShell = document.getElementById('embedded-workbook-shell');
       wbShell.classList.add('hidden');
       const safe = s => (s || '').replace(/'/g, "\'");
-      const { matchedNotes, matchedDecks } = matchObsidianForLesson(lvl, idx + 1);
+      const { matchedNotes, matchedDecks } = matchObsidianForLesson(lvl, idx + 1, u);
       const stepDone = doneSteps.includes(activeLessonStep);
 
       if (activeLessonStep === 1) {
@@ -1691,6 +1810,15 @@
             <div class="space-y-2">
               ${gramList.map(g => `<div class="p-3 rounded-2xl bg-[var(--content)] border border-[var(--border)] leading-relaxed font-medium">✨ ${g}</div>`).join('')}
             </div>
+            ${u.refTable ? `
+              <div class="p-3.5 rounded-2xl bg-[var(--content)] border-2 border-[var(--primary)]/35 space-y-2.5">
+                <div class="font-extrabold text-[var(--primary)]">${u.refTable.title}</div>
+                <div class="text-[11px] text-[var(--muted-foreground)]">${u.refTable.tip}</div>
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-1.5">
+                  ${u.refTable.items.map(it => `<button type="button" onclick="speakES('${safe(it.es.replace(/^[0-9.º]+\s*/, '').split(' / ')[0].split(' (')[0])}')" class="tap-card p-2 rounded-xl bg-[var(--card)] border border-[var(--border)] text-left cursor-pointer"><div class="font-extrabold text-[var(--primary)]">${it.es} 🔊</div><div class="text-[11px] text-[var(--muted-foreground)]">${it.zh}</div></button>`).join('')}
+                </div>
+              </div>
+            ` : ''}
             ${u.culture ? `<div class="p-3 rounded-2xl bg-[var(--content)] border-l-4 border-[var(--warning)]">🌎 <strong>西语文化角：</strong>${u.culture}</div>` : ''}
             ${matchedNotes.length ? `
               <div class="space-y-2 pt-2 border-t border-[var(--border)]">
@@ -1716,7 +1844,7 @@
         const vocab = u.vocab || [];
         const audio = u.audio || [];
         const a2Audio = u.audioId ? AUDIO_LAB_DATA.filter(x => x.lesson === u.lesson) : [];
-        const sampleCards = matchedDecks.slice(0, 3).flatMap(d => d.cards.slice(0, 4));
+        const sampleCards = matchedDecks.flatMap(d => (d.cards || []).slice(0, 12));
         const mdToHtml = s => (s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>');
 
         body.innerHTML = `
@@ -1767,7 +1895,8 @@
                   <span class="font-extrabold">🗂️ 关联 Obsidian 复习卡速刷（点击展开答案）</span>
                   <button type="button" onclick="setLevel('EXTRA'); setExtraTab('search')" class="text-[var(--primary)] font-bold underline cursor-pointer">搜全库 1157 张 →</button>
                 </div>
-                ${sampleCards.slice(0, 6).map(c => `
+                <div class="flex flex-wrap gap-1 mb-1">${matchedDecks.map(d => `<span class="px-2 py-0.5 rounded-full bg-[var(--content)] border border-[var(--border)] text-[11px] font-bold text-[var(--primary)]">📚 ${d.title || d.name} (${(d.cards||[]).length}卡)</span>`).join('')}</div>
+                ${sampleCards.slice(0, 16).map(c => `
                   <details class="p-2.5 rounded-xl bg-[var(--content)] border border-[var(--border)]">
                     <summary class="font-bold cursor-pointer flex items-center justify-between gap-2 list-none">
                       <span><span class="font-mono text-[var(--primary)] mr-1">${c.id}</span>${c.q}</span>
@@ -1803,20 +1932,55 @@
           setWorkbookLesson(u.lesson);
         } else {
           const wbKeys = u.wbKeys || [];
+          const exList = u.exercises || [];
           body.innerHTML = `
             <div class="card-elevated rounded-3xl p-4 sm:p-5 space-y-4 text-xs">
-              <div class="text-sm font-extrabold text-[var(--primary)]">📖 Step ③ · 练习册重点解析与实战通关</div>
-              ${wbKeys.length ? `<div class="space-y-2">${wbKeys.map(w => `<div class="p-3 rounded-2xl bg-[var(--content)] border border-[var(--border)] leading-relaxed">✓ ${w}</div>`).join('')}</div>`
-                : `<div class="p-3 rounded-2xl bg-[var(--content)] border border-[var(--border)] leading-relaxed">✨ <strong>视觉与实战规划：</strong>${u.visual || '结合练习册完成本课习题后点击下方打卡！'}</div>`}
+              <div class="text-sm font-extrabold text-[var(--primary)]">📖 Step ③ · 本课满配实战真题（${exList.length} 道交互题 + 练习册精讲）</div>
+              ${exList.length ? `<div id="unit-ex-list" class="space-y-3"></div>` : ''}
+              ${wbKeys.length ? `
+                <details class="p-3 rounded-2xl bg-[var(--content)] border border-[var(--border)]">
+                  <summary class="font-extrabold cursor-pointer text-[var(--primary)]">📚 查看原版练习册重点核对（${wbKeys.length} 条）▾</summary>
+                  <div class="mt-2 space-y-1.5">${wbKeys.map(w => `<div class="p-2 rounded-xl bg-[var(--card)] border border-[var(--border)] leading-relaxed">✓ ${w}</div>`).join('')}</div>
+                </details>
+              ` : ''}
               <div class="grid grid-cols-2 gap-2">
-                <button type="button" onclick="setBottomTab('games'); setGameMode('blitz')" class="p-3 rounded-2xl bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] font-extrabold cursor-pointer">⚡ 打一局语法快闪 →</button>
-                <button type="button" onclick="setBottomTab('games'); setGameMode('puzzle')" class="p-3 rounded-2xl bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] font-extrabold cursor-pointer">🧩 拼一局句子积木 →</button>
+                <button type="button" onclick="setBottomTab('games'); setGameMode('conj')" class="p-3 rounded-2xl bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] font-extrabold cursor-pointer">🎰 玩变位老虎机 →</button>
+                <button type="button" onclick="setBottomTab('games'); setGameMode('blitz')" class="p-3 rounded-2xl bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] font-extrabold cursor-pointer">⚡ 刷60题语法快闪 →</button>
               </div>
               <button type="button" onclick="toggleUnitStep('${u.id}', 3)" class="w-full py-3 rounded-2xl font-extrabold cursor-pointer ${stepDone ? 'bg-[var(--success)] text-white' : 'bg-[var(--primary)] text-[var(--primary-foreground)]'}">
                 ${stepDone ? '🏆 本课已 100% 满分通关！' : '🏆 完成本课练习 · 点亮 100% 金星 (+20 XP)'}
               </button>
             </div>
           `;
+          if (exList.length) {
+            const wrapEx = document.getElementById('unit-ex-list');
+            exList.forEach((ex, ei) => {
+              const exKey = `${u.id}-EX${ei+1}`;
+              const card = document.createElement('div');
+              card.className = 'p-3.5 rounded-2xl bg-[var(--content)] border border-[var(--border)] space-y-2.5';
+              card.innerHTML = `<div class="text-sm font-bold leading-snug">${ex.q}</div><div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5" data-uo="${ei}"></div><div class="hidden p-2.5 rounded-xl bg-[var(--card)] border leading-relaxed" data-uf="${ei}"></div>`;
+              wrapEx.appendChild(card);
+              const ow = card.querySelector(`[data-uo="${ei}"]`), fb = card.querySelector(`[data-uf="${ei}"]`);
+              ex.opts.forEach((txt, oi) => {
+                const b = document.createElement('button'); b.type = 'button';
+                b.className = 'text-left p-2.5 rounded-xl bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] font-medium cursor-pointer';
+                b.textContent = `${['A','B','C','D'][oi]}. ${txt}`;
+                b.addEventListener('click', () => {
+                  fb.classList.remove('hidden');
+                  if (oi === ex.ans) {
+                    b.style.borderColor = 'var(--success)'; b.style.background = 'rgba(22,163,74,0.12)';
+                    fb.style.borderColor = 'var(--success)'; fb.innerHTML = `✅ 答对了！${ex.exp}`;
+                    if (!state.doneWorkbookEx.includes(exKey)) { state.doneWorkbookEx.push(exKey); addXP(8); saveState(); }
+                    speakES(txt.split('/')[0]);
+                  } else {
+                    b.style.borderColor = 'var(--error)'; b.classList.add('anim-shake');
+                    fb.style.borderColor = 'var(--error)'; fb.innerHTML = `❌ 正解 <strong>${['A','B','C','D'][ex.ans]}</strong>：${ex.exp}`;
+                  }
+                });
+                ow.appendChild(b);
+              });
+            });
+          }
         }
       }
     }
@@ -1829,13 +1993,28 @@
       setBottomTab('games'); setGameMode('audio'); renderAudioLab();
     }
 
-    // ===================== TAB 2: 🎬 10 ANIMATED INTERACTIVE GRAMMAR MINI-TOYS =====================
+    // ===================== TAB 2: 🎬 20 ANIMATED INTERACTIVE A1+A2 GRAMMAR TOYS + 41-DECK VAULT =====================
     let activeToyId = 'ser_estar';
+    let activeGtLvl = 'all';
     let toySubIdx = 0;
+    let toySubIdx2 = 0;
     let toyFlipped = false;
+    let gtVaultLvl = 'all', gtVaultQuery = '', gtVaultDeckIdx = 0;
+
+    document.querySelectorAll('.gtlvl-btn').forEach(b => b.addEventListener('click', () => {
+      activeGtLvl = b.dataset.gtlvl;
+      const filt = (window.GRAMMAR_THEATER || []).filter(t => activeGtLvl === 'all' || (t.level || '').includes(activeGtLvl));
+      if (filt.length && !filt.some(x => x.id === activeToyId)) { activeToyId = filt[0].id; toySubIdx = 0; toySubIdx2 = 0; }
+      renderGrammarTheater();
+    }));
 
     function renderGrammarTheater() {
-      const toys = window.GRAMMAR_THEATER || [];
+      document.querySelectorAll('.gtlvl-btn').forEach(b => {
+        const on = b.dataset.gtlvl === activeGtLvl;
+        b.className = 'gtlvl-btn px-2.5 py-1 rounded-xl border cursor-pointer ' + (on ? 'bg-[var(--primary)] text-white border-[var(--primary)]' : 'bg-[var(--content)] text-[var(--muted-foreground)] border-[var(--border)]');
+      });
+      const allToys = window.GRAMMAR_THEATER || [];
+      const toys = allToys.filter(t => activeGtLvl === 'all' || (t.level || '').includes(activeGtLvl));
       const pills = document.getElementById('grammar-toy-pills');
       pills.innerHTML = '';
       toys.forEach(t => {
@@ -1844,8 +2023,8 @@
         b.type = 'button';
         b.className = 'shrink-0 px-3 py-1.5 rounded-xl text-xs font-extrabold border cursor-pointer transition ' +
           (on ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)] shadow-sm' : 'bg-[var(--content)] text-[var(--muted-foreground)] border-[var(--border)]');
-        b.textContent = `${t.icon} ${t.title.split('（')[0].slice(0, 12)}`;
-        b.addEventListener('click', () => { activeToyId = t.id; toySubIdx = 0; toyFlipped = false; renderGrammarTheater(); });
+        b.textContent = `${t.icon} ${t.title.split('（')[0].split('：')[0].slice(0, 11)}`;
+        b.addEventListener('click', () => { activeToyId = t.id; toySubIdx = 0; toySubIdx2 = 0; toyFlipped = false; renderGrammarTheater(); });
         pills.appendChild(b);
       });
 
@@ -1969,6 +2148,169 @@
             </div>
           </div>
         `;
+      } else if (toy.kind === 'numbers_lab') {
+        const grp = toy.groups[toySubIdx % toy.groups.length];
+        bodyHtml = `
+          <div class="flex flex-wrap gap-1.5 justify-center">
+            ${toy.groups.map((g, i) => `<button type="button" onclick="toySubIdx=${i}; renderGrammarTheater()" class="px-3 py-1.5 rounded-xl text-xs font-extrabold border cursor-pointer ${i === toySubIdx ? 'bg-[var(--primary)] text-white border-[var(--primary)]' : 'bg-[var(--content)] border-[var(--border)]'}">${g.label}</button>`).join('')}
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs">
+            ${grp.items.map(it => `<button type="button" onclick="speakES('${safe(it.es.split(' (')[0].split(' / ')[0])}')" class="tap-card p-2.5 rounded-2xl bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] text-left cursor-pointer"><div class="flex items-center justify-between"><span class="px-2 py-0.5 rounded-lg bg-[var(--card)] font-mono font-black text-[var(--primary)]">${it.num}</span><span>🔊</span></div><div class="font-black text-sm mt-1">${it.es}</div><div class="text-[11px] text-[var(--muted-foreground)] mt-0.5">${it.note}</div></button>`).join('')}
+          </div>
+        `;
+      } else if (toy.kind === 'clock_calendar') {
+        const modeNames = ['⏰ 互动时钟', '📅 星期7天', '🗓️ 12个月份', '🌸 四季'];
+        const tCur = toy.times[toySubIdx2 % toy.times.length];
+        const hrAng = ((tCur.h % 12) * 30 + tCur.m * 0.5);
+        const minAng = tCur.m * 6;
+        let subBody = '';
+        if (toySubIdx === 0) {
+          subBody = `
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
+              <div class="sm:col-span-5 flex justify-center p-3 rounded-2xl bg-[var(--content)] border border-[var(--border)]">
+                <svg viewBox="0 0 160 160" class="w-36 h-36">
+                  <circle cx="80" cy="80" r="70" fill="var(--card)" stroke="var(--primary)" stroke-width="5"/>
+                  <text x="80" y="26" text-anchor="middle" font-size="12" font-weight="800" fill="var(--foreground)">12</text>
+                  <text x="136" y="84" text-anchor="middle" font-size="12" font-weight="800" fill="var(--foreground)">3</text>
+                  <text x="80" y="142" text-anchor="middle" font-size="12" font-weight="800" fill="var(--foreground)">6</text>
+                  <text x="24" y="84" text-anchor="middle" font-size="12" font-weight="800" fill="var(--foreground)">9</text>
+                  <line x1="80" y1="80" x2="80" y2="42" stroke="var(--foreground)" stroke-width="4.5" stroke-linecap="round" transform="rotate(${hrAng} 80 80)" style="transition:transform 0.4s ease"/>
+                  <line x1="80" y1="80" x2="80" y2="28" stroke="var(--primary)" stroke-width="3" stroke-linecap="round" transform="rotate(${minAng} 80 80)" style="transition:transform 0.4s ease"/>
+                  <circle cx="80" cy="80" r="5" fill="var(--primary)"/>
+                </svg>
+              </div>
+              <div class="sm:col-span-7 space-y-2.5 text-xs">
+                <div class="flex flex-wrap gap-1.5">
+                  ${toy.times.map((tm, i) => `<button type="button" onclick="toySubIdx2=${i}; renderGrammarTheater(); speakES('${safe(tm.es)}')" class="px-2.5 py-1 rounded-xl font-mono font-extrabold border cursor-pointer ${i === toySubIdx2 ? 'bg-[var(--primary)] text-white border-[var(--primary)]' : 'bg-[var(--content)] border-[var(--border)]'}">${String(tm.h).padStart(2,'0')}:${String(tm.m).padStart(2,'0')}</button>`).join('')}
+                </div>
+                <div class="p-3 rounded-2xl bg-[var(--content)] border border-[var(--border)] space-y-1">
+                  <div class="flex justify-between items-center"><strong class="text-sm text-[var(--primary)]">${tCur.es}</strong><button type="button" onclick="speakES('${safe(tCur.es)}')" class="px-2 py-0.5 rounded bg-[var(--card)] border border-[var(--border)] cursor-pointer">🔊</button></div>
+                  <div>🇨🇳 ${tCur.zh}</div>
+                </div>
+              </div>
+            </div>
+          `;
+        } else if (toySubIdx === 1) {
+          subBody = `<div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">${toy.days.map(d => `<button type="button" onclick="speakES('${safe(d.es)}')" class="tap-card p-2.5 rounded-2xl bg-[var(--content)] border border-[var(--border)] text-left cursor-pointer"><div class="font-black text-[var(--primary)]">${d.es} 🔊</div><div class="font-bold">${d.zh}</div><div class="text-[11px] text-[var(--muted-foreground)]">${d.hook}</div></button>`).join('')}</div>`;
+        } else if (toySubIdx === 2) {
+          subBody = `<div class="grid grid-cols-3 sm:grid-cols-4 gap-2 text-xs">${toy.months.map(m => `<button type="button" onclick="speakES('en ${safe(m.es)}')" class="tap-card p-2.5 rounded-2xl bg-[var(--content)] border border-[var(--border)] text-center cursor-pointer"><div class="font-black text-[var(--primary)]">${m.es} 🔊</div><div class="text-[var(--muted-foreground)]">${m.zh} (en ${m.es})</div></button>`).join('')}</div>`;
+        } else {
+          subBody = `<div class="grid grid-cols-2 gap-2.5 text-xs">${toy.seasons.map(s => `<button type="button" onclick="speakES('${safe(s.es)}')" class="tap-card p-3 rounded-2xl bg-[var(--content)] border border-[var(--border)] text-left cursor-pointer"><div class="text-sm font-black text-[var(--primary)]">${s.es} 🔊</div><div class="font-semibold mt-0.5">${s.zh}</div></button>`).join('')}</div>`;
+        }
+        bodyHtml = `
+          <div class="flex flex-wrap gap-1.5 justify-center">
+            ${modeNames.map((mn, i) => `<button type="button" onclick="toySubIdx=${i}; renderGrammarTheater()" class="px-3 py-1 rounded-xl text-xs font-extrabold border cursor-pointer ${i === toySubIdx ? 'bg-[var(--primary)] text-white border-[var(--primary)]' : 'bg-[var(--content)] border-[var(--border)]'}">${mn}</button>`).join('')}
+          </div>
+          ${subBody}
+        `;
+      } else if (toy.kind === 'verb_lab') {
+        const v = toy.verbs[toySubIdx % toy.verbs.length];
+        const tKeys = Object.keys(v.tenses);
+        const curT = tKeys[toySubIdx2 % tKeys.length];
+        const forms = v.tenses[curT];
+        const pros = ['yo (我)', 'tú (你)', 'él / ella / usted', 'nosotros (我们)', 'vosotros (你们)', 'ellos / ustedes'];
+        bodyHtml = `
+          <div class="flex flex-wrap gap-1 justify-center">
+            ${toy.verbs.map((vb, i) => `<button type="button" onclick="toySubIdx=${i}; renderGrammarTheater()" class="px-2.5 py-1 rounded-xl text-xs font-extrabold border cursor-pointer ${i === toySubIdx ? 'bg-[var(--primary)] text-white border-[var(--primary)]' : 'bg-[var(--content)] border-[var(--border)]'}">${vb.inf} <span class="opacity-75 text-[10px]">${vb.tag}</span></button>`).join('')}
+          </div>
+          <div class="flex flex-wrap gap-1.5 justify-center">
+            ${tKeys.map((tk, i) => `<button type="button" onclick="toySubIdx2=${i}; renderGrammarTheater()" class="px-3 py-1 rounded-xl text-xs font-bold border cursor-pointer ${i === (toySubIdx2 % tKeys.length) ? 'bg-[var(--foreground)] text-[var(--card)] border-[var(--foreground)]' : 'bg-[var(--content)] border-[var(--border)]'}">${tk}</button>`).join('')}
+          </div>
+          <div class="text-center text-xs font-bold text-[var(--primary)]">${v.inf} · ${v.zh} · 【${curT}】</div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs">
+            ${forms.map((fm, fi) => `<button type="button" onclick="speakES('${safe(fm)}')" class="tap-card p-2.5 rounded-2xl bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] text-left cursor-pointer"><div class="text-[11px] text-[var(--muted-foreground)]">${pros[fi]}</div><div class="text-sm font-black text-[var(--primary)] mt-0.5">${fm} 🔊</div></button>`).join('')}
+          </div>
+        `;
+      } else if (toy.kind === 'reflexive_timeline') {
+        const st = toy.steps[toySubIdx % toy.steps.length];
+        bodyHtml = `
+          <input type="range" min="0" max="${toy.steps.length - 1}" value="${toySubIdx}" oninput="toySubIdx=Number(this.value); renderGrammarTheater()" class="w-full accent-[var(--primary)] cursor-pointer"/>
+          <div class="flex justify-between text-[11px] font-mono font-bold text-[var(--muted-foreground)]">${toy.steps.map(x => `<span>${x.time}</span>`).join('')}</div>
+          <div class="p-4 rounded-2xl bg-[var(--content)] border-2 border-[var(--primary)] space-y-2 text-xs anim-pop">
+            <div class="flex items-center justify-between"><span class="text-lg font-black">${st.emoji} ${st.time} · ${st.inf}</span><button type="button" onclick="speakES('${safe(st.yo)}')" class="px-3 py-1 rounded-xl bg-[var(--card)] border border-[var(--border)] font-bold cursor-pointer">🔊 听句</button></div>
+            <div class="text-sm font-black text-[var(--primary)]">yo：${st.yo}</div>
+            <div class="font-bold">tú：${st.tu}</div>
+            <div class="text-[var(--muted-foreground)]">🇨🇳 ${st.zh}</div>
+          </div>
+        `;
+      } else if (toy.kind === 'past_cinema') {
+        const sc = toy.scenes[toySubIdx % toy.scenes.length];
+        bodyHtml = `
+          <div class="flex flex-wrap gap-1.5 justify-center">
+            ${toy.scenes.map((x, i) => `<button type="button" onclick="toySubIdx=${i}; renderGrammarTheater(); speakES('${safe(x.full)}')" class="px-2.5 py-1 rounded-xl text-xs font-bold border cursor-pointer ${i === toySubIdx ? 'bg-[var(--primary)] text-white border-[var(--primary)]' : 'bg-[var(--content)] border-[var(--border)]'}">${x.title}</button>`).join('')}
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+            <div class="p-3.5 rounded-2xl bg-[var(--content)] border-2 border-[var(--chart-2)] space-y-1"><div class="font-extrabold" style="color:var(--chart-2)">📽️ 背景长镜头 (Imperfecto)</div><div class="font-black text-sm">${sc.bg}</div></div>
+            <div class="p-3.5 rounded-2xl bg-[var(--content)] border-2 border-[var(--chart-1)] space-y-1"><div class="font-extrabold" style="color:var(--chart-1)">⚡ 突发快门 (Indefinido)</div><div class="font-black text-sm">${sc.event}</div></div>
+          </div>
+          <div class="p-3 rounded-2xl bg-[var(--content)] border border-[var(--border)] flex items-center justify-between gap-2 text-xs">
+            <div><strong class="text-sm">${sc.full}</strong><div class="text-[var(--primary)] mt-0.5">🇨🇳 ${sc.zh}</div></div>
+            <button type="button" onclick="speakES('${safe(sc.full)}')" class="px-3 py-1 rounded-xl bg-[var(--card)] border border-[var(--border)] font-bold cursor-pointer shrink-0">🔊</button>
+          </div>
+        `;
+      } else if (toy.kind === 'por_para') {
+        const c = toy.cases[toySubIdx % toy.cases.length];
+        bodyHtml = `
+          <div class="flex flex-wrap gap-1.5 justify-center">
+            ${toy.cases.map((x, i) => `<button type="button" onclick="toySubIdx=${i}; renderGrammarTheater(); speakES('${safe(x.es)}')" class="px-2.5 py-1 rounded-xl text-xs font-bold border cursor-pointer ${i === toySubIdx ? 'bg-[var(--primary)] text-white border-[var(--primary)]' : 'bg-[var(--content)] border-[var(--border)]'}">${x.tag}</button>`).join('')}
+          </div>
+          <div class="p-4 rounded-2xl bg-[var(--content)] border-2 ${c.prep === 'para' ? 'border-[var(--chart-2)]' : 'border-[var(--chart-1)]'} space-y-2 text-xs text-center">
+            <span class="px-3 py-1 rounded-full text-white font-black text-sm" style="background:${c.prep === 'para' ? 'var(--chart-2)' : 'var(--chart-1)'}">${c.prep === 'para' ? '🎯 PARA（终点/目的/对象）' : '🔄 POR（原因/经过/交换）'}</span>
+            <div class="text-base font-black pt-1">${c.es} <button type="button" onclick="speakES('${safe(c.es)}')" class="ml-1 px-2 py-0.5 rounded bg-[var(--card)] border border-[var(--border)] text-xs cursor-pointer">🔊</button></div>
+            <div class="text-[var(--primary)] font-semibold">🇨🇳 ${c.zh}</div>
+            <div class="text-[var(--muted-foreground)]">💡 ${c.why}</div>
+          </div>
+        `;
+      } else if (toy.kind === 'interrogative_radar') {
+        const wd = toy.words[toySubIdx % toy.words.length];
+        bodyHtml = `
+          <div class="flex flex-wrap gap-1.5 justify-center">
+            ${toy.words.map((x, i) => `<button type="button" onclick="toySubIdx=${i}; renderGrammarTheater(); speakES('${safe(x.q)}')" class="px-2.5 py-1 rounded-xl text-xs font-extrabold border cursor-pointer ${i === toySubIdx ? 'bg-[var(--primary)] text-white border-[var(--primary)]' : 'bg-[var(--content)] border-[var(--border)]'}">${x.w}</button>`).join('')}
+          </div>
+          <div class="p-4 rounded-2xl bg-[var(--content)] border border-[var(--border)] space-y-2 text-xs">
+            <div class="flex justify-between items-center"><span class="font-black text-sm text-[var(--primary)]">${wd.w} · ${wd.zh}</span><button type="button" onclick="speakES('${safe(wd.q + ' ' + wd.a)}')" class="px-2.5 py-1 rounded-lg bg-[var(--card)] border border-[var(--border)] font-bold cursor-pointer">🔊 听问答</button></div>
+            <div class="p-2.5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1"><div>❓ <strong>${wd.q}</strong></div><div>💬 ${wd.a}</div></div>
+            <div class="text-[var(--muted-foreground)]">⚠️ ${wd.tip}</div>
+          </div>
+        `;
+      } else if (toy.kind === 'imperative_lab') {
+        const it = toy.items[toySubIdx % toy.items.length];
+        bodyHtml = `
+          <div class="flex flex-wrap gap-1.5 justify-center">
+            ${toy.items.map((x, i) => `<button type="button" onclick="toySubIdx=${i}; renderGrammarTheater()" class="px-2.5 py-1 rounded-xl text-xs font-bold border cursor-pointer ${i === toySubIdx ? 'bg-[var(--primary)] text-white border-[var(--primary)]' : 'bg-[var(--content)] border-[var(--border)]'}">${x.inf}</button>`).join('')}
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+            <button type="button" onclick="speakES('${safe(it.aff)}')" class="tap-card p-3.5 rounded-2xl bg-[var(--content)] border-2 border-[var(--success)] text-left cursor-pointer space-y-1"><div class="font-extrabold text-[var(--success)]">✅ 肯定命令式（代词粘尾巴）</div><div class="text-sm font-black">${it.aff} 🔊</div></button>
+            <button type="button" onclick="speakES('${safe(it.neg)}')" class="tap-card p-3.5 rounded-2xl bg-[var(--content)] border-2 border-[var(--error)] text-left cursor-pointer space-y-1"><div class="font-extrabold text-[var(--error)]">🚫 否定命令式（no+虚拟式，代词跑前面）</div><div class="text-sm font-black">${it.neg} 🔊</div></button>
+          </div>
+          <div class="p-3 rounded-2xl bg-[var(--content)] border border-[var(--border)] text-xs flex justify-between items-center">
+            <div><div>🇨🇳 ${it.zh}</div><div class="font-bold text-[var(--primary)] mt-0.5">✨ 代词搬家对照：${it.pro}</div></div>
+            <button type="button" onclick="speakES('${safe(it.pro.replace(' / ', '. '))}')" class="px-2.5 py-1 rounded-lg bg-[var(--card)] border border-[var(--border)] cursor-pointer">🔊</button>
+          </div>
+        `;
+      } else if (toy.kind === 'subjunctive_trigger') {
+        const tr = toy.triggers[toySubIdx % toy.triggers.length];
+        bodyHtml = `
+          <div class="flex flex-wrap gap-1.5 justify-center">
+            ${toy.triggers.map((x, i) => `<button type="button" onclick="toySubIdx=${i}; renderGrammarTheater(); speakES('${safe(x.es)}')" class="px-2.5 py-1 rounded-xl text-xs font-extrabold border cursor-pointer ${i === toySubIdx ? 'bg-[var(--primary)] text-white border-[var(--primary)]' : 'bg-[var(--content)] border-[var(--border)]'}">${x.head}</button>`).join('')}
+          </div>
+          <div class="p-4 rounded-2xl bg-[var(--content)] border-2 border-[var(--primary)] space-y-2 text-xs">
+            <div class="flex justify-between items-center gap-2"><strong class="text-sm sm:text-base">${tr.es}</strong><button type="button" onclick="speakES('${safe(tr.es)}')" class="px-2.5 py-1 rounded-lg bg-[var(--card)] border border-[var(--border)] cursor-pointer shrink-0">🔊</button></div>
+            <div class="text-[var(--primary)] font-semibold">🇨🇳 ${tr.zh}</div>
+            <div class="p-2 rounded-xl bg-[var(--card)] border border-[var(--border)] font-bold">🪄 词尾魔法：${tr.swap}</div>
+          </div>
+        `;
+      } else if (toy.kind === 'twins_scale') {
+        const pr = toy.pairs[toySubIdx % toy.pairs.length];
+        bodyHtml = `
+          <div class="flex flex-wrap gap-1.5 justify-center">
+            ${toy.pairs.map((x, i) => `<button type="button" onclick="toySubIdx=${i}; renderGrammarTheater()" class="px-3 py-1 rounded-xl text-xs font-extrabold border cursor-pointer ${i === toySubIdx ? 'bg-[var(--primary)] text-white border-[var(--primary)]' : 'bg-[var(--content)] border-[var(--border)]'}">${x.name}</button>`).join('')}
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <button type="button" onclick="speakES('${safe(pr.leftEx)}')" class="tap-card p-3.5 rounded-2xl bg-[var(--content)] border-2 border-[var(--chart-1)] text-left space-y-1 cursor-pointer"><div class="font-black" style="color:var(--chart-1)">${pr.leftTitle}</div><div class="text-[var(--muted-foreground)]">${pr.leftRule}</div><div class="font-bold pt-1">${pr.leftEx} 🔊</div><div class="text-[var(--primary)]">🇨🇳 ${pr.leftZh}</div></button>
+            <button type="button" onclick="speakES('${safe(pr.rightEx)}')" class="tap-card p-3.5 rounded-2xl bg-[var(--content)] border-2 border-[var(--chart-2)] text-left space-y-1 cursor-pointer"><div class="font-black" style="color:var(--chart-2)">${pr.rightTitle}</div><div class="text-[var(--muted-foreground)]">${pr.rightRule}</div><div class="font-bold pt-1">${pr.rightEx} 🔊</div><div class="text-[var(--primary)]">🇨🇳 ${pr.rightZh}</div></button>
+          </div>
+        `;
       } else {
         const p = toy.pairs[toySubIdx % toy.pairs.length];
         bodyHtml = `
@@ -2003,7 +2345,65 @@
           🧠 一句话形象口诀：${toy.mantra}
         </div>
       `;
+      renderGtVaultBrowser();
     }
+
+    function renderGtVaultBrowser() {
+      const decksBox = document.getElementById('gt-vault-decks');
+      const cardsBox = document.getElementById('gt-vault-cards');
+      if (!decksBox || !cardsBox) return;
+      document.querySelectorAll('.gtvlvl-btn').forEach(b => {
+        const on = b.dataset.gtvlvl === gtVaultLvl;
+        b.className = 'gtvlvl-btn px-2.5 py-1.5 rounded-xl border cursor-pointer ' + (on ? 'bg-[var(--primary)] text-white border-[var(--primary)]' : 'bg-[var(--content)] text-[var(--muted-foreground)] border-[var(--border)]');
+      });
+      const allDecks = (window.OBSIDIAN_VAULT_DATA || { decks: [] }).decks || [];
+      const filtDecks = allDecks.filter(d => gtVaultLvl === 'all' || (d.level || '').includes(gtVaultLvl));
+      const q = gtVaultQuery.trim().toLowerCase();
+      const safe = s => (s || '').replace(/'/g, "\'");
+      const mdH = s => (s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>');
+
+      if (q) {
+        decksBox.innerHTML = `<span class="text-[var(--primary)] font-bold">🔍 正在跨全部 41 组专题检索 “${q}”：</span>`;
+        const hits = [];
+        filtDecks.forEach(d => (d.cards || []).forEach(c => {
+          if ((c.q + ' ' + c.a + ' ' + (d.title || '')).toLowerCase().includes(q)) hits.push({ ...c, deckTitle: d.title || d.name });
+        }));
+        cardsBox.innerHTML = hits.length ? hits.slice(0, 35).map(c => `
+          <details class="p-2.5 rounded-xl bg-[var(--content)] border border-[var(--border)]">
+            <summary class="font-bold cursor-pointer flex items-center justify-between gap-2 list-none">
+              <span><span class="px-1.5 py-0.5 rounded bg-[var(--card)] text-[10px] text-[var(--primary)] mr-1">${c.deckTitle}</span>${c.q}</span>
+              ${c.tts ? `<button type="button" onclick="event.preventDefault(); event.stopPropagation(); speakES('${safe(c.tts)}')" class="px-2 py-0.5 rounded bg-[var(--card)] border border-[var(--border)] cursor-pointer shrink-0">🔊</button>` : ''}
+            </summary>
+            <div class="mt-2 pt-2 border-t border-[var(--border)] leading-relaxed">${mdH(c.a)}</div>
+          </details>
+        `).join('') : '<div class="p-4 text-center text-[var(--muted-foreground)]">未找到匹配条目，换个关键词试试~</div>';
+        return;
+      }
+
+      if (gtVaultDeckIdx >= filtDecks.length) gtVaultDeckIdx = 0;
+      decksBox.innerHTML = '';
+      filtDecks.forEach((d, i) => {
+        const on = i === gtVaultDeckIdx;
+        const b = document.createElement('button'); b.type = 'button';
+        b.className = 'shrink-0 px-2.5 py-1 rounded-xl font-bold border cursor-pointer ' + (on ? 'bg-[var(--primary)] text-white border-[var(--primary)]' : 'bg-[var(--content)] text-[var(--muted-foreground)] border-[var(--border)]');
+        b.textContent = `${d.title || d.name} (${(d.cards||[]).length})`;
+        b.addEventListener('click', () => { gtVaultDeckIdx = i; renderGtVaultBrowser(); });
+        decksBox.appendChild(b);
+      });
+      const curD = filtDecks[gtVaultDeckIdx];
+      if (!curD) { cardsBox.innerHTML = ''; return; }
+      cardsBox.innerHTML = (curD.cards || []).map(c => `
+        <details class="p-2.5 rounded-xl bg-[var(--content)] border border-[var(--border)]">
+          <summary class="font-bold cursor-pointer flex items-center justify-between gap-2 list-none">
+            <span><span class="font-mono text-[var(--primary)] mr-1">${c.id}</span>${c.q}</span>
+            ${c.tts ? `<button type="button" onclick="event.preventDefault(); event.stopPropagation(); speakES('${safe(c.tts)}')" class="px-2 py-0.5 rounded bg-[var(--card)] border border-[var(--border)] cursor-pointer shrink-0">🔊</button>` : ''}
+          </summary>
+          <div class="mt-2 pt-2 border-t border-[var(--border)] leading-relaxed">${mdH(c.a)}</div>
+        </details>
+      `).join('');
+    }
+    document.querySelectorAll('.gtvlvl-btn').forEach(b => b.addEventListener('click', () => { gtVaultLvl = b.dataset.gtvlvl; gtVaultDeckIdx = 0; renderGtVaultBrowser(); }));
+    document.getElementById('gt-vault-q').addEventListener('input', e => { gtVaultQuery = e.target.value; renderGtVaultBrowser(); });
 
     // ===================== TAB 3: 🖼️ 67-PHOTO ENCYCLOPEDIA + ASSOCIATIVE MEMORY + BODY + STEAK =====================
     let activeEncCat = 'veg';
@@ -2012,6 +2412,7 @@
     function renderEncyclopedia() {
       const cats = [
         ...(window.ENCYCLOPEDIA_CATS || []),
+        { id: 'refchart', icon: '🎨', label: '颜色·数字·时间图谱' },
         { id: 'body', icon: '🧍', label: '人体与生病卡通' },
         { id: 'steak', icon: '🥩', label: '牛排熟度&鱼切法' }
       ];
@@ -2020,7 +2421,7 @@
       bar.innerHTML = '';
       cats.forEach(c => {
         const on = c.id === activeEncCat;
-        const cnt = (c.id !== 'body' && c.id !== 'steak') ? allItems.filter(x => x.cat === c.id).length : null;
+        const cnt = (c.id !== 'body' && c.id !== 'steak' && c.id !== 'refchart') ? allItems.filter(x => x.cat === c.id).length : null;
         const b = document.createElement('button');
         b.type = 'button';
         b.className = 'shrink-0 px-3 py-1.5 rounded-xl font-extrabold border cursor-pointer transition ' +
@@ -2030,12 +2431,15 @@
         bar.appendChild(b);
       });
 
-      document.getElementById('enc-photo-panel').classList.toggle('hidden', activeEncCat === 'body' || activeEncCat === 'steak');
+      const isSpecial = (activeEncCat === 'body' || activeEncCat === 'steak' || activeEncCat === 'refchart');
+      document.getElementById('enc-photo-panel').classList.toggle('hidden', isSpecial);
       document.getElementById('enc-body-panel').classList.toggle('hidden', activeEncCat !== 'body');
       document.getElementById('enc-steak-panel').classList.toggle('hidden', activeEncCat !== 'steak');
+      document.getElementById('enc-refchart-panel').classList.toggle('hidden', activeEncCat !== 'refchart');
 
       if (activeEncCat === 'body') { renderBodyLab(); return; }
       if (activeEncCat === 'steak') { renderSteakLab(); return; }
+      if (activeEncCat === 'refchart') { renderRefChartAtlas(); return; }
 
       const list = allItems.filter(x => x.cat === activeEncCat);
       modalPhotoList = list;
@@ -2101,6 +2505,26 @@
       speakES(safeEs);
     }
     function closePhotoModal() { document.getElementById('photo-detail-modal').classList.add('hidden'); }
+    function renderRefChartAtlas() {
+      const safe = s => (s || '').replace(/'/g, "\'");
+      const cols = window.VISUAL_COLORS_REF || [];
+      document.getElementById('enc-colors-grid').innerHTML = cols.map(c => `
+        <button type="button" onclick="speakES('${safe(c.ex)}')" class="tap-card p-2.5 rounded-2xl bg-[var(--content)] border border-[var(--border)] text-left cursor-pointer flex items-center gap-2.5">
+          <span class="w-9 h-9 rounded-xl border border-black/15 shrink-0 shadow-inner" style="background:${c.hex}"></span>
+          <div class="min-w-0"><div class="font-black text-[var(--primary)] truncate">${c.es} 🔊</div><div class="font-bold">${c.zh}</div><div class="text-[11px] text-[var(--muted-foreground)] truncate">${c.ex}</div></div>
+        </button>
+      `).join('');
+      const tables = (window.A1_CURRICULUM || []).filter(u => u.refTable).map(u => u.refTable);
+      document.getElementById('enc-numcal-grid').innerHTML = tables.map(tb => `
+        <div class="p-3 rounded-2xl bg-[var(--content)] border border-[var(--border)] space-y-2">
+          <div class="font-extrabold text-[var(--primary)]">${tb.title}</div>
+          <div class="text-[11px] text-[var(--muted-foreground)]">${tb.tip}</div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-1.5">
+            ${tb.items.map(it => `<button type="button" onclick="speakES('${safe(it.es.replace(/^[0-9.º]+\s*/, '').split(' / ')[0].split(' (')[0])}')" class="p-2 rounded-xl bg-[var(--card)] border border-[var(--border)] text-left cursor-pointer"><div class="font-extrabold text-[var(--primary)]">${it.es} 🔊</div><div class="text-[11px] text-[var(--muted-foreground)]">${it.zh}</div></button>`).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
     function togglePhotoLearned(id) {
       if (state.learnedPhotos.includes(id)) state.learnedPhotos = state.learnedPhotos.filter(x => x !== id);
       else { state.learnedPhotos.push(id); state.xp += 3; }
@@ -2270,7 +2694,14 @@
       });
       if (m === 'memory' && !memCards.length) startMemoryGame();
       if (m === 'blitz') renderBlitz();
+      if (m === 'conj') renderConjSlot();
+      if (m === 'gender') renderGenderSort();
+      if (m === 'listen') renderListenGame();
+      if (m === 'match' && !matPairs.length) startMatchGame();
       if (m === 'photoquiz') renderFoodPhotoQuiz();
+      if (m === 'chat') initV5Rpg();
+      if (m === 'cards') { populateFcDeckSelect(); renderFlashcard(); }
+      if (m === 'quiz') renderQuiz();
     }
     document.querySelectorAll('.gmode-btn').forEach(b => b.addEventListener('click', () => setGameMode(b.dataset.gmode)));
     function renderGamesHub() { renderLeakRadar(); setGameMode(activeGameMode); }
@@ -2355,10 +2786,16 @@
     document.getElementById('mem-restart').addEventListener('click', startMemoryGame);
     document.getElementById('mem-theme-sel').addEventListener('change', startMemoryGame);
 
-    // GAME 2: ⚡ GRAMMAR BLITZ (26 FAST A1+A2 TRAPS)
-    let blzIdx = 0, blzScore = 0, blzStreak = 0, blzLocked = false;
+    // GAME 2: ⚡ GRAMMAR BLITZ (60 FAST A1+A2 TRAPS WITH LEVEL FILTER)
+    let blzIdx = 0, blzScore = 0, blzStreak = 0, blzLocked = false, blzLvl = 'all';
+    function getBlitzList() {
+      const all = window.BLITZ_QUESTIONS || [];
+      return blzLvl === 'all' ? all : all.filter(x => (x.level || '').includes(blzLvl) || (x.lvl || '').includes(blzLvl));
+    }
+    document.getElementById('blz-lvl-sel').addEventListener('change', e => { blzLvl = e.target.value; blzIdx = 0; renderBlitz(); });
     function renderBlitz() {
-      const list = window.BLITZ_QUESTIONS || [];
+      const list = getBlitzList();
+      if (!list.length) return;
       const item = list[blzIdx % list.length];
       document.getElementById('blz-streak').textContent = blzStreak;
       document.getElementById('blz-score').textContent = blzScore;
@@ -2378,7 +2815,7 @@
     function answerBlitz(choice, btn) {
       if (blzLocked) return;
       blzLocked = true;
-      const list = window.BLITZ_QUESTIONS || [];
+      const list = getBlitzList();
       const item = list[blzIdx % list.length];
       const fb = document.getElementById('blz-fb');
       fb.classList.remove('hidden');
@@ -2455,7 +2892,7 @@
     let pqCat = 'all', pqIdx = 0, pqScore = 0;
     function renderFoodPhotoQuiz() {
       const all = window.ENCYCLOPEDIA_ITEMS || [];
-      const cats = [{ id: 'all', icon: '🌈', label: '全67图' }, ...(window.ENCYCLOPEDIA_CATS || [])];
+      const cats = [{ id: 'all', icon: '🌈', label: '全137图' }, ...(window.ENCYCLOPEDIA_CATS || [])];
       const bar = document.getElementById('pq-cat-bar'); bar.innerHTML = '';
       cats.forEach(c => {
         const b = document.createElement('button'); b.type = 'button';
@@ -2534,26 +2971,299 @@
     }
     document.getElementById('g2-restart').addEventListener('click', startGame2);
 
-    // FLASHCARDS & QUIZ
-    let cardFilter = 'all', fcIdx = 0;
+    // ==================== NEW GAME 5: 🎰 VERB CONJUGATION SLOT MACHINE (42 ROUNDS) ====================
+    let conjIdx = 0, conjScore = 0, conjStreak = 0, conjLvl = 'all', conjLocked = false;
+    function getConjList() {
+      const all = window.CONJ_SLOTS || [];
+      return conjLvl === 'all' ? all : all.filter(x => x.level === conjLvl);
+    }
+    document.getElementById('conj-lvl-sel').addEventListener('change', e => { conjLvl = e.target.value; conjIdx = 0; renderConjSlot(); });
+    function renderConjSlot() {
+      const list = getConjList(); if (!list.length) return;
+      const it = list[conjIdx % list.length];
+      document.getElementById('conj-streak').textContent = conjStreak;
+      document.getElementById('conj-score').textContent = conjScore;
+      const opts = [...it.opts].sort(() => Math.random() - 0.5);
+      document.getElementById('conj-stage').innerHTML = `
+        <div class="grid grid-cols-3 gap-2 text-xs">
+          <div class="p-2.5 rounded-2xl bg-[var(--card)] border-2 border-[var(--chart-1)]"><div class="text-[10px] text-[var(--muted-foreground)]">动词原形</div><div class="text-sm font-black text-[var(--primary)]">${it.verb}</div></div>
+          <div class="p-2.5 rounded-2xl bg-[var(--card)] border-2 border-[var(--chart-2)]"><div class="text-[10px] text-[var(--muted-foreground)]">人称</div><div class="text-sm font-black">${it.pronoun}</div></div>
+          <div class="p-2.5 rounded-2xl bg-[var(--card)] border-2 border-[var(--warning)]"><div class="text-[10px] text-[var(--muted-foreground)]">时态</div><div class="text-sm font-black">${it.tense}</div></div>
+        </div>
+        <div id="conj-opts" class="grid grid-cols-2 gap-2.5"></div>
+        <div id="conj-fb" class="hidden p-3 rounded-xl bg-[var(--card)] border text-xs text-left"></div>
+      `;
+      const ow = document.getElementById('conj-opts'), fb = document.getElementById('conj-fb');
+      opts.forEach(o => {
+        const b = document.createElement('button'); b.type = 'button';
+        b.className = 'tap-card py-3 px-3 rounded-2xl bg-[var(--card)] border-2 border-[var(--border)] hover:border-[var(--primary)] text-sm font-extrabold cursor-pointer';
+        b.textContent = o;
+        b.addEventListener('click', () => {
+          if (conjLocked) return; conjLocked = true; fb.classList.remove('hidden');
+          if (o === it.ans) {
+            conjScore++; conjStreak++; addXP(7); speakES(it.ans);
+            b.style.background = 'var(--success)'; b.style.color = '#fff'; b.style.borderColor = 'var(--success)';
+            fb.style.borderColor = 'var(--success)'; fb.innerHTML = `✅ 变位精准！<strong>${it.ans}</strong> · ${it.tip}`;
+            if (conjScore >= 4) markGameStar('conj');
+          } else {
+            conjStreak = 0; b.style.borderColor = 'var(--error)'; b.classList.add('anim-shake');
+            fb.style.borderColor = 'var(--error)'; fb.innerHTML = `❌ 正解是 <strong>${it.ans}</strong>！${it.tip}`;
+          }
+          document.getElementById('conj-streak').textContent = conjStreak;
+          document.getElementById('conj-score').textContent = conjScore;
+          setTimeout(() => { conjLocked = false; conjIdx++; renderConjSlot(); }, 1550);
+        });
+        ow.appendChild(b);
+      });
+    }
+
+    // ==================== NEW GAME 6: ⚖️ EL vs LA GENDER FAST SORTER (44 CARDS) ====================
+    let genIdx = 0, genScore = 0, genStreak = 0, genLocked = false;
+    function renderGenderSort() {
+      const list = window.GENDER_SORT_ITEMS || []; if (!list.length) return;
+      const it = list[genIdx % list.length];
+      document.getElementById('gen-streak').textContent = genStreak;
+      document.getElementById('gen-score').textContent = genScore;
+      document.getElementById('gender-stage').innerHTML = `
+        <span class="px-2.5 py-0.5 rounded-full bg-[var(--card)] border border-[var(--border)] text-xs font-extrabold ${it.trap ? 'text-[var(--error)]' : 'text-[var(--primary)]'}">${it.trap ? '⚠️ 高频词性陷阱' : '✅ 规则词性'} · 第 ${(genIdx % list.length) + 1}/${list.length}</span>
+        <div class="py-3">
+          <div class="text-2xl sm:text-3xl font-black text-[var(--foreground)]">___ ${it.word}</div>
+          <div class="text-sm font-bold text-[var(--muted-foreground)] mt-1">${it.zh}</div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <button type="button" onclick="answerGender('el', this)" class="tap-card py-4 rounded-2xl bg-[var(--card)] border-2 border-[var(--chart-1)] text-base font-black cursor-pointer" style="color:var(--chart-1)">🔵 el (阳性)</button>
+          <button type="button" onclick="answerGender('la', this)" class="tap-card py-4 rounded-2xl bg-[var(--card)] border-2 border-[var(--chart-2)] text-base font-black cursor-pointer" style="color:var(--chart-2)">🔴 la (阴性)</button>
+        </div>
+        <div id="gen-fb" class="hidden p-3 rounded-xl bg-[var(--card)] border text-xs text-left"></div>
+      `;
+    }
+    function answerGender(choice, btn) {
+      if (genLocked) return; genLocked = true;
+      const list = window.GENDER_SORT_ITEMS || [];
+      const it = list[genIdx % list.length];
+      const fb = document.getElementById('gen-fb'); fb.classList.remove('hidden');
+      const fullWord = `${it.g} ${it.word.split(' (')[0]}`;
+      if (choice === it.g) {
+        genScore++; genStreak++; addXP(6); speakES(fullWord);
+        btn.style.background = 'var(--success)'; btn.style.color = '#fff';
+        fb.style.borderColor = 'var(--success)'; fb.innerHTML = `✅ 秒分正确！<strong>${fullWord}</strong> · ${it.exp}`;
+        if (genScore >= 5) markGameStar('gender');
+      } else {
+        genStreak = 0; btn.style.borderColor = 'var(--error)'; btn.classList.add('anim-shake');
+        fb.style.borderColor = 'var(--error)'; fb.innerHTML = `❌ 正解是 <strong>${fullWord}</strong>！${it.exp}`;
+      }
+      document.getElementById('gen-streak').textContent = genStreak;
+      document.getElementById('gen-score').textContent = genScore;
+      setTimeout(() => { genLocked = false; genIdx++; renderGenderSort(); }, 1450);
+    }
+
+    // ==================== NEW GAME 7: 🎧 BLIND AUDIO LISTENING CHALLENGE ====================
+    let lisIdx = 0, lisScore = 0, lisLvl = 'all', lisLocked = false;
+    function getLisList() {
+      const all = window.LISTEN_CHALLENGES || [];
+      return lisLvl === 'all' ? all : all.filter(x => x.level === lisLvl);
+    }
+    document.getElementById('lis-lvl-sel').addEventListener('change', e => { lisLvl = e.target.value; lisIdx = 0; renderListenGame(); });
+    function renderListenGame() {
+      const list = getLisList(); if (!list.length) return;
+      const it = list[lisIdx % list.length];
+      document.getElementById('lis-score').textContent = lisScore;
+      const opts = [...it.opts].sort(() => Math.random() - 0.5);
+      const safeEs = it.es.replace(/'/g, "\'");
+      document.getElementById('listen-stage').innerHTML = `
+        <span class="px-2.5 py-0.5 rounded-full bg-[var(--card)] border border-[var(--border)] text-xs font-extrabold text-[var(--primary)]">${it.level} · ${it.cat} · 第 ${(lisIdx % list.length)+1}/${list.length}</span>
+        <div class="py-2 flex flex-col items-center gap-2">
+          <button type="button" onclick="speakES('${safeEs}')" class="tap-card px-6 py-3.5 rounded-2xl bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-black shadow cursor-pointer">🔊 点我盲听（0.5× 慢速西语）</button>
+          <span class="text-[11px] text-[var(--muted-foreground)]">先盲听选出正确含义，选完自动揭晓西语原文！</span>
+        </div>
+        <div id="lis-opts" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+        <div id="lis-fb" class="hidden p-3 rounded-xl bg-[var(--card)] border text-xs text-left"></div>
+      `;
+      const ow = document.getElementById('lis-opts'), fb = document.getElementById('lis-fb');
+      opts.forEach(o => {
+        const b = document.createElement('button'); b.type = 'button';
+        b.className = 'tap-card p-3 rounded-2xl bg-[var(--card)] border-2 border-[var(--border)] hover:border-[var(--primary)] text-xs sm:text-sm font-extrabold cursor-pointer';
+        b.textContent = o;
+        b.addEventListener('click', () => {
+          if (lisLocked) return; lisLocked = true; fb.classList.remove('hidden');
+          if (o === it.ans) {
+            lisScore++; addXP(8);
+            b.style.background = 'var(--success)'; b.style.color = '#fff'; b.style.borderColor = 'var(--success)';
+            fb.style.borderColor = 'var(--success)'; fb.innerHTML = `✅ 听懂了！原文：<strong>${it.es}</strong><br>🇨🇳 ${it.zh}`;
+            if (lisScore >= 4) markGameStar('listen');
+          } else {
+            b.style.borderColor = 'var(--error)'; b.classList.add('anim-shake');
+            fb.style.borderColor = 'var(--error)'; fb.innerHTML = `❌ 原文是 <strong>${it.es}</strong>（正解：${it.ans}）<br>🇨🇳 ${it.zh}`;
+          }
+          document.getElementById('lis-score').textContent = lisScore;
+          setTimeout(() => { lisLocked = false; lisIdx++; renderListenGame(); }, 1800);
+        });
+        ow.appendChild(b);
+      });
+    }
+
+    // ==================== NEW GAME 8: 🔗 SPANISH-CHINESE MATCH COLUMNS (1,165+ CARD POOL!) ====================
+    let matPairs = [], matLeft = [], matRight = [], matSelL = null, matCleared = 0;
+    function startMatchGame() {
+      const poolMode = document.getElementById('mat-pool-sel').value;
+      let raw = [];
+      if (poolMode === 'atlas') {
+        raw = (window.ENCYCLOPEDIA_ITEMS || []).map(x => ({ es: x.es.split(' (')[0], zh: x.zh.split('（')[0] }));
+      } else if (poolMode === 'a1') {
+        raw = (window.A1_CURRICULUM || []).flatMap(u => (u.vocab || []).map(v => ({ es: v.es.split(' / ')[0], zh: v.zh.split('（')[0] })));
+      } else if (poolMode === 'a2') {
+        raw = (window.A2_TEXTBOOK_FULL || []).flatMap(u => (u.vocab || []).map(v => ({ es: v.es.split(' / ')[0], zh: v.zh.split('（')[0] })));
+      } else {
+        const decks = (window.OBSIDIAN_VAULT_DATA || { decks: [] }).decks || [];
+        raw = decks.flatMap(d => (d.cards || []).filter(c => c.tts && c.q).map(c => ({ es: c.tts.slice(0, 32), zh: c.q.replace(/^[A-Z0-9]+｜/, '').slice(0, 22) })));
+      }
+      const picked = [...raw].sort(() => Math.random() - 0.5).slice(0, 5);
+      matPairs = picked.map((p, i) => ({ id: i, es: p.es, zh: p.zh, done: false }));
+      matLeft = [...matPairs].sort(() => Math.random() - 0.5);
+      matRight = [...matPairs].sort(() => Math.random() - 0.5);
+      matSelL = null; matCleared = 0;
+      document.getElementById('mat-fb').classList.add('hidden');
+      renderMatchBoard();
+    }
+    function renderMatchBoard() {
+      document.getElementById('mat-cleared').textContent = `${matCleared}/${matPairs.length}`;
+      const lBox = document.getElementById('mat-left'), rBox = document.getElementById('mat-right');
+      lBox.innerHTML = ''; rBox.innerHTML = '';
+      matLeft.forEach(item => {
+        const b = document.createElement('button'); b.type = 'button'; b.disabled = item.done;
+        b.className = 'w-full p-2.5 rounded-xl border text-xs font-extrabold text-left transition ' +
+          (item.done ? 'opacity-30 bg-[var(--content)] border-[var(--success)] line-through' : matSelL === item.id ? 'bg-[var(--primary)] text-white border-[var(--primary)] shadow' : 'bg-[var(--content)] border-[var(--border)] hover:border-[var(--primary)] cursor-pointer');
+        b.textContent = item.es;
+        b.addEventListener('click', () => { matSelL = item.id; speakES(item.es); renderMatchBoard(); });
+        lBox.appendChild(b);
+      });
+      matRight.forEach(item => {
+        const b = document.createElement('button'); b.type = 'button'; b.disabled = item.done;
+        b.className = 'w-full p-2.5 rounded-xl border text-xs font-bold text-left transition ' +
+          (item.done ? 'opacity-30 bg-[var(--content)] border-[var(--success)] line-through' : 'bg-[var(--card)] border-[var(--border)] hover:border-[var(--primary)] cursor-pointer');
+        b.textContent = item.zh;
+        b.addEventListener('click', () => {
+          if (matSelL === null) return;
+          const fb = document.getElementById('mat-fb'); fb.classList.remove('hidden');
+          if (matSelL === item.id) {
+            const tgt = matPairs.find(x => x.id === item.id);
+            if (tgt) tgt.done = true;
+            matLeft.find(x => x.id === item.id).done = true;
+            item.done = true; matSelL = null; matCleared++; addXP(6);
+            fb.style.borderColor = 'var(--success)'; fb.textContent = `✅ 配对消除！${item.es} = ${item.zh}`;
+            if (matCleared >= matPairs.length) { markGameStar('match'); burstConfetti(); fb.textContent = '🎉 本局 5 组全部消除！点右上角“换一批”继续刷！'; }
+            renderMatchBoard();
+          } else {
+            b.classList.add('anim-shake');
+            fb.style.borderColor = 'var(--error)'; fb.textContent = '❌ 还没配对上，再听听左侧西语发音试试！';
+          }
+        });
+        rBox.appendChild(b);
+      });
+    }
+    document.getElementById('mat-restart').addEventListener('click', startMatchGame);
+    document.getElementById('mat-pool-sel').addEventListener('change', startMatchGame);
+
+    // ==================== GAME 10: 🗣️ 8-SCENARIO A1+A2 LIVE RPG ====================
+    let rpgScIdx = 0, rpgStepIdx = 0, rpgBlind = false;
+    function initV5Rpg() {
+      const list = window.RPG_SCENARIOS_ALL || [];
+      const bar = document.getElementById('rpg-v5-pills');
+      if (!bar || !list.length) return;
+      bar.innerHTML = '';
+      list.forEach((sc, i) => {
+        const b = document.createElement('button'); b.type = 'button';
+        b.className = 'shrink-0 px-3 py-1.5 rounded-xl font-bold border cursor-pointer ' + (i === rpgScIdx ? 'bg-[var(--primary)] text-white border-[var(--primary)]' : 'bg-[var(--content)] border-[var(--border)]');
+        b.textContent = sc.title;
+        b.addEventListener('click', () => { rpgScIdx = i; rpgStepIdx = 0; initV5Rpg(); });
+        bar.appendChild(b);
+      });
+      renderV5RpgStep();
+    }
+    function renderV5RpgStep() {
+      const list = window.RPG_SCENARIOS_ALL || [];
+      const sc = list[rpgScIdx] || list[0];
+      const hist = document.getElementById('chat-history');
+      const ctrl = document.getElementById('chat-controls');
+      if (!sc || !hist || !ctrl) return;
+      const safe = s => (s || '').replace(/'/g, "\'");
+      if (rpgStepIdx >= sc.steps.length) {
+        markGameStar('chat');
+        ctrl.innerHTML = `<div class="text-center text-xs space-y-2"><div class="text-sm font-black text-[var(--success)]">🏆 场景《${sc.title}》对话通关！(+15 XP)</div><button type="button" onclick="rpgStepIdx=0; renderV5RpgStep()" class="px-4 py-2 rounded-xl bg-[var(--primary)] text-white font-extrabold cursor-pointer">🔄 再练一遍</button></div>`;
+        return;
+      }
+      const st = sc.steps[rpgStepIdx];
+      hist.innerHTML = `
+        <div class="p-3 rounded-2xl bg-[var(--card)] border border-[var(--border)] space-y-1 text-xs">
+          <div class="flex justify-between items-center"><span class="font-extrabold text-[var(--primary)]">${sc.npc} · 第 ${rpgStepIdx+1}/${sc.steps.length} 轮</span><button type="button" onclick="speakES('${safe(st.npcEs)}')" class="px-2.5 py-0.5 rounded-lg bg-[var(--content)] border border-[var(--border)] font-bold cursor-pointer">🔊 听对方说</button></div>
+          <div class="text-sm font-black ${rpgBlind ? 'blur-sm select-none' : ''}">${st.npcEs}</div>
+          <div class="text-[var(--muted-foreground)] ${rpgBlind ? 'hidden' : ''}">🇨🇳 ${st.npcZh}</div>
+        </div>
+        <div id="rpg-v5-fb" class="hidden p-3 rounded-2xl bg-[var(--card)] border text-xs"></div>
+      `;
+      ctrl.innerHTML = `<div class="text-xs font-extrabold text-[var(--primary)]">👇 选择最地道的西语回复：</div>` + st.opts.map((o, oi) => `
+        <button type="button" data-ro="${oi}" class="w-full tap-card p-3 rounded-xl bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] text-left text-xs cursor-pointer space-y-0.5">
+          <div class="font-extrabold text-sm">${o.es}</div>
+          <div class="text-[var(--muted-foreground)]">🇨🇳 ${o.zh}</div>
+        </button>
+      `).join('');
+      ctrl.querySelectorAll('[data-ro]').forEach(btn => btn.addEventListener('click', () => {
+        const o = st.opts[Number(btn.dataset.ro)];
+        const fb = document.getElementById('rpg-v5-fb'); fb.classList.remove('hidden');
+        if (o.ok) {
+          addXP(10); speakES(o.es);
+          fb.style.borderColor = 'var(--success)'; fb.innerHTML = `✅ ${o.fb}`;
+          setTimeout(() => { rpgStepIdx++; renderV5RpgStep(); }, 1500);
+        } else {
+          btn.classList.add('anim-shake'); btn.style.borderColor = 'var(--error)';
+          fb.style.borderColor = 'var(--error)'; fb.innerHTML = `❌ ${o.fb}`;
+        }
+      }));
+    }
+    document.getElementById('chat-blind-toggle').onclick = () => { rpgBlind = !rpgBlind; renderV5RpgStep(); };
+    document.getElementById('chat-restart-btn').onclick = () => { rpgStepIdx = 0; renderV5RpgStep(); };
+
+    // ==================== UPGRADED FLASHCARDS (42 CORE + ALL 41 OBSIDIAN DECKS = 1,165 CARDS!) ====================
+    let cardFilter = 'all', fcIdx = 0, fcDeckKey = 'core';
+    function populateFcDeckSelect() {
+      const sel = document.getElementById('fc-deck-sel');
+      if (!sel || sel.options.length > 0) return;
+      sel.innerHTML = `<option value="core">⭐ 精选核心语音卡 (42张)</option>` +
+        ((window.OBSIDIAN_VAULT_DATA || { decks: [] }).decks || []).map((d, i) => `<option value="ob_${i}">📚 ${d.title || d.name} (${(d.cards||[]).length}张)</option>`).join('');
+      sel.addEventListener('change', () => { fcDeckKey = sel.value; fcIdx = 0; renderFlashcard(); });
+    }
+    function getDeckCards() {
+      if (fcDeckKey === 'core') return FLASHCARDS;
+      const idx = Number(fcDeckKey.replace('ob_', ''));
+      const d = ((window.OBSIDIAN_VAULT_DATA || { decks: [] }).decks || [])[idx];
+      if (!d) return FLASHCARDS;
+      return (d.cards || []).map(c => ({
+        id: c.id, lesson: d.level || 'A1/A2', emoji: '📚',
+        prompt: c.q, hint: d.title || d.name,
+        es: c.tts || c.a.split('\n')[0].replace(/\*\*/g, '').slice(0, 60),
+        zh: c.a.replace(/\*\*/g, ''), note: `来源：Obsidian 专题《${d.title || d.name}》`
+      }));
+    }
     function getFilteredCards() {
-      if (cardFilter === 'weak') return FLASHCARDS.filter(c => state.weakCards.includes(c.id) || !state.masteredCards.includes(c.id));
-      return cardFilter === 'all' ? FLASHCARDS : FLASHCARDS.filter(c => c.lesson === cardFilter);
+      const base = getDeckCards();
+      if (cardFilter === 'weak') return base.filter(c => state.weakCards.includes(c.id) || !state.masteredCards.includes(c.id));
+      return base;
     }
     function flipFlashcard() { document.getElementById('fc-inner').classList.toggle('flipped'); }
-    function speakCurrentCard() { const l = getFilteredCards(); if (l.length) speakES(l[fcIdx % l.length].es.split(' / ')[0]); }
+    function speakCurrentCard() { const l = getFilteredCards(); if (l.length) speakES((l[fcIdx % l.length].es || '').split(' / ')[0]); }
     function renderFlashcard() {
+      populateFcDeckSelect();
       document.querySelectorAll('.cf-btn').forEach(b => {
         const on = b.dataset.cf === cardFilter;
         b.className = 'cf-btn px-2.5 py-1 rounded-lg font-bold border cursor-pointer ' + (on ? 'bg-[var(--primary)] text-white border-[var(--primary)]' : 'bg-[var(--content)] border-[var(--border)]');
       });
       const list = getFilteredCards();
       document.getElementById('fc-inner').classList.remove('flipped');
-      if (!list.length) { document.getElementById('fc-front-es').textContent = '🎉 全部掌握！'; return; }
+      if (!list.length) { document.getElementById('fc-front-es').textContent = '🎉 本组卡片已全部掌握！'; return; }
       if (fcIdx >= list.length) fcIdx = 0;
       const c = list[fcIdx];
       document.getElementById('card-pos').textContent = `${fcIdx + 1}/${list.length}`;
-      document.getElementById('fc-badge').textContent = `${c.emoji || '✨'} A2${c.lesson} · ${c.id}`;
+      document.getElementById('fc-badge').textContent = `${c.emoji || '✨'} ${c.lesson} · ${c.id}`;
       document.getElementById('fc-status').textContent = state.masteredCards.includes(c.id) ? '✅ 已掌握' : state.weakCards.includes(c.id) ? '🔁 薄弱' : '未标记';
       document.getElementById('fc-front-es').textContent = c.prompt || c.es;
       document.getElementById('fc-front-hint').textContent = c.hint || '';
@@ -2577,14 +3287,21 @@
       saveState(); fcIdx = (fcIdx + 1) % l.length; renderFlashcard(); updateAllUI();
     });
 
+    // ==================== UPGRADED 55-Q A1+A2 TRAP QUIZ ====================
     let quizFilter = 'all';
+    function getAllQuizItems() {
+      const a2Core = QUIZ_DATA.map(q => ({ ...q, level: 'A2' }));
+      const extra = window.QUIZ_BANK_EXTRA || [];
+      return [...extra, ...a2Core];
+    }
     function renderQuiz() {
       document.querySelectorAll('.qf-btn').forEach(b => {
         const on = b.dataset.qf === quizFilter;
         b.className = 'qf-btn px-2.5 py-1 rounded-lg font-bold border cursor-pointer ' + (on ? 'bg-[var(--primary)] text-white border-[var(--primary)]' : 'bg-[var(--content)] border-[var(--border)]');
       });
       const box = document.getElementById('quiz-container');
-      const items = quizFilter === 'all' ? QUIZ_DATA : quizFilter === 'wrong' ? QUIZ_DATA.filter(q => state.quizWrong.includes(q.id)) : QUIZ_DATA.filter(q => q.lesson === quizFilter);
+      const allQ = getAllQuizItems();
+      const items = quizFilter === 'all' ? allQ : quizFilter === 'wrong' ? allQ.filter(q => state.quizWrong.includes(q.id)) : allQ.filter(q => q.level === quizFilter || q.lesson === quizFilter);
       box.innerHTML = items.length ? '' : '<div class="p-5 text-center text-xs text-[var(--muted-foreground)] rounded-2xl bg-[var(--content)]">🎉 错题本已清空！</div>';
       items.forEach((q, idx) => {
         const card = document.createElement('div');

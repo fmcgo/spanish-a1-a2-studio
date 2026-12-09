@@ -65,6 +65,70 @@ window.A1_CURRICULUM = [
         "zh": "这样对吗？——对，挺好的。",
         "note": "核对拼写与课堂练习高频问答。"
       }
+    ],
+    "status": "full",
+    "obsidianDecks": [
+      "动词与核心句型"
+    ],
+    "obsidianNoteKeys": [
+      "总复习"
+    ],
+    "exercises": [
+      {
+        "q": "1. 初次见面自我介绍“我叫安娜”，哪一项完全正确？",
+        "opts": [
+          "Yo me llamo es Ana.",
+          "Me llamo Ana.",
+          "Me llama Ana.",
+          "Soy llamo Ana."
+        ],
+        "ans": 1,
+        "exp": "llamarse 已经是动词，绝对不能再加 es！第一人称单数是 Me llamo Ana。"
+      },
+      {
+        "q": "2. 下午 16:30 在马德里遇到邻居，应该怎么问候？",
+        "opts": [
+          "Buenos días",
+          "Buenas tardes",
+          "Buenas noches",
+          "Hasta mañana"
+        ],
+        "ans": 1,
+        "exp": "西班牙午饭后（约 14:00）到天黑前统一用 Buenas tardes（注意 tardes 为阴性复数，用 Buenas）。"
+      },
+      {
+        "q": "3. 课堂上没听懂老师说的话，想礼貌请老师再说一遍：",
+        "opts": [
+          "No sé nada.",
+          "¿Cómo te llamas?",
+          "No entiendo. ¿Puedes repetir, por favor?",
+          "¿Qué hora es?"
+        ],
+        "ans": 2,
+        "exp": "No entiendo（我没听懂）+ ¿Puedes repetir, por favor?（能请您重复一遍吗？）是西语课堂第一救命句。"
+      },
+      {
+        "q": "4. 想知道一个词怎么拼写，西语怎么问？",
+        "opts": [
+          "¿Cómo se escribe?",
+          "¿Qué significa eso?",
+          "¿Dónde vives?",
+          "¿Cuántos años tienes?"
+        ],
+        "ans": 0,
+        "exp": "¿Cómo se escribe? = 这个怎么拼写？¿Qué significa? = 是什么意思？"
+      },
+      {
+        "q": "5. 下列哪个问候搭配了正确的阴阳性？",
+        "opts": [
+          "Buenas días",
+          "Buenos tardes",
+          "Buenos noches",
+          "Buenos días"
+        ],
+        "ans": 3,
+        "exp": "el día 是阳性名词（虽然以 -a 结尾！），所以早上好用 Buenos días；tarde 和 noche 都是阴性，用 Buenas。"
+      }
     ]
   },
   {
@@ -132,6 +196,160 @@ window.A1_CURRICULUM = [
         "zh": "“明天见”用阿拉伯语怎么说？",
         "note": "同步保留 Ej.7 全部8国语言：francés, italiano, inglés, japonés, ruso, sueco, árabe, portugués。"
       }
+    ],
+    "status": "full",
+    "obsidianDecks": [
+      "地理与国家文化"
+    ],
+    "obsidianNoteKeys": [
+      "国家地理"
+    ],
+    "refTable": {
+      "title": "🔢 基数词 0–20 完整速查表（点击即可 0.5× 朗读）",
+      "tip": "⚠️ 16–19 记住连写规律：dieci- + seis/siete/ocho/nueve；16 dieciséis 有重音！20 是 veinte。",
+      "items": [
+        {
+          "es": "0 cero",
+          "zh": "零"
+        },
+        {
+          "es": "1 uno",
+          "zh": "一（名词前省尾 un/una）"
+        },
+        {
+          "es": "2 dos",
+          "zh": "二"
+        },
+        {
+          "es": "3 tres",
+          "zh": "三"
+        },
+        {
+          "es": "4 cuatro",
+          "zh": "四"
+        },
+        {
+          "es": "5 cinco",
+          "zh": "五"
+        },
+        {
+          "es": "6 seis",
+          "zh": "六"
+        },
+        {
+          "es": "7 siete",
+          "zh": "七"
+        },
+        {
+          "es": "8 ocho",
+          "zh": "八"
+        },
+        {
+          "es": "9 nueve",
+          "zh": "九"
+        },
+        {
+          "es": "10 diez",
+          "zh": "十"
+        },
+        {
+          "es": "11 once",
+          "zh": "十一"
+        },
+        {
+          "es": "12 doce",
+          "zh": "十二"
+        },
+        {
+          "es": "13 trece",
+          "zh": "十三"
+        },
+        {
+          "es": "14 catorce",
+          "zh": "十四"
+        },
+        {
+          "es": "15 quince",
+          "zh": "十五"
+        },
+        {
+          "es": "16 dieciséis",
+          "zh": "十六（有重音）"
+        },
+        {
+          "es": "17 diecisiete",
+          "zh": "十七"
+        },
+        {
+          "es": "18 dieciocho",
+          "zh": "十八"
+        },
+        {
+          "es": "19 diecinueve",
+          "zh": "十九"
+        },
+        {
+          "es": "20 veinte",
+          "zh": "二十"
+        }
+      ]
+    },
+    "exercises": [
+      {
+        "q": "1. 问对方来自哪里、是哪国人，哪一句最地道？",
+        "opts": [
+          "¿De dónde estás?",
+          "¿De dónde eres?",
+          "¿Dónde eres?",
+          "¿Cuál eres?"
+        ],
+        "ans": 1,
+        "exp": "国籍和出身属于固有属性，必须用 ser：¿De dónde eres? — Soy de China / Soy chino."
+      },
+      {
+        "q": "2. 数字 16 的正确西语拼写是？",
+        "opts": [
+          "diez y seis",
+          "dieciseis",
+          "dieciséis",
+          "deciséis"
+        ],
+        "ans": 2,
+        "exp": "16–19 连写成一个词，且 16 dieciséis 因为重音落在末尾 -eis 必须加书面重音符号！"
+      },
+      {
+        "q": "3. “我会说一点西班牙语”怎么表达？",
+        "opts": [
+          "Hablo un poco de español.",
+          "Hablas español.",
+          "Soy español.",
+          "Tengo español."
+        ],
+        "ans": 0,
+        "exp": "hablar（说某种语言）：yo 变位是 hablo；un poco de + 语言名称。"
+      },
+      {
+        "q": "4. 数字 15 在西语里是？",
+        "opts": [
+          "cinco",
+          "catorce",
+          "quince",
+          "cincuenta"
+        ],
+        "ans": 2,
+        "exp": "11 once, 12 doce, 13 trece, 14 catorce, 15 quince；cincuenta 是 50。"
+      },
+      {
+        "q": "5. “这个单词我不知道”最自然的回答是：",
+        "opts": [
+          "No conozco.",
+          "No sé.",
+          "No hablo.",
+          "No soy."
+        ],
+        "ans": 1,
+        "exp": "不知道某条信息/事实固定用 saber → No sé（saber 的第一人称不规则变位）。"
+      }
     ]
   },
   {
@@ -195,6 +413,142 @@ window.A1_CURRICULUM = [
         "zh": "我是加泰罗尼亚人，但住在马德里。我在医院工作，是医生。",
         "note": "注意职业前无冠词 soy médico，工作地点用 en un hospital。"
       }
+    ],
+    "status": "full",
+    "obsidianDecks": [
+      "职业与外貌",
+      "疑问词与名词系统"
+    ],
+    "obsidianNoteKeys": [
+      "职业",
+      "总复习"
+    ],
+    "refTable": {
+      "title": "🔢 基数词 21–100 完整速查表（连写 vs 分写铁律）",
+      "tip": "⚠️ 21–29 全部连写为一个词（veintiuno, veintidós, veintitrés, veintiséis 带重音）；31–99 全部三词分写：treinta y uno！",
+      "items": [
+        {
+          "es": "21 veintiuno",
+          "zh": "21（阳性名词前 veintiún）"
+        },
+        {
+          "es": "22 veintidós",
+          "zh": "22（带重音）"
+        },
+        {
+          "es": "23 veintitrés",
+          "zh": "23（带重音）"
+        },
+        {
+          "es": "24 veinticuatro",
+          "zh": "24"
+        },
+        {
+          "es": "25 veinticinco",
+          "zh": "25"
+        },
+        {
+          "es": "26 veintiséis",
+          "zh": "26（带重音）"
+        },
+        {
+          "es": "29 veintinueve",
+          "zh": "29"
+        },
+        {
+          "es": "30 treinta",
+          "zh": "30"
+        },
+        {
+          "es": "31 treinta y uno",
+          "zh": "31（起开始用 y 分写）"
+        },
+        {
+          "es": "40 cuarenta",
+          "zh": "40"
+        },
+        {
+          "es": "50 cincuenta",
+          "zh": "50"
+        },
+        {
+          "es": "60 sesenta",
+          "zh": "60"
+        },
+        {
+          "es": "70 setenta",
+          "zh": "70（注意是 se- 不是 sie-）"
+        },
+        {
+          "es": "80 ochenta",
+          "zh": "80"
+        },
+        {
+          "es": "90 noventa",
+          "zh": "90（注意是 no- 不是 nue-）"
+        },
+        {
+          "es": "100 cien",
+          "zh": "100（整百用 cien）"
+        }
+      ]
+    },
+    "exercises": [
+      {
+        "q": "1. “我有 21 岁”正确表达是？（注意 21 在阳性名词前的变化）",
+        "opts": [
+          "Soy veintiuno años.",
+          "Tengo veintiuno años.",
+          "Tengo veintiún años.",
+          "Tengo veinte y un años."
+        ],
+        "ans": 2,
+        "exp": "年龄用 tener（绝不用 ser）；21–29 连写，且 veintiuno 在阳性名词 años 前省尾并加重音 → veintiún años！"
+      },
+      {
+        "q": "2. 数字 34 的正确拼写是？",
+        "opts": [
+          "treintacuatro",
+          "treinta cuatro",
+          "treinta y cuatro",
+          "trenta y cuatro"
+        ],
+        "ans": 2,
+        "exp": "从 31 到 99 必须三词分写，中间用 y 连接：treinta y cuatro。"
+      },
+      {
+        "q": "3. 数字 70 和 90 分别怎么写？",
+        "opts": [
+          "sietenta / nueventa",
+          "setenta / noventa",
+          "sesenta / noventa",
+          "setenta / ochenta"
+        ],
+        "ans": 1,
+        "exp": "60 sesenta, 70 setenta（去掉 i！）, 80 ochenta, 90 noventa（去掉 u 和 e！）。"
+      },
+      {
+        "q": "4. 介绍职业“我是工程师”，哪种说法最地道？",
+        "opts": [
+          "Soy un ingeniero.",
+          "Estoy ingeniero.",
+          "Soy ingeniero.",
+          "Tengo ingeniero."
+        ],
+        "ans": 2,
+        "exp": "西语用 ser + 职业时，如果后面没有修饰形容词，默认不加不定冠词 un/una：Soy ingeniero / profesora。"
+      },
+      {
+        "q": "5. 问对方的职业“你是做什么工作的？”，最常用：",
+        "opts": [
+          "¿A qué te dedicas?",
+          "¿Qué haces ahora mismo?",
+          "¿Cómo trabajas?",
+          "¿Dónde está tu trabajo?"
+        ],
+        "ans": 0,
+        "exp": "¿A qué te dedicas? 或 ¿En qué trabajas? 是询问职业最地道的说法。"
+      }
     ]
   },
   {
@@ -255,6 +609,71 @@ window.A1_CURRICULUM = [
         "es": "Trabaja en un restaurante. / Habla chino y portugués. / ¿No tiene teléfono móvil? / No es la amiga de Marisa.",
         "zh": "他在餐厅工作。/ 他说中文和葡萄牙语。/ 您没有手机吗？/ 她不是玛丽莎的朋友。",
         "note": "练好陈述句降调与一般疑问句升调的区别！"
+      }
+    ],
+    "status": "full",
+    "obsidianDecks": [
+      "疑问词与名词系统",
+      "物主形容词与感叹句"
+    ],
+    "obsidianNoteKeys": [
+      "总复习"
+    ],
+    "exercises": [
+      {
+        "q": "1. 刚认识一位长辈或客户，想礼貌地问“您贵姓/怎么称呼您？”，应该用：",
+        "opts": [
+          "¿Cómo te llamas?",
+          "¿Cómo se llama usted?",
+          "¿Cómo me llamo?",
+          "¿Cómo os llamáis?"
+        ],
+        "ans": 1,
+        "exp": "敬称 usted（您）使用第三人称单数动词变位与代词 se：¿Cómo se llama usted?"
+      },
+      {
+        "q": "2. 下面哪一组“冠词 + 名词”完全正确？（必考词性陷阱！）",
+        "opts": [
+          "una idioma / el mano",
+          "un idioma / la mano",
+          "una problema / el foto",
+          "la mapa / el moto"
+        ],
+        "ans": 1,
+        "exp": "源自希腊语的 -ma 词大多为阳性（un idioma, el problema, el mapa）；而 la mano, la foto, la moto 都是阴性！"
+      },
+      {
+        "q": "3. 名词 el lápiz（铅笔）变成复数时，词尾如何变化？",
+        "opts": [
+          "los lápizs",
+          "los lápizes",
+          "los lápices",
+          "las lápices"
+        ],
+        "ans": 2,
+        "exp": "以 -z 结尾的名词变复数时，必须把 z 改成 c 再加 es：el lápiz → los lápices；la luz → las luces。"
+      },
+      {
+        "q": "4. 为什么说 el agua（水）却说 el agua fría（凉水）？",
+        "opts": [
+          "agua 是阳性名词",
+          "agua 是阴性名词，只是为了避免 la agua 连读变调，单数借用定冠词 el",
+          "fría 拼错了，应该是 frío",
+          "只有复数才用 las"
+        ],
+        "ans": 1,
+        "exp": "agua 本质是阴性名词！只是单数强读 a- 开头前面借用 el 防连读，但形容词和复数仍按阴性：el agua fría / las aguas。"
+      },
+      {
+        "q": "5. 想向客户介绍同事劳拉：“给您介绍一下劳拉。”",
+        "opts": [
+          "Te presento a Laura.",
+          "Le presento a Laura.",
+          "Me presento Laura.",
+          "Se presento a Laura."
+        ],
+        "ans": 1,
+        "exp": "对 usted 用间接宾语代词 le：Le presento a Laura.（对 tú 才用 Te presento a...）。"
       }
     ]
   },
@@ -323,6 +742,129 @@ window.A1_CURRICULUM = [
         "zh": "你哥哥是做什么工作的？——他在一家餐厅工作。",
         "note": "Ej.10 DICTADO 原句 5–6 ＋ Ej.9 同步句型：¿A qué te dedicas / se dedica / se dedican…?"
       }
+    ],
+    "status": "full",
+    "obsidianDecks": [
+      "职业与外貌",
+      "物主形容词与感叹句"
+    ],
+    "obsidianNoteKeys": [
+      "总复习"
+    ],
+    "refTable": {
+      "title": "🥇 序数词 1.º–10.º + 12 大高频颜色速查表",
+      "tip": "⚠️ 序数词有阴阳性（primero/primera）；primero 和 tercero 在阳性单数名词前必须省尾 → el primer piso / el tercer día！",
+      "items": [
+        {
+          "es": "1.º primero / primer",
+          "zh": "第一（el primer día）"
+        },
+        {
+          "es": "2.º segundo / a",
+          "zh": "第二"
+        },
+        {
+          "es": "3.º tercero / tercer",
+          "zh": "第三（el tercer piso）"
+        },
+        {
+          "es": "4.º cuarto / a",
+          "zh": "第四"
+        },
+        {
+          "es": "5.º quinto / a",
+          "zh": "第五"
+        },
+        {
+          "es": "6.º sexto / a",
+          "zh": "第六"
+        },
+        {
+          "es": "7.º séptimo / a",
+          "zh": "第七"
+        },
+        {
+          "es": "8.º octavo / a",
+          "zh": "第八"
+        },
+        {
+          "es": "9.º noveno / a",
+          "zh": "第九"
+        },
+        {
+          "es": "10.º décimo / a",
+          "zh": "第十"
+        },
+        {
+          "es": "rojo / azul / verde / amarillo",
+          "zh": "红 / 蓝 / 绿 / 黄"
+        },
+        {
+          "es": "blanco / negro / gris / marrón",
+          "zh": "白 / 黑 / 灰 / 棕"
+        },
+        {
+          "es": "naranja / rosa / morado / beige",
+          "zh": "橙 / 粉 / 紫 / 米色"
+        }
+      ]
+    },
+    "exercises": [
+      {
+        "q": "1. “我住在三楼”——序数词 tercero 在阳性单数名词 piso 前怎么变？",
+        "opts": [
+          "Vivo en el tercero piso.",
+          "Vivo en el tercer piso.",
+          "Vivo en la tercera piso.",
+          "Vivo en el tres piso."
+        ],
+        "ans": 1,
+        "exp": "序数词 primero 和 tercero 在阳性单数名词前必须省尾去掉 -o：el primer día / el tercer piso！"
+      },
+      {
+        "q": "2. “我妹妹有一头棕色的长头发”怎么翻译？",
+        "opts": [
+          "Mi hermana es el pelo castaño.",
+          "Mi hermana tiene el pelo largo y castaño.",
+          "Mi hermana está pelo largo.",
+          "Mis hermana tienen pelo."
+        ],
+        "ans": 1,
+        "exp": "描述头发、眼睛、胡须等身体特征必须用 tener（有），而身高、胖瘦、性格才用 ser！"
+      },
+      {
+        "q": "3. 下面哪组家庭关系词对应正确？",
+        "opts": [
+          "el abuelo 叔叔 / el tío 爷爷",
+          "el primo 表兄 / el sobrino 侄子",
+          "el cuñado 岳父 / el suegro 姐夫",
+          "el nieto 儿子 / el hijo 孙子"
+        ],
+        "ans": 1,
+        "exp": "primo 表/堂兄弟，sobrino 侄子/外甥；abuelo 爷爷，tío 叔叔，suegro 岳父/公公，cuñado 姐夫/大舅子，nieto 孙子。"
+      },
+      {
+        "q": "4. “我的父母住在上海”——物主形容词 mi 的复数是？",
+        "opts": [
+          "Mi padres viven en Shanghái.",
+          "Mis padres viven en Shanghái.",
+          "Mío padres viven en Shanghái.",
+          "Nuestros padre viven en Shanghái."
+        ],
+        "ans": 1,
+        "exp": "前置物主形容词要与后面被拥有物的单复数一致：padres 是复数，必须用 Mis padres！"
+      },
+      {
+        "q": "5. 序数词“第一、第五、第十”分别是？",
+        "opts": [
+          "uno, cinco, diez",
+          "primero, quinto, décimo",
+          "primero, cinco, décimo",
+          "uno, quinto, diez"
+        ],
+        "ans": 1,
+        "exp": "1.º primero, 2.º segundo, 3.º tercero, 4.º cuarto, 5.º quinto, 6.º sexto, 7.º séptimo, 8.º octavo, 9.º noveno, 10.º décimo。"
+      }
     ]
   },
   {
@@ -383,6 +925,129 @@ window.A1_CURRICULUM = [
         "es": "¿Cuánto cuestan estos sobres? / ¿Cuánto cuestan estas gafas?",
         "zh": "这些信封多少钱？/ 这副眼镜多少钱？",
         "note": "Ej.6 复数坑：sobres/gafas 必须变复数 cuestan + estos/estas！同步词：cuaderno, postal, agenda, reloj。"
+      }
+    ],
+    "status": "full",
+    "obsidianDecks": [
+      "价格与广告",
+      "物品描写与相对最高级"
+    ],
+    "obsidianNoteKeys": [
+      "总复习"
+    ],
+    "refTable": {
+      "title": "💰 大数字 101–1,000,000 陷阱速查表",
+      "tip": "⚠️ 100 单独用 cien，101–199 用 ciento（不加 y：ciento uno）；500 quinientos、700 setecientos、900 novecientos 三大不规则；200–900 要随阴阳性变 -os/-as！",
+      "items": [
+        {
+          "es": "100 cien",
+          "zh": "一百整"
+        },
+        {
+          "es": "101 ciento uno",
+          "zh": "101（中间绝不加 y）"
+        },
+        {
+          "es": "200 doscientos / as",
+          "zh": "200（doscientas páginas）"
+        },
+        {
+          "es": "300 trescientos / as",
+          "zh": "300"
+        },
+        {
+          "es": "400 cuatrocientos / as",
+          "zh": "400"
+        },
+        {
+          "es": "500 quinientos / as",
+          "zh": "500（⚠️ 特殊！）"
+        },
+        {
+          "es": "600 seiscientos / as",
+          "zh": "600"
+        },
+        {
+          "es": "700 setecientos / as",
+          "zh": "700（⚠️ 不是 siete-）"
+        },
+        {
+          "es": "800 ochocientos / as",
+          "zh": "800"
+        },
+        {
+          "es": "900 novecientos / as",
+          "zh": "900（⚠️ 不是 nueve-）"
+        },
+        {
+          "es": "1.000 mil",
+          "zh": "一千（绝不说 *un mil）"
+        },
+        {
+          "es": "2.026 dos mil veintiséis",
+          "zh": "2026 年"
+        },
+        {
+          "es": "1.000.000 un millón (de)",
+          "zh": "一百万（后接名词加 de）"
+        }
+      ]
+    },
+    "exercises": [
+      {
+        "q": "1. 500 欧元在西语里怎么说？（百位不规则必考！）",
+        "opts": [
+          "cincocientos euros",
+          "quinientos euros",
+          "quinientas euros",
+          "ciento cinco euros"
+        ],
+        "ans": 1,
+        "exp": "500 是不规则词 quinientos（不是 *cincocientos），euro 是阳性复数所以用 quinientos euros。"
+      },
+      {
+        "q": "2. 105 的正确拼写是？",
+        "opts": [
+          "cien y cinco",
+          "ciento y cinco",
+          "ciento cinco",
+          "cien cinco"
+        ],
+        "ans": 2,
+        "exp": "101–199 用 ciento，且百位和个位之间绝不加 y：ciento cinco！"
+      },
+      {
+        "q": "3. 在商店问“这件衬衫多少钱？”（单数 vs 复数）：",
+        "opts": [
+          "¿Cuánto cuesta esta camisa?",
+          "¿Cuánto cuestan esta camisa?",
+          "¿Cuántos cuesta esta camisa?",
+          "¿Qué cuesta esta camisa?"
+        ],
+        "ans": 0,
+        "exp": "costar（花费，o→ue）：单数主语用 cuesta，复数主语（如 estos zapatos）用 cuestan。"
+      },
+      {
+        "q": "4. 指示代词近/中/远三档：离你我都远的那栋楼（阴性单数 casa）：",
+        "opts": [
+          "esta casa",
+          "esa casa",
+          "aquella casa",
+          "aquel casa"
+        ],
+        "ans": 2,
+        "exp": "近（我这儿）esta，中（你那儿）esa，远（都远）aquella（阳性为 aquel）。"
+      },
+      {
+        "q": "5. “两百页（página，阴性）”和“一千欧元”正确写法是？",
+        "opts": [
+          "doscientos páginas / un mil euros",
+          "doscientas páginas / mil euros",
+          "doscientas páginas / un mil euros",
+          "dos cientos páginas / mil euros"
+        ],
+        "ans": 1,
+        "exp": "200–900 要配合后面名词变阴阳性 → doscientas páginas；1000 直接用 mil，绝不加 un！"
       }
     ]
   },
@@ -445,6 +1110,72 @@ window.A1_CURRICULUM = [
         "zh": "这是一条很有名的河对吧？/ 这是一个很安静的公园对吧？",
         "note": "同步覆盖 Ej.6 全部 8 组：ciudad/playa/museo/río/catedral/parque/lugar/pueblo。"
       }
+    ],
+    "status": "full",
+    "obsidianDecks": [
+      "城市类型与描述",
+      "地理与国家文化"
+    ],
+    "obsidianNoteKeys": [
+      "城市类型",
+      "国家地理"
+    ],
+    "exercises": [
+      {
+        "q": "1. “在这个街区有很多公园”应该用 hay 还是 están？",
+        "opts": [
+          "En este barrio están muchos parques.",
+          "En este barrio hay muchos parques.",
+          "En este barrio son muchos parques.",
+          "En este barrio tiene muchos parques."
+        ],
+        "ans": 1,
+        "exp": "表示某地“存在/有”不特定事物（搭配 un/muchos/数字/无冠词）必须用 hay（且 hay 没有复数形式！）。"
+      },
+      {
+        "q": "2. “请问，普拉多博物馆在哪里？”应该用 hay 还是 está？",
+        "opts": [
+          "¿Dónde hay el Museo del Prado?",
+          "¿Dónde es el Museo del Prado?",
+          "¿Dónde está el Museo del Prado?",
+          "¿Qué está el Museo del Prado?"
+        ],
+        "ans": 2,
+        "exp": "询问特定/已知事物（带定冠词 el/la 或专有名词）的具体地理位置，必须用 estar！"
+      },
+      {
+        "q": "3. “马德里在西班牙中部”，西语怎么说？",
+        "opts": [
+          "Madrid es en el centro de España.",
+          "Madrid está en el centro de España.",
+          "Madrid hay en el centro de España.",
+          "Madrid tiene el centro de España."
+        ],
+        "ans": 1,
+        "exp": "地理位置永远用 estar！哪怕是永久不动的城市和国家，只要说“位于某处”一律用 estar。"
+      },
+      {
+        "q": "4. “这座城市非常安静，而且有很多历史建筑”，选最准确的搭配：",
+        "opts": [
+          "La ciudad es muy tranquila y tiene muchos edificios históricos.",
+          "La ciudad es mucho tranquila y hay muchos edificios.",
+          "La ciudad está muy tranquila y es muchos edificios.",
+          "La ciudad tiene muy tranquila."
+        ],
+        "ans": 0,
+        "exp": "muy + 形容词（muy tranquila）；城市特征用 ser，拥有某设施可用 tener 或 hay。"
+      },
+      {
+        "q": "5. “一百万居民（habitantes）”在西语中别忘了加什么介词？",
+        "opts": [
+          "un millón habitantes",
+          "un millón de habitantes",
+          "millón de habitantes",
+          "uno millón habitantes"
+        ],
+        "ans": 1,
+        "exp": "un millón 后面直接接名词时必须加介词 de：un millón de habitantes / dos millones de euros。"
+      }
     ]
   },
   {
@@ -505,6 +1236,125 @@ window.A1_CURRICULUM = [
         "es": "¿Tiene ascensor / terraza / garaje / jardín / techos altos / mucha luz tu casa?",
         "zh": "你家有电梯 / 露台 / 车库 / 花园 / 高挑天花板 / 好采光吗？",
         "note": "完整覆盖 Ej.9 全部 9 项租房买房必问配置！"
+      }
+    ],
+    "status": "full",
+    "obsidianDecks": [
+      "旅行计划与公共地点",
+      "问路与指路"
+    ],
+    "obsidianNoteKeys": [
+      "问路与指路"
+    ],
+    "refTable": {
+      "title": "📦 12 个空间方位介词速查表（配 está / están）",
+      "tip": "⚠️ 问具体某物在哪用 estar（¿Dónde está el gato?），说“那里有……”用 hay（Hay un gato）。",
+      "items": [
+        {
+          "es": "encima de",
+          "zh": "在……上面（接触）"
+        },
+        {
+          "es": "debajo de",
+          "zh": "在……下面"
+        },
+        {
+          "es": "dentro de",
+          "zh": "在……里面"
+        },
+        {
+          "es": "fuera de",
+          "zh": "在……外面"
+        },
+        {
+          "es": "delante de",
+          "zh": "在……前面"
+        },
+        {
+          "es": "detrás de",
+          "zh": "在……后面"
+        },
+        {
+          "es": "a la izquierda de",
+          "zh": "在……左边"
+        },
+        {
+          "es": "a la derecha de",
+          "zh": "在……右边"
+        },
+        {
+          "es": "al lado de",
+          "zh": "在……旁边"
+        },
+        {
+          "es": "entre A y B",
+          "zh": "在 A 和 B 之间"
+        },
+        {
+          "es": "cerca de",
+          "zh": "离……近"
+        },
+        {
+          "es": "lejos de",
+          "zh": "离……远"
+        }
+      ]
+    },
+    "exercises": [
+      {
+        "q": "1. “猫在桌子下面”——下面哪句方位词完全正确？",
+        "opts": [
+          "El gato está encima de la mesa.",
+          "El gato está debajo de la mesa.",
+          "El gato está detrás de la mesa.",
+          "El gato está dentro de la mesa."
+        ],
+        "ans": 1,
+        "exp": "debajo de = 在……下面；encima de 上面；detrás de 后面；dentro de 里面。"
+      },
+      {
+        "q": "2. “药店在银行和超市之间”——介词 entre 后用什么连接词？",
+        "opts": [
+          "La farmacia está entre el banco de el supermercado.",
+          "La farmacia está entre el banco y el supermercado.",
+          "La farmacia hay entre el banco y el supermercado.",
+          "La farmacia está al lado del banco y el supermercado."
+        ],
+        "ans": 1,
+        "exp": "entre A y B = 在 A 和 B 之间（注意 entre 后绝不加 de！）。"
+      },
+      {
+        "q": "3. 缩写陷阱：“沙发在窗户旁边”和“椅子在衣柜（el armario）旁边”：",
+        "opts": [
+          "al lado de la ventana / al lado de el armario",
+          "al lado de la ventana / al lado del armario",
+          "a el lado de la ventana / al lado del armario",
+          "al lado del ventana / al lado del armario"
+        ],
+        "ans": 1,
+        "exp": "西语两大强制缩合：a + el = al，de + el = del！所以 al lado del armario。"
+      },
+      {
+        "q": "4. 介绍自己家“我这套公寓有三个卧室、一个客厅和一个厨房”：",
+        "opts": [
+          "Mi piso es tres dormitorios, un salón y una cocina.",
+          "Mi piso tiene tres dormitorios, un salón y una cocina.",
+          "Mi piso está tres dormitorios.",
+          "En mi piso tienen tres dormitorios."
+        ],
+        "ans": 1,
+        "exp": "以房子作主语用 tener（Mi piso tiene...）；若以地点状语开头则用 En mi piso hay...。"
+      },
+      {
+        "q": "5. 问路时指路“直走，然后在第二个路口右转”：",
+        "opts": [
+          "Sigue todo recto y gira a la derecha en la segunda calle.",
+          "Sigue a la izquierda y gira todo recto.",
+          "Ve detrás y gira encima.",
+          "Está todo recto."
+        ],
+        "ans": 0,
+        "exp": "seguir todo recto（直走）+ girar a la derecha/izquierda（向右/左转），A1 问路核心骨架！"
       }
     ]
   },
@@ -572,6 +1422,73 @@ window.A1_CURRICULUM = [
         "zh": "皮拉尔一点也不喜欢侦探小说。/ 佩德罗和胡莉安娜超爱回他们老家小镇。",
         "note": "Ej.7 原句 5–6：动词原形 ir → 单数 encanta！"
       }
+    ],
+    "status": "full",
+    "obsidianDecks": [
+      "偏好与喜好",
+      "运动与休闲",
+      "娱乐与场馆"
+    ],
+    "obsidianNoteKeys": [
+      "文娱、运动与喜好",
+      "偏好比较"
+    ],
+    "exercises": [
+      {
+        "q": "1. “我很喜欢旅行，也喜欢西班牙电影（复数 las películas）”：",
+        "opts": [
+          "Me gusta viajar y me gusta las películas españolas.",
+          "Me gusta viajar y me gustan las películas españolas.",
+          "Yo gusto viajar y gustan películas.",
+          "Me gustan viajar y me gusta las películas."
+        ],
+        "ans": 1,
+        "exp": "gustar 后接动词原形（viajar）永远用单数 gusta；接复数名词（las películas）必须用复数 gustan！"
+      },
+      {
+        "q": "2. 对方说“A mí no me gusta el fútbol.”（我不喜欢足球），你也不喜欢，该怎么附和？",
+        "opts": [
+          "A mí también.",
+          "A mí tampoco.",
+          "A mí sí.",
+          "Yo no también."
+        ],
+        "ans": 1,
+        "exp": "附和否定句（我也不……）绝对不能用 también，必须用 A mí tampoco！如果持相反意见（我喜欢），说 A mí sí。"
+      },
+      {
+        "q": "3. 对方说“Me encanta el café.”（我超爱咖啡），但你不喜欢，怎么反驳？",
+        "opts": [
+          "A mí tampoco.",
+          "A mí no.",
+          "A mí también.",
+          "Yo no gusto."
+        ],
+        "ans": 1,
+        "exp": "反驳肯定句用 A mí no（我不喜欢）；附和肯定句才用 A mí también。"
+      },
+      {
+        "q": "4. “我特别喜欢听音乐”，为什么不能说 *Me gusta muy escuchar música？",
+        "opts": [
+          "muy 只能修饰形容词/副词，修饰动词 gustar 必须用 mucho",
+          "因为 escuchar 是复数",
+          "应该说 Me gusto mucho",
+          "muy 必须放句首"
+        ],
+        "ans": 0,
+        "exp": "动词 + mucho（Me gusta mucho），muy + 形容词/副词（Es muy interesante）！超级高频必考坑。"
+      },
+      {
+        "q": "5. “我爸爸很喜欢看书”——提到第三人称名字时，前面要加什么？",
+        "opts": [
+          "Mi padre le gusta leer.",
+          "A mi padre le gusta leer.",
+          "Para mi padre le gusta leer.",
+          "Mi padre gusta leer."
+        ],
+        "ans": 1,
+        "exp": "gustar 句型中，明确说出喜好者时必须加前置介词 a，同时保留间接宾语代词 le：A mi padre le gusta leer。"
+      }
     ]
   },
   {
@@ -634,6 +1551,130 @@ window.A1_CURRICULUM = [
         "es": "Perdone, ¿tiene hora? — No, no llevo reloj. Lo siento.",
         "zh": "打扰您了，请问您看下几点了？——抱歉，我没戴表。",
         "note": "Ej.5b 敬称 usted 问时间：Perdone + ¿tiene hora? ＋ llevar reloj（戴表）。"
+      }
+    ],
+    "status": "full",
+    "obsidianDecks": [
+      "时间表达",
+      "天气表达"
+    ],
+    "obsidianNoteKeys": [
+      "时间表达",
+      "天气表达"
+    ],
+    "refTable": {
+      "title": "📅 星期 · 12 个月份 · 四季 · 钟点报时全套速查表",
+      "tip": "⚠️ 铁律：① 星期与月份全部小写；② “在周一”用 el lunes（绝不用 *en lunes！）；③ “在某月/某季”用 en（en enero / en verano）；④ 1点用 Es la una，2–12点用 Son las dos…",
+      "items": [
+        {
+          "es": "el lunes / el martes / el miércoles",
+          "zh": "周一 / 周二 / 周三（复数 los lunes 每周一）"
+        },
+        {
+          "es": "el jueves / el viernes",
+          "zh": "周四 / 周五"
+        },
+        {
+          "es": "el sábado / el domingo",
+          "zh": "周六 / 周日（复数加 -s：los sábados）"
+        },
+        {
+          "es": "enero · febrero · marzo",
+          "zh": "1月 · 2月 · 3月"
+        },
+        {
+          "es": "abril · mayo · junio",
+          "zh": "4月 · 5月 · 6月"
+        },
+        {
+          "es": "julio · agosto · septiembre",
+          "zh": "7月 · 8月 · 9月"
+        },
+        {
+          "es": "octubre · noviembre · diciembre",
+          "zh": "10月 · 11月 · 12月"
+        },
+        {
+          "es": "la primavera / el verano",
+          "zh": "春天 / 夏天"
+        },
+        {
+          "es": "el otoño / el invierno",
+          "zh": "秋天 / 冬天"
+        },
+        {
+          "es": "Es la una en punto.",
+          "zh": "一点整（1点必须用单数 Es la）"
+        },
+        {
+          "es": "Son las tres y cuarto / y media.",
+          "zh": "三点一刻 / 三点半"
+        },
+        {
+          "es": "Son las cinco menos diez.",
+          "zh": "四点五十（五点差十分）"
+        },
+        {
+          "es": "a las ocho de la mañana",
+          "zh": "在早上八点（具体时刻用 a las）"
+        }
+      ]
+    },
+    "exercises": [
+      {
+        "q": "1. “我每周一和周三上西语课”——星期前面绝不能加什么介词？",
+        "opts": [
+          "En lunes y miércoles tengo clase.",
+          "Los lunes y los miércoles tengo clase.",
+          "El lunes y miércoles en clase.",
+          "A los lunes tengo clase."
+        ],
+        "ans": 1,
+        "exp": "星期前面用定冠词 el（某一天）或 los（每逢周几），绝对不能加 en！"
+      },
+      {
+        "q": "2. “现在一点一刻（1:15）”和“三点五十（差十分四点）”怎么说？",
+        "opts": [
+          "Son la una y cuarto / Son las tres y cincuenta",
+          "Es la una y cuarto / Son las cuatro menos diez",
+          "Es una y cuarto / Es las cuatro menos diez",
+          "Son las una y media / Son las cuatro menos diez"
+        ],
+        "ans": 1,
+        "exp": "1点必须用单数 Es la una；过半小时后西语习惯用“下一点 menos 差的分钟”：Son las cuatro menos diez！"
+      },
+      {
+        "q": "3. “我在八月去西班牙旅游”——月份和季节前面用什么介词？",
+        "opts": [
+          "El agosto viajo a España.",
+          "En agosto viajo a España.",
+          "A agosto viajo a España.",
+          "De agosto viajo a España."
+        ],
+        "ans": 1,
+        "exp": "月份（en agosto）和季节（en verano）前面都用介词 en，且首字母全部小写！"
+      },
+      {
+        "q": "4. 描述天气：“今天很冷，而且在下雨”最地道的表达是：",
+        "opts": [
+          "Hoy es mucho frío y es lluvia.",
+          "Hoy hace mucho frío y está lloviendo / llueve.",
+          "Hoy tiene frío y hace lluvia.",
+          "Hoy está muy frío y hace llueve."
+        ],
+        "ans": 1,
+        "exp": "天气冷/热/风/晴用 hacer + 名词（hace mucho frío/calor/viento/sol）；下雨直接用动词 llover（llueve / está lloviendo）。"
+      },
+      {
+        "q": "5. 问“银行几点开门？”以及回答“早上九点开门”：",
+        "opts": [
+          "¿Qué hora abre el banco? — Son las nueve.",
+          "¿A qué hora abre el banco? — Abre a las nueve de la mañana.",
+          "¿En qué hora abre el banco? — A las nueve.",
+          "¿Cuándo hora abre? — En las nueve."
+        ],
+        "ans": 1,
+        "exp": "问“现在几点”用 ¿Qué hora es?；问“在几点做某事”必须带介词 a → ¿A qué hora...? / A las nueve。"
       }
     ]
   },
@@ -702,6 +1743,106 @@ window.A1_CURRICULUM = [
         "zh": "你睡得很晚吗？——周末是的。",
         "note": "Ej.7 DICTADO 原句 5–6：周末复数前加定冠词 los fines de semana！"
       }
+    ],
+    "status": "full",
+    "obsidianDecks": [
+      "自复动词",
+      "动词与核心句型"
+    ],
+    "obsidianNoteKeys": [
+      "自复动词",
+      "动词变位规则"
+    ],
+    "refTable": {
+      "title": "⚙️ 规则变位词尾 & 自复代词 & 鞋型词干变化表",
+      "tip": "⚠️ 鞋型变位（e→ie / o→ue / e→i）：nosotros 和 vosotros 永远不变词干！自复代词固定在变位动词前：me / te / se / nos / os / se。",
+      "items": [
+        {
+          "es": "-ar (hablar): -o, -as, -a, -amos, -áis, -an",
+          "zh": "第一变位规则词尾"
+        },
+        {
+          "es": "-er (comer): -o, -es, -e, -emos, -éis, -en",
+          "zh": "第二变位规则词尾"
+        },
+        {
+          "es": "-ir (vivir): -o, -es, -e, -imos, -ís, -en",
+          "zh": "第三变位规则词尾"
+        },
+        {
+          "es": "e→ie: querer → quiero / queremos",
+          "zh": "还有 empezar, pensar, preferir, despertarse"
+        },
+        {
+          "es": "o→ue: poder → puedo / podemos",
+          "zh": "还有 dormir, volver, costar, acostarse"
+        },
+        {
+          "es": "e→i: pedir → pido / pedimos",
+          "zh": "还有 vestir(se), seguir, servir"
+        },
+        {
+          "es": "自复代词：me, te, se, nos, os, se",
+          "zh": "Me levanto a las siete.（我七点起床）"
+        }
+      ]
+    },
+    "exercises": [
+      {
+        "q": "1. “我每天七点半起床，然后洗澡”——两个自复动词变位正确的是？",
+        "opts": [
+          "Me levanto a las siete y media y después me ducho.",
+          "Levanto a las siete y media y ducho.",
+          "Se levanto a las siete y media y se ducho.",
+          "Me levanta y me ducha."
+        ],
+        "ans": 0,
+        "exp": "levantarse（起床）和 ducharse（淋浴）都是自复动词，yo 的自复代词是 me，动词变位为 -o。"
+      },
+      {
+        "q": "2. 词干变化动词 empezar (e→ie) 的 nosotros（我们）变位是？",
+        "opts": [
+          "empiezamos",
+          "empezamos",
+          "empizamos",
+          "empeceamos"
+        ],
+        "ans": 1,
+        "exp": "鞋型变位铁律：nosotros 和 vosotros 永远落在“鞋底之外”，词干不变化！所以是 empezamos。"
+      },
+      {
+        "q": "3. 动词 acostarse (o→ue, 上床睡觉) 搭配主语 tú（你）的正确变位是？",
+        "opts": [
+          "te acostas",
+          "te acuestas",
+          "se acuestas",
+          "te acuesta"
+        ],
+        "ans": 1,
+        "exp": "tú 的自复代词是 te，acostar 发生 o→ue 变位：te acuestas。"
+      },
+      {
+        "q": "4. 动词 salir（出门）和 hacer（做）的 yo（我）不规则变位分别是？",
+        "opts": [
+          "salo / haco",
+          "salgo / hago",
+          "salgo / hazo",
+          "salo / hago"
+        ],
+        "ans": 1,
+        "exp": "高频一单 -go 家族：hacer → hago，salir → salgo，poner → pongo，tener → tengo，venir → vengo！"
+      },
+      {
+        "q": "5. “我通常先穿衣服，再吃早饭”——vestirse (e→i) 的第一人称是？",
+        "opts": [
+          "me vesto",
+          "me viesto",
+          "me visto",
+          "me vistes"
+        ],
+        "ans": 2,
+        "exp": "vestirse 属于 e→i 词干变化动词：yo me visto，tú te vistes，él se viste，nosotros nos vestimos。"
+      }
     ]
   },
   {
@@ -769,6 +1910,74 @@ window.A1_CURRICULUM = [
         "zh": "我们经常踢足球。/ 每个周末我们都做运动。",
         "note": "Ej.7 原句 5–6（同步含 7–8：Nunca jugamos al tenis / Siempre nos acostamos tarde）。"
       }
+    ],
+    "status": "full",
+    "obsidianDecks": [
+      "频率表达",
+      "副动词与进行时",
+      "娱乐与场馆"
+    ],
+    "obsidianNoteKeys": [
+      "频率表达",
+      "日常活动",
+      "副动词与进行时"
+    ],
+    "exercises": [
+      {
+        "q": "1. 频率副词从高到低排序正确的是？",
+        "opts": [
+          "siempre > a menudo > a veces > nunca",
+          "nunca > a veces > siempre > a menudo",
+          "siempre > casi nunca > a menudo > nunca",
+          "a veces > siempre > nunca > casi siempre"
+        ],
+        "ans": 0,
+        "exp": "siempre（总是）> casi siempre（几乎总是）> a menudo（经常）> a veces（有时）> casi nunca（几乎从不）> nunca（从不）。"
+      },
+      {
+        "q": "2. “现在我正在看一本有趣的书”——现在进行时（estar + 副动词）正确的是：",
+        "opts": [
+          "Estoy leer un libro interesante.",
+          "Estoy leyendo un libro interesante.",
+          "Soy leyendo un libro interesante.",
+          "Estoy leiendo un libro interesante."
+        ],
+        "ans": 1,
+        "exp": "进行时固定用 estar + 副动词；leer（元音+er）的副动词 i 要变成 y → leyendo（同理 oír → oyendo）。"
+      },
+      {
+        "q": "3. “我周末从来不早起”，使用 nunca 时下面哪句语序/否定完全正确？",
+        "opts": [
+          "Nunca no me levanto temprano.",
+          "No me levanto nunca temprano. / Nunca me levanto temprano.",
+          "Me levanto nunca temprano.",
+          "No nunca me levanto."
+        ],
+        "ans": 1,
+        "exp": "nunca 放动词前不加 no（Nunca me levanto...）；放动词后必须前呼后应加 no（No me levanto nunca...）。"
+      },
+      {
+        "q": "4. “我们周末经常去看电影”，ir 的 nosotros 变位和搭配介词是：",
+        "opts": [
+          "Vamos al cine.",
+          "Vemos el cine.",
+          "Vamos a el cine.",
+          "Ir al cine."
+        ],
+        "ans": 0,
+        "exp": "ir（去）+ a + 地点，a + el 强制缩合为 al → Vamos al cine！"
+      },
+      {
+        "q": "5. 动词 dormir（睡觉）和 pedir（点菜/请求）的副动词形式分别是？",
+        "opts": [
+          "dormiendo / pediendo",
+          "durmiendo / pidiendo",
+          "dormando / pidando",
+          "duermiendo / piediendo"
+        ],
+        "ans": 1,
+        "exp": "高频不规则副动词：dormir → durmiendo（o→u），pedir → pidiendo（e→i），decir → diciendo，venir → viniendo。"
+      }
     ]
   },
   {
@@ -835,6 +2044,75 @@ window.A1_CURRICULUM = [
         "zh": "那最不喜欢的是什么？——听录音。",
         "note": "Ej.6 DICTADO 原句 5–6：与 A2L1 的 escuchar grabaciones 无缝衔接！"
       }
+    ],
+    "status": "full",
+    "obsidianDecks": [
+      "职业与外貌",
+      "餐厅点餐与请求",
+      "酒店预订"
+    ],
+    "obsidianNoteKeys": [
+      "精准频率、职业与通勤",
+      "工作问答",
+      "餐厅点餐",
+      "酒店预订"
+    ],
+    "exercises": [
+      {
+        "q": "1. 表达交通方式“我坐地铁去上班，步行回家”：",
+        "opts": [
+          "Voy al trabajo por metro y vuelvo en pie.",
+          "Voy al trabajo en metro y vuelvo a pie.",
+          "Voy al trabajo con metro y vuelvo de pie.",
+          "Voy al trabajo a metro y vuelvo en pie."
+        ],
+        "ans": 1,
+        "exp": "交通工具一律用 en（en metro / en autobús / en coche / en avión），唯独步行用 a pie！"
+      },
+      {
+        "q": "2. 精准频率：“我一周去三次健身房”怎么说？",
+        "opts": [
+          "Voy al gimnasio tres veces en la semana.",
+          "Voy al gimnasio tres veces a la semana.",
+          "Voy al gimnasio tres vez a la semana.",
+          "Voy al gimnasio por tres semanas."
+        ],
+        "ans": 1,
+        "exp": "“每……多少次”固定用 次数 + vez/veces + a la semana / al mes / al año（1次 una vez，多次 dos/tres veces）。"
+      },
+      {
+        "q": "3. 在酒店办理预订：“我想订一间带浴室的双人房，住三晚。”",
+        "opts": [
+          "Quiero reservar una habitación doble con baño para tres noches.",
+          "Quiero comprar una habitación dos noches.",
+          "Tengo una habitación para tres.",
+          "Necesito dormir doble."
+        ],
+        "ans": 0,
+        "exp": "reservar una habitación individual/doble（预订单人/双人房）+ con baño/desayuno incluido + para X noches。"
+      },
+      {
+        "q": "4. 餐厅点单礼貌句式：“请给我来一份海鲜饭和一杯红酒。”",
+        "opts": [
+          "Dame paella.",
+          "Para mí, una paella y una copa de vino tinto, por favor.",
+          "Quiero comer vino tinto.",
+          "Me gusto una paella."
+        ],
+        "ans": 1,
+        "exp": "Para mí... / ¿Me pone / Me trae..., por favor? 是西班牙餐厅最地道自然的点单表达。"
+      },
+      {
+        "q": "5. 问诊或描述工作时间：“我从早上九点工作到下午六点。”",
+        "opts": [
+          "Trabajo de nueve a seis.",
+          "Trabajo en nueve a seis.",
+          "Trabajo por nueve hasta seis.",
+          "Trabajo desde nueve a seis."
+        ],
+        "ans": 0,
+        "exp": "时间段两种黄金搭档：de 9 a 6（不加冠词）或 desde las 9 hasta las 6（必须带定冠词 las）！"
+      }
     ]
   },
   {
@@ -896,6 +2174,76 @@ window.A1_CURRICULUM = [
         "zh": "你窗台上的那朵康乃馨，让我想起了塞维利亚的 Triana 街区。",
         "note": "文化知识点：el clavel = 康乃馨花（una flor）；Triana 位于塞维利亚（Sevilla）。"
       }
+    ],
+    "status": "full",
+    "obsidianDecks": [
+      "会与知道",
+      "事物评价",
+      "程度表达",
+      "健康表达"
+    ],
+    "obsidianNoteKeys": [
+      "会／知道",
+      "意见一致",
+      "健康表达",
+      "旅行单元总结"
+    ],
+    "exercises": [
+      {
+        "q": "1. 区分 saber vs conocer：“我会游泳，但我不太熟悉巴塞罗那。”",
+        "opts": [
+          "Conozco nadar, pero no sé bien Barcelona.",
+          "Sé nadar, pero no conozco bien Barcelona.",
+          "Sé nadar, pero no sé bien Barcelona.",
+          "Conozco nadar y conozco Barcelona."
+        ],
+        "ans": 1,
+        "exp": "saber + 动词原形 = 会某项技能（sé nadar）；conocer + 地点/人 = 熟悉/认识（conozco Barcelona）。"
+      },
+      {
+        "q": "2. “我觉得这部电影非常棒”，表达个人观点最常用的动词是：",
+        "opts": [
+          "Me parece que esta película es genial.",
+          "Me gusto esta película es genial.",
+          "Creo esta película genial.",
+          "Pienso que es mucho genial."
+        ],
+        "ans": 0,
+        "exp": "Me parece que... / Creo que... / Pienso que... 都是表达观点的核心句型，且肯定句后接陈述式！"
+      },
+      {
+        "q": "3. 表达赞同与反对：“我完全同意你的看法！”",
+        "opts": [
+          "Soy de acuerdo contigo.",
+          "Estoy totalmente de acuerdo contigo.",
+          "Tengo de acuerdo contigo.",
+          "Me acuerdo contigo."
+        ],
+        "ans": 1,
+        "exp": "“同意”固定搭配 estar de acuerdo (con alguien)，绝不能用 ser！注意 acordarse de 意思是“记得”。"
+      },
+      {
+        "q": "4. 提醒朋友生病时不要做什么（否定命令式入门）：“别喝冷水！”",
+        "opts": [
+          "No bebe agua fría.",
+          "No bebas agua fría.",
+          "No beber agua fría.",
+          "No bebes agua fría."
+        ],
+        "ans": 1,
+        "exp": "tú 的否定命令式词尾互换：-ar → -es，-er/-ir → -as！beber 属于 -er，所以变成 No bebas。"
+      },
+      {
+        "q": "5. 介绍认识某个人：“你认识我的西语老师吗？”（别忘了人前加 a！）",
+        "opts": [
+          "¿Sabes mi profesor de español?",
+          "¿Conoces mi profesor de español?",
+          "¿Conoces a mi profesor de español?",
+          "¿Sabes a mi profesor de español?"
+        ],
+        "ans": 2,
+        "exp": "conocer 后接具体的人作直接宾语时，必须加“人称 a”：¿Conoces a mi profesor?（接地点如 Madrid 则不加 a）。"
+      }
     ]
   },
   {
@@ -956,6 +2304,73 @@ window.A1_CURRICULUM = [
         "es": "¿Hiciste deporte? — Sí, estuve jugando al fútbol. / ¿Viste una película? — Sí, en la televisión.",
         "zh": "你运动了吗？——是的，我一直在踢球。/ 你看电影了吗？——看了，在电视上。",
         "note": "同步覆盖 Ej.4 全部 7 组高频昨日问答！"
+      }
+    ],
+    "status": "full",
+    "obsidianDecks": [
+      "简单过去时",
+      "疑问词与名词系统",
+      "动词与核心句型"
+    ],
+    "obsidianNoteKeys": [
+      "结课总复习",
+      "总复习"
+    ],
+    "exercises": [
+      {
+        "q": "1. 简单过去时启蒙：“昨天我和朋友一起吃了晚饭（cenar）。”",
+        "opts": [
+          "Ayer ceno con mis amigos.",
+          "Ayer cené con mis amigos.",
+          "Ayer cenó con mis amigos.",
+          "Ayer cenaba con mis amigos."
+        ],
+        "ans": 1,
+        "exp": "ayer（昨天）是简单过去时铁板标志词！-ar 规则第一人称单数词尾是 -é（带重音）：cené。"
+      },
+      {
+        "q": "2. “昨晚他去了电影院（ir）”——ir 和 ser 的简单过去时共享哪套不规则变位？",
+        "opts": [
+          "fui, fuiste, fue, fuimos, fuisteis, fueron",
+          "iba, ibas, iba, íbamos, ibais, iban",
+          "voy, vas, va, vamos, vais, van",
+          "ido, idas, ida"
+        ],
+        "ans": 0,
+        "exp": "ir 和 ser 的简单过去时完全一样！Anoche fue al cine（他昨晚去了电影院）。"
+      },
+      {
+        "q": "3. “上周你做了什么？（hacer）”——hacer 的简单过去时 tú 变位是？",
+        "opts": [
+          "haciste",
+          "hiciste",
+          "hechaste",
+          "haces"
+        ],
+        "ans": 1,
+        "exp": "hacer 简单过去时不规则词干 hic-：hice, hiciste, hizo（c→z！）, hicimos, hicisteis, hicieron。"
+      },
+      {
+        "q": "4. A1 总复习陷阱：下面哪一句完全没有语法错误？",
+        "opts": [
+          "En lunes voy a la escuela en pie.",
+          "El lunes voy al trabajo en metro.",
+          "A mí me gusta mucho las frutas.",
+          "Tengo mucho calor y estoy hambre."
+        ],
+        "ans": 1,
+        "exp": "A 错在 en lunes 和 en pie；C 错在 las frutas 复数要用 gustan；D 错在饥饿用 tener hambre。只有 B 满分！"
+      },
+      {
+        "q": "5. A1 疑问词辨析：“你最喜欢的颜色是什么？”（固定集合里选其一！）",
+        "opts": [
+          "¿Qué es tu color favorito?",
+          "¿Cuál es tu color favorito?",
+          "¿Cómo es tu color favorito?",
+          "¿Quién es tu color favorito?"
+        ],
+        "ans": 1,
+        "exp": "在 ser 前面问“姓名/电话/最喜欢的颜色/首都”等具体选择项时，必须用 ¿Cuál es...?（用 ¿Qué es...? 是问下定义！）。"
       }
     ]
   }
