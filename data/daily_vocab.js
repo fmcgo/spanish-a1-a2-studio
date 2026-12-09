@@ -118,5 +118,75 @@ window.DAILY_VOCAB_INIT = [
     "ex": "Mi móvil no funciona bien hoy. / Hoy mi móvil no funciona bien.",
     "exZh": "我的手机今天不太好用。",
     "note": "hoy 强调暂时「今天这样」；去掉 hoy 更像常态。不一定非放句末。"
+  },
+  {
+    "id": "DV13",
+    "cat": "课堂追问必避坑",
+    "level": "A2L1",
+    "es": "A mí me gustaría…",
+    "zh": "我呢，会想……（me gustaría 的强调／对比式；A mí + me 双写）",
+    "ex": "A mí me gustaría viajar a España.",
+    "exZh": "我倒是想去西班牙旅行。",
+    "note": "A mí 与 me 不是两套意思，是强调同一个人。平叙用 Me gustaría…；对比时加 A mí。拼写 gustaría（有重音）。复数主语用 gustarían。"
+  },
+  {
+    "id": "DV14",
+    "cat": "课堂追问必避坑",
+    "level": "A2L1",
+    "es": "pronuncio bastante mal",
+    "zh": "我发音相当差（语序：动词 → 程度 → 方式）",
+    "ex": "Necesito hacer ejercicios de fonética porque pronuncio bastante mal.",
+    "exZh": "我需要做语音练习，因为我发音相当差。",
+    "note": "bastante 修饰 mal，故在 mal 前；不能说 mal bastante pronuncio。同类：Hablo muy bien / Corro bastante rápido。"
+  },
+  {
+    "id": "DV15",
+    "cat": "课堂追问必避坑",
+    "level": "A2L1",
+    "es": "A mí me interesa mucho la cultura española.",
+    "zh": "我对西班牙文化很感兴趣（mucho 修饰动词，紧跟 interesa）",
+    "ex": "A mí me interesa mucho la cultura española.",
+    "exZh": "我对西班牙文化很感兴趣。",
+    "note": "mucho 是副词，修饰 interesa，所以在动词后。la cultura española 是主语，interesar 和 gustar 一样主语常后置，所以看起来 mucho 在 cultura 前。修饰名词才变形：mucha cultura。同类：A Marta le gustan mucho los perros. / Me duele mucho la cabeza."
+  },
+  {
+    "id": "DV16",
+    "cat": "课堂追问必避坑",
+    "level": "A2L1",
+    "es": "ir a la biblioteca / ir a un curso",
+    "zh": "去图书馆 / 去上一门课（定冠词指那个场所，不定冠词指某一门）",
+    "ex": "Voy a la biblioteca. / Voy a un curso de español.",
+    "exZh": "我去图书馆。/ 我去上一门西班牙语课。",
+    "note": "不是 ir 规定冠词。la 指已知或常去的场所；un 指某一门、尚未特指。可换成 ir a una biblioteca、ir al curso de español。上课习惯 ir a clase，不加冠词。"
+  },
+  {
+    "id": "DV17",
+    "cat": "课堂追问必避坑",
+    "level": "A1/A2",
+    "es": "ir de compras",
+    "zh": "去购物、逛街（ir de + 名词：去从事某种活动，不是去某个地点）",
+    "ex": "El sábado voy de compras.",
+    "exZh": "周六我去购物。",
+    "note": "不用 a，也不加冠词。同类：ir de copas / ir de tapas / ir de vacaciones / ir de excursión。对照：ir a la biblioteca 去那个场所；ir a un curso 去上一门课。"
+  },
+  {
+    "id": "DV18",
+    "cat": "课堂追问必避坑",
+    "level": "A2L1",
+    "es": "Navegación por el río Aguarico.",
+    "zh": "沿阿瓜里科河航行（por = 沿着这条路线；el = río 的定冠词）",
+    "ex": "Por la tarde, van a navegar por el río.",
+    "exZh": "下午他们要沿河航行。",
+    "note": "por 表示沿着、经过，不是到达。río 阳性，前面用 el。por + el 不缩合；只有 a + el = al、de + el = del。对照：de Quito al lago 是去到那个湖。"
+  },
+  {
+    "id": "DV19",
+    "cat": "课堂追问必避坑",
+    "level": "A2L2",
+    "es": "tengo fiebre / tengo la gripe",
+    "zh": "我发烧 / 我得了流感（gripe 的 la 可有可无）",
+    "ex": "Tengo fiebre. / Tengo la gripe.",
+    "exZh": "我发烧。/ 我得了流感。",
+    "note": "la 不是必须加。笔记写 tener (la) gripe，括号表示可省略。课堂录音是 tengo la gripe。fiebre 习惯不加冠词：tengo fiebre。"
   }
 ];
