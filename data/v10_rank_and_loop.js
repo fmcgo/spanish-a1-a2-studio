@@ -389,11 +389,28 @@
       </div>
       <div id="super-lis-fb" class="hidden p-3 rounded-xl bg-[var(--card)] border text-xs text-left leading-relaxed"></div>
     `;
+    if (window.AntiAiTimer) {
+      window.AntiAiTimer.start('listen-stage', 10, (reason) => {
+        if (superLisLocked || !superLisCur) return;
+        superLisLocked = true;
+        const curIt = superLisCur;
+        const fb = document.getElementById('super-lis-fb');
+        if (fb) {
+          fb.classList.remove('hidden');
+          fb.style.borderColor = 'var(--error)';
+          fb.innerHTML = `${reason === 'tab' ? '🚨 检测到切屏！' : '⏰ 10秒超时！'}防AI自动揭晓：<strong>${escHtml(curIt.fullEs || curIt.es)}</strong>（正解：<strong>${escHtml(curIt.ans)}</strong>）<br>🇨🇳 ${escHtml(curIt.zh)}`;
+        }
+        playSfx('err');
+        if (window.recordWeakMistake) window.recordWeakMistake('lis_' + curIt.es, curIt.fullEs || curIt.es, curIt.ans, curIt.zh, 'listen');
+        setTimeout(() => { window.renderSuperListenTrainer(); }, 1850);
+      }, '10秒盲听防AI查词');
+    }
   };
   window._setSuperLisCat = c => { superLisCat = c; window.renderSuperListenTrainer(); };
   window._pickSuperLis = (btn, picked) => {
     if (superLisLocked || !superLisCur) return;
     superLisLocked = true;
+    if (window.AntiAiTimer) window.AntiAiTimer.stop();
     const it = superLisCur;
     const fb = document.getElementById('super-lis-fb');
     if (fb) fb.classList.remove('hidden');

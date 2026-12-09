@@ -11,19 +11,21 @@
   <link rel="apple-touch-icon" href="assets/app_icon.png" />
   <title>西语闯关工作站 · A1 / A2 趣味图文与云同步</title>
   <script src="assets/tailwindcss.min.js"></script>
-  <script src="data/a1_curriculum.js?v=13.0"></script>
-  <script src="data/a2_textbook_full.js?v=13.0"></script>
-  <script src="data/obsidian_vault_sync.js?v=13.0"></script>
-  <script src="data/daily_vocab.js?v=13.0"></script>
-  <script src="data/visual_encyclopedia.js?v=13.0"></script>
-  <script src="data/grammar_theater.js?v=13.0"></script>
-  <script src="data/games_pack.js?v=13.0"></script>
-  <script src="data/arcade_worlds.js?v=13.0"></script>
-  <script src="data/espamon_world.js?v=13.0"></script>
-  <script src="data/v9_engines.js?v=13.0"></script>
-  <script src="data/v10_rank_and_loop.js?v=13.0"></script>
-  <script src="data/espamon_sprites.js?v=13.0"></script>
-  <script src="data/espamon_v2.js?v=13.0"></script>
+  <script src="data/a1_curriculum.js?v=15.0"></script>
+  <script src="data/a2_textbook_full.js?v=15.0"></script>
+  <script src="data/obsidian_vault_sync.js?v=15.0"></script>
+  <script src="data/daily_vocab.js?v=15.0"></script>
+  <script src="data/visual_encyclopedia.js?v=15.0"></script>
+  <script src="data/grammar_theater.js?v=15.0"></script>
+  <script src="data/games_pack.js?v=15.0"></script>
+  <script src="data/arcade_worlds.js?v=15.0"></script>
+  <script src="data/espamon_gear_108.js?v=15.0"></script>
+  <script src="data/espamon_world.js?v=15.0"></script>
+  <script src="data/v9_engines.js?v=15.0"></script>
+  <script src="data/v10_rank_and_loop.js?v=15.0"></script>
+  <script src="data/espamon_sprites.js?v=15.0"></script>
+  <script src="data/espamon_v2.js?v=15.0"></script>
+  <script src="data/v14_antiai_timer.js?v=15.0"></script>
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
@@ -2085,6 +2087,8 @@
 
     function setBottomTab(tab) {
       activeBTab = tab;
+      if (window.AntiAiTimer) window.AntiAiTimer.stop();
+      if (window._stopEspaMonTimers) window._stopEspaMonTimers();
       const isGlobalTab = (tab !== 'path');
       // Only lock to A1/A2 course level on path/grammar tabs; Memory, Atlas & Games use the ENTIRE Spanish KB!
       if (!isGlobalTab && activeLevel !== 'A1' && activeLevel !== 'A2') { setLevel('A2'); return; }
@@ -3257,6 +3261,8 @@
     }
 
     function setGameMode(m) {
+      if (window.AntiAiTimer) window.AntiAiTimer.stop();
+      if (window._stopEspaMonTimers) window._stopEspaMonTimers();
       activeGameMode = m;
       document.querySelectorAll('.gpanel').forEach(el => el.classList.toggle('hidden', el.id !== 'gpanel-' + m));
       const curLvl = (activeLevel === 'A1' || activeLevel === 'A2') ? activeLevel : 'A2';
@@ -3446,6 +3452,16 @@
       `;
       const inp = document.getElementById('frog-input');
       if (inp) inp.addEventListener('keydown', e => { if (e.key === 'Enter') checkFrogAnswer(); });
+      if (window.AntiAiTimer) {
+        window.AntiAiTimer.start('frog-q-box', 10, (reason) => {
+          if (frogLocked || frogStep >= 6 || frogHearts <= 0) return;
+          frogLocked = true; frogHearts--; frogConsecOk = 0;
+          playSfx('splash');
+          showDuoReaction(false, `${reason === 'tab' ? '🚨 切屏判超时！' : '⏰ 10秒超时落水！'}正解是 “${q.ans}”`, q.exp, 0);
+          if (window.recordWeakMistake) window.recordWeakMistake('frog_' + q.ans, q.ans, q.zh, q.exp, 'frog');
+          setTimeout(() => { frogLocked = false; renderFrogScene(); }, 1200);
+        }, '10秒起跳限时（防AI查词）');
+      }
     }
     function insertChar(inputId, ch) {
       const el = document.getElementById(inputId);
@@ -3462,6 +3478,7 @@
       const el = document.getElementById('frog-input');
       if (!el || !el.value.trim()) return;
       frogLocked = true;
+      if (window.AntiAiTimer) window.AntiAiTimer.stop();
       const q = frogQueue[frogStep];
       const ok = normES(el.value) === normES(q.ans);
       const bodyAnim = document.getElementById('frog-body-anim');
@@ -3583,6 +3600,7 @@
           if (o.ok) {
             chaseStreak++; playSfx('siren'); speakES(o.t);
             b.style.background = '#16a34a'; b.style.color = '#fff';
+            if (window.AntiAiTimer) window.AntiAiTimer.stop();
             if (chasePhase === 1) {
               chasePhase = 2; chaseDist = Math.max(15, chaseDist - 15);
               showDuoReaction(true, '🔍 线索锁定！警车全速出击！', q.exp, 10); addXP(10);
@@ -3596,6 +3614,7 @@
               showDuoReaction(true, `🚔 合围成功 (${chaseCuffHits}/2)！`, q.exp, 15); addXP(15);
             }
           } else {
+            if (window.AntiAiTimer) window.AntiAiTimer.stop();
             chaseStreak = 0; playSfx('err');
             if (ban) { ban.setAttribute('opacity', '1'); setTimeout(() => ban.setAttribute('opacity', '0'), 900); }
             b.classList.add('anim-shake'); b.style.borderColor = 'var(--error)';
@@ -3607,6 +3626,17 @@
         });
         ow.appendChild(b);
       });
+      if (window.AntiAiTimer) {
+        window.AntiAiTimer.start('chase-q-box', 10, (reason) => {
+          if (chaseLocked) return;
+          chaseLocked = true; chaseStreak = 0; playSfx('err');
+          chaseDist = Math.min(rk.maxDist, chaseDist + rk.stepErr);
+          showDuoReaction(false, `${reason === 'tab' ? '🚨 切屏判超时！' : '⏰ 10秒超时！'}小偷趁机溜远 ${rk.stepErr}m！`, `正解：${q.opts[q.ans]} · ${q.exp}`, 0);
+          if (window.recordWeakMistake) window.recordWeakMistake('chase_' + q.opts[q.ans], q.opts[q.ans], q.q, q.exp, 'chase');
+          chaseIdx++;
+          setTimeout(() => { chaseLocked = false; renderChaseStage(); }, 1200);
+        }, '10秒追捕限时（防AI查词）');
+      }
     }
     document.getElementById('chase-restart').addEventListener('click', () => initChaseGame(true));
 
@@ -3947,7 +3977,7 @@
         b.className = 'w-full p-3 rounded-2xl bg-[var(--card)] border-2 border-[var(--border)] hover:border-[var(--primary)] flex items-center justify-between gap-2 text-left font-extrabold cursor-pointer transition';
         b.innerHTML = `<span class="flex items-center gap-2"><span class="px-2 py-0.5 rounded-lg text-white text-[11px] font-black shrink-0" style="background:${wc.bg}">${wc.name}</span><span>${txt}</span></span><span class="shrink-0">✂️</span>`;
         b.addEventListener('click', () => {
-          if (bombLocked) return; bombLocked = true; fb.classList.remove('hidden');
+          if (bombLocked) return; bombLocked = true; if (window.AntiAiTimer) window.AntiAiTimer.stop(); fb.classList.remove('hidden');
           if (i === q.ans) {
             bombStep++;
             let recoverTxt = '';
@@ -3970,6 +4000,17 @@
         });
         ww.appendChild(b);
       });
+      if (window.AntiAiTimer) {
+        window.AntiAiTimer.start('bomb-q-box', 10, (reason) => {
+          if (bombLocked || bombStep >= 5 || bombDanger >= 3) return;
+          bombLocked = true; bombDanger++; playSfx('boom');
+          fb.classList.remove('hidden'); fb.style.borderColor = '#dc2626';
+          fb.innerHTML = `${reason === 'tab' ? '🚨 切屏判超时！' : '⏰ 10秒超时！'}危险度升至 <strong>${bombDanger}/3</strong>！正解导线：<strong>${q.wires[q.ans]}</strong> · ${q.exp}`;
+          showDuoReaction(false, bombDanger >= 3 ? '💥 超时引爆！' : `⏰ 超时引信升至 ${bombDanger}/3！`, `正解：${q.wires[q.ans]}`, 0);
+          if (window.recordWeakMistake) window.recordWeakMistake('bomb_' + q.wires[q.ans], q.wires[q.ans], q.q, q.exp, 'bomb');
+          setTimeout(() => { bombLocked = false; renderBombStage(); }, 1350);
+        }, '10秒剪线倒计时（超时引信+1）');
+      }
     }
     document.getElementById('bomb-restart-btn').addEventListener('click', () => initBombGame(true));
 
@@ -4211,10 +4252,21 @@
         </div>
         <div id="blz-fb" class="hidden p-3 rounded-xl bg-[var(--card)] border text-xs text-left"></div>
       `;
+      if (window.AntiAiTimer) {
+        window.AntiAiTimer.start('blitz-stage', 8, (reason) => {
+          if (blzLocked) return; blzLocked = true; blzStreak = 0; playSfx('err');
+          const fb = document.getElementById('blz-fb');
+          if (fb) { fb.classList.remove('hidden'); fb.style.borderColor = 'var(--error)'; fb.innerHTML = `${reason === 'tab' ? '🚨 切屏判超时！' : '⏰ 8秒超时！'}正解是 <strong>${item.a}</strong>！${item.exp}`; }
+          if (window.recordWeakMistake) window.recordWeakMistake('blz_' + item.q, item.a, item.q, item.exp, 'grammar');
+          document.getElementById('blz-streak').textContent = blzStreak;
+          setTimeout(() => { blzLocked = false; blzIdx++; renderBlitz(); }, 1550);
+        }, '8秒极速快闪（防AI查词）');
+      }
     }
     function answerBlitz(choice, btn) {
       if (blzLocked) return;
       blzLocked = true;
+      if (window.AntiAiTimer) window.AntiAiTimer.stop();
       const list = getBlitzList();
       const item = list[blzIdx % list.length];
       const fb = document.getElementById('blz-fb');
@@ -4259,6 +4311,16 @@
       document.getElementById('pz-listen-hint').onclick = () => speakES(item.tokens.join(' '));
       renderPuzzleTiles();
       if (window.renderTowerVisual) window.renderTowerVisual();
+      if (window.AntiAiTimer) {
+        window.AntiAiTimer.start('tower-visual-stage', 10, (reason) => {
+          window.towerCracks = (window.towerCracks || 0) + 1; playSfx('err');
+          const fb = document.getElementById('pz-fb');
+          if (fb) { fb.classList.remove('hidden'); fb.style.borderColor = 'var(--error)'; fb.innerHTML = `${reason === 'tab' ? '🚨 切屏判超时！' : '⏰ 10秒超时地基开裂！'}正确语序：<strong>${item.tokens.join(' ')}</strong>`; }
+          if (window.towerCracks >= 3) { window.towerFloorsBuilt = 0; window.towerCracks = 0; }
+          if (window.renderTowerVisual) window.renderTowerVisual();
+          setTimeout(() => { pzIdx++; loadPuzzle(); }, 1600);
+        }, '10秒筑城拼句（防AI查词）');
+      }
     }
     function renderPuzzleTiles() {
       const ans = document.getElementById('pz-answer-zone');
@@ -4284,6 +4346,7 @@
     document.getElementById('pz-check').addEventListener('click', () => {
       const list = getPuzzleList(); if (!list.length) return;
       const item = list[pzIdx % list.length];
+      if (window.AntiAiTimer) window.AntiAiTimer.stop();
       const got = pzPicked.map(x => x.text).join(' '), exp = item.tokens.join(' ');
       const fb = document.getElementById('pz-fb'); fb.classList.remove('hidden');
       if (got === exp) {
@@ -4432,7 +4495,7 @@
         b.className = 'tap-card py-3 px-3 rounded-2xl bg-[var(--card)] border-2 border-[var(--border)] hover:border-[var(--primary)] text-sm font-extrabold cursor-pointer';
         b.textContent = o;
         b.addEventListener('click', () => {
-          if (conjLocked) return; conjLocked = true; fb.classList.remove('hidden');
+          if (conjLocked) return; conjLocked = true; if (window.AntiAiTimer) window.AntiAiTimer.stop(); fb.classList.remove('hidden');
           if (o === it.ans) {
             conjScore++; conjStreak++; addXP(7); speakES(it.ans);
             b.style.background = 'var(--success)'; b.style.color = '#fff'; b.style.borderColor = 'var(--success)';
@@ -4448,6 +4511,16 @@
         });
         ow.appendChild(b);
       });
+      if (window.AntiAiTimer) {
+        window.AntiAiTimer.start('conj-stage', 9, (reason) => {
+          if (conjLocked) return; conjLocked = true; conjStreak = 0; playSfx('err');
+          fb.classList.remove('hidden'); fb.style.borderColor = 'var(--error)';
+          fb.innerHTML = `${reason === 'tab' ? '🚨 切屏判超时！' : '⏰ 9秒超时！'}正确变位是 <strong>${it.ans}</strong>！${it.tip}`;
+          if (window.recordWeakMistake) window.recordWeakMistake('conj_' + it.verb + it.pronoun, it.ans, `${it.verb} (${it.pronoun} · ${it.tense})`, it.tip, 'conj');
+          document.getElementById('conj-streak').textContent = conjStreak;
+          setTimeout(() => { conjLocked = false; conjIdx++; renderConjSlot(); }, 1550);
+        }, '9秒极速变位（防AI查词）');
+      }
     }
 
     // ==================== NEW GAME 6: ⚖️ EL vs LA GENDER FAST SORTER (44 CARDS) ====================
@@ -4469,9 +4542,21 @@
         </div>
         <div id="gen-fb" class="hidden p-3 rounded-xl bg-[var(--card)] border text-xs text-left"></div>
       `;
+      if (window.AntiAiTimer) {
+        window.AntiAiTimer.start('gender-stage', 7, (reason) => {
+          if (genLocked) return; genLocked = true; genStreak = 0; playSfx('err');
+          const fb = document.getElementById('gen-fb');
+          const fullW = `${it.g} ${it.word.split(' (')[0]}`;
+          if (fb) { fb.classList.remove('hidden'); fb.style.borderColor = 'var(--error)'; fb.innerHTML = `${reason === 'tab' ? '🚨 切屏判超时！' : '⏰ 7秒超时！'}正解是 <strong>${fullW}</strong>！${it.exp}`; }
+          if (window.recordWeakMistake) window.recordWeakMistake('gen_' + it.word, fullW, it.zh, it.exp, 'gender');
+          document.getElementById('gen-streak').textContent = genStreak;
+          setTimeout(() => { genLocked = false; genIdx++; renderGenderSort(); }, 1450);
+        }, '7秒阴阳性极速辨析（防AI查词）');
+      }
     }
     function answerGender(choice, btn) {
       if (genLocked) return; genLocked = true;
+      if (window.AntiAiTimer) window.AntiAiTimer.stop();
       const list = window.GENDER_SORT_ITEMS || [];
       const it = list[genIdx % list.length];
       const fb = document.getElementById('gen-fb'); fb.classList.remove('hidden');

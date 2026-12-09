@@ -268,7 +268,7 @@
         const dists = [...allPhotos].sort(() => Math.random() - 0.5).slice(0, 3);
         const opts = [cur, ...dists].sort(() => Math.random() - 0.5);
         bodyHtml = `
-          <div class="card-elevated rounded-3xl p-4 sm:p-5 space-y-4 text-xs anim-pop">
+          <div id="baicizhan-card-host" class="card-elevated rounded-3xl p-4 sm:p-5 space-y-4 text-xs anim-pop">
             <div class="flex items-center justify-between gap-2">
               <span class="px-2.5 py-0.5 rounded-full bg-[var(--content)] border border-[var(--border)] font-extrabold text-[var(--primary)]">📷 百词斩四图斩词 · 曲线阶段：${SRS_STAGE_LABELS[stageIdx]}</span>
               <span class="font-mono text-[var(--muted-foreground)]">${memCurIdx + 1}/${memQueue.length}</span>
@@ -342,6 +342,14 @@
     }
     wrap.innerHTML = headerHtml + bodyHtml;
     window.updateMemoryBadges();
+    if (window.AntiAiTimer) {
+      window.AntiAiTimer.stop();
+      if (document.getElementById('baicizhan-card-host') && !memRevealed) {
+        window.AntiAiTimer.start('baicizhan-card-host', 10, () => {
+          if (!memRevealed) { playSfx('err'); window._revealMemCard(false); }
+        }, '10秒看图斩词（超时揭晓）');
+      }
+    }
   };
 
   window._setMemMode = m => { memSubMode = m; memCurIdx = 0; memRevealed = false; memLastPickOk = null; window.renderMemoryStudio(); };
@@ -349,6 +357,7 @@
   window._setMemScope = sc => { memScopeFilter = sc; memCurIdx = 0; memRevealed = false; window.renderMemoryStudio(); };
   window._revealMemCard = ok => { memRevealed = true; memLastPickOk = ok; window.renderMemoryStudio(); };
   window._pickBaicizhan = (picked, target) => {
+    if (window.AntiAiTimer) window.AntiAiTimer.stop();
     const ok = picked === target;
     memRevealed = true; memLastPickOk = ok;
     if (ok) { playSfx('ok'); speakES(target.split(' (')[0]); }
@@ -413,7 +422,7 @@
 
   // PURE 10 RANKED ARCADE GAMES — 100% Illustrated 16:9 Cover Cards!
   const LOBBY_GAMES = [
-    { id: 'espamon', title: '🐉 口袋西语 3.0 RPG',   sub: '6大硬核锁区图 · 108宠324独创形态 · 门票BOSS · 铁匠+15', img: 'assets/cover_espamon.jpg',  tier: '👑 T1–T10', fee: 'BOSS门票制' },
+    { id: 'espamon', title: '🐉 口袋西语 4.0 硬核RPG', sub: '108宠 · 108神装(白→红) · 碎片合装升星 · 全笔记库7题型', img: 'assets/cover_espamon.jpg',  tier: '👑 硬核T1–T10', fee: '防AI≤10s' },
     { id: 'frog',    title: '🐸 荷塘青蛙大冒险',     sub: '实景荷塘动画填空 · 连对回血 · 飞虫连击',     img: 'assets/cover_frog.jpg',     tier: '🥉 青铜+',   fee: '门票 -20' },
     { id: 'chase',   title: '🚓 马德里 3 阶段大追捕', sub: '线索→障碍氮气→终极收网 · 警衔自适应',       img: 'assets/cover_chase.jpg',    tier: '🥈 白银+',   fee: '门票 -40' },
     { id: 'puzzle',  title: '🏗️ 西语筑城盖楼',        sub: '铺地基拼砖块 · 吊车逐层盖起5层马德里高楼',   img: 'assets/cover_tower.jpg',    tier: '🥈 白银+',   fee: '免费筑城' },
@@ -546,6 +555,7 @@
     window.inGameLobby = true;
     if (window._stopAiBuzzer) window._stopAiBuzzer();
     if (window._stopEspaMonTimers) window._stopEspaMonTimers();
+    if (window.AntiAiTimer) window.AntiAiTimer.stop();
     if (window._returnToGrammarAfterDrill) {
       window._returnToGrammarAfterDrill = false;
       setBottomTab('grammar');
