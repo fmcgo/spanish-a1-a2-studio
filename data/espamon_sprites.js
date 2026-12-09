@@ -210,18 +210,32 @@
       : '';
 
     const scale = st === 0 ? 0.88 : st === 1 ? 0.96 : 1.03;
+    const uid = 'mg_' + ((mon && mon.id) || 'x') + '_' + st;
+    const gloss = `<defs>
+      <radialGradient id="${uid}" cx="35%" cy="28%" r="72%">
+        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.52"/>
+        <stop offset="55%" stop-color="${c1}" stop-opacity="0"/>
+        <stop offset="100%" stop-color="#0f172a" stop-opacity="0.28"/>
+      </radialGradient>
+    </defs>`;
     const emblem = (!silhouette && mon && mon.emoji)
       ? `<circle cx="118" cy="116" r="15" fill="#ffffff" stroke="${c2}" stroke-width="2.5"/><text x="118" y="122" text-anchor="middle" font-size="16">${mon.emoji}</text>`
       : '';
+    const mythicSpark = (!silhouette && mon && (mon.rarity === 'mythic' || mon.secretMythic))
+      ? `<circle cx="70" cy="70" r="62" fill="none" stroke="#ef4444" stroke-width="3" stroke-dasharray="6 4"/><circle cx="70" cy="70" r="54" fill="none" stroke="#facc15" stroke-width="2" stroke-dasharray="4 6"/>`
+      : '';
 
     return `
-      <svg viewBox="0 0 140 140" class="w-full h-full select-none" style="${silhouette ? 'filter:brightness(0.16) contrast(1.25) opacity(0.58);' : ''}">
+      <svg viewBox="0 0 140 140" class="w-full h-full select-none drop-shadow-sm" style="${silhouette ? 'filter:brightness(0.16) contrast(1.25) opacity(0.58);' : ''}">
+        ${gloss}
+        ${mythicSpark}
         ${evoAura}
         <g transform="translate(70 72) scale(${scale}) translate(-70 -72)">
           ${drawBack(g[2], c1, c2, st)}
           ${drawTail(g[3], c1, c2, st)}
           ${drawHead(g[1], c1, c2, st)}
           ${drawBody(g[0], c1, c2, st)}
+          <ellipse cx="70" cy="74" rx="38" ry="36" fill="url(#${uid})" pointer-events="none"/>
           ${drawMark(g[5], c2)}
           ${drawEyes(g[4], cEye)}
         </g>

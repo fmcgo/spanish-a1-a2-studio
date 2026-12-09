@@ -105,5 +105,51 @@
     }, 65);
   }
 
-  window.AntiAiTimer = { start, stop };
+  function escH(s) { return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  function escJ(s) { return String(s || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/\n/g, ' '); }
+
+  // Manual Wrong-Answer Review Gate: NEVER auto-skip wrong answers!
+  // Pauses countdown, displays full Spanish explanation, and ONLY advances + restarts timer when user clicks!
+  function showWrongReview(info, onContinue) {
+    stop();
+    let modal = document.getElementById('antiai-wrong-review-modal');
+    if (!modal) {
+      modal = document.createElement('div');
+      modal.id = 'antiai-wrong-review-modal';
+      modal.className = 'fixed inset-0 z-[80] bg-black/65 backdrop-blur-sm flex items-center justify-center p-3';
+      document.body.appendChild(modal);
+    }
+    const qTxt = info.q || '';
+    const chosen = info.chosen || '（答错/超时）';
+    const ans = info.ans || '';
+    const exp = info.exp || '请牢记这条西语表达，下次一定秒答！';
+    const tts = info.tts || ans;
+    window._antiaiReviewContinue = () => {
+      modal.classList.add('hidden');
+      window._antiaiReviewContinue = null;
+      if (typeof onContinue === 'function') onContinue();
+    };
+    modal.classList.remove('hidden');
+    modal.innerHTML = `
+      <div class="bg-[#fff7ed] border-2 border-[#ea580c] rounded-3xl max-w-md w-full p-4 sm:p-5 space-y-3 shadow-2xl text-xs anim-pop">
+        <div class="flex items-center justify-between gap-2">
+          <span class="px-2.5 py-1 rounded-full bg-[#dc2626] text-white font-black">📖 错题精讲 · 计时已暂停</span>
+          ${tts ? `<button type="button" onclick="speakES('${escJ(tts)}')" class="px-3 py-1 rounded-xl bg-[var(--primary)] text-white font-black cursor-pointer">🔊 朗读正解</button>` : ''}
+        </div>
+        <div onclick="window._antiaiReviewContinue && window._antiaiReviewContinue()" class="p-3.5 rounded-2xl bg-white border border-[#fdba74] space-y-2 cursor-pointer hover:border-[#ea580c]">
+          ${qTxt ? `<div class="font-bold text-[var(--muted-foreground)]">${escH(qTxt)}</div>` : ''}
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="px-2 py-0.5 rounded-lg bg-[#fee2e2] text-[#b91c1c] font-bold">❌ 你的选择：${escH(chosen)}</span>
+            <span class="px-2 py-0.5 rounded-lg bg-[#dcfce7] text-[#15803d] font-black">✅ 正确答案：${escH(ans)}</span>
+          </div>
+          <div class="p-2.5 rounded-xl bg-[#fefce8] border border-[#fde047] text-[var(--foreground)] leading-relaxed">
+            <strong>💡 详细解析（点击解析卡片或下方按钮进入下一题）：</strong><br/>${escH(exp)}
+          </div>
+        </div>
+        <button type="button" onclick="window._antiaiReviewContinue && window._antiaiReviewContinue()" class="w-full py-3 rounded-2xl duo-btn font-black text-sm cursor-pointer shadow-md">✅ 我看懂解析了，点击进入下一题（开始计时） →</button>
+      </div>
+    `;
+  }
+
+  window.AntiAiTimer = { start, stop, showWrongReview };
 })();

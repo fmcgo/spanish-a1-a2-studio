@@ -7,18 +7,18 @@
     return String(s || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/\n/g, ' ');
   }
 
-  // ==================== 1. 🏆 王者荣耀式 10 大段位排位自适应系统 ====================
+  // ==================== 1. 🏆 王者荣耀式 10 大段位硬核排位系统（胜点 LP + 真实升星 + 防刷机制） ====================
   const RANK_TIERS = [
-    { tier: 1,  id: 'bronze',    icon: '🥉', name: '倔强青铜', minTotal: 0,   span: 3,  cefr: 'A1 入门', color: '#92400e', grad: 'linear-gradient(135deg,#92400e,#d97706)', desc: 'A1 高频问候、基础名词与生活词（新手保星不掉段）', protected: true },
-    { tier: 2,  id: 'silver',    icon: '🥈', name: '秩序白银', minTotal: 3,   span: 3,  cefr: 'A1 基础', color: '#475569', grad: 'linear-gradient(135deg,#475569,#94a3b8)', desc: 'A1 阴阳性辨析、数字星期与日常实拍词（新手保星）', protected: true },
-    { tier: 3,  id: 'gold',      icon: '🥇', name: '荣耀黄金', minTotal: 6,   span: 4,  cefr: 'A1 核心', color: '#b45309', grad: 'linear-gradient(135deg,#ca8a04,#facc15)', desc: 'A1 规则现在时变位、ser/estar/hay 核心句型' },
-    { tier: 4,  id: 'platinum',  icon: '💠', name: '尊贵铂金', minTotal: 10,  span: 4,  cefr: 'A1 进阶', color: '#0284c7', grad: 'linear-gradient(135deg,#0369a1,#38bdf8)', desc: 'A1 不规则动词、gustar、反身动词与购物点餐' },
-    { tier: 5,  id: 'diamond',   icon: '💎', name: '永恒钻石', minTotal: 14,  span: 5,  cefr: 'A1→A2',   color: '#4f46e5', grad: 'linear-gradient(135deg,#4338ca,#818cf8)', desc: 'A1 全量 + A2 过渡：健康身体、比较级与正在进行时' },
-    { tier: 6,  id: 'starlight', icon: '✨', name: '至尊星耀', minTotal: 19,  span: 5,  cefr: 'A2 核心', color: '#9333ea', grad: 'linear-gradient(135deg,#7e22ce,#c084fc)', desc: 'A2 三大过去时（完成时/简单过去/未完成时）混战' },
-    { tier: 7,  id: 'king',      icon: '👑', name: '最强王者', minTotal: 24,  span: 25, cefr: 'A2 满配', color: '#dc2626', grad: 'linear-gradient(135deg,#b91c1c,#f59e0b)', desc: 'A2 全量复合句、双宾语代词与命令式（王者无限加星 ★）', kingBase: 24 },
-    { tier: 8,  id: 'glory',     icon: '🔥', name: '荣耀王者', minTotal: 49,  span: 25, cefr: 'A2→B1',   color: '#ea580c', grad: 'linear-gradient(135deg,#c2410c,#facc15)', desc: '王者 25★ 晋升 · 解锁 B1 虚拟式入门与条件式高阶池', kingBase: 24 },
-    { tier: 9,  id: 'legend',    icon: '⚡', name: '传奇王者', minTotal: 74,  span: 50, cefr: 'B1 进阶', color: '#be185d', grad: 'linear-gradient(135deg,#9d174d,#f43f5e)', desc: '王者 50★ 晋升 · B1-B2 长难句与极速 AI 反应压迫', kingBase: 24 },
-    { tier: 10, id: 'mythic',    icon: '🌌', name: '百星传说', minTotal: 124, span: 999,cefr: 'B2 巅峰', color: '#1e1b4b', grad: 'linear-gradient(135deg,#1e1b4b,#7c3aed,#f59e0b)', desc: '王者 100★+ 封神 · 全西语知识库大师级终极试炼', kingBase: 24 }
+    { tier: 1,  id: 'bronze',    icon: '🥉', name: '倔强青铜', minTotal: 0,   span: 6,  cefr: 'A1 入门', color: '#92400e', grad: 'linear-gradient(135deg,#92400e,#d97706)', desc: 'A1 高频问候、基础名词与生活词（新手期输局不掉星）', protected: true },
+    { tier: 2,  id: 'silver',    icon: '🥈', name: '秩序白银', minTotal: 6,   span: 8,  cefr: 'A1 基础', color: '#475569', grad: 'linear-gradient(135deg,#475569,#94a3b8)', desc: 'A1 阴阳性辨析、数字星期与日常实拍词（白银保护段）', protected: true },
+    { tier: 3,  id: 'gold',      icon: '🥇', name: '荣耀黄金', minTotal: 14,  span: 10, cefr: 'A1 核心', color: '#b45309', grad: 'linear-gradient(135deg,#ca8a04,#facc15)', desc: 'A1 规则现在时变位、ser/estar/hay 核心句型（输局扣胜点）' },
+    { tier: 4,  id: 'platinum',  icon: '💠', name: '尊贵铂金', minTotal: 24,  span: 12, cefr: 'A1 进阶', color: '#0284c7', grad: 'linear-gradient(135deg,#0369a1,#38bdf8)', desc: 'A1 不规则动词、gustar、反身动词与购物点餐' },
+    { tier: 5,  id: 'diamond',   icon: '💎', name: '永恒钻石', minTotal: 36,  span: 15, cefr: 'A1→A2',   color: '#4f46e5', grad: 'linear-gradient(135deg,#4338ca,#818cf8)', desc: 'A1 全量 + A2 过渡：健康身体、比较级与正在进行时' },
+    { tier: 6,  id: 'starlight', icon: '✨', name: '至尊星耀', minTotal: 51,  span: 20, cefr: 'A2 核心', color: '#9333ea', grad: 'linear-gradient(135deg,#7e22ce,#c084fc)', desc: 'A2 三大过去时（完成时/简单过去/未完成时）混战' },
+    { tier: 7,  id: 'king',      icon: '👑', name: '最强王者', minTotal: 71,  span: 25, cefr: 'A2 满配', color: '#dc2626', grad: 'linear-gradient(135deg,#b91c1c,#f59e0b)', desc: 'A2 全量复合句、双宾语代词与命令式（王者无限加星 ★）', kingBase: 71 },
+    { tier: 8,  id: 'glory',     icon: '🔥', name: '荣耀王者', minTotal: 96,  span: 25, cefr: 'A2→B1',   color: '#ea580c', grad: 'linear-gradient(135deg,#c2410c,#facc15)', desc: '王者 25★ 晋升 · 解锁 B1 虚拟式入门与条件式高阶池', kingBase: 71 },
+    { tier: 9,  id: 'legend',    icon: '⚡', name: '传奇王者', minTotal: 121, span: 50, cefr: 'B1 进阶', color: '#be185d', grad: 'linear-gradient(135deg,#9d174d,#f43f5e)', desc: '王者 50★ 晋升 · B1-B2 长难句与极速 AI 反应压迫', kingBase: 71 },
+    { tier: 10, id: 'mythic',    icon: '🌌', name: '百星传说', minTotal: 171, span: 999,cefr: 'B2 巅峰', color: '#1e1b4b', grad: 'linear-gradient(135deg,#1e1b4b,#7c3aed,#f59e0b)', desc: '王者 100★+ 封神 · 全西语知识库大师级终极试炼', kingBase: 71 }
   ];
   window.RANK_TIERS = RANK_TIERS;
 
@@ -41,10 +41,11 @@
 
   let sessionPreviewTier = undefined; // undefined = read from state.rank; null/1..10 = authoritative local choice
   function ensureRankState() {
-    if (typeof state === 'undefined' || !state) return { totalStars: 0, streak: 0, bestStars: 0, previewTier: null, updatedAt: 0 };
+    if (typeof state === 'undefined' || !state) return { totalStars: 0, lp: 0, streak: 0, bestStars: 0, previewTier: null, updatedAt: 0 };
     if (!state.rank || typeof state.rank !== 'object') {
-      state.rank = { totalStars: 0, streak: 0, bestStars: 0, previewTier: null, updatedAt: 0 };
+      state.rank = { totalStars: 0, lp: 0, streak: 0, bestStars: 0, previewTier: null, updatedAt: 0 };
     }
+    if (typeof state.rank.lp !== 'number' || isNaN(state.rank.lp)) state.rank.lp = 0;
     if (sessionPreviewTier !== undefined) state.rank.previewTier = sessionPreviewTier;
     return state.rank;
   }
@@ -52,36 +53,63 @@
   window.getRankInfo = function () {
     const r = ensureRankState();
     const total = Math.max(0, Number(r.totalStars) || 0);
+    const lp = Math.max(0, Math.min(99, Number(r.lp) || 0));
     let actual = RANK_TIERS[0];
     for (let i = RANK_TIERS.length - 1; i >= 0; i--) {
       if (total >= RANK_TIERS[i].minTotal) { actual = RANK_TIERS[i]; break; }
     }
     const isKing = actual.tier >= 7;
-    const displayStars = isKing ? (total - 24) : (total - actual.minTotal);
+    const displayStars = isKing ? (total - 71) : (total - actual.minTotal);
     const nextTier = RANK_TIERS[actual.tier] || null;
-    const needStars = isKing ? (nextTier ? (nextTier.minTotal - 24) : 100) : actual.span;
+    const needStars = isKing ? (nextTier ? (nextTier.minTotal - 71) : 100) : actual.span;
     const effectiveTier = r.previewTier ? (RANK_TIERS.find(t => t.tier === r.previewTier) || actual) : actual;
     return {
       actual,
       effective: effectiveTier,
       isPreview: Boolean(r.previewTier && r.previewTier !== actual.tier),
       totalStars: total,
+      lp,
       displayStars,
       needStars,
       isKing,
       streak: r.streak || 0,
       bestStars: Math.max(total, r.bestStars || 0),
-      labelShort: isKing ? `${actual.icon} ${actual.name} ${displayStars}★` : `${actual.icon} ${actual.name} ${displayStars}/${actual.span}★`
+      labelShort: isKing ? `${actual.icon} ${actual.name} ${displayStars}★ (${lp}LP)` : `${actual.icon} ${actual.name} ${displayStars}/${actual.span}★ (${lp}LP)`
     };
   };
 
-  window.recordRankMatch = function (won, gameName) {
+  window.recordRankMatch = function (won, gameName, opts) {
     const r = ensureRankState();
     const before = window.getRankInfo();
+    const o = opts || {};
     if (won) {
       r.streak = (r.streak || 0) + 1;
-      const bonus = r.streak >= 3 ? 2 : 1;
-      r.totalStars = (r.totalStars || 0) + bonus;
+      // Realistic LP system (100 LP = +1★): NO fake instant multi-star jumps from farming low-level mobs!
+      let lpGain = typeof o.lpGain === 'number' ? o.lpGain : 32;
+      if (gameName === 'espamon') {
+        const mIdx = Number(o.mapIdx) || 1;
+        if (o.isBoss) lpGain = 70 + mIdx * 6;
+        else if (o.isMythic) lpGain = 85;
+        else lpGain = 14 + mIdx * 3; // Normal wild battle: ~17..38 LP (takes 3~6 real wins per star!)
+        // Anti-farm decay: farming low maps when already high-tier yields tiny LP!
+        if (!o.isBoss && !o.isMythic && mIdx < before.actual.tier - 1) {
+          lpGain = Math.max(4, Math.round(lpGain * 0.25));
+        }
+      } else {
+        // Other ranked games: +32..+48 LP per win; small streak bonus (max +12 LP)
+        lpGain = 32 + Math.min(12, Math.max(0, r.streak - 2) * 4);
+      }
+      // High-tier scaling: Platinum+ requires more consistent wins per star
+      if (before.actual.tier >= 5 && !o.isBoss && !o.isMythic) {
+        lpGain = Math.max(5, Math.round(lpGain * 0.8));
+      }
+      r.lp = (r.lp || 0) + lpGain;
+      let starsGained = 0;
+      while (r.lp >= 100) {
+        r.lp -= 100;
+        r.totalStars = (r.totalStars || 0) + 1;
+        starsGained++;
+      }
       r.bestStars = Math.max(r.bestStars || 0, r.totalStars);
       r.updatedAt = Date.now();
       saveState();
@@ -89,18 +117,30 @@
       window.renderRankUI();
       if (after.actual.tier > before.actual.tier) {
         playSfx('win'); burstConfetti();
-        showDuoReaction(true, `🎊 晋级成功！${after.actual.icon} ${after.actual.name}！`, `已解锁【${after.actual.cefr}】自适应题库难度！`, 50);
-      } else if (bonus === 2) {
-        showDuoReaction(true, `🔥 ${r.streak} 连胜触发双星！排位 +2★`, `当前段位：${after.labelShort}`, 0);
+        showDuoReaction(true, `🎊 硬核晋级！${after.actual.icon} ${after.actual.name}！`, `已通过真实实力解锁【${after.actual.cefr}】排位题库！`, 60);
+      } else if (starsGained > 0) {
+        showDuoReaction(true, `⭐ 胜点满 100！排位 +${starsGained}★`, `当前段位：${after.labelShort}`, 15);
       }
+      return { lpGain, starsGained, decayed: gameName === 'espamon' && !o.isBoss && !o.isMythic && (Number(o.mapIdx)||1) < before.actual.tier - 1 };
     } else {
       r.streak = 0;
-      if (!before.actual.protected && (r.totalStars || 0) > 0) {
-        r.totalStars = Math.max(0, (r.totalStars || 0) - 1);
+      if (!before.actual.protected) {
+        r.lp = (r.lp || 0) - 45;
+        if (r.lp < 0) {
+          if ((r.totalStars || 0) > before.actual.minTotal || before.actual.tier > 3) {
+            r.totalStars = Math.max(0, (r.totalStars || 0) - 1);
+            r.lp = 55;
+          } else {
+            r.lp = 0;
+          }
+        }
+      } else {
+        r.lp = Math.max(0, (r.lp || 0) - 15);
       }
       r.updatedAt = Date.now();
       saveState();
       window.renderRankUI();
+      return { lpGain: -45, starsGained: 0, decayed: false };
     }
   };
 
@@ -187,9 +227,9 @@
             <button type="button" onclick="window.openRankLadderModal()" class="px-2.5 py-1.5 rounded-xl bg-white text-[var(--foreground)] text-[11px] font-black cursor-pointer shadow shrink-0">🏆 10段天梯</button>
           </div>
           <div class="flex items-center gap-2 text-[11px]">
-            <span class="font-mono font-black whitespace-nowrap">${info.isKing ? `👑 王者 ${info.displayStars}★` : `⭐ ${info.displayStars}/${info.actual.span} 升段`}</span>
-            <div class="flex-1 h-2 rounded-full bg-black/25 overflow-hidden"><div class="h-full bg-white rounded-full transition-all" style="width:${pct}%"></div></div>
-            <span class="text-[10px] opacity-90 whitespace-nowrap">赢+1★ · 3连胜+2★</span>
+            <span class="font-mono font-black whitespace-nowrap">${info.isKing ? `👑 王者 ${info.displayStars}★ · ${info.lp}LP` : `⭐ ${info.displayStars}/${info.actual.span}★ · ${info.lp}/100 LP`}</span>
+            <div class="flex-1 h-2 rounded-full bg-black/25 overflow-hidden"><div class="h-full bg-white rounded-full transition-all" style="width:${info.lp}%"></div></div>
+            <span class="text-[10px] opacity-90 whitespace-nowrap">满100LP升1★ · 黄金+输扣分</span>
           </div>
         </div>
       `;

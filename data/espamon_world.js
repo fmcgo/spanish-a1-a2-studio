@@ -3979,8 +3979,8 @@ window.WEEKLY_SCHEDULE = [
   },
   {
     id: 'wknd', days: [0, 6], label: '周六·周日',
-    title: '周末巅峰盛典：口袋西语 2.0 & 筑城盖楼 (2.5× 暴击 XP!)',
-    sub: '周末狂欢！【口袋西语 EspaMon 2.0】与【西语筑城盖楼】2.5× 经验！',
+    title: '周末巅峰盛典：口袋西语 & 筑城盖楼 (2.5× 暴击 XP!)',
+    sub: '周末狂欢！【口袋西语】与【西语筑城盖楼】2.5× 经验！',
     games: ['espamon', 'puzzle', 'simvida'], mult: 2.5, color: '#9333ea', icon: '🐉'
   }
 ];

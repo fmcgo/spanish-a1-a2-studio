@@ -11,21 +11,22 @@
   <link rel="apple-touch-icon" href="assets/app_icon.png" />
   <title>西语闯关工作站 · A1 / A2 趣味图文与云同步</title>
   <script src="assets/tailwindcss.min.js"></script>
-  <script src="data/a1_curriculum.js?v=15.0"></script>
-  <script src="data/a2_textbook_full.js?v=15.0"></script>
-  <script src="data/obsidian_vault_sync.js?v=15.0"></script>
-  <script src="data/daily_vocab.js?v=15.0"></script>
-  <script src="data/visual_encyclopedia.js?v=15.0"></script>
-  <script src="data/grammar_theater.js?v=15.0"></script>
-  <script src="data/games_pack.js?v=15.0"></script>
-  <script src="data/arcade_worlds.js?v=15.0"></script>
-  <script src="data/espamon_gear_108.js?v=15.0"></script>
-  <script src="data/espamon_world.js?v=15.0"></script>
-  <script src="data/v9_engines.js?v=15.0"></script>
-  <script src="data/v10_rank_and_loop.js?v=15.0"></script>
-  <script src="data/espamon_sprites.js?v=15.0"></script>
-  <script src="data/espamon_v2.js?v=15.0"></script>
-  <script src="data/v14_antiai_timer.js?v=15.0"></script>
+  <script src="data/a1_curriculum.js?v=17.0"></script>
+  <script src="data/a2_textbook_full.js?v=17.0"></script>
+  <script src="data/obsidian_vault_sync.js?v=17.0"></script>
+  <script src="data/daily_vocab.js?v=17.0"></script>
+  <script src="data/visual_encyclopedia.js?v=17.0"></script>
+  <script src="data/grammar_theater.js?v=17.0"></script>
+  <script src="data/games_pack.js?v=17.0"></script>
+  <script src="data/arcade_worlds.js?v=17.0"></script>
+  <script src="data/espamon_gear_108.js?v=17.0"></script>
+  <script src="data/espamon_world.js?v=17.0"></script>
+  <script src="data/espamon_dex_1000.js?v=17.0"></script>
+  <script src="data/v9_engines.js?v=17.0"></script>
+  <script src="data/v10_rank_and_loop.js?v=17.0"></script>
+  <script src="data/espamon_sprites.js?v=17.0"></script>
+  <script src="data/espamon_v2.js?v=17.0"></script>
+  <script src="data/v14_antiai_timer.js?v=17.0"></script>
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
@@ -3500,8 +3501,11 @@
         const curPos = FROG_PADS[Math.min(frogStep, 7)];
         if (splash) { splash.setAttribute('transform', `translate(${curPos.x}, ${curPos.y})`); splash.setAttribute('opacity', '1'); setTimeout(() => splash.setAttribute('opacity', '0'), 750); }
         if (bodyAnim) { bodyAnim.classList.remove('anim-frog-splash'); void bodyAnim.offsetWidth; bodyAnim.classList.add('anim-frog-splash'); }
-        showDuoReaction(false, `💦 扑通落水！正解是 “${q.ans}”`, q.exp, 0);
-        setTimeout(() => { frogLocked = false; renderFrogScene(); }, 800);
+        if (window.AntiAiTimer && window.AntiAiTimer.showWrongReview) {
+          window.AntiAiTimer.showWrongReview({
+            q: `${q.before} [ ____ ] ${q.after}（${q.zh}）`, chosen: el.value.trim(), ans: q.ans, exp: q.exp, tts: `${q.before} ${q.ans} ${q.after}`.trim()
+          }, () => { frogLocked = false; renderFrogScene(); });
+        } else { frogLocked = false; renderFrogScene(); }
       }
     }
     document.getElementById('frog-restart').addEventListener('click', () => initFrogGame(true));
@@ -3618,11 +3622,16 @@
             chaseStreak = 0; playSfx('err');
             if (ban) { ban.setAttribute('opacity', '1'); setTimeout(() => ban.setAttribute('opacity', '0'), 900); }
             b.classList.add('anim-shake'); b.style.borderColor = 'var(--error)';
-            if (chasePhase === 3) { chasePhase = 2; chaseDist = 25; chaseCuffHits = 0; showDuoReaction(false, '💨 小偷挣脱包围圈溜出 25m！快追回去！', `正解：${q.opts[q.ans]} · ${q.exp}`, 0); }
-            else { chaseDist = Math.min(rk.maxDist, chaseDist + rk.stepErr); showDuoReaction(false, `🍌 踩到香蕉皮！拉远 ${rk.stepErr}m！`, `正解：${q.opts[q.ans]} · ${q.exp}`, 0); }
+            if (chasePhase === 3) { chasePhase = 2; chaseDist = 25; chaseCuffHits = 0; }
+            else { chaseDist = Math.min(rk.maxDist, chaseDist + rk.stepErr); }
+            chaseIdx++;
+            if (window.AntiAiTimer && window.AntiAiTimer.showWrongReview) {
+              window.AntiAiTimer.showWrongReview({ q: q.q, chosen: o.t, ans: q.opts[q.ans], exp: q.exp, tts: q.opts[q.ans] }, () => { chaseLocked = false; renderChaseStage(); });
+            } else { chaseLocked = false; renderChaseStage(); }
+            return;
           }
           chaseIdx++;
-          setTimeout(() => { chaseLocked = false; renderChaseStage(); }, 780);
+          setTimeout(() => { chaseLocked = false; renderChaseStage(); }, 720);
         });
         ow.appendChild(b);
       });
@@ -3994,9 +4003,12 @@
             setTimeout(() => document.getElementById('bomb-svg').classList.remove('anim-shake'), 500);
             b.style.borderColor = '#dc2626';
             fb.style.borderColor = '#dc2626'; fb.innerHTML = `🔥 <strong>剪错线！危险度升至 ${bombDanger}/3！</strong>正解：<strong>${q.wires[q.ans]}</strong> · ${q.exp}`;
-            showDuoReaction(false, bombDanger >= 3 ? '💥 危险满 3 格！炸弹引爆啦！' : `🔥 引信危险 ${bombDanger}/3！下一题答对即可挽回！`, q.exp, 0);
+            if (window.AntiAiTimer && window.AntiAiTimer.showWrongReview) {
+              window.AntiAiTimer.showWrongReview({ q: q.q, chosen: txt, ans: q.wires[q.ans], exp: (bombDanger >= 3 ? '💥 危险满 3 格引爆！' : `🔥 引信危险 ${bombDanger}/3！`) + ' ' + q.exp, tts: q.wires[q.ans] }, () => { bombLocked = false; renderBombStage(); });
+            } else { bombLocked = false; renderBombStage(); }
+            return;
           }
-          setTimeout(() => { bombLocked = false; renderBombStage(); }, 1200);
+          setTimeout(() => { bombLocked = false; renderBombStage(); }, 900);
         });
         ww.appendChild(b);
       });
@@ -4141,7 +4153,11 @@
           showDuoReaction(meOk, mePts >= 30 ? `⚡ 极速抢答完胜！(${mySec}s)` : meOk ? `✅ 答对得分 +${mePts}` : `😅 正解：${q.ansText}`, speedMsg, meOk ? 12 : 0);
           if (meOk) rewardGameXP('aibot', 12);
           aiRound++;
-          setTimeout(() => { aiLocked = false; renderAiBotStage(); }, 1800);
+          if (!meOk && window.AntiAiTimer && window.AntiAiTimer.showWrongReview) {
+            window.AntiAiTimer.showWrongReview({ q: q.q, chosen: optTxt, ans: q.ansText, exp: `${speedMsg} · ${q.exp}`, tts: q.ansText }, () => { aiLocked = false; renderAiBotStage(); });
+          } else {
+            setTimeout(() => { aiLocked = false; renderAiBotStage(); }, 1200);
+          }
         });
         ow.appendChild(b);
       });
@@ -4259,7 +4275,7 @@
           if (fb) { fb.classList.remove('hidden'); fb.style.borderColor = 'var(--error)'; fb.innerHTML = `${reason === 'tab' ? '🚨 切屏判超时！' : '⏰ 8秒超时！'}正解是 <strong>${item.a}</strong>！${item.exp}`; }
           if (window.recordWeakMistake) window.recordWeakMistake('blz_' + item.q, item.a, item.q, item.exp, 'grammar');
           document.getElementById('blz-streak').textContent = blzStreak;
-          setTimeout(() => { blzLocked = false; blzIdx++; renderBlitz(); }, 1550);
+          window.AntiAiTimer.showWrongReview({ q: item.q, chosen: reason === 'tab' ? '（切屏超时）' : '（8秒超时）', ans: item.ans === 'a' ? item.a : item.b, exp: item.exp, tts: item.ans === 'a' ? item.a : item.b }, () => { blzLocked = false; blzIdx++; renderBlitz(); });
         }, '8秒极速快闪（防AI查词）');
       }
     }
@@ -4286,7 +4302,13 @@
       }
       document.getElementById('blz-streak').textContent = blzStreak;
       document.getElementById('blz-score').textContent = blzScore;
-      setTimeout(() => { blzLocked = false; blzIdx++; renderBlitz(); }, 1500);
+      if (choice === item.ans) {
+        setTimeout(() => { blzLocked = false; blzIdx++; renderBlitz(); }, 950);
+      } else if (window.AntiAiTimer && window.AntiAiTimer.showWrongReview) {
+        const ansT = item.ans === 'a' ? item.a : item.b;
+        const chT = choice === 'a' ? item.a : item.b;
+        window.AntiAiTimer.showWrongReview({ q: item.q, chosen: chT, ans: ansT, exp: item.exp, tts: ansT }, () => { blzLocked = false; blzIdx++; renderBlitz(); });
+      } else { blzLocked = false; blzIdx++; renderBlitz(); }
     }
 
     // GAME 3: 🧩 SENTENCE PUZZLE BUILDER (24 A1+A2)
@@ -4318,7 +4340,7 @@
           if (fb) { fb.classList.remove('hidden'); fb.style.borderColor = 'var(--error)'; fb.innerHTML = `${reason === 'tab' ? '🚨 切屏判超时！' : '⏰ 10秒超时地基开裂！'}正确语序：<strong>${item.tokens.join(' ')}</strong>`; }
           if (window.towerCracks >= 3) { window.towerFloorsBuilt = 0; window.towerCracks = 0; }
           if (window.renderTowerVisual) window.renderTowerVisual();
-          setTimeout(() => { pzIdx++; loadPuzzle(); }, 1600);
+          window.AntiAiTimer.showWrongReview({ q: `筑城拼句：${item.zh || '请按正确西语语序排列'}`, chosen: reason === 'tab' ? '（切屏超时）' : '（10秒超时）', ans: item.tokens.join(' '), exp: item.exp || '记住这条地道西语句子语序！', tts: item.tokens.join(' ') }, () => { pzIdx++; loadPuzzle(); });
         }, '10秒筑城拼句（防AI查词）');
       }
     }
@@ -4518,7 +4540,7 @@
           fb.innerHTML = `${reason === 'tab' ? '🚨 切屏判超时！' : '⏰ 9秒超时！'}正确变位是 <strong>${it.ans}</strong>！${it.tip}`;
           if (window.recordWeakMistake) window.recordWeakMistake('conj_' + it.verb + it.pronoun, it.ans, `${it.verb} (${it.pronoun} · ${it.tense})`, it.tip, 'conj');
           document.getElementById('conj-streak').textContent = conjStreak;
-          setTimeout(() => { conjLocked = false; conjIdx++; renderConjSlot(); }, 1550);
+          window.AntiAiTimer.showWrongReview({ q: `动词【${it.verb}】· ${it.pronoun} (${it.tense})`, chosen: reason === 'tab' ? '（切屏超时）' : '（9秒超时）', ans: it.ans, exp: it.tip, tts: it.ans }, () => { conjLocked = false; conjIdx++; renderConjSlot(); });
         }, '9秒极速变位（防AI查词）');
       }
     }
@@ -4550,7 +4572,7 @@
           if (fb) { fb.classList.remove('hidden'); fb.style.borderColor = 'var(--error)'; fb.innerHTML = `${reason === 'tab' ? '🚨 切屏判超时！' : '⏰ 7秒超时！'}正解是 <strong>${fullW}</strong>！${it.exp}`; }
           if (window.recordWeakMistake) window.recordWeakMistake('gen_' + it.word, fullW, it.zh, it.exp, 'gender');
           document.getElementById('gen-streak').textContent = genStreak;
-          setTimeout(() => { genLocked = false; genIdx++; renderGenderSort(); }, 1450);
+          window.AntiAiTimer.showWrongReview({ q: `名词阴阳性辨析：${it.word}（${it.zh}）`, chosen: reason === 'tab' ? '（切屏超时）' : '（7秒超时）', ans: fullW, exp: it.exp, tts: fullW }, () => { genLocked = false; genIdx++; renderGenderSort(); });
         }, '7秒阴阳性极速辨析（防AI查词）');
       }
     }
@@ -4572,7 +4594,11 @@
       }
       document.getElementById('gen-streak').textContent = genStreak;
       document.getElementById('gen-score').textContent = genScore;
-      setTimeout(() => { genLocked = false; genIdx++; renderGenderSort(); }, 1450);
+      if (choice === it.g) {
+        setTimeout(() => { genLocked = false; genIdx++; renderGenderSort(); }, 900);
+      } else if (window.AntiAiTimer && window.AntiAiTimer.showWrongReview) {
+        window.AntiAiTimer.showWrongReview({ q: `名词阴阳性辨析：${it.word}（${it.zh}）`, chosen: `${choice} ${it.word.split(' (')[0]}`, ans: fullWord, exp: it.exp, tts: fullWord }, () => { genLocked = false; genIdx++; renderGenderSort(); });
+      } else { genLocked = false; genIdx++; renderGenderSort(); }
     }
 
     // ==================== NEW GAME 7: 🎧 BLIND AUDIO LISTENING CHALLENGE ====================

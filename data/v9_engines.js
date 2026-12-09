@@ -422,7 +422,7 @@
 
   // PURE 10 RANKED ARCADE GAMES — 100% Illustrated 16:9 Cover Cards!
   const LOBBY_GAMES = [
-    { id: 'espamon', title: '🐉 口袋西语 4.0 硬核RPG', sub: '108宠 · 108神装(白→红) · 碎片合装升星 · 全笔记库7题型', img: 'assets/cover_espamon.jpg',  tier: '👑 硬核T1–T10', fee: '防AI≤10s' },
+    { id: 'espamon', title: '🐉 口袋西语', sub: '1008千宠(A1→C2) · 词魂狂热 · 神秘宝箱 · 实时互攻BOSS', img: 'assets/cover_espamon.jpg',  tier: '👑 硬核排位', fee: '防AI≤10s' },
     { id: 'frog',    title: '🐸 荷塘青蛙大冒险',     sub: '实景荷塘动画填空 · 连对回血 · 飞虫连击',     img: 'assets/cover_frog.jpg',     tier: '🥉 青铜+',   fee: '门票 -20' },
     { id: 'chase',   title: '🚓 马德里 3 阶段大追捕', sub: '线索→障碍氮气→终极收网 · 警衔自适应',       img: 'assets/cover_chase.jpg',    tier: '🥈 白银+',   fee: '门票 -40' },
     { id: 'puzzle',  title: '🏗️ 西语筑城盖楼',        sub: '铺地基拼砖块 · 吊车逐层盖起5层马德里高楼',   img: 'assets/cover_tower.jpg',    tier: '🥈 白银+',   fee: '免费筑城' },
