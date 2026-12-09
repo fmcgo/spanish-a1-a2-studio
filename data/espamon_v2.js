@@ -40,6 +40,9 @@
 
   let subTab = 'map'; // 'map' | 'battle' | 'forge' | 'pets' | 'dex'
   let dexTribeFilter = 'all';
+  let dexStagePreview = -1; // -1 = auto real stage; 0/1/2 = preview Stage 1/2/3 evolution morphology!
+  let devUnlockMaps = false; // Default FALSE = Strict Hardcore Region Lock! User can toggle only when testing.
+  let mapNoticeMsg = '';
   let battle = null;
   let battleTimerIv = null;
   let forgeFxMsg = '';
@@ -433,10 +436,13 @@
           </div>
         </div>
       </div>
-      <!-- Mastery Unlock Progress Tip -->
-      <div class="p-2.5 rounded-2xl bg-[var(--content)] border border-[var(--border)] text-[11px] flex flex-wrap items-center justify-between gap-1.5">
-        <span>🇪🇸 当前西语境界：<strong>T${mast.lv} ${mast.tier.name}</strong>（可强化装备上限 <strong>+${mast.maxPlusByMastery}</strong>）</span>
-        <span class="text-[var(--primary)] font-bold">${mast.nextTier ? `升 T${mast.nextTier.lv} 需：答对≥${mast.nextTier.minOk} · 正确率≥${mast.nextTier.minAcc}% · 速度≤${mast.nextTier.maxSec}s` : '👑 已达 T10 B2 塞万提斯之巅！'}</span>
+      <!-- Mastery Unlock Progress Tip + Hardcore Lock vs Dev Test Toggle -->
+      <div class="p-2.5 rounded-2xl bg-[var(--content)] border border-[var(--border)] text-[11px] space-y-1.5">
+        <div class="flex flex-wrap items-center justify-between gap-1.5">
+          <span>🇪🇸 西语境界：<strong>T${mast.lv} ${mast.tier.name}</strong>（强化上限 <strong>+${mast.maxPlusByMastery}</strong>）</span>
+          <button type="button" onclick="window._em2ToggleDevLock()" class="px-2 py-0.5 rounded-lg font-black cursor-pointer border ${devUnlockMaps ? 'bg-[#fef3c7] border-[#f59e0b] text-[#92400e]' : 'bg-[var(--card)] border-[var(--border)] text-[var(--muted-foreground)]'}">${devUnlockMaps ? '🧪 测试解锁中 (点此恢复硬核锁区)' : '🔒 正式硬核锁区'}</button>
+        </div>
+        <div class="text-[var(--primary)] font-bold">${mast.nextTier ? `升 T${mast.nextTier.lv} 需：答对≥${mast.nextTier.minOk} · 正确率≥${mast.nextTier.minAcc}% · 速度≤${mast.nextTier.maxSec}s` : '👑 已达 T10 B2 塞万提斯之巅！王者道馆大门已向你敞开！'}</div>
       </div>
       <!-- 4 Main RPG Sub-Tabs -->
       <div class="grid grid-cols-4 gap-1 text-[11px] sm:text-xs font-black">
@@ -452,38 +458,48 @@
       stopBattleTimer(); stopQuenchTimer();
       const maps = window.ESPAMON_MAPS || [];
       body = `
+        ${mapNoticeMsg ? `<div class="p-3 rounded-2xl bg-[#fee2e2] border-2 border-[#ef4444] text-xs font-black text-[#b91c1c] anim-pop">${escH(mapNoticeMsg)}</div>` : ''}
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
           ${maps.map(m => {
             const hasBadge = em.badges.includes(m.id);
-            const unlocked = em.badges.length >= m.reqBadges;
-            const isFinal = m.idx === 6;
-            const boss = getPetDef(m.bossId);
+            const reqB = m.reqBadges || 0;
+            const reqM = m.reqMastery || 1;
+            const badgeOk = em.badges.length >= reqB;
+            const mastOk = mast.lv >= reqM;
+            const unlocked = devUnlockMaps || (badgeOk && mastOk);
+            const cost = m.bossCost || { xp: 80, ore: 2, iron: 0 };
+            const costStr = `⚡${cost.xp} · 🪨${cost.ore}${cost.iron ? ' · 🔥' + cost.iron : ''}`;
             const mPets = m.monsters.map(id => getPetDef(id));
             return `
-              <div class="rounded-2xl p-3.5 border-2 ${unlocked ? 'border-[var(--border)]' : 'border-dashed border-[var(--border)]'} space-y-2.5 relative overflow-hidden" style="background:${m.bg}">
+              <div class="rounded-2xl p-3.5 border-2 ${unlocked ? 'border-[var(--border)]' : 'border-dashed border-[var(--border)] opacity-90'} space-y-2.5 relative overflow-hidden" style="background:${m.bg}">
                 <div class="flex items-center justify-between gap-1">
                   <span class="px-2.5 py-0.5 rounded-full bg-black/75 text-white font-black">${m.name}</span>
-                  <span class="px-2 py-0.5 rounded-full bg-white/90 text-[var(--foreground)] font-mono font-black text-[10px]">⏱️ ${m.timerSec}s/题</span>
+                  <span class="px-2 py-0.5 rounded-full bg-white/90 text-[var(--foreground)] font-mono font-black text-[10px]">⏱️ ${m.timerSec}s · 需T${reqM}</span>
                 </div>
                 <div class="p-2.5 rounded-xl bg-white/90 text-[var(--foreground)] space-y-1.5">
                   <div class="flex items-center justify-between text-[11px] font-bold">
                     <span class="text-[var(--primary)]">${m.cefr}</span>
-                    <span>${hasBadge ? '🏅 已通关' : unlocked ? '🟢 已解锁' : `🔒 需 ${m.reqBadges} 徽章`}</span>
+                    <span>${hasBadge ? '🏅 已通关' : unlocked ? (devUnlockMaps && !(badgeOk && mastOk) ? '🧪 测试放行' : '🟢 已解锁') : '🔒 锁区封印中'}</span>
                   </div>
                   <div class="text-[11px] text-[var(--muted-foreground)] leading-snug">${m.desc}</div>
+                  <div class="text-[10px] font-extrabold text-[#92400e] bg-[#fef3c7] px-2 py-1 rounded-lg">🎫 挑战道馆 BOSS 门票消耗：${costStr}</div>
                   <div class="flex flex-wrap gap-1 pt-0.5">
-                    ${mPets.map(p => `<span class="px-1.5 py-0.5 rounded-md ${p.isBoss ? 'bg-[#fee2e2] text-[#b91c1c] font-black' : 'bg-[var(--content)] font-bold'} text-[10px]">${p.emoji}${p.isBoss ? '👑BOSS(甲' + p.armor + ')' : ''}</span>`).join('')}
+                    ${mPets.slice(0, 6).map(p => `<span class="px-1.5 py-0.5 rounded-md ${p.isBoss ? 'bg-[#fee2e2] text-[#b91c1c] font-black' : 'bg-[var(--content)] font-bold'} text-[10px]">${p.emoji}</span>`).join('')}
+                    <span class="px-1.5 py-0.5 rounded-md bg-[#fee2e2] text-[#b91c1c] font-black text-[10px]">👑BOSS甲${getPetDef(m.bossId).armor}</span>
+                    <span class="px-1.5 py-0.5 rounded-md bg-[var(--content)] font-bold text-[10px]">共${mPets.length}宠</span>
                   </div>
                 </div>
                 ${unlocked ? `
                   <div class="grid grid-cols-2 gap-1.5">
                     <button type="button" onclick="window._em2Enter('${m.id}', false)" class="py-2 rounded-xl duo-btn font-black cursor-pointer">⚔️ 探索刷怪掉装</button>
-                    <button type="button" onclick="window._em2Enter('${m.id}', true)" class="py-2 rounded-xl bg-[#b91c1c] text-white font-black cursor-pointer shadow">👑 挑战道馆BOSS</button>
+                    <button type="button" onclick="window._em2Enter('${m.id}', true)" class="py-2 rounded-xl bg-[#b91c1c] text-white font-black cursor-pointer shadow">👑 付门票打BOSS</button>
                   </div>
                 ` : `
-                  <div class="flex items-center gap-1.5">
-                    <div class="flex-1 py-2 px-2 rounded-xl bg-black/55 text-white text-center font-bold text-[11px]">🔒 需先集齐 ${m.reqBadges} 枚徽章${isFinal ? ' + T10战力' : ''}</div>
-                    ${isFinal ? `<button type="button" onclick="window._em2Enter('${m.id}', true)" class="px-2.5 py-2 rounded-xl bg-white text-[#b91c1c] font-black cursor-pointer shadow text-[11px] shrink-0">👁️ 越级试探</button>` : ''}
+                  <div class="p-2 rounded-xl bg-black/70 text-white text-[11px] font-bold space-y-0.5 text-center">
+                    <div>🔒 硬核锁区：未达标禁止挑战！</div>
+                    <div class="text-[10px] opacity-90">
+                      ${!badgeOk ? `🏅 徽章 ${em.badges.length}/${reqB}` : '✅ 徽章达标'} · ${!mastOk ? `🇪🇸 西语境界 T${mast.lv}/T${reqM}` : '✅ 境界达标'}
+                    </div>
                   </div>
                 `}
               </div>
@@ -748,7 +764,10 @@
       body = `
         <div class="space-y-3 text-xs">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="font-black text-sm">📖 西班牙全境 ${dex.length} 只精灵图鉴 · 8 大种族（已收服 ${caughtCnt}/${dex.length} · 216 进化形态）</div>
+            <div class="font-black text-sm">📖 西班牙全境 ${dex.length} 只精灵图鉴 · 8 大种族（已收服 ${caughtCnt}/${dex.length} · ${dex.length * 3} 种独创进化形态）</div>
+            <div class="flex items-center gap-1 text-[10px] font-black">
+              ${[[-1,'实况态'],[0,'🌱幼态'],[1,'⚔️觉醒态'],[2,'👑终极态']].map(([sv, lb]) => `<button type="button" onclick="window._em2DexStage(${sv})" class="px-2 py-1 rounded-lg border cursor-pointer ${dexStagePreview === sv ? 'bg-[var(--primary)] text-white border-[var(--primary)]' : 'bg-[var(--content)] border-[var(--border)]'}">${lb}</button>`).join('')}
+            </div>
           </div>
           <!-- 8-Tribe Filter Pills -->
           <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
@@ -762,13 +781,14 @@
             ${filtDex.map(m => {
               const rec = (em.pets || {})[m.id];
               const has = Boolean(rec);
+              const showStage = dexStagePreview >= 0 ? dexStagePreview : (has ? getPetStage(rec.lv) : (m.isBoss ? 2 : 0));
               const qCol = m.rarity === 'legendary' ? '#d97706' : m.rarity === 'epic' ? '#9333ea' : m.rarity === 'rare' ? '#2563eb' : 'var(--border)';
               const rBadge = m.rarity === 'legendary' ? '🟡 传说' : m.rarity === 'epic' ? '🟣 史诗' : m.rarity === 'rare' ? '🔵 稀有' : '⚪ 普通';
               const trObj = tribes.find(t => t.id === m.tribe) || { icon: '✨', name: '秘灵' };
               return `
                 <div class="p-2.5 rounded-2xl border-2 ${has ? 'bg-[var(--content)]' : 'bg-[var(--content)]/60 border-dashed'} text-center space-y-1 flex flex-col items-center" style="border-color:${has ? qCol : 'var(--border)'}">
-                  <div class="w-20 h-20">${window.renderMonsterSpriteSVG ? window.renderMonsterSpriteSVG(m, has ? getPetStage(rec.lv) : (m.isBoss ? 2 : 0), { silhouette: !has }) : `<div class="text-3xl">${m.emoji}</div>`}</div>
-                  <div class="font-black truncate w-full">${has ? escH(getPetDisplayName(m.id, rec.lv)) : '??? (未发现)'}</div>
+                  <div class="w-20 h-20">${window.renderMonsterSpriteSVG ? window.renderMonsterSpriteSVG(m, showStage, { silhouette: !has && !devUnlockMaps }) : `<div class="text-3xl">${m.emoji}</div>`}</div>
+                  <div class="font-black truncate w-full">${(has || devUnlockMaps) ? escH((m.evos && m.evos[showStage]) || m.es) : '??? (未发现)'}</div>
                   <div class="text-[10px] font-bold" style="color:${qCol}">${trObj.icon} ${rBadge}${m.isBoss ? ' · 👑BOSS' : ''}</div>
                   <div class="text-[10px] text-[var(--muted-foreground)] truncate w-full">${has ? `Lv.${rec.lv} · ${m.skill}` : `护甲${m.armor} · 探索发现`}</div>
                 </div>
@@ -787,24 +807,59 @@
 
   // ==================== WINDOW ACTION HANDLERS ====================
   window._em2Tab = t => {
-    forgeFxMsg = '';
+    forgeFxMsg = ''; mapNoticeMsg = '';
     if (t !== 'battle') stopBattleTimer();
     if (t !== 'forge') { stopQuenchTimer(); forgeQuench = null; }
     subTab = t;
     window.renderEspaMon();
   };
   window._em2DexTribe = tr => { dexTribeFilter = tr; window.renderEspaMon(); };
+  window._em2DexStage = sv => { dexStagePreview = Number(sv); window.renderEspaMon(); };
+  window._em2ToggleDevLock = () => {
+    devUnlockMaps = !devUnlockMaps;
+    mapNoticeMsg = '';
+    playSfx('jump');
+    window.renderEspaMon();
+  };
 
   window._em2Enter = (mapId, isBossBattle) => {
     const em = ensureEm2();
     const map = (window.ESPAMON_MAPS || []).find(m => m.id === mapId);
     if (!map) return;
+    const mast = evalMastery(em);
+    // Strict Dual-Lock Enforcement (unless explicit Dev Test Mode is toggled on!)
+    if (!devUnlockMaps && (em.badges.length < (map.reqBadges || 0) || mast.lv < (map.reqMastery || 1))) {
+      mapNoticeMsg = `🔒 【${map.name}】硬核锁区中！需先集齐 ${map.reqBadges} 枚徽章且西语境界达到 T${map.reqMastery}（当前 T${mast.lv}）！`;
+      playSfx('err');
+      window.renderEspaMon();
+      return;
+    }
+    // Real Boss Challenge Entry Ticket Consumption!
+    if (isBossBattle && !devUnlockMaps) {
+      const cost = map.bossCost || { xp: 80, ore: 2, iron: 0 };
+      const curXp = Number(state.xp) || 0;
+      const curOre = Number(em.ore) || 0;
+      const curIron = Number(em.iron) || 0;
+      if (curXp < cost.xp || curOre < cost.ore || curIron < cost.iron) {
+        mapNoticeMsg = `🎫 门票不足，无法叩开【${map.name}】道馆大门！需要：⚡${cost.xp} XP + 🪨${cost.ore} 矿石${cost.iron ? ` + 🔥${cost.iron} 精铁` : ''}（先去探索刷怪攒材料吧！）`;
+        playSfx('err');
+        window.renderEspaMon();
+        return;
+      }
+      state.xp = curXp - cost.xp;
+      state.xpUpdatedAt = Date.now();
+      em.ore = curOre - cost.ore;
+      em.iron = curIron - cost.iron;
+      saveState(); updateAllUI();
+    }
+    mapNoticeMsg = '';
     const activePid = em.party[0] || 'p01';
     const st = getTrainerStats(em, activePid);
     let monId = isBossBattle ? map.bossId : map.monsters.filter(id => id !== map.bossId)[Math.floor(Math.random() * (map.monsters.length - 1))];
     const mon = getPetDef(monId);
     const monName = mon.evos[mon.isBoss ? 2 : 0];
     const timerLimit = +(map.timerSec + st.timeBonus).toFixed(1);
+    const cost = map.bossCost || { xp: 80, ore: 2, iron: 0 };
     battle = {
       map, mon, monName,
       monHp: mon.hp, monMaxHp: mon.hp,
@@ -818,7 +873,7 @@
       qStartTs: performance.now(),
       locked: false, finished: false, result: null, lootLog: [],
       log: mon.isBoss
-        ? `👑 警报！【${monName}】镇守道馆！护甲 ${mon.armor} · ${mon.shield} 层西语护盾 · 限时 ${timerLimit}s！`
+        ? `👑 ${devUnlockMaps ? '[测试模式免门票] ' : `已消耗门票(⚡${cost.xp} 🪨${cost.ore}${cost.iron ? ' 🔥'+cost.iron : ''}) · `}道馆BOSS【${monName}】现身！护甲 ${mon.armor} · ${mon.shield} 层西语护盾 · 限时 ${timerLimit}s！`
         : `⚡ 野生【${monName}】跳了出来！限时 ${timerLimit}s 答对西语题发动攻击！`
     };
     subTab = 'battle';

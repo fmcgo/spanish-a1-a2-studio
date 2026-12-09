@@ -30,61 +30,67 @@ window.ESPAMON_MASTERY_TIERS = [
 window.ESPAMON_MAPS = [
   {
     id: 'm1_sol', idx: 1, name: '🌿 太阳门青草坪', badgeName: '🥉 太阳门青铜徽章',
-    reqBadges: 0, recLv: 1, timerSec: 10, cefr: 'A1 入门词与阴阳性',
+    reqBadges: 0, reqMastery: 1, recLv: 1, timerSec: 10, cefr: 'A1 入门词与阴阳性',
+    bossCost: { xp: 80, ore: 2, iron: 0 },
     bg: 'linear-gradient(135deg,#bbf7d0,#86efac,#34d399)',
     arenaBg: 'linear-gradient(180deg,#bae6fd 0%,#dcfce7 55%,#4ade80 100%)',
     desc: '限时 10 秒/题 · 练手热身、攒矿石与橙子，发现第一把铁剑并挑战草坪守门员！',
-    monsters: ["p01", "p02", "p03", "p04", "p05", "p37", "p38", "p39", "p40", "p41", "p42", "p06"],
+    monsters: ["p01", "p02", "p03", "p04", "p05", "p37", "p38", "p39", "p40", "p41", "p42", "p06", "p73", "p74", "p75", "p76", "p77", "p78"],
     bossId: 'p06',
     lootPool: ['w_wood','w_iron','a_cloth','a_leather','b_basic','k_sandal']
   },
   {
     id: 'm2_bcn', idx: 2, name: '🏖️ 巴塞罗那碧海滩', badgeName: '🥈 地中海银浪徽章',
-    reqBadges: 1, recLv: 5, timerSec: 9, cefr: 'A1 规则现在时与数字',
+    reqBadges: 1, reqMastery: 2, recLv: 5, timerSec: 9, cefr: 'A1 规则现在时与数字',
+    bossCost: { xp: 150, ore: 4, iron: 1 },
     bg: 'linear-gradient(135deg,#bae6fd,#38bdf8,#0284c7)',
     arenaBg: 'linear-gradient(180deg,#7dd3fc 0%,#e0f2fe 52%,#fde68a 100%)',
     desc: '限时 9 秒/题 · 海风加速！击败海滩精英有概率爆出 🔵 稀有托莱多细剑与超级球！',
-    monsters: ["p07", "p08", "p09", "p10", "p11", "p43", "p44", "p45", "p46", "p47", "p48", "p12"],
+    monsters: ["p07", "p08", "p09", "p10", "p11", "p43", "p44", "p45", "p46", "p47", "p48", "p12", "p79", "p80", "p81", "p82", "p83", "p84"],
     bossId: 'p12',
     lootPool: ['w_iron','w_toledo','a_leather','a_matador','b_super','k_runner']
   },
   {
     id: 'm3_toledo', idx: 3, name: '🏰 托莱多古城迷宫', badgeName: '🥇 托莱多锻钢徽章',
-    reqBadges: 2, recLv: 10, timerSec: 8, cefr: 'A1 不规则动词与句型',
+    reqBadges: 2, reqMastery: 4, recLv: 10, timerSec: 8, cefr: 'A1 不规则动词与句型',
+    bossCost: { xp: 260, ore: 6, iron: 2 },
     bg: 'linear-gradient(135deg,#fde68a,#f59e0b,#b45309)',
     arenaBg: 'linear-gradient(180deg,#fed7aa 0%,#fef3c7 52%,#a8a29e 100%)',
     desc: '限时 8 秒/题 · 古城高甲怪出没！需要 +6 以上兵器与连续答对触发破甲连击！',
-    monsters: ["p13", "p14", "p15", "p16", "p17", "p49", "p50", "p51", "p52", "p53", "p54", "p18"],
+    monsters: ["p13", "p14", "p15", "p16", "p17", "p49", "p50", "p51", "p52", "p53", "p54", "p18", "p85", "p86", "p87", "p88", "p89", "p90"],
     bossId: 'p18',
     lootPool: ['w_toledo','w_lance','a_matador','a_alhambra','b_super','k_wind']
   },
   {
     id: 'm4_alhambra', idx: 4, name: '🕌 阿尔罕布拉夜花园', badgeName: '💠 格拉纳达星辉徽章',
-    reqBadges: 3, recLv: 15, timerSec: 7, cefr: 'A2 比较级·身体·进行时',
+    reqBadges: 3, reqMastery: 6, recLv: 15, timerSec: 7, cefr: 'A2 比较级·身体·进行时',
+    bossCost: { xp: 400, ore: 8, iron: 3 },
     bg: 'linear-gradient(135deg,#ddd6fe,#8b5cf6,#4c1d95)',
     arenaBg: 'linear-gradient(180deg,#312e81 0%,#6d28d9 52%,#1e1b4b 100%)',
     desc: '限时 7 秒/题 · 月夜秘境！高概率掉落 🟣 史诗紫装（上限+12）与顶级海鲜饭饲料！',
-    monsters: ["p19", "p20", "p21", "p22", "p23", "p55", "p56", "p57", "p58", "p59", "p60", "p24"],
+    monsters: ["p19", "p20", "p21", "p22", "p23", "p55", "p56", "p57", "p58", "p59", "p60", "p24", "p91", "p92", "p93", "p94", "p95", "p96"],
     bossId: 'p24',
     lootPool: ['w_lance','w_staff','a_alhambra','b_ultra','k_wind']
   },
   {
     id: 'm5_sevilla', idx: 5, name: '🌋 塞维利亚烈焰火山', badgeName: '🔥 安达卢西亚炽焰徽章',
-    reqBadges: 4, recLv: 20, timerSec: 6, cefr: 'A2 三大过去时混合考',
+    reqBadges: 4, reqMastery: 8, recLv: 20, timerSec: 6, cefr: 'B1 进阶过去时与虚拟式入门',
+    bossCost: { xp: 600, ore: 10, iron: 5 },
     bg: 'linear-gradient(135deg,#fecaca,#f97316,#b91c1c)',
     arenaBg: 'linear-gradient(180deg,#7f1d1d 0%,#dc2626 52%,#292524 100%)',
     desc: '限时 6 秒/题 · 极速熔岩试炼！可罕见发现 🟡 传说金装（上限+15）迎战终极道馆！',
-    monsters: ["p25", "p26", "p27", "p28", "p29", "p61", "p62", "p63", "p64", "p65", "p66", "p30"],
+    monsters: ["p25", "p26", "p27", "p28", "p29", "p61", "p62", "p63", "p64", "p65", "p66", "p30", "p97", "p98", "p99", "p100", "p101", "p102"],
     bossId: 'p30',
     lootPool: ['w_staff','w_cervantes','a_alhambra','a_crown','b_ultra','b_master','k_thunder']
   },
   {
     id: 'm6_madrid', idx: 6, name: '👑 马德里王者道馆', badgeName: '👑 西班牙皇家冠军印记',
-    reqBadges: 5, recLv: 25, timerSec: 5, cefr: '全西语库 + B1/B2 极速压迫',
+    reqBadges: 5, reqMastery: 10, recLv: 25, timerSec: 5, cefr: 'B2 巅峰全西语极速试炼',
+    bossCost: { xp: 1000, ore: 15, iron: 8 },
     bg: 'linear-gradient(135deg,#fef08a,#f59e0b,#dc2626)',
     arenaBg: 'linear-gradient(180deg,#1e1b4b 0%,#7f1d1d 55%,#f59e0b 100%)',
     desc: '极限 5 秒/题！高护甲 + 5 层语法护盾！装备与西语速度未成型只会刮痧 -1/-2 HP！',
-    monsters: ["p31", "p32", "p33", "p34", "p35", "p67", "p68", "p69", "p70", "p71", "p72", "p36"],
+    monsters: ["p31", "p32", "p33", "p34", "p35", "p67", "p68", "p69", "p70", "p71", "p72", "p36", "p103", "p104", "p105", "p106", "p107", "p108"],
     bossId: 'p36',
     lootPool: ['w_cervantes','a_crown','b_master','k_thunder']
   }
@@ -119,13 +125,20 @@ window.ESPAMON_DEX = [
     "exp": 28,
     "catchBase": 0.62,
     "skill": "阳阴性词伤害 +15%",
-    "bonus": "gender"
+    "bonus": "gender",
+    "g": [
+      0,
+      0,
+      5,
+      0,
+      0,
+      5
+    ]
   },
   {
     "id": "p02",
     "map": "m1_sol",
     "tribe": "plant",
-    "arch": "plant",
     "pal": [
       "#f97316",
       "#fde047",
@@ -146,13 +159,20 @@ window.ESPAMON_DEX = [
     "exp": 32,
     "catchBase": 0.58,
     "skill": "答题回复 +4 HP",
-    "bonus": "heal"
+    "bonus": "heal",
+    "g": [
+      3,
+      10,
+      2,
+      0,
+      4,
+      2
+    ]
   },
   {
     "id": "p03",
     "map": "m1_sol",
     "tribe": "knight",
-    "arch": "knight",
     "pal": [
       "#d97706",
       "#fef3c7",
@@ -173,13 +193,20 @@ window.ESPAMON_DEX = [
     "exp": 35,
     "catchBase": 0.55,
     "skill": "受到伤害 -10%",
-    "bonus": "def"
+    "bonus": "def",
+    "g": [
+      11,
+      4,
+      8,
+      0,
+      7,
+      2
+    ]
   },
   {
     "id": "p04",
     "map": "m1_sol",
     "tribe": "bird",
-    "arch": "bird",
     "pal": [
       "#16a34a",
       "#ef4444",
@@ -200,13 +227,20 @@ window.ESPAMON_DEX = [
     "exp": 48,
     "catchBase": 0.44,
     "skill": "极速暴击率 +12%",
-    "bonus": "crit"
+    "bonus": "crit",
+    "g": [
+      2,
+      8,
+      7,
+      8,
+      5,
+      0
+    ]
   },
   {
     "id": "p05",
     "map": "m1_sol",
     "tribe": "beast",
-    "arch": "beast",
     "pal": [
       "#92400e",
       "#ef4444",
@@ -227,13 +261,20 @@ window.ESPAMON_DEX = [
     "exp": 68,
     "catchBase": 0.32,
     "skill": "全西语攻击 +15%",
-    "bonus": "atk"
+    "bonus": "atk",
+    "g": [
+      0,
+      1,
+      8,
+      1,
+      0,
+      3
+    ]
   },
   {
     "id": "p37",
     "map": "m1_sol",
     "tribe": "plant",
-    "arch": "plant",
     "pal": [
       "#65a30d",
       "#bef264",
@@ -254,13 +295,20 @@ window.ESPAMON_DEX = [
     "exp": 30,
     "catchBase": 0.6,
     "skill": "防反减伤 +8%",
-    "bonus": "def"
+    "bonus": "def",
+    "g": [
+      3,
+      10,
+      5,
+      0,
+      4,
+      5
+    ]
   },
   {
     "id": "p38",
     "map": "m1_sol",
     "tribe": "plant",
-    "arch": "plant",
     "pal": [
       "#eab308",
       "#f97316",
@@ -281,13 +329,20 @@ window.ESPAMON_DEX = [
     "exp": 34,
     "catchBase": 0.56,
     "skill": "答对回血 +5 HP",
-    "bonus": "heal"
+    "bonus": "heal",
+    "g": [
+      6,
+      8,
+      2,
+      0,
+      5,
+      2
+    ]
   },
   {
     "id": "p39",
     "map": "m1_sol",
     "tribe": "cat",
-    "arch": "bug",
     "pal": [
       "#84cc16",
       "#facc15",
@@ -308,13 +363,20 @@ window.ESPAMON_DEX = [
     "exp": 36,
     "catchBase": 0.54,
     "skill": "基础破甲 +3",
-    "bonus": "pen"
+    "bonus": "pen",
+    "g": [
+      9,
+      1,
+      3,
+      8,
+      1,
+      6
+    ]
   },
   {
     "id": "p40",
     "map": "m1_sol",
     "tribe": "bird",
-    "arch": "bird",
     "pal": [
       "#ec4899",
       "#fbcfe8",
@@ -335,13 +397,20 @@ window.ESPAMON_DEX = [
     "exp": 50,
     "catchBase": 0.42,
     "skill": "连击暴击 +14%",
-    "bonus": "crit"
+    "bonus": "crit",
+    "g": [
+      4,
+      10,
+      7,
+      8,
+      0,
+      0
+    ]
   },
   {
     "id": "p41",
     "map": "m1_sol",
     "tribe": "spirit",
-    "arch": "spirit",
     "pal": [
       "#f59e0b",
       "#fef08a",
@@ -362,13 +431,20 @@ window.ESPAMON_DEX = [
     "exp": 56,
     "catchBase": 0.4,
     "skill": "答题限时 +1.0s",
-    "bonus": "time"
+    "bonus": "time",
+    "g": [
+      11,
+      5,
+      7,
+      2,
+      7,
+      5
+    ]
   },
   {
     "id": "p42",
     "map": "m1_sol",
     "tribe": "beast",
-    "arch": "beast",
     "pal": [
       "#b45309",
       "#fde68a",
@@ -389,7 +465,15 @@ window.ESPAMON_DEX = [
     "exp": 40,
     "catchBase": 0.52,
     "skill": "极速评分加成",
-    "bonus": "crit"
+    "bonus": "crit",
+    "g": [
+      2,
+      4,
+      0,
+      1,
+      3,
+      0
+    ]
   },
   {
     "id": "p06",
@@ -417,13 +501,20 @@ window.ESPAMON_DEX = [
     "catchBase": 0.28,
     "skill": "道馆守门BOSS · 破甲+4",
     "bonus": "pen",
-    "isBoss": true
+    "isBoss": true,
+    "g": [
+      7,
+      7,
+      3,
+      0,
+      2,
+      7
+    ]
   },
   {
     "id": "p07",
     "map": "m2_bcn",
     "tribe": "aquatic",
-    "arch": "aquatic",
     "pal": [
       "#ef4444",
       "#fca5a5",
@@ -444,13 +535,20 @@ window.ESPAMON_DEX = [
     "exp": 55,
     "catchBase": 0.52,
     "skill": "动词变位伤害 +15%",
-    "bonus": "conj"
+    "bonus": "conj",
+    "g": [
+      6,
+      5,
+      6,
+      5,
+      0,
+      3
+    ]
   },
   {
     "id": "p08",
     "map": "m2_bcn",
     "tribe": "aquatic",
-    "arch": "aquatic",
     "pal": [
       "#fb923c",
       "#fef08a",
@@ -471,13 +569,20 @@ window.ESPAMON_DEX = [
     "exp": 60,
     "catchBase": 0.5,
     "skill": "美食掉率 +20%",
-    "bonus": "loot"
+    "bonus": "loot",
+    "g": [
+      10,
+      11,
+      4,
+      5,
+      1,
+      0
+    ]
   },
   {
     "id": "p09",
     "map": "m2_bcn",
     "tribe": "aquatic",
-    "arch": "aquatic",
     "pal": [
       "#7c3aed",
       "#c4b5fd",
@@ -498,13 +603,20 @@ window.ESPAMON_DEX = [
     "exp": 68,
     "catchBase": 0.46,
     "skill": "数字/时间暴击翻倍",
-    "bonus": "crit"
+    "bonus": "crit",
+    "g": [
+      0,
+      6,
+      7,
+      5,
+      4,
+      2
+    ]
   },
   {
     "id": "p10",
     "map": "m2_bcn",
     "tribe": "cat",
-    "arch": "bug",
     "pal": [
       "#06b6d4",
       "#f59e0b",
@@ -525,13 +637,20 @@ window.ESPAMON_DEX = [
     "exp": 88,
     "catchBase": 0.36,
     "skill": "破甲 +6 · 攻 +12%",
-    "bonus": "pen"
+    "bonus": "pen",
+    "g": [
+      9,
+      1,
+      0,
+      8,
+      1,
+      2
+    ]
   },
   {
     "id": "p11",
     "map": "m2_bcn",
     "tribe": "aquatic",
-    "arch": "aquatic",
     "pal": [
       "#0ea5e9",
       "#bae6fd",
@@ -552,13 +671,20 @@ window.ESPAMON_DEX = [
     "exp": 115,
     "catchBase": 0.26,
     "skill": "答题倒计时 +1.5秒",
-    "bonus": "time"
+    "bonus": "time",
+    "g": [
+      6,
+      5,
+      2,
+      5,
+      0,
+      1
+    ]
   },
   {
     "id": "p43",
     "map": "m2_bcn",
     "tribe": "aquatic",
-    "arch": "aquatic",
     "pal": [
       "#10b981",
       "#a7f3d0",
@@ -579,13 +705,20 @@ window.ESPAMON_DEX = [
     "exp": 62,
     "catchBase": 0.5,
     "skill": "护甲减伤 +15%",
-    "bonus": "def"
+    "bonus": "def",
+    "g": [
+      10,
+      11,
+      6,
+      5,
+      1,
+      3
+    ]
   },
   {
     "id": "p44",
     "map": "m2_bcn",
     "tribe": "aquatic",
-    "arch": "aquatic",
     "pal": [
       "#a855f7",
       "#e9d5ff",
@@ -606,13 +739,20 @@ window.ESPAMON_DEX = [
     "exp": 64,
     "catchBase": 0.48,
     "skill": "语法暴击 +15%",
-    "bonus": "crit"
+    "bonus": "crit",
+    "g": [
+      0,
+      6,
+      4,
+      5,
+      4,
+      0
+    ]
   },
   {
     "id": "p45",
     "map": "m2_bcn",
     "tribe": "aquatic",
-    "arch": "aquatic",
     "pal": [
       "#2563eb",
       "#93c5fd",
@@ -633,13 +773,20 @@ window.ESPAMON_DEX = [
     "exp": 92,
     "catchBase": 0.36,
     "skill": "穿甲 +8",
-    "bonus": "pen"
+    "bonus": "pen",
+    "g": [
+      5,
+      8,
+      7,
+      5,
+      6,
+      2
+    ]
   },
   {
     "id": "p46",
     "map": "m2_bcn",
     "tribe": "aquatic",
-    "arch": "aquatic",
     "pal": [
       "#f43f5e",
       "#fda4af",
@@ -660,13 +807,20 @@ window.ESPAMON_DEX = [
     "exp": 86,
     "catchBase": 0.38,
     "skill": "每回合回血 +8 HP",
-    "bonus": "heal"
+    "bonus": "heal",
+    "g": [
+      6,
+      5,
+      0,
+      5,
+      0,
+      6
+    ]
   },
   {
     "id": "p47",
     "map": "m2_bcn",
     "tribe": "bird",
-    "arch": "bird",
     "pal": [
       "#e2e8f0",
       "#38bdf8",
@@ -687,13 +841,20 @@ window.ESPAMON_DEX = [
     "exp": 66,
     "catchBase": 0.48,
     "skill": "极速反应加成",
-    "bonus": "crit"
+    "bonus": "crit",
+    "g": [
+      0,
+      5,
+      3,
+      8,
+      1,
+      1
+    ]
   },
   {
     "id": "p48",
     "map": "m2_bcn",
     "tribe": "plant",
-    "arch": "plant",
     "pal": [
       "#dc2626",
       "#fde047",
@@ -714,7 +875,15 @@ window.ESPAMON_DEX = [
     "exp": 84,
     "catchBase": 0.4,
     "skill": "全攻 +14%",
-    "bonus": "atk"
+    "bonus": "atk",
+    "g": [
+      6,
+      8,
+      4,
+      0,
+      5,
+      1
+    ]
   },
   {
     "id": "p12",
@@ -742,13 +911,20 @@ window.ESPAMON_DEX = [
     "catchBase": 0.22,
     "skill": "海滩道馆BOSS · 强护甲",
     "bonus": "atk",
-    "isBoss": true
+    "isBoss": true,
+    "g": [
+      5,
+      6,
+      6,
+      5,
+      1,
+      6
+    ]
   },
   {
     "id": "p13",
     "map": "m3_toledo",
     "tribe": "bird",
-    "arch": "bird",
     "pal": [
       "#78350f",
       "#fbbf24",
@@ -769,13 +945,20 @@ window.ESPAMON_DEX = [
     "exp": 95,
     "catchBase": 0.46,
     "skill": "语法题伤害 +22%",
-    "bonus": "atk"
+    "bonus": "atk",
+    "g": [
+      4,
+      10,
+      2,
+      8,
+      0,
+      3
+    ]
   },
   {
     "id": "p14",
     "map": "m3_toledo",
     "tribe": "cat",
-    "arch": "cat",
     "pal": [
       "#312e81",
       "#a855f7",
@@ -796,13 +979,20 @@ window.ESPAMON_DEX = [
     "exp": 105,
     "catchBase": 0.44,
     "skill": "极速答题暴击 +18%",
-    "bonus": "crit"
+    "bonus": "crit",
+    "g": [
+      0,
+      11,
+      0,
+      8,
+      6,
+      2
+    ]
   },
   {
     "id": "p15",
     "map": "m3_toledo",
     "tribe": "beast",
-    "arch": "beast",
     "pal": [
       "#a16207",
       "#fef08a",
@@ -823,13 +1013,20 @@ window.ESPAMON_DEX = [
     "exp": 115,
     "catchBase": 0.42,
     "skill": "生命上限 +20%",
-    "bonus": "def"
+    "bonus": "def",
+    "g": [
+      2,
+      4,
+      3,
+      1,
+      3,
+      4
+    ]
   },
   {
     "id": "p16",
     "map": "m3_toledo",
     "tribe": "knight",
-    "arch": "knight",
     "pal": [
       "#3b82f6",
       "#93c5fd",
@@ -850,13 +1047,20 @@ window.ESPAMON_DEX = [
     "exp": 145,
     "catchBase": 0.32,
     "skill": "无视敌人 15% 护甲",
-    "bonus": "pen"
+    "bonus": "pen",
+    "g": [
+      3,
+      7,
+      8,
+      0,
+      5,
+      2
+    ]
   },
   {
     "id": "p17",
     "map": "m3_toledo",
     "tribe": "beast",
-    "arch": "beast",
     "pal": [
       "#d97706",
       "#fde047",
@@ -877,13 +1081,20 @@ window.ESPAMON_DEX = [
     "exp": 185,
     "catchBase": 0.24,
     "skill": "连击倍率额外 +0.25×",
-    "bonus": "atk"
+    "bonus": "atk",
+    "g": [
+      0,
+      1,
+      4,
+      1,
+      0,
+      1
+    ]
   },
   {
     "id": "p49",
     "map": "m3_toledo",
     "tribe": "plant",
-    "arch": "plant",
     "pal": [
       "#f5f5f4",
       "#a8a29e",
@@ -904,13 +1115,20 @@ window.ESPAMON_DEX = [
     "exp": 98,
     "catchBase": 0.45,
     "skill": "异常状态抗性",
-    "bonus": "def"
+    "bonus": "def",
+    "g": [
+      3,
+      10,
+      7,
+      0,
+      4,
+      6
+    ]
   },
   {
     "id": "p50",
     "map": "m3_toledo",
     "tribe": "plant",
-    "arch": "plant",
     "pal": [
       "#7e22ce",
       "#c084fc",
@@ -931,13 +1149,20 @@ window.ESPAMON_DEX = [
     "exp": 108,
     "catchBase": 0.43,
     "skill": "答对回血 +10 HP",
-    "bonus": "heal"
+    "bonus": "heal",
+    "g": [
+      6,
+      8,
+      5,
+      0,
+      5,
+      5
+    ]
   },
   {
     "id": "p51",
     "map": "m3_toledo",
     "tribe": "knight",
-    "arch": "knight",
     "pal": [
       "#64748b",
       "#f97316",
@@ -958,13 +1183,20 @@ window.ESPAMON_DEX = [
     "exp": 152,
     "catchBase": 0.3,
     "skill": "重甲减伤 +18%",
-    "bonus": "def"
+    "bonus": "def",
+    "g": [
+      3,
+      7,
+      3,
+      0,
+      5,
+      1
+    ]
   },
   {
     "id": "p52",
     "map": "m3_toledo",
     "tribe": "cat",
-    "arch": "bug",
     "pal": [
       "#475569",
       "#f43f5e",
@@ -985,13 +1217,20 @@ window.ESPAMON_DEX = [
     "exp": 112,
     "catchBase": 0.42,
     "skill": "盲听暴击 +20%",
-    "bonus": "crit"
+    "bonus": "crit",
+    "g": [
+      10,
+      8,
+      3,
+      8,
+      3,
+      6
+    ]
   },
   {
     "id": "p53",
     "map": "m3_toledo",
     "tribe": "spirit",
-    "arch": "spirit",
     "pal": [
       "#0284c7",
       "#fde047",
@@ -1012,13 +1251,20 @@ window.ESPAMON_DEX = [
     "exp": 148,
     "catchBase": 0.32,
     "skill": "倒计时 +1.5秒",
-    "bonus": "time"
+    "bonus": "time",
+    "g": [
+      11,
+      5,
+      6,
+      2,
+      7,
+      3
+    ]
   },
   {
     "id": "p54",
     "map": "m3_toledo",
     "tribe": "beast",
-    "arch": "beast",
     "pal": [
       "#64748b",
       "#cbd5e1",
@@ -1039,7 +1285,15 @@ window.ESPAMON_DEX = [
     "exp": 155,
     "catchBase": 0.31,
     "skill": "攻速与破甲 +10",
-    "bonus": "pen"
+    "bonus": "pen",
+    "g": [
+      2,
+      4,
+      8,
+      1,
+      3,
+      3
+    ]
   },
   {
     "id": "p18",
@@ -1067,13 +1321,20 @@ window.ESPAMON_DEX = [
     "catchBase": 0.18,
     "skill": "古城道馆BOSS · 重甲",
     "bonus": "pen",
-    "isBoss": true
+    "isBoss": true,
+    "g": [
+      7,
+      7,
+      9,
+      0,
+      2,
+      7
+    ]
   },
   {
     "id": "p19",
     "map": "m4_alhambra",
     "tribe": "bird",
-    "arch": "bird",
     "pal": [
       "#0d9488",
       "#38bdf8",
@@ -1094,13 +1355,20 @@ window.ESPAMON_DEX = [
     "exp": 150,
     "catchBase": 0.42,
     "skill": "比较级/词汇 +20%",
-    "bonus": "atk"
+    "bonus": "atk",
+    "g": [
+      4,
+      10,
+      3,
+      8,
+      0,
+      1
+    ]
   },
   {
     "id": "p20",
     "map": "m4_alhambra",
     "tribe": "cat",
-    "arch": "cat",
     "pal": [
       "#ea580c",
       "#fed7aa",
@@ -1121,13 +1389,20 @@ window.ESPAMON_DEX = [
     "exp": 165,
     "catchBase": 0.4,
     "skill": "捕捉成功率 +10%",
-    "bonus": "loot"
+    "bonus": "loot",
+    "g": [
+      0,
+      11,
+      3,
+      8,
+      6,
+      6
+    ]
   },
   {
     "id": "p21",
     "map": "m4_alhambra",
     "tribe": "spirit",
-    "arch": "spirit",
     "pal": [
       "#2563eb",
       "#38bdf8",
@@ -1148,13 +1423,20 @@ window.ESPAMON_DEX = [
     "exp": 210,
     "catchBase": 0.3,
     "skill": "答题倒计时 +2.0秒",
-    "bonus": "time"
+    "bonus": "time",
+    "g": [
+      4,
+      9,
+      6,
+      2,
+      4,
+      3
+    ]
   },
   {
     "id": "p22",
     "map": "m4_alhambra",
     "tribe": "bird",
-    "arch": "bird",
     "pal": [
       "#e2e8f0",
       "#7dd3fc",
@@ -1175,13 +1457,20 @@ window.ESPAMON_DEX = [
     "exp": 220,
     "catchBase": 0.3,
     "skill": "每次答对回血 +12HP",
-    "bonus": "heal"
+    "bonus": "heal",
+    "g": [
+      2,
+      8,
+      2,
+      8,
+      5,
+      3
+    ]
   },
   {
     "id": "p23",
     "map": "m4_alhambra",
     "tribe": "spirit",
-    "arch": "spirit",
     "pal": [
       "#a855f7",
       "#f472b6",
@@ -1202,13 +1491,20 @@ window.ESPAMON_DEX = [
     "exp": 280,
     "catchBase": 0.2,
     "skill": "暴击率 +25% · 破甲",
-    "bonus": "crit"
+    "bonus": "crit",
+    "g": [
+      8,
+      8,
+      3,
+      2,
+      5,
+      2
+    ]
   },
   {
     "id": "p55",
     "map": "m4_alhambra",
     "tribe": "plant",
-    "arch": "plant",
     "pal": [
       "#be123c",
       "#fda4af",
@@ -1229,13 +1525,20 @@ window.ESPAMON_DEX = [
     "exp": 160,
     "catchBase": 0.4,
     "skill": "答对回血 +11 HP",
-    "bonus": "heal"
+    "bonus": "heal",
+    "g": [
+      3,
+      10,
+      2,
+      5,
+      4,
+      2
+    ]
   },
   {
     "id": "p56",
     "map": "m4_alhambra",
     "tribe": "plant",
-    "arch": "plant",
     "pal": [
       "#d97706",
       "#fef08a",
@@ -1256,13 +1559,20 @@ window.ESPAMON_DEX = [
     "exp": 195,
     "catchBase": 0.33,
     "skill": "全属性 +16%",
-    "bonus": "atk"
+    "bonus": "atk",
+    "g": [
+      6,
+      8,
+      4,
+      5,
+      5,
+      1
+    ]
   },
   {
     "id": "p57",
     "map": "m4_alhambra",
     "tribe": "cat",
-    "arch": "bug",
     "pal": [
       "#10b981",
       "#f472b6",
@@ -1283,13 +1593,20 @@ window.ESPAMON_DEX = [
     "exp": 175,
     "catchBase": 0.38,
     "skill": "极速暴击 +18%",
-    "bonus": "crit"
+    "bonus": "crit",
+    "g": [
+      9,
+      1,
+      7,
+      8,
+      1,
+      3
+    ]
   },
   {
     "id": "p58",
     "map": "m4_alhambra",
     "tribe": "cat",
-    "arch": "bug",
     "pal": [
       "#eab308",
       "#fef08a",
@@ -1310,13 +1627,20 @@ window.ESPAMON_DEX = [
     "exp": 168,
     "catchBase": 0.4,
     "skill": "照明破盾 +10%",
-    "bonus": "pen"
+    "bonus": "pen",
+    "g": [
+      10,
+      8,
+      4,
+      8,
+      3,
+      4
+    ]
   },
   {
     "id": "p59",
     "map": "m4_alhambra",
     "tribe": "spirit",
-    "arch": "spirit",
     "pal": [
       "#e11d48",
       "#fda4af",
@@ -1337,13 +1661,20 @@ window.ESPAMON_DEX = [
     "exp": 208,
     "catchBase": 0.31,
     "skill": "连击伤害 +25%",
-    "bonus": "atk"
+    "bonus": "atk",
+    "g": [
+      11,
+      5,
+      3,
+      2,
+      7,
+      2
+    ]
   },
   {
     "id": "p60",
     "map": "m4_alhambra",
     "tribe": "beast",
-    "arch": "beast",
     "pal": [
       "#d97706",
       "#78350f",
@@ -1364,7 +1695,15 @@ window.ESPAMON_DEX = [
     "exp": 265,
     "catchBase": 0.22,
     "skill": "暴击破甲双加成",
-    "bonus": "pen"
+    "bonus": "pen",
+    "g": [
+      2,
+      4,
+      3,
+      0,
+      3,
+      4
+    ]
   },
   {
     "id": "p24",
@@ -1392,13 +1731,20 @@ window.ESPAMON_DEX = [
     "catchBase": 0.15,
     "skill": "夜花园BOSS · 4层星盾",
     "bonus": "pen",
-    "isBoss": true
+    "isBoss": true,
+    "g": [
+      8,
+      8,
+      7,
+      4,
+      5,
+      2
+    ]
   },
   {
     "id": "p25",
     "map": "m5_sevilla",
     "tribe": "dragon",
-    "arch": "flame",
     "pal": [
       "#dc2626",
       "#facc15",
@@ -1419,13 +1765,20 @@ window.ESPAMON_DEX = [
     "exp": 230,
     "catchBase": 0.38,
     "skill": "过去时伤害 +25%",
-    "bonus": "conj"
+    "bonus": "conj",
+    "g": [
+      10,
+      9,
+      4,
+      9,
+      1,
+      4
+    ]
   },
   {
     "id": "p26",
     "map": "m5_sevilla",
     "tribe": "cat",
-    "arch": "bug",
     "pal": [
       "#b91c1c",
       "#f97316",
@@ -1446,13 +1799,20 @@ window.ESPAMON_DEX = [
     "exp": 250,
     "catchBase": 0.36,
     "skill": "破甲 +15",
-    "bonus": "pen"
+    "bonus": "pen",
+    "g": [
+      0,
+      11,
+      4,
+      8,
+      6,
+      4
+    ]
   },
   {
     "id": "p27",
     "map": "m5_sevilla",
     "tribe": "spirit",
-    "arch": "spirit",
     "pal": [
       "#e11d48",
       "#facc15",
@@ -1473,13 +1833,20 @@ window.ESPAMON_DEX = [
     "exp": 310,
     "catchBase": 0.26,
     "skill": "连击伤害额外 +0.35×",
-    "bonus": "crit"
+    "bonus": "crit",
+    "g": [
+      4,
+      9,
+      3,
+      2,
+      4,
+      2
+    ]
   },
   {
     "id": "p28",
     "map": "m5_sevilla",
     "tribe": "beast",
-    "arch": "beast",
     "pal": [
       "#1c1917",
       "#ef4444",
@@ -1500,13 +1867,20 @@ window.ESPAMON_DEX = [
     "exp": 390,
     "catchBase": 0.2,
     "skill": "攻防双加成 +22%",
-    "bonus": "atk"
+    "bonus": "atk",
+    "g": [
+      1,
+      3,
+      3,
+      1,
+      4,
+      4
+    ]
   },
   {
     "id": "p29",
     "map": "m5_sevilla",
     "tribe": "bird",
-    "arch": "bird",
     "pal": [
       "#ea580c",
       "#fde047",
@@ -1527,13 +1901,20 @@ window.ESPAMON_DEX = [
     "exp": 480,
     "catchBase": 0.14,
     "skill": "复活护盾 + 吸血",
-    "bonus": "heal"
+    "bonus": "heal",
+    "g": [
+      4,
+      10,
+      1,
+      8,
+      0,
+      5
+    ]
   },
   {
     "id": "p61",
     "map": "m5_sevilla",
     "tribe": "dragon",
-    "arch": "dragon",
     "pal": [
       "#ea580c",
       "#fde047",
@@ -1554,13 +1935,20 @@ window.ESPAMON_DEX = [
     "exp": 330,
     "catchBase": 0.26,
     "skill": "火焰穿甲 +20",
-    "bonus": "pen"
+    "bonus": "pen",
+    "g": [
+      11,
+      1,
+      4,
+      9,
+      5,
+      4
+    ]
   },
   {
     "id": "p62",
     "map": "m5_sevilla",
     "tribe": "dragon",
-    "arch": "flame",
     "pal": [
       "#9a3412",
       "#f97316",
@@ -1581,13 +1969,20 @@ window.ESPAMON_DEX = [
     "exp": 245,
     "catchBase": 0.35,
     "skill": "铁匠铺矿石掉率+",
-    "bonus": "loot"
+    "bonus": "loot",
+    "g": [
+      3,
+      10,
+      7,
+      9,
+      7,
+      2
+    ]
   },
   {
     "id": "p63",
     "map": "m5_sevilla",
     "tribe": "dragon",
-    "arch": "dragon",
     "pal": [
       "#b91c1c",
       "#f59e0b",
@@ -1608,13 +2003,20 @@ window.ESPAMON_DEX = [
     "exp": 420,
     "catchBase": 0.18,
     "skill": "三连击火焰爆发",
-    "bonus": "atk"
+    "bonus": "atk",
+    "g": [
+      1,
+      4,
+      8,
+      9,
+      3,
+      1
+    ]
   },
   {
     "id": "p64",
     "map": "m5_sevilla",
     "tribe": "beast",
-    "arch": "beast",
     "pal": [
       "#78350f",
       "#d97706",
@@ -1635,13 +2037,20 @@ window.ESPAMON_DEX = [
     "exp": 260,
     "catchBase": 0.34,
     "skill": "高血重甲防护",
-    "bonus": "def"
+    "bonus": "def",
+    "g": [
+      0,
+      1,
+      3,
+      1,
+      0,
+      4
+    ]
   },
   {
     "id": "p65",
     "map": "m5_sevilla",
     "tribe": "bird",
-    "arch": "bird",
     "pal": [
       "#92400e",
       "#facc15",
@@ -1662,13 +2071,20 @@ window.ESPAMON_DEX = [
     "exp": 345,
     "catchBase": 0.25,
     "skill": "极速秒杀暴击 +30%",
-    "bonus": "crit"
+    "bonus": "crit",
+    "g": [
+      0,
+      5,
+      1,
+      8,
+      1,
+      5
+    ]
   },
   {
     "id": "p66",
     "map": "m5_sevilla",
     "tribe": "knight",
-    "arch": "knight",
     "pal": [
       "#b45309",
       "#fef08a",
@@ -1689,7 +2105,15 @@ window.ESPAMON_DEX = [
     "exp": 400,
     "catchBase": 0.2,
     "skill": "防御提升 +30%",
-    "bonus": "def"
+    "bonus": "def",
+    "g": [
+      11,
+      4,
+      7,
+      0,
+      7,
+      3
+    ]
   },
   {
     "id": "p30",
@@ -1717,13 +2141,20 @@ window.ESPAMON_DEX = [
     "catchBase": 0.12,
     "skill": "火山BOSS · 熔岩重甲",
     "bonus": "pen",
-    "isBoss": true
+    "isBoss": true,
+    "g": [
+      3,
+      9,
+      8,
+      9,
+      1,
+      4
+    ]
   },
   {
     "id": "p31",
     "map": "m6_madrid",
     "tribe": "knight",
-    "arch": "knight",
     "pal": [
       "#1e3a8a",
       "#60a5fa",
@@ -1744,13 +2175,20 @@ window.ESPAMON_DEX = [
     "exp": 420,
     "catchBase": 0.22,
     "skill": "极速秒杀伤害 +35%",
-    "bonus": "crit"
+    "bonus": "crit",
+    "g": [
+      1,
+      10,
+      4,
+      0,
+      2,
+      7
+    ]
   },
   {
     "id": "p32",
     "map": "m6_madrid",
     "tribe": "dragon",
-    "arch": "dragon",
     "pal": [
       "#7c3aed",
       "#f43f5e",
@@ -1771,13 +2209,20 @@ window.ESPAMON_DEX = [
     "exp": 540,
     "catchBase": 0.16,
     "skill": "高难语法穿甲 +30",
-    "bonus": "pen"
+    "bonus": "pen",
+    "g": [
+      11,
+      1,
+      2,
+      9,
+      5,
+      3
+    ]
   },
   {
     "id": "p33",
     "map": "m6_madrid",
     "tribe": "bird",
-    "arch": "bird",
     "pal": [
       "#eab308",
       "#38bdf8",
@@ -1798,13 +2243,20 @@ window.ESPAMON_DEX = [
     "exp": 580,
     "catchBase": 0.15,
     "skill": "倒计时 +2.5秒 · 暴击",
-    "bonus": "time"
+    "bonus": "time",
+    "g": [
+      8,
+      0,
+      1,
+      8,
+      4,
+      5
+    ]
   },
   {
     "id": "p34",
     "map": "m6_madrid",
     "tribe": "knight",
-    "arch": "knight",
     "pal": [
       "#b45309",
       "#ef4444",
@@ -1825,13 +2277,20 @@ window.ESPAMON_DEX = [
     "exp": 760,
     "catchBase": 0.12,
     "skill": "全属性 +30% · 破盾",
-    "bonus": "atk"
+    "bonus": "atk",
+    "g": [
+      3,
+      7,
+      7,
+      0,
+      5,
+      3
+    ]
   },
   {
     "id": "p35",
     "map": "m6_madrid",
     "tribe": "knight",
-    "arch": "knight",
     "pal": [
       "#7c2d12",
       "#fde047",
@@ -1852,13 +2311,20 @@ window.ESPAMON_DEX = [
     "exp": 920,
     "catchBase": 0.1,
     "skill": "全西语全能奥义",
-    "bonus": "pen"
+    "bonus": "pen",
+    "g": [
+      1,
+      10,
+      9,
+      0,
+      2,
+      4
+    ]
   },
   {
     "id": "p67",
     "map": "m6_madrid",
     "tribe": "dragon",
-    "arch": "dragon",
     "pal": [
       "#1e1b4b",
       "#38bdf8",
@@ -1879,13 +2345,20 @@ window.ESPAMON_DEX = [
     "exp": 560,
     "catchBase": 0.16,
     "skill": "雷电连击穿甲",
-    "bonus": "pen"
+    "bonus": "pen",
+    "g": [
+      11,
+      1,
+      8,
+      9,
+      5,
+      1
+    ]
   },
   {
     "id": "p68",
     "map": "m6_madrid",
     "tribe": "dragon",
-    "arch": "dragon",
     "pal": [
       "#047857",
       "#fde047",
@@ -1906,13 +2379,20 @@ window.ESPAMON_DEX = [
     "exp": 800,
     "catchBase": 0.11,
     "skill": "超高攻击 + 吸血",
-    "bonus": "heal"
+    "bonus": "heal",
+    "g": [
+      3,
+      10,
+      2,
+      9,
+      7,
+      3
+    ]
   },
   {
     "id": "p69",
     "map": "m6_madrid",
     "tribe": "spirit",
-    "arch": "spirit",
     "pal": [
       "#6d28d9",
       "#38bdf8",
@@ -1933,13 +2413,20 @@ window.ESPAMON_DEX = [
     "exp": 610,
     "catchBase": 0.15,
     "skill": "倒计时 +3.0秒！",
-    "bonus": "time"
+    "bonus": "time",
+    "g": [
+      6,
+      10,
+      2,
+      2,
+      0,
+      7
+    ]
   },
   {
     "id": "p70",
     "map": "m6_madrid",
     "tribe": "spirit",
-    "arch": "spirit",
     "pal": [
       "#db2777",
       "#fde047",
@@ -1960,13 +2447,20 @@ window.ESPAMON_DEX = [
     "exp": 860,
     "catchBase": 0.11,
     "skill": "全词库伤害 +35%",
-    "bonus": "atk"
+    "bonus": "atk",
+    "g": [
+      8,
+      8,
+      6,
+      2,
+      5,
+      3
+    ]
   },
   {
     "id": "p71",
     "map": "m6_madrid",
     "tribe": "beast",
-    "arch": "beast",
     "pal": [
       "#334155",
       "#facc15",
@@ -1987,13 +2481,20 @@ window.ESPAMON_DEX = [
     "exp": 550,
     "catchBase": 0.16,
     "skill": "极致护甲 + 减伤",
-    "bonus": "def"
+    "bonus": "def",
+    "g": [
+      3,
+      2,
+      8,
+      1,
+      1,
+      3
+    ]
   },
   {
     "id": "p72",
     "map": "m6_madrid",
     "tribe": "cat",
-    "arch": "cat",
     "pal": [
       "#0f172a",
       "#f59e0b",
@@ -2014,7 +2515,15 @@ window.ESPAMON_DEX = [
     "exp": 740,
     "catchBase": 0.12,
     "skill": "暴击翻倍 + 捕捉+15%",
-    "bonus": "crit"
+    "bonus": "crit",
+    "g": [
+      2,
+      2,
+      0,
+      8,
+      5,
+      2
+    ]
   },
   {
     "id": "p36",
@@ -2042,7 +2551,1239 @@ window.ESPAMON_DEX = [
     "catchBase": 0.08,
     "skill": "终极王者BOSS · 5层圣盾 · 185护甲",
     "bonus": "atk",
-    "isBoss": true
+    "isBoss": true,
+    "g": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  {
+    "id": "p73",
+    "map": "m1_sol",
+    "tribe": "plant",
+    "rarity": "common",
+    "emoji": "🍋",
+    "evos": [
+      "穆尔西亚小柠",
+      "青柠电灵",
+      "柠檬风暴皇"
+    ],
+    "es": "Limoncito",
+    "hp": 80,
+    "atk": 12,
+    "armor": 2,
+    "shield": 0,
+    "exp": 31,
+    "catchBase": 0.58,
+    "skill": "答对加速 +5%",
+    "bonus": "crit",
+    "g": [
+      0,
+      0,
+      4,
+      0,
+      0,
+      1
+    ],
+    "pal": [
+      "#9333ea",
+      "#38bdf8",
+      "#ffffff"
+    ]
+  },
+  {
+    "id": "p74",
+    "map": "m1_sol",
+    "tribe": "plant",
+    "rarity": "common",
+    "emoji": "🍓",
+    "evos": [
+      "阿兰胡埃斯莓",
+      "红莓舞灵",
+      "皇室草莓后"
+    ],
+    "es": "Fresita",
+    "hp": 86,
+    "atk": 12,
+    "armor": 3,
+    "shield": 0,
+    "exp": 33,
+    "catchBase": 0.57,
+    "skill": "答对回血 +5 HP",
+    "bonus": "heal",
+    "g": [
+      3,
+      10,
+      0,
+      0,
+      4,
+      0
+    ],
+    "pal": [
+      "#c026d3",
+      "#fef08a",
+      "#111827"
+    ]
+  },
+  {
+    "id": "p75",
+    "map": "m1_sol",
+    "tribe": "beast",
+    "rarity": "common",
+    "emoji": "🐰",
+    "evos": [
+      "伊比利亚野兔",
+      "草坪跳兔",
+      "飞耳月兔王"
+    ],
+    "es": "Conejito",
+    "hp": 84,
+    "atk": 13,
+    "armor": 2,
+    "shield": 0,
+    "exp": 32,
+    "catchBase": 0.59,
+    "skill": "极速暴击 +10%",
+    "bonus": "crit",
+    "g": [
+      2,
+      4,
+      8,
+      0,
+      3,
+      3
+    ],
+    "pal": [
+      "#db2777",
+      "#fde047",
+      "#111827"
+    ]
+  },
+  {
+    "id": "p76",
+    "map": "m1_sol",
+    "tribe": "bird",
+    "rarity": "common",
+    "emoji": "🐤",
+    "evos": [
+      "金丝雏雀",
+      "加那利歌雀",
+      "太阳金丝雀王"
+    ],
+    "es": "Canario",
+    "hp": 88,
+    "atk": 13,
+    "armor": 3,
+    "shield": 0,
+    "exp": 35,
+    "catchBase": 0.55,
+    "skill": "语音盲听加成",
+    "bonus": "atk",
+    "g": [
+      2,
+      8,
+      5,
+      8,
+      5,
+      2
+    ],
+    "pal": [
+      "#e11d48",
+      "#fda4af",
+      "#111827"
+    ]
+  },
+  {
+    "id": "p77",
+    "map": "m1_sol",
+    "tribe": "cat",
+    "rarity": "rare",
+    "emoji": "🦡",
+    "evos": [
+      "林间小獾",
+      "花纹掘地獾",
+      "松林巨爪獾"
+    ],
+    "es": "Tejón",
+    "hp": 112,
+    "atk": 15,
+    "armor": 6,
+    "shield": 0,
+    "exp": 46,
+    "catchBase": 0.45,
+    "skill": "基础破甲 +4",
+    "bonus": "pen",
+    "g": [
+      10,
+      8,
+      1,
+      8,
+      3,
+      0
+    ],
+    "pal": [
+      "#991b1b",
+      "#facc15",
+      "#fef08a"
+    ]
+  },
+  {
+    "id": "p78",
+    "map": "m1_sol",
+    "tribe": "spirit",
+    "rarity": "common",
+    "emoji": "🔔",
+    "evos": [
+      "广场小铃",
+      "太阳门钟灵",
+      "午夜跨年钟神"
+    ],
+    "es": "Campanita",
+    "hp": 96,
+    "atk": 14,
+    "armor": 4,
+    "shield": 0,
+    "exp": 38,
+    "catchBase": 0.52,
+    "skill": "倒计时 +0.8s",
+    "bonus": "time",
+    "g": [
+      11,
+      5,
+      2,
+      2,
+      7,
+      7
+    ],
+    "pal": [
+      "#b45309",
+      "#fef3c7",
+      "#111827"
+    ]
+  },
+  {
+    "id": "p79",
+    "map": "m2_bcn",
+    "tribe": "aquatic",
+    "rarity": "common",
+    "emoji": "🐚",
+    "evos": [
+      "朝圣小贝",
+      "珍珠圣贝",
+      "圣地亚哥贝皇"
+    ],
+    "es": "Conchita",
+    "hp": 162,
+    "atk": 21,
+    "armor": 11,
+    "shield": 0,
+    "exp": 58,
+    "catchBase": 0.51,
+    "skill": "防御减伤 +12%",
+    "bonus": "def",
+    "g": [
+      0,
+      6,
+      4,
+      1,
+      4,
+      0
+    ],
+    "pal": [
+      "#78350f",
+      "#fb923c",
+      "#fef08a"
+    ]
+  },
+  {
+    "id": "p80",
+    "map": "m2_bcn",
+    "tribe": "aquatic",
+    "rarity": "rare",
+    "emoji": "🦞",
+    "evos": [
+      "红螯龙虾",
+      "铁甲龙虾将",
+      "地中海赤虾皇"
+    ],
+    "es": "Langosta",
+    "hp": 218,
+    "atk": 29,
+    "armor": 15,
+    "shield": 0,
+    "exp": 90,
+    "catchBase": 0.37,
+    "skill": "重甲破盾 +8",
+    "bonus": "pen",
+    "g": [
+      5,
+      8,
+      7,
+      1,
+      6,
+      2
+    ],
+    "pal": [
+      "#334155",
+      "#38bdf8",
+      "#fef08a"
+    ]
+  },
+  {
+    "id": "p81",
+    "map": "m2_bcn",
+    "tribe": "bird",
+    "rarity": "common",
+    "emoji": "🦆",
+    "evos": [
+      "湿地绿鸭",
+      "阿尔布费拉鸭",
+      "湖泊羽王"
+    ],
+    "es": "Patito",
+    "hp": 168,
+    "atk": 22,
+    "armor": 10,
+    "shield": 0,
+    "exp": 61,
+    "catchBase": 0.5,
+    "skill": "美食掉率 +15%",
+    "bonus": "loot",
+    "g": [
+      4,
+      10,
+      5,
+      8,
+      0,
+      2
+    ],
+    "pal": [
+      "#1e293b",
+      "#f59e0b",
+      "#ef4444"
+    ]
+  },
+  {
+    "id": "p82",
+    "map": "m2_bcn",
+    "tribe": "plant",
+    "rarity": "common",
+    "emoji": "🍉",
+    "evos": [
+      "安达卢西亚瓜",
+      "清凉西瓜将",
+      "夏日巨瓜神"
+    ],
+    "es": "Sandía",
+    "hp": 176,
+    "atk": 21,
+    "armor": 12,
+    "shield": 0,
+    "exp": 63,
+    "catchBase": 0.49,
+    "skill": "答对回血 +8 HP",
+    "bonus": "heal",
+    "g": [
+      3,
+      10,
+      2,
+      4,
+      4,
+      2
+    ],
+    "pal": [
+      "#0f766e",
+      "#a7f3d0",
+      "#111827"
+    ]
+  },
+  {
+    "id": "p83",
+    "map": "m2_bcn",
+    "tribe": "spirit",
+    "rarity": "rare",
+    "emoji": "⛵",
+    "evos": [
+      "白帆风灵",
+      "哥伦布航灵",
+      "大航海风神"
+    ],
+    "es": "Velero",
+    "hp": 212,
+    "atk": 28,
+    "armor": 14,
+    "shield": 1,
+    "exp": 89,
+    "catchBase": 0.36,
+    "skill": "倒计时 +1.4s",
+    "bonus": "time",
+    "g": [
+      4,
+      9,
+      2,
+      2,
+      4,
+      7
+    ],
+    "pal": [
+      "#4338ca",
+      "#a5b4fc",
+      "#fde047"
+    ]
+  },
+  {
+    "id": "p84",
+    "map": "m2_bcn",
+    "tribe": "dragon",
+    "rarity": "rare",
+    "emoji": "🐍",
+    "evos": [
+      "海湾水蛟",
+      "碧波海蛇龙",
+      "巴塞苍海龙"
+    ],
+    "es": "Serpiente Mar",
+    "hp": 230,
+    "atk": 30,
+    "armor": 15,
+    "shield": 1,
+    "exp": 98,
+    "catchBase": 0.34,
+    "skill": "动词变位 +18%",
+    "bonus": "conj",
+    "g": [
+      1,
+      4,
+      4,
+      9,
+      3,
+      4
+    ],
+    "pal": [
+      "#be123c",
+      "#fde047",
+      "#111827"
+    ]
+  },
+  {
+    "id": "p85",
+    "map": "m3_toledo",
+    "tribe": "knight",
+    "rarity": "common",
+    "emoji": "🏹",
+    "evos": [
+      "城墙弩手",
+      "银箭游侠",
+      "卡斯蒂亚神射手"
+    ],
+    "es": "Arquero",
+    "hp": 275,
+    "atk": 36,
+    "armor": 20,
+    "shield": 0,
+    "exp": 104,
+    "catchBase": 0.43,
+    "skill": "极速暴击 +18%",
+    "bonus": "crit",
+    "g": [
+      1,
+      10,
+      9,
+      1,
+      2,
+      4
+    ],
+    "pal": [
+      "#65a30d",
+      "#facc15",
+      "#111827"
+    ]
+  },
+  {
+    "id": "p86",
+    "map": "m3_toledo",
+    "tribe": "beast",
+    "rarity": "common",
+    "emoji": "🐑",
+    "evos": [
+      "美利奴小羊",
+      "金毛绵羊卫",
+      "卡斯蒂亚牧羊王"
+    ],
+    "es": "Oveja Merino",
+    "hp": 285,
+    "atk": 33,
+    "armor": 24,
+    "shield": 0,
+    "exp": 106,
+    "catchBase": 0.44,
+    "skill": "生命上限 +18%",
+    "bonus": "def",
+    "g": [
+      3,
+      2,
+      0,
+      1,
+      1,
+      0
+    ],
+    "pal": [
+      "#0369a1",
+      "#f97316",
+      "#ffffff"
+    ]
+  },
+  {
+    "id": "p87",
+    "map": "m3_toledo",
+    "tribe": "cat",
+    "rarity": "rare",
+    "emoji": "🦝",
+    "evos": [
+      "马德里小浣熊",
+      "怪盗海鲜饭",
+      "神偷暗影浣熊"
+    ],
+    "es": "Mapache",
+    "hp": 340,
+    "atk": 42,
+    "armor": 24,
+    "shield": 1,
+    "exp": 142,
+    "catchBase": 0.33,
+    "skill": "矿石与装备掉率+",
+    "bonus": "loot",
+    "g": [
+      2,
+      2,
+      1,
+      8,
+      5,
+      0
+    ],
+    "pal": [
+      "#581c87",
+      "#f43f5e",
+      "#fde047"
+    ]
+  },
+  {
+    "id": "p88",
+    "map": "m3_toledo",
+    "tribe": "dragon",
+    "rarity": "rare",
+    "emoji": "🦕",
+    "evos": [
+      "古堡岩龙",
+      "灰鳞地行龙",
+      "托莱多石龙王"
+    ],
+    "es": "Dragón Piedra",
+    "hp": 375,
+    "atk": 45,
+    "armor": 28,
+    "shield": 1,
+    "exp": 158,
+    "catchBase": 0.3,
+    "skill": "护甲穿透 +12",
+    "bonus": "pen",
+    "g": [
+      1,
+      4,
+      1,
+      9,
+      3,
+      7
+    ],
+    "pal": [
+      "#15803d",
+      "#f43f5e",
+      "#111827"
+    ]
+  },
+  {
+    "id": "p89",
+    "map": "m3_toledo",
+    "tribe": "bird",
+    "rarity": "rare",
+    "emoji": "🐦",
+    "evos": [
+      "雨燕信使",
+      "疾风黑燕",
+      "古城雷羽燕"
+    ],
+    "es": "Golondrina",
+    "hp": 330,
+    "atk": 43,
+    "armor": 22,
+    "shield": 1,
+    "exp": 138,
+    "catchBase": 0.34,
+    "skill": "3秒秒杀 +25%",
+    "bonus": "crit",
+    "g": [
+      4,
+      10,
+      7,
+      4,
+      0,
+      0
+    ],
+    "pal": [
+      "#c2410c",
+      "#fef08a",
+      "#111827"
+    ]
+  },
+  {
+    "id": "p90",
+    "map": "m3_toledo",
+    "tribe": "spirit",
+    "rarity": "epic",
+    "emoji": "🗝️",
+    "evos": [
+      "古堡钥灵",
+      "迷宫锁魂",
+      "托莱多秘钥神"
+    ],
+    "es": "Llave Antigua",
+    "hp": 400,
+    "atk": 47,
+    "armor": 29,
+    "shield": 2,
+    "exp": 180,
+    "catchBase": 0.25,
+    "skill": "连击倍率 +0.25×",
+    "bonus": "atk",
+    "g": [
+      11,
+      5,
+      7,
+      7,
+      7,
+      5
+    ],
+    "pal": [
+      "#1d4ed8",
+      "#67e8f9",
+      "#fde047"
+    ]
+  },
+  {
+    "id": "p91",
+    "map": "m4_alhambra",
+    "tribe": "plant",
+    "rarity": "common",
+    "emoji": "🌹",
+    "evos": [
+      "庭院红玫",
+      "荆棘玫瑰姬",
+      "格拉纳达蔷薇神"
+    ],
+    "es": "Rosal",
+    "hp": 430,
+    "atk": 51,
+    "armor": 33,
+    "shield": 0,
+    "exp": 158,
+    "catchBase": 0.4,
+    "skill": "答对回血 +12 HP",
+    "bonus": "heal",
+    "g": [
+      6,
+      8,
+      5,
+      5,
+      5,
+      5
+    ],
+    "pal": [
+      "#ef4444",
+      "#facc15",
+      "#111827"
+    ]
+  },
+  {
+    "id": "p92",
+    "map": "m4_alhambra",
+    "tribe": "cat",
+    "rarity": "rare",
+    "emoji": "🦋",
+    "evos": [
+      "月夜蓝蝶",
+      "幻彩梦蝶",
+      "阿尔罕布拉蝶皇"
+    ],
+    "es": "Mariposa",
+    "hp": 495,
+    "atk": 57,
+    "armor": 37,
+    "shield": 1,
+    "exp": 198,
+    "catchBase": 0.32,
+    "skill": "捕捉率 +12%",
+    "bonus": "loot",
+    "g": [
+      9,
+      1,
+      1,
+      8,
+      1,
+      0
+    ],
+    "pal": [
+      "#f97316",
+      "#fde047",
+      "#111827"
+    ]
+  },
+  {
+    "id": "p93",
+    "map": "m4_alhambra",
+    "tribe": "aquatic",
+    "rarity": "rare",
+    "emoji": "🐠",
+    "evos": [
+      "喷泉锦鲤",
+      "金鳞花园鱼",
+      "星池龙鲤王"
+    ],
+    "es": "Koi Palacio",
+    "hp": 505,
+    "atk": 56,
+    "armor": 39,
+    "shield": 1,
+    "exp": 202,
+    "catchBase": 0.31,
+    "skill": "水波减伤 +16%",
+    "bonus": "def",
+    "g": [
+      6,
+      5,
+      6,
+      1,
+      0,
+      3
+    ],
+    "pal": [
+      "#eab308",
+      "#ef4444",
+      "#111827"
+    ]
+  },
+  {
+    "id": "p94",
+    "map": "m4_alhambra",
+    "tribe": "knight",
+    "rarity": "epic",
+    "emoji": "🗡️",
+    "evos": [
+      "摩尔弯刀灵",
+      "星月弯刃将",
+      "格拉纳达刃圣"
+    ],
+    "es": "Cimitarra",
+    "hp": 610,
+    "atk": 67,
+    "armor": 47,
+    "shield": 2,
+    "exp": 272,
+    "catchBase": 0.21,
+    "skill": "无视 18% 护甲",
+    "bonus": "pen",
+    "g": [
+      7,
+      1,
+      7,
+      0,
+      1,
+      3
+    ],
+    "pal": [
+      "#84cc16",
+      "#22c55e",
+      "#111827"
+    ]
+  },
+  {
+    "id": "p95",
+    "map": "m4_alhambra",
+    "tribe": "dragon",
+    "rarity": "epic",
+    "emoji": "🐉",
+    "evos": [
+      "夜雾幼龙",
+      "月影紫翼龙",
+      "星穹幻梦龙"
+    ],
+    "es": "Dragón Luna",
+    "hp": 645,
+    "atk": 70,
+    "armor": 50,
+    "shield": 2,
+    "exp": 295,
+    "catchBase": 0.19,
+    "skill": "夜间暴击 +25%",
+    "bonus": "crit",
+    "g": [
+      3,
+      10,
+      7,
+      4,
+      7,
+      2
+    ],
+    "pal": [
+      "#16a34a",
+      "#bef264",
+      "#111827"
+    ]
+  },
+  {
+    "id": "p96",
+    "map": "m4_alhambra",
+    "tribe": "beast",
+    "rarity": "rare",
+    "emoji": "🦌",
+    "evos": [
+      "雪山羚羊",
+      "内华达白鹿",
+      "星月圣鹿王"
+    ],
+    "es": "Gamo Nieve",
+    "hp": 525,
+    "atk": 58,
+    "armor": 41,
+    "shield": 1,
+    "exp": 215,
+    "catchBase": 0.29,
+    "skill": "全西语攻击 +18%",
+    "bonus": "atk",
+    "g": [
+      1,
+      3,
+      0,
+      1,
+      4,
+      0
+    ],
+    "pal": [
+      "#10b981",
+      "#38bdf8",
+      "#111827"
+    ]
+  },
+  {
+    "id": "p97",
+    "map": "m5_sevilla",
+    "tribe": "dragon",
+    "rarity": "epic",
+    "emoji": "🔥",
+    "evos": [
+      "黑曜幼龙",
+      "熔岩双翼龙",
+      "塞维利亚灾炎龙"
+    ],
+    "es": "Dragón Obsid",
+    "hp": 900,
+    "atk": 95,
+    "armor": 71,
+    "shield": 2,
+    "exp": 410,
+    "catchBase": 0.19,
+    "skill": "过去时暴击 +28%",
+    "bonus": "conj",
+    "g": [
+      10,
+      9,
+      2,
+      9,
+      1,
+      3
+    ],
+    "pal": [
+      "#0d9488",
+      "#fde047",
+      "#111827"
+    ]
+  },
+  {
+    "id": "p98",
+    "map": "m5_sevilla",
+    "tribe": "beast",
+    "rarity": "rare",
+    "emoji": "🐎",
+    "evos": [
+      "安达卢西亚驹",
+      "烈焰纯血马",
+      "炽阳皇家骏马"
+    ],
+    "es": "Caballo Sol",
+    "hp": 785,
+    "atk": 84,
+    "armor": 61,
+    "shield": 1,
+    "exp": 335,
+    "catchBase": 0.26,
+    "skill": "攻防双加成 +18%",
+    "bonus": "atk",
+    "g": [
+      3,
+      2,
+      1,
+      1,
+      1,
+      7
+    ],
+    "pal": [
+      "#06b6d4",
+      "#f43f5e",
+      "#111827"
+    ]
+  },
+  {
+    "id": "p99",
+    "map": "m5_sevilla",
+    "tribe": "knight",
+    "rarity": "rare",
+    "emoji": "🪓",
+    "evos": [
+      "熔炉斧卫",
+      "炎钢巨斧将",
+      "火山狂战斧皇"
+    ],
+    "es": "Hacha Fuego",
+    "hp": 805,
+    "atk": 89,
+    "armor": 64,
+    "shield": 1,
+    "exp": 350,
+    "catchBase": 0.25,
+    "skill": "破甲 +22",
+    "bonus": "pen",
+    "g": [
+      11,
+      4,
+      7,
+      1,
+      7,
+      3
+    ],
+    "pal": [
+      "#0284c7",
+      "#bae6fd",
+      "#111827"
+    ]
+  },
+  {
+    "id": "p100",
+    "map": "m5_sevilla",
+    "tribe": "cat",
+    "rarity": "epic",
+    "emoji": "🕷️",
+    "evos": [
+      "熔岩织蛛",
+      "赤焰魔蛛",
+      "火山炎网蛛后"
+    ],
+    "es": "Araña Lava",
+    "hp": 865,
+    "atk": 91,
+    "armor": 68,
+    "shield": 2,
+    "exp": 380,
+    "catchBase": 0.21,
+    "skill": "减速控场 +1.8s",
+    "bonus": "time",
+    "g": [
+      9,
+      1,
+      4,
+      8,
+      1,
+      4
+    ],
+    "pal": [
+      "#2563eb",
+      "#facc15",
+      "#111827"
+    ]
+  },
+  {
+    "id": "p101",
+    "map": "m5_sevilla",
+    "tribe": "spirit",
+    "rarity": "epic",
+    "emoji": "☀️",
+    "evos": [
+      "烈阳火灵",
+      "金乌太阳魂",
+      "安达卢西亚日神"
+    ],
+    "es": "Sol Divino",
+    "hp": 920,
+    "atk": 98,
+    "armor": 73,
+    "shield": 2,
+    "exp": 430,
+    "catchBase": 0.18,
+    "skill": "回血 + 灼烧穿甲",
+    "bonus": "heal",
+    "g": [
+      8,
+      8,
+      3,
+      7,
+      5,
+      2
+    ],
+    "pal": [
+      "#4f46e5",
+      "#f472b6",
+      "#ffffff"
+    ]
+  },
+  {
+    "id": "p102",
+    "map": "m5_sevilla",
+    "tribe": "plant",
+    "rarity": "epic",
+    "emoji": "🌵",
+    "evos": [
+      "炽沙仙人掌",
+      "刺甲沙漠王",
+      "黄金仙人掌神"
+    ],
+    "es": "Cactus Rey",
+    "hp": 845,
+    "atk": 87,
+    "armor": 72,
+    "shield": 2,
+    "exp": 375,
+    "catchBase": 0.22,
+    "skill": "反伤重甲 +25%",
+    "bonus": "def",
+    "g": [
+      3,
+      10,
+      2,
+      1,
+      4,
+      2
+    ],
+    "pal": [
+      "#7c3aed",
+      "#fde047",
+      "#ffffff"
+    ]
+  },
+  {
+    "id": "p103",
+    "map": "m6_madrid",
+    "tribe": "aquatic",
+    "rarity": "epic",
+    "emoji": "🐳",
+    "evos": [
+      "大西洋幼鲸",
+      "深海星辰鲸",
+      "伊比利亚苍穹鲸"
+    ],
+    "es": "Ballena Real",
+    "hp": 1390,
+    "atk": 124,
+    "armor": 112,
+    "shield": 3,
+    "exp": 575,
+    "catchBase": 0.15,
+    "skill": "血量上限 +30%",
+    "bonus": "def",
+    "g": [
+      0,
+      6,
+      6,
+      5,
+      4,
+      3
+    ],
+    "pal": [
+      "#9333ea",
+      "#38bdf8",
+      "#ffffff"
+    ]
+  },
+  {
+    "id": "p104",
+    "map": "m6_madrid",
+    "tribe": "plant",
+    "rarity": "legendary",
+    "emoji": "🌳",
+    "evos": [
+      "世界树幼苗",
+      "伊比利亚圣树",
+      "生命之源古树神"
+    ],
+    "es": "Árbol Vida",
+    "hp": 1800,
+    "atk": 148,
+    "armor": 138,
+    "shield": 4,
+    "exp": 790,
+    "catchBase": 0.11,
+    "skill": "每回合回血 +25 HP",
+    "bonus": "heal",
+    "g": [
+      11,
+      5,
+      0,
+      0,
+      6,
+      0
+    ],
+    "pal": [
+      "#c026d3",
+      "#fef08a",
+      "#111827"
+    ]
+  },
+  {
+    "id": "p105",
+    "map": "m6_madrid",
+    "tribe": "bird",
+    "rarity": "legendary",
+    "emoji": "🦢",
+    "evos": [
+      "星穹银鹤",
+      "极光神羽凰",
+      "皇家天穹圣凰"
+    ],
+    "es": "Grulla Astral",
+    "hp": 1860,
+    "atk": 154,
+    "armor": 140,
+    "shield": 4,
+    "exp": 830,
+    "catchBase": 0.11,
+    "skill": "极速秒杀 +40%",
+    "bonus": "crit",
+    "g": [
+      4,
+      10,
+      2,
+      4,
+      0,
+      3
+    ],
+    "pal": [
+      "#db2777",
+      "#fde047",
+      "#111827"
+    ]
+  },
+  {
+    "id": "p106",
+    "map": "m6_madrid",
+    "tribe": "beast",
+    "rarity": "legendary",
+    "emoji": "🦁",
+    "evos": [
+      "太阳门圣狮",
+      "双皇冠金狮",
+      "西班牙皇家雄狮神"
+    ],
+    "es": "León Corona",
+    "hp": 1940,
+    "atk": 158,
+    "armor": 144,
+    "shield": 4,
+    "exp": 880,
+    "catchBase": 0.1,
+    "skill": "全属性 +32%",
+    "bonus": "atk",
+    "g": [
+      3,
+      2,
+      0,
+      0,
+      1,
+      0
+    ],
+    "pal": [
+      "#e11d48",
+      "#fda4af",
+      "#111827"
+    ]
+  },
+  {
+    "id": "p107",
+    "map": "m6_madrid",
+    "tribe": "cat",
+    "rarity": "epic",
+    "emoji": "🦊",
+    "evos": [
+      "星夜九尾狐",
+      "马德里幻灵狐",
+      "皇家银河妖狐"
+    ],
+    "es": "Zorro Astral",
+    "hp": 1440,
+    "atk": 130,
+    "armor": 114,
+    "shield": 3,
+    "exp": 600,
+    "catchBase": 0.14,
+    "skill": "暴击 + 捕捉率+18%",
+    "bonus": "loot",
+    "g": [
+      2,
+      2,
+      1,
+      6,
+      5,
+      0
+    ],
+    "pal": [
+      "#991b1b",
+      "#facc15",
+      "#fef08a"
+    ]
+  },
+  {
+    "id": "p108",
+    "map": "m6_madrid",
+    "tribe": "dragon",
+    "rarity": "legendary",
+    "emoji": "🐲",
+    "evos": [
+      "创世星龙雏",
+      "银河黄金圣龙",
+      "塞万提斯创世神龙"
+    ],
+    "es": "Dragón Cosmos",
+    "hp": 2200,
+    "atk": 172,
+    "armor": 158,
+    "shield": 4,
+    "exp": 1050,
+    "catchBase": 0.09,
+    "skill": "终极破甲 +45 · B2奥义",
+    "bonus": "pen",
+    "g": [
+      10,
+      10,
+      7,
+      8,
+      7,
+      2
+    ],
+    "pal": [
+      "#1e1b4b",
+      "#facc15",
+      "#38bdf8"
+    ]
   }
 ];
 
