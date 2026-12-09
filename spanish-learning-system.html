@@ -11,13 +11,13 @@
   <link rel="apple-touch-icon" href="assets/app_icon.png" />
   <title>西语闯关工作站 · A1 / A2 趣味图文与云同步</title>
   <script src="assets/tailwindcss.min.js"></script>
-  <script src="data/a1_curriculum.js?v=5.1"></script>
-  <script src="data/a2_textbook_full.js?v=5.1"></script>
-  <script src="data/obsidian_vault_sync.js?v=5.1"></script>
-  <script src="data/daily_vocab.js?v=5.1"></script>
-  <script src="data/visual_encyclopedia.js?v=5.1"></script>
-  <script src="data/grammar_theater.js?v=5.1"></script>
-  <script src="data/games_pack.js?v=5.1"></script>
+  <script src="data/a1_curriculum.js?v=6.1"></script>
+  <script src="data/a2_textbook_full.js?v=6.1"></script>
+  <script src="data/obsidian_vault_sync.js?v=6.1"></script>
+  <script src="data/daily_vocab.js?v=6.1"></script>
+  <script src="data/visual_encyclopedia.js?v=6.1"></script>
+  <script src="data/grammar_theater.js?v=6.1"></script>
+  <script src="data/games_pack.js?v=6.1"></script>
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
@@ -94,12 +94,12 @@
   <!-- ==================== SLIM SINGLE-ROW TOP APP BAR ==================== -->
   <header class="sticky top-0 z-30 border-b border-[var(--border)] bg-[var(--card)]/95 backdrop-blur">
     <div class="max-w-4xl mx-auto px-2.5 sm:px-5 h-14 flex items-center justify-between gap-1.5 sm:gap-2">
-      <!-- 4 Clean Level Pills: A1 / A2 / 补充 / B1·B2 (Obsidian fused into A1 & A2!) -->
+      <!-- 4 Strict CEFR Level Pills: A1 / A2 / B1 / B2 (Drives ALL 4 Bottom Tabs!) -->
       <div class="flex items-center bg-[var(--content)] p-0.5 sm:p-1 rounded-2xl border border-[var(--border)] text-[11px] sm:text-xs font-extrabold shrink-0">
-        <button type="button" data-lvl="A1" class="lvl-pill whitespace-nowrap px-2 sm:px-3 py-1.5 rounded-xl cursor-pointer transition">A1</button>
-        <button type="button" data-lvl="A2" class="lvl-pill whitespace-nowrap px-2 sm:px-3 py-1.5 rounded-xl cursor-pointer transition">A2</button>
-        <button type="button" data-lvl="EXTRA" class="lvl-pill whitespace-nowrap px-2 sm:px-2.5 py-1.5 rounded-xl cursor-pointer transition">补充</button>
-        <button type="button" data-lvl="FUTURE" class="lvl-pill whitespace-nowrap px-2 sm:px-2.5 py-1.5 rounded-xl cursor-pointer transition">B1/B2</button>
+        <button type="button" data-lvl="A1" class="lvl-pill whitespace-nowrap px-2.5 sm:px-3.5 py-1.5 rounded-xl cursor-pointer transition">A1</button>
+        <button type="button" data-lvl="A2" class="lvl-pill whitespace-nowrap px-2.5 sm:px-3.5 py-1.5 rounded-xl cursor-pointer transition">A2</button>
+        <button type="button" data-lvl="B1" class="lvl-pill whitespace-nowrap px-2.5 sm:px-3.5 py-1.5 rounded-xl cursor-pointer transition">B1</button>
+        <button type="button" data-lvl="B2" class="lvl-pill whitespace-nowrap px-2.5 sm:px-3.5 py-1.5 rounded-xl cursor-pointer transition">B2</button>
       </div>
 
       <!-- Minimal Right Status Pills -->
@@ -225,17 +225,10 @@
     <!-- ==================== TAB 2: 🎬 趣味语法剧场 (10 ANIMATED MINI-TOYS + ACTION SVGS) ==================== -->
     <section id="tab-grammar" class="app-tab hidden space-y-5">
       <div class="card-elevated rounded-3xl p-4 sm:p-5 space-y-3">
-        <div class="flex flex-wrap items-start justify-between gap-2">
-          <div>
-            <span class="px-2.5 py-0.5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-extrabold">A1 + A2 全语法体系 · 20 个互动动画机关</span>
-            <h2 class="text-base sm:text-lg font-black mt-1">🎬 西语 A1–A2 全景语法剧场（20 机关 + 41 组 Obsidian 笔记）</h2>
-            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">涵盖基数/序数词、时钟星期月份、4时态变位、自复动词、过去双雄、por/para、命令式、虚拟式等全部 A1–A2 核心语法！</p>
-          </div>
-          <div class="flex items-center gap-1 text-xs font-bold shrink-0">
-            <button type="button" data-gtlvl="all" class="gtlvl-btn px-2.5 py-1 rounded-xl border cursor-pointer">全部20</button>
-            <button type="button" data-gtlvl="A1" class="gtlvl-btn px-2.5 py-1 rounded-xl border cursor-pointer">A1基础</button>
-            <button type="button" data-gtlvl="A2" class="gtlvl-btn px-2.5 py-1 rounded-xl border cursor-pointer">A2进阶</button>
-          </div>
+        <div>
+          <span id="gt-level-pill" class="px-2.5 py-0.5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-extrabold">当前等级专属语法剧场</span>
+          <h2 id="gt-level-title" class="text-base sm:text-lg font-black mt-1">🎬 语法剧场</h2>
+          <p id="gt-level-sub" class="text-xs text-[var(--muted-foreground)] mt-0.5">内容自动随顶部 A1 / A2 切换，只展示当前等级的动画机关与对应 Obsidian 语法卡库！</p>
         </div>
         <div id="grammar-toy-pills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1"></div>
       </div>
@@ -243,8 +236,8 @@
       <!-- Active Animated Grammar Toy Stage -->
       <div id="grammar-toy-stage" class="card-elevated rounded-3xl p-4 sm:p-6 space-y-4 anim-pop"></div>
 
-      <!-- Bonus Visual Widgets: Certainty Thermometer, Comparative Scale, & 8 Animated Actions -->
-      <details class="card-elevated rounded-2xl p-4">
+      <!-- Bonus Visual Widgets: Certainty Thermometer, Comparative Scale (A2 only) -->
+      <details id="gt-a2-bonus-widgets" class="card-elevated rounded-2xl p-4">
         <summary class="flex items-center justify-between cursor-pointer list-none text-sm font-extrabold">
           <span>🌡️ L1 把握度滑块温度计 × ⚖️ L3 比较级跷跷板</span>
           <span class="text-xs text-[var(--primary)]">展开玩机关 ▾</span>
@@ -296,18 +289,11 @@
 
       <details class="card-elevated rounded-2xl p-4" open>
         <summary class="flex items-center justify-between cursor-pointer list-none text-sm font-extrabold">
-          <span>📚 你的 Obsidian 全套 41 组语法专题卡库（1,165 张 · 点击直刷）</span>
+          <span id="gt-vault-title">📚 本等级 Obsidian 专题笔记卡库（点击直刷）</span>
           <span class="text-xs text-[var(--primary)]">展开 / 收起 ▾</span>
         </summary>
         <div class="mt-3 pt-3 border-t border-[var(--border)] space-y-3 text-xs">
-          <div class="flex flex-wrap items-center gap-2">
-            <input id="gt-vault-q" type="text" placeholder="🔍 搜任意语法/词组（如 过去未完成、虚拟式、基数词、por、命令式…）" class="flex-1 min-w-[180px] px-3 py-2 rounded-xl bg-[var(--content)] border border-[var(--border)] font-medium"/>
-            <div class="flex gap-1 font-bold">
-              <button type="button" data-gtvlvl="all" class="gtvlvl-btn px-2.5 py-1.5 rounded-xl border cursor-pointer">全部41组</button>
-              <button type="button" data-gtvlvl="A1" class="gtvlvl-btn px-2.5 py-1.5 rounded-xl border cursor-pointer">A1专题</button>
-              <button type="button" data-gtvlvl="A2" class="gtvlvl-btn px-2.5 py-1.5 rounded-xl border cursor-pointer">A2专题</button>
-            </div>
-          </div>
+          <input id="gt-vault-q" type="text" placeholder="🔍 在当前等级笔记卡中秒搜关键词（如 基数词、自复、虚拟式、por、命令式…）" class="w-full px-3 py-2 rounded-xl bg-[var(--content)] border border-[var(--border)] font-medium"/>
           <div id="gt-vault-decks" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1"></div>
           <div id="gt-vault-cards" class="space-y-2 max-h-[420px] overflow-y-auto pr-1"></div>
         </div>
@@ -327,10 +313,10 @@
       <div class="card-elevated rounded-3xl p-4 sm:p-5 space-y-3">
         <div class="flex items-center justify-between gap-2">
           <div>
-            <span class="px-2.5 py-0.5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-extrabold">137 张实拍 + 联想记忆 + 速查图谱</span>
-            <h2 class="text-base sm:text-lg font-black mt-1">🖼️ A1–A2 全域视觉百科（12 大分类实拍 · 颜色数字时间 · 人体）</h2>
+            <span id="atlas-level-badge" class="px-2.5 py-0.5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-extrabold">当前等级实拍百科 + 联想记忆</span>
+            <h2 id="atlas-level-title" class="text-base sm:text-lg font-black mt-1">🖼️ 分类视觉百科图鉴</h2>
           </div>
-          <span id="atlas-learned-pill" class="px-2.5 py-1 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs font-mono font-bold shrink-0">0/137</span>
+          <span id="atlas-learned-pill" class="px-2.5 py-1 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs font-mono font-bold shrink-0">0/66</span>
         </div>
         <!-- Clean Horizontal Category Pills -->
         <div id="enc-cat-pills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 text-xs"></div>
@@ -438,8 +424,8 @@
       <div class="card-elevated rounded-3xl p-4 sm:p-5 space-y-3">
         <div class="flex items-center justify-between gap-2">
           <div>
-            <span class="px-2.5 py-0.5 rounded-full text-white text-xs font-extrabold" style="background:var(--chart-2)">多游戏互动 + 智能查漏补缺</span>
-            <h2 class="text-base sm:text-lg font-black mt-1">🎮 玩游戏涨经验 · 一键清零薄弱项</h2>
+            <span id="games-level-badge" class="px-2.5 py-0.5 rounded-full text-white text-xs font-extrabold" style="background:var(--chart-2)">当前等级专属游戏补漏</span>
+            <h2 id="games-level-title" class="text-base sm:text-lg font-black mt-1">🎮 玩游戏涨经验 · 一键清零薄弱项</h2>
           </div>
           <span id="radar-stars-pill" class="px-2.5 py-1 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs font-bold text-[var(--warning)]">⭐ 0/10</span>
         </div>
@@ -448,17 +434,17 @@
         <!-- 10 Games + 3 Leak-Plugging Drills Selector Pills -->
         <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-2 border-t border-[var(--border)] text-xs">
           <button type="button" data-gmode="memory" class="gmode-btn shrink-0 px-3 py-1.5 rounded-xl font-extrabold border cursor-pointer">🃏 翻牌连连看</button>
-          <button type="button" data-gmode="blitz" class="gmode-btn shrink-0 px-3 py-1.5 rounded-xl font-extrabold border cursor-pointer">⚡ 语法快闪60题</button>
+          <button type="button" data-gmode="blitz" class="gmode-btn shrink-0 px-3 py-1.5 rounded-xl font-extrabold border cursor-pointer">⚡ 语法快闪</button>
           <button type="button" data-gmode="conj" class="gmode-btn shrink-0 px-3 py-1.5 rounded-xl font-extrabold border cursor-pointer">🎰 变位老虎机</button>
           <button type="button" data-gmode="gender" class="gmode-btn shrink-0 px-3 py-1.5 rounded-xl font-extrabold border cursor-pointer">⚖️ 阴阳性分拣</button>
           <button type="button" data-gmode="listen" class="gmode-btn shrink-0 px-3 py-1.5 rounded-xl font-extrabold border cursor-pointer">🎧 盲听数字词句</button>
           <button type="button" data-gmode="match" class="gmode-btn shrink-0 px-3 py-1.5 rounded-xl font-extrabold border cursor-pointer">🔗 西汉消消乐</button>
-          <button type="button" data-gmode="puzzle" class="gmode-btn shrink-0 px-3 py-1.5 rounded-xl font-extrabold border cursor-pointer">🧩 句子积木44句</button>
-          <button type="button" data-gmode="photoquiz" class="gmode-btn shrink-0 px-3 py-1.5 rounded-xl font-extrabold border cursor-pointer">🔍 137图秒认</button>
+          <button type="button" data-gmode="puzzle" class="gmode-btn shrink-0 px-3 py-1.5 rounded-xl font-extrabold border cursor-pointer">🧩 句子积木</button>
+          <button type="button" data-gmode="photoquiz" class="gmode-btn shrink-0 px-3 py-1.5 rounded-xl font-extrabold border cursor-pointer">🔍 看图秒认</button>
           <button type="button" data-gmode="bodygame" class="gmode-btn shrink-0 px-3 py-1.5 rounded-xl font-extrabold border cursor-pointer">🎯 人体点名</button>
-          <button type="button" data-gmode="chat" class="gmode-btn shrink-0 px-3 py-1.5 rounded-xl font-extrabold border cursor-pointer">🗣️ 8场景RPG</button>
-          <button type="button" data-gmode="cards" class="gmode-btn shrink-0 px-3 py-1.5 rounded-xl font-extrabold border cursor-pointer">🗂️ 1165张全卡刷</button>
-          <button type="button" data-gmode="quiz" class="gmode-btn shrink-0 px-3 py-1.5 rounded-xl font-extrabold border cursor-pointer">🚨 55题排雷</button>
+          <button type="button" data-gmode="chat" class="gmode-btn shrink-0 px-3 py-1.5 rounded-xl font-extrabold border cursor-pointer">🗣️ 实景对话RPG</button>
+          <button type="button" data-gmode="cards" class="gmode-btn shrink-0 px-3 py-1.5 rounded-xl font-extrabold border cursor-pointer">🗂️ 本级语音闪卡</button>
+          <button type="button" data-gmode="quiz" class="gmode-btn shrink-0 px-3 py-1.5 rounded-xl font-extrabold border cursor-pointer">🚨 本级排雷</button>
           <button type="button" data-gmode="audio" class="gmode-btn shrink-0 px-3 py-1.5 rounded-xl font-extrabold border cursor-pointer">📻 A2教材听写</button>
         </div>
       </div>
@@ -498,11 +484,7 @@
         <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
           <div class="font-extrabold text-sm">⚡ A1–A2 语法快闪排雷（60 题 · 2选1秒决断）</div>
           <div class="flex items-center gap-1.5 font-mono">
-            <select id="blz-lvl-sel" class="px-2 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)] font-bold">
-              <option value="all">全部60题</option>
-              <option value="A1">只刷 A1</option>
-              <option value="A2">只刷 A2</option>
-            </select>
+            <span id="blz-lvl-tag" class="px-2 py-0.5 rounded-lg bg-[var(--content)] border border-[var(--border)] font-bold text-[var(--primary)]">A2</span>
             <span>连击 <strong id="blz-streak" class="text-[var(--primary)]">0</strong> · 得分 <strong id="blz-score" class="text-[var(--success)]">0</strong></span>
           </div>
         </div>
@@ -514,11 +496,7 @@
         <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
           <div class="font-extrabold text-sm">🎰 动词变位老虎机（现在时 / 简单过去 / 未完成 / 完成时 / 虚拟式）</div>
           <div class="flex items-center gap-1.5 font-mono">
-            <select id="conj-lvl-sel" class="px-2 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)] font-bold">
-              <option value="all">A1+A2 (42题)</option>
-              <option value="A1">只练 A1 (20题)</option>
-              <option value="A2">只练 A2 (22题)</option>
-            </select>
+            <span id="conj-lvl-tag" class="px-2 py-0.5 rounded-lg bg-[var(--content)] border border-[var(--border)] font-bold text-[var(--primary)]">A2</span>
             <span>连击 <strong id="conj-streak" class="text-[var(--primary)]">0</strong> · 命中 <strong id="conj-score" class="text-[var(--success)]">0</strong></span>
           </div>
         </div>
@@ -539,11 +517,7 @@
         <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
           <div class="font-extrabold text-sm">🎧 盲听数字 · 钟点 · 星期 · A1–A2 实战句（先听 0.5× 再选答案！）</div>
           <div class="flex items-center gap-1.5 font-mono">
-            <select id="lis-lvl-sel" class="px-2 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)] font-bold">
-              <option value="all">全部26题</option>
-              <option value="A1">A1 数字时间词句</option>
-              <option value="A2">A2 场景句型</option>
-            </select>
+            <span id="lis-lvl-tag" class="px-2 py-0.5 rounded-lg bg-[var(--content)] border border-[var(--border)] font-bold text-[var(--primary)]">A2</span>
             <span>得分 <strong id="lis-score" class="text-[var(--success)]">0</strong></span>
           </div>
         </div>
@@ -694,11 +668,9 @@
       <!-- DRILL B: 🚨 22-Q TRAP-BUSTER QUIZ & WRONG NOTEBOOK -->
       <div id="gpanel-quiz" class="gpanel hidden card-elevated rounded-3xl p-4 sm:p-5 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
-          <div class="text-sm font-extrabold">🚨 A1+A2 全册 55 题高频排雷（错题自动入本）</div>
+          <div id="quiz-lvl-title" class="text-sm font-extrabold">🚨 本等级高频排雷（错题自动入本）</div>
           <div class="flex flex-wrap gap-1">
-            <button data-qf="all" class="qf-btn px-2.5 py-1 rounded-lg font-bold border cursor-pointer">全部55</button>
-            <button data-qf="A1" class="qf-btn px-2.5 py-1 rounded-lg font-bold border cursor-pointer">🟢 A1 (15)</button>
-            <button data-qf="A2" class="qf-btn px-2.5 py-1 rounded-lg font-bold border cursor-pointer">🟠 A2 (40)</button>
+            <button data-qf="level" class="qf-btn px-2.5 py-1 rounded-lg font-bold border cursor-pointer">本等级全部</button>
             <button data-qf="wrong" class="qf-btn px-2.5 py-1 rounded-lg font-bold border cursor-pointer">🚨 错题本(<span id="wrong-count">0</span>)</button>
           </div>
         </div>
@@ -721,80 +693,9 @@
       </div>
     </section>
 
-    <!-- ==================== LEVEL VIEW: 补充 (DAILY VOCAB + GLOBAL 1157-CARD OBSIDIAN SEARCH) ==================== -->
-    <section id="view-extra" class="hidden space-y-4">
-      <div class="card-elevated rounded-3xl p-4 sm:p-5 space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <span class="px-2.5 py-0.5 rounded-full text-white text-xs font-extrabold" style="background:var(--warning)">课堂补充 · 日常新词 · 全库检索</span>
-            <h2 class="text-base sm:text-lg font-black mt-1">✨ 其他补充与全库 1,157 张笔记卡秒搜</h2>
-          </div>
-          <div class="flex bg-[var(--content)] p-1 rounded-xl border border-[var(--border)] text-xs font-bold">
-            <button type="button" data-ext="daily" class="ext-tab-btn px-3 py-1 rounded-lg cursor-pointer">✨ 日常新词本</button>
-            <button type="button" data-ext="search" class="ext-tab-btn px-3 py-1 rounded-lg cursor-pointer">🔍 搜 1157 张卡</button>
-          </div>
-        </div>
-      </div>
-
-      <div id="ext-panel-daily" class="space-y-4">
-        <div class="card-elevated rounded-2xl p-4 space-y-3">
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-xs font-extrabold text-[var(--primary)]">➕ 随手记一条日常/课堂新词（自动同步云端！）</span>
-            <button id="btn-export-daily-md" type="button" class="px-2.5 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs font-bold cursor-pointer">📋 导出 Obsidian 卡片</button>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
-            <input id="dv-in-es" type="text" placeholder="西语单词/句型（如：el pepino）" class="px-3 py-2 rounded-xl bg-[var(--content)] border border-[var(--border)]"/>
-            <input id="dv-in-zh" type="text" placeholder="中文意思 + 联想记忆" class="px-3 py-2 rounded-xl bg-[var(--content)] border border-[var(--border)]"/>
-            <input id="dv-in-ex" type="text" placeholder="例句（可选）" class="px-3 py-2 rounded-xl bg-[var(--content)] border border-[var(--border)]"/>
-            <div class="flex gap-1.5">
-              <select id="dv-in-cat" class="flex-1 px-2.5 py-2 rounded-xl bg-[var(--content)] border border-[var(--border)]">
-                <option value="日常高频词">日常高频词</option><option value="课堂追问必避坑">课堂追问必避坑</option><option value="饮食与生活文化">饮食与生活文化</option><option value="职场与旅行">职场与旅行</option>
-              </select>
-              <button id="btn-add-daily-word" type="button" class="px-4 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] font-extrabold cursor-pointer">添加</button>
-            </div>
-          </div>
-          <div id="dv-feedback" class="hidden text-xs font-bold text-[var(--success)]"></div>
-          <div id="dv-cat-pills" class="flex flex-wrap gap-1.5"></div>
-        </div>
-        <div id="daily-vocab-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
-      </div>
-
-      <div id="ext-panel-search" class="hidden space-y-3">
-        <div class="card-elevated rounded-2xl p-4 space-y-3">
-          <div class="flex flex-wrap gap-2">
-            <input id="ob-search-input" type="text" placeholder="🔍 全库秒搜 41 套 Obsidian 卡组 / 1,157 张卡（如：idioma / doler / WISH08 / 餐厅）…"
-              class="flex-1 min-w-[200px] px-3.5 py-2 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs"/>
-            <div class="flex gap-1 text-xs">
-              <button type="button" data-oblvl="all" class="ob-lvl-btn px-2.5 py-1.5 rounded-xl font-bold border cursor-pointer">全部</button>
-              <button type="button" data-oblvl="A1" class="ob-lvl-btn px-2.5 py-1.5 rounded-xl font-bold border cursor-pointer">A1</button>
-              <button type="button" data-oblvl="A2" class="ob-lvl-btn px-2.5 py-1.5 rounded-xl font-bold border cursor-pointer">A2</button>
-            </div>
-          </div>
-          <div id="ob-deck-pills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 text-xs"></div>
-          <div id="ob-deck-stage" class="space-y-2 max-h-[560px] overflow-y-auto"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== LEVEL VIEW: B1 / B2 FUTURE EXPANSION ==================== -->
+    <!-- ==================== LEVEL VIEW: B1 / B2 DEDICATED EMPTY SLOTS (READY FOR FUTURE EXPANSION) ==================== -->
     <section id="view-future" class="hidden space-y-4">
-      <div class="card-elevated rounded-3xl p-5 space-y-4">
-        <div>
-          <span class="px-2.5 py-0.5 rounded-full text-white text-xs font-extrabold" style="background:var(--chart-4)">预留演进插槽</span>
-          <h2 class="text-lg font-black mt-1">🔮 B1 / B2 进阶扩展模块</h2>
-          <p class="text-xs text-[var(--muted-foreground)] mt-0.5">当前架构已彻底数据化解耦，未来只需放入 <code>data/b1_curriculum.js</code> 与 <code>data/b2_curriculum.js</code> 即可按同款 15 课 S 型闯关路径 + 趣味语法剧场无缝上线！</p>
-        </div>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
-          <div class="p-4 rounded-2xl bg-[var(--content)] border border-[var(--border)] space-y-1.5">
-            <div class="font-extrabold text-[var(--primary)]">📘 ELE Actual B1（待接入）</div>
-            <div class="text-[var(--muted-foreground)]">• 三大过去时联合叙事动画时间轴<br>• 虚拟式现在时（Subjuntivo）趣味触发器<br>• 条件假设句与商务职场对话室</div>
-          </div>
-          <div class="p-4 rounded-2xl bg-[var(--content)] border border-[var(--border)] space-y-1.5">
-            <div class="font-extrabold" style="color:var(--chart-4)">📙 ELE Actual B2（待接入）</div>
-            <div class="text-[var(--muted-foreground)]">• 虚拟式全时态与复杂从句图解<br>• 地道成语俗语联想图鉴<br>• DELE B2 原声阶梯盲听训练</div>
-          </div>
-        </div>
-      </div>
+      <div id="future-level-card" class="card-elevated rounded-3xl p-5 sm:p-6 space-y-4"></div>
     </section>
   </main>
 
@@ -1571,25 +1472,76 @@
     let activeUnitId = null;
     let activeLessonStep = 1;
 
+    function renderFutureLevelView(lvl) {
+      const card = document.getElementById('future-level-card');
+      if (!card) return;
+      const isB1 = lvl === 'B1';
+      card.innerHTML = `
+        <div class="space-y-2">
+          <span class="px-2.5 py-0.5 rounded-full text-white text-xs font-extrabold" style="background:${isB1 ? 'var(--chart-1)' : 'var(--chart-4)'}">${lvl} 预留板块 · 待接入课程</span>
+          <h2 class="text-lg sm:text-xl font-black">${isB1 ? '📘 西班牙语 B1 中级工作站（待补充）' : '📙 西班牙语 B2 中高级工作站（待补充）'}</h2>
+          <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">当前架构已按 <strong>A1 / A2 / B1 / B2</strong> 严格分级联动：未来你开始学 ${lvl} 时，只需把教材与 Obsidian 课堂笔记同步进来，本板块的「🗺️ 闯关 · 🎬 语法剧场 · 🖼️ 百科图鉴 · 🎮 游戏补漏」就会自动满配解锁！</p>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5 text-xs">
+          <div class="p-3.5 rounded-2xl bg-[var(--content)] border border-[var(--border)] space-y-1">
+            <div class="font-extrabold text-[var(--primary)]">🗺️ ${lvl} S型闯关路径</div>
+            <div class="text-[var(--muted-foreground)]">${isB1 ? 'ELE Actual B1 全册分课 + 笔记融合 + 练习实战' : 'ELE Actual B2 全册分课 + 高阶精讲'}</div>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-[var(--content)] border border-[var(--border)] space-y-1">
+            <div class="font-extrabold text-[var(--primary)]">🎬 ${lvl} 语法剧场</div>
+            <div class="text-[var(--muted-foreground)]">${isB1 ? '三大过去时叙事 + 虚拟式现在时 + 条件句动画' : '虚拟式过去未完成时 + 复杂从句 + 间接引语'}</div>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-[var(--content)] border border-[var(--border)] space-y-1">
+            <div class="font-extrabold text-[var(--primary)]">🖼️ ${lvl} 百科图鉴</div>
+            <div class="text-[var(--muted-foreground)]">${isB1 ? '职场办公 · 社会新闻 · 情绪细节实拍联想库' : '地道谚语俗语 · 文化典故视觉图谱'}</div>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-[var(--content)] border border-[var(--border)] space-y-1">
+            <div class="font-extrabold text-[var(--primary)]">🎮 ${lvl} 游戏补漏</div>
+            <div class="text-[var(--muted-foreground)]">${isB1 ? '虚拟式触发器快闪 + 职场模拟对话 RPG' : 'DELE B2 模拟听力 + 高阶变位挑战'}</div>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-2 pt-2">
+          <button type="button" onclick="setLevel('A1')" class="flex-1 py-2.5 rounded-2xl bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] text-xs font-extrabold cursor-pointer">🟢 返回 A1 全套满配 (15课 · 644张卡)</button>
+          <button type="button" onclick="setLevel('A2')" class="flex-1 py-2.5 rounded-2xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-extrabold cursor-pointer">🟠 返回 A2 全套满配 (15课 · 521张卡)</button>
+        </div>
+      `;
+    }
+
     function setLevel(lvl) {
       activeLevel = lvl;
       document.querySelectorAll('.lvl-pill').forEach(b => {
         const on = b.dataset.lvl === lvl;
-        b.className = 'lvl-pill px-3 py-1.5 rounded-xl cursor-pointer transition ' +
+        b.className = 'lvl-pill whitespace-nowrap px-2.5 sm:px-3.5 py-1.5 rounded-xl cursor-pointer transition ' +
           (on ? 'bg-[var(--primary)] text-[var(--primary-foreground)] shadow-sm' : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]');
       });
       const isCourse = (lvl === 'A1' || lvl === 'A2');
       document.getElementById('bottom-nav-dock').classList.toggle('hidden', !isCourse);
-      document.getElementById('view-extra').classList.toggle('hidden', lvl !== 'EXTRA');
-      document.getElementById('view-future').classList.toggle('hidden', lvl !== 'FUTURE');
+      document.getElementById('view-future').classList.toggle('hidden', isCourse);
       document.querySelectorAll('.app-tab').forEach(el => el.classList.add('hidden'));
 
       if (isCourse) {
         activeUnitId = null;
+        // Sync ALL 4 tabs strictly to activeLevel (A1 or A2)!
+        activeGtLvl = lvl;
+        gtVaultLvl = lvl;
+        gtVaultDeckIdx = 0;
+        gtVaultQuery = '';
+        const vq = document.getElementById('gt-vault-q'); if (vq) vq.value = '';
+        blzLvl = lvl; blzIdx = 0;
+        conjLvl = lvl; conjIdx = 0;
+        lisLvl = lvl; lisIdx = 0;
+        pzIdx = 0;
+        pqCat = 'all'; pqIdx = 0;
+        rpgScIdx = 0; rpgStepIdx = 0;
+        quizFilter = 'level';
+        fcDeckKey = ''; // force rebuild deck selector for new level
+        memCards = []; // force fresh memory game for new level
+        matPairs = []; // force fresh match game for new level
+        if (lvl === 'A1' && (activeGameMode === 'bodygame' || activeGameMode === 'audio')) activeGameMode = 'memory';
+        updateAllUI();
         setBottomTab(activeBTab);
-        renderPathMap();
-      } else if (lvl === 'EXTRA') {
-        setExtraTab(activeExtraTab);
+      } else {
+        renderFutureLevelView(lvl);
       }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -1597,7 +1549,7 @@
 
     function setBottomTab(tab) {
       activeBTab = tab;
-      if (activeLevel !== 'A1' && activeLevel !== 'A2') setLevel('A2');
+      if (activeLevel !== 'A1' && activeLevel !== 'A2') { setLevel('A2'); return; }
       document.querySelectorAll('.app-tab').forEach(el => el.classList.toggle('hidden', el.id !== 'tab-' + tab));
       document.querySelectorAll('.btab-btn').forEach(b => {
         const on = b.dataset.btab === tab;
@@ -1671,8 +1623,10 @@
         }
       });
 
+      const lvlPhotos = (window.ENCYCLOPEDIA_ITEMS || []).filter(x => (x.level || '').includes(lvl));
+      const lvlLearned = lvlPhotos.filter(x => state.learnedPhotos.includes(x.id)).length;
       const atlPill = document.getElementById('atlas-learned-pill');
-      if (atlPill) atlPill.textContent = `已认 ${state.learnedPhotos.length}/${(window.ENCYCLOPEDIA_ITEMS || []).length}`;
+      if (atlPill) atlPill.textContent = `${lvl} 已认 ${lvlLearned}/${lvlPhotos.length}`;
       const wc = document.getElementById('wrong-count');
       if (wc) wc.textContent = state.quizWrong.length;
       const stPill = document.getElementById('radar-stars-pill');
@@ -1744,7 +1698,7 @@
                 <span class="text-sm font-black ${isFull ? 'text-[var(--success)]' : 'text-[var(--primary)]'}">${isFull ? '🏆' : labelShort}</span>
                 <span class="text-xs font-mono font-bold text-[var(--muted-foreground)]">${pct}%</span>
               </div>
-              ${isFull ? '<span class="absolute -top-1 -right-1 px-1.5 py-0.5 rounded-full bg-[var(--success)] text-white text-[10px] font-black shadow">通关</span>' : isHot ? '<span class="absolute -top-1 -right-1 px-1.5 py-0.5 rounded-full bg-[var(--primary)]/90 text-white text-[10px] font-black shadow">全套</span>' : ''}
+              ${isFull ? '<span class="absolute -top-1 -right-1 px-1.5 py-0.5 rounded-full bg-[var(--success)] text-white text-[10px] font-black shadow">通关</span>' : isHot ? '<span class="absolute -top-1 -right-1 px-1.5 py-0.5 rounded-full bg-[var(--primary)] text-white text-[10px] font-black shadow">全套</span>' : ''}
             </div>
             <div class="mt-1.5 text-center max-w-[180px]">
               <div class="text-xs font-extrabold text-[var(--foreground)] leading-tight">${u.title}</div>
@@ -1893,7 +1847,7 @@
               <div class="space-y-2 pt-2 border-t border-[var(--border)]">
                 <div class="flex items-center justify-between">
                   <span class="font-extrabold">🗂️ 关联 Obsidian 复习卡速刷（点击展开答案）</span>
-                  <button type="button" onclick="setLevel('EXTRA'); setExtraTab('search')" class="text-[var(--primary)] font-bold underline cursor-pointer">搜全库 1157 张 →</button>
+                  <button type="button" onclick="setBottomTab('grammar')" class="text-[var(--primary)] font-bold underline cursor-pointer">打开本等级全部笔记卡 →</button>
                 </div>
                 <div class="flex flex-wrap gap-1 mb-1">${matchedDecks.map(d => `<span class="px-2 py-0.5 rounded-full bg-[var(--content)] border border-[var(--border)] text-[11px] font-bold text-[var(--primary)]">📚 ${d.title || d.name} (${(d.cards||[]).length}卡)</span>`).join('')}</div>
                 ${sampleCards.slice(0, 16).map(c => `
@@ -2001,20 +1955,23 @@
     let toyFlipped = false;
     let gtVaultLvl = 'all', gtVaultQuery = '', gtVaultDeckIdx = 0;
 
-    document.querySelectorAll('.gtlvl-btn').forEach(b => b.addEventListener('click', () => {
-      activeGtLvl = b.dataset.gtlvl;
-      const filt = (window.GRAMMAR_THEATER || []).filter(t => activeGtLvl === 'all' || (t.level || '').includes(activeGtLvl));
-      if (filt.length && !filt.some(x => x.id === activeToyId)) { activeToyId = filt[0].id; toySubIdx = 0; toySubIdx2 = 0; }
-      renderGrammarTheater();
-    }));
-
     function renderGrammarTheater() {
-      document.querySelectorAll('.gtlvl-btn').forEach(b => {
-        const on = b.dataset.gtlvl === activeGtLvl;
-        b.className = 'gtlvl-btn px-2.5 py-1 rounded-xl border cursor-pointer ' + (on ? 'bg-[var(--primary)] text-white border-[var(--primary)]' : 'bg-[var(--content)] text-[var(--muted-foreground)] border-[var(--border)]');
-      });
+      const lvl = (activeLevel === 'A1' || activeLevel === 'A2') ? activeLevel : 'A2';
+      activeGtLvl = lvl;
+      gtVaultLvl = lvl;
       const allToys = window.GRAMMAR_THEATER || [];
-      const toys = allToys.filter(t => activeGtLvl === 'all' || (t.level || '').includes(activeGtLvl));
+      const toys = allToys.filter(t => (t.level || '').includes(lvl));
+      if (toys.length && !toys.some(x => x.id === activeToyId)) { activeToyId = toys[0].id; toySubIdx = 0; toySubIdx2 = 0; }
+      const obDecksLvl = ((window.OBSIDIAN_VAULT_DATA || { decks: [] }).decks || []).filter(d => d.level === lvl);
+      const obCardsCnt = obDecksLvl.reduce((s, d) => s + (d.cards || []).length, 0);
+      const pill = document.getElementById('gt-level-pill');
+      const ttl = document.getElementById('gt-level-title');
+      const vttl = document.getElementById('gt-vault-title');
+      if (pill) pill.textContent = lvl === 'A1' ? `🟢 A1 专属语法剧场 · ${toys.length} 动画机关` : `🟠 A2 专属语法剧场 · ${toys.length} 动画机关`;
+      if (ttl) ttl.textContent = `🎬 西语 ${lvl} 语法剧场（${toys.length} 机关 + ${obDecksLvl.length} 组 ${lvl} 笔记 · ${obCardsCnt} 张卡）`;
+      if (vttl) vttl.textContent = `📚 你的 ${lvl} Obsidian 语法专题卡库（${obDecksLvl.length} 组 · ${obCardsCnt} 张 · 点击直刷）`;
+      const a2Bonus = document.getElementById('gt-a2-bonus-widgets');
+      if (a2Bonus) a2Bonus.classList.toggle('hidden', lvl !== 'A2');
       const pills = document.getElementById('grammar-toy-pills');
       pills.innerHTML = '';
       toys.forEach(t => {
@@ -2356,8 +2313,9 @@
         const on = b.dataset.gtvlvl === gtVaultLvl;
         b.className = 'gtvlvl-btn px-2.5 py-1.5 rounded-xl border cursor-pointer ' + (on ? 'bg-[var(--primary)] text-white border-[var(--primary)]' : 'bg-[var(--content)] text-[var(--muted-foreground)] border-[var(--border)]');
       });
+      const lvl = (activeLevel === 'A1' || activeLevel === 'A2') ? activeLevel : 'A2';
       const allDecks = (window.OBSIDIAN_VAULT_DATA || { decks: [] }).decks || [];
-      const filtDecks = allDecks.filter(d => gtVaultLvl === 'all' || (d.level || '').includes(gtVaultLvl));
+      const filtDecks = allDecks.filter(d => d.level === lvl);
       const q = gtVaultQuery.trim().toLowerCase();
       const safe = s => (s || '').replace(/'/g, "\'");
       const mdH = s => (s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>');
@@ -2402,7 +2360,7 @@
         </details>
       `).join('');
     }
-    document.querySelectorAll('.gtvlvl-btn').forEach(b => b.addEventListener('click', () => { gtVaultLvl = b.dataset.gtvlvl; gtVaultDeckIdx = 0; renderGtVaultBrowser(); }));
+    
     document.getElementById('gt-vault-q').addEventListener('input', e => { gtVaultQuery = e.target.value; renderGtVaultBrowser(); });
 
     // ===================== TAB 3: 🖼️ 67-PHOTO ENCYCLOPEDIA + ASSOCIATIVE MEMORY + BODY + STEAK =====================
@@ -2410,13 +2368,20 @@
     let modalPhotoList = [], modalPhotoIdx = 0;
 
     function renderEncyclopedia() {
-      const cats = [
-        ...(window.ENCYCLOPEDIA_CATS || []),
-        { id: 'refchart', icon: '🎨', label: '颜色·数字·时间图谱' },
-        { id: 'body', icon: '🧍', label: '人体与生病卡通' },
-        { id: 'steak', icon: '🥩', label: '牛排熟度&鱼切法' }
-      ];
-      const allItems = window.ENCYCLOPEDIA_ITEMS || [];
+      const lvl = (activeLevel === 'A1' || activeLevel === 'A2') ? activeLevel : 'A2';
+      const allItems = (window.ENCYCLOPEDIA_ITEMS || []).filter(x => (x.level || '').includes(lvl));
+      const baseCats = (window.ENCYCLOPEDIA_CATS || []).filter(c => allItems.some(x => x.cat === c.id));
+      const specialCats = lvl === 'A1'
+        ? [{ id: 'refchart', icon: '🎨', label: '颜色·数字·时间图谱' }]
+        : [{ id: 'body', icon: '🧍', label: '人体与生病卡通' }, { id: 'steak', icon: '🥩', label: '牛排熟度&鱼切法' }];
+      const cats = [...baseCats, ...specialCats];
+      if (!cats.some(c => c.id === activeEncCat) && cats.length) activeEncCat = cats[0].id;
+
+      const bdg = document.getElementById('atlas-level-badge');
+      const ttl = document.getElementById('atlas-level-title');
+      if (bdg) bdg.textContent = lvl === 'A1' ? `🟢 A1 专属实拍百科 · ${allItems.length} 张 + 颜色数字时间` : `🟠 A2 专属实拍百科 · ${allItems.length} 张 + 人体/熟度`;
+      if (ttl) ttl.textContent = lvl === 'A1' ? `🖼️ A1 视觉百科图鉴（${baseCats.length} 大生活分类 · 联想记忆口诀）` : `🖼️ A2 视觉百科图鉴（${baseCats.length} 大美食穿搭分类 · 人体诊断）`;
+
       const bar = document.getElementById('enc-cat-pills');
       bar.innerHTML = '';
       cats.forEach(c => {
@@ -2687,10 +2652,13 @@
     function setGameMode(m) {
       activeGameMode = m;
       document.querySelectorAll('.gpanel').forEach(el => el.classList.toggle('hidden', el.id !== 'gpanel-' + m));
+      const curLvl = (activeLevel === 'A1' || activeLevel === 'A2') ? activeLevel : 'A2';
       document.querySelectorAll('.gmode-btn').forEach(b => {
         const on = b.dataset.gmode === m;
+        const hideInA1 = (curLvl === 'A1' && (b.dataset.gmode === 'bodygame' || b.dataset.gmode === 'audio'));
         b.className = 'gmode-btn shrink-0 px-3 py-1.5 rounded-xl font-extrabold border cursor-pointer transition ' +
-          (on ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)] shadow-sm' : 'bg-[var(--content)] text-[var(--muted-foreground)] border-[var(--border)]');
+          (on ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)] shadow-sm' : 'bg-[var(--content)] text-[var(--muted-foreground)] border-[var(--border)]') +
+          (hideInA1 ? ' hidden' : '');
       });
       if (m === 'memory' && !memCards.length) startMemoryGame();
       if (m === 'blitz') renderBlitz();
@@ -2704,13 +2672,41 @@
       if (m === 'quiz') renderQuiz();
     }
     document.querySelectorAll('.gmode-btn').forEach(b => b.addEventListener('click', () => setGameMode(b.dataset.gmode)));
-    function renderGamesHub() { renderLeakRadar(); setGameMode(activeGameMode); }
+    function renderGamesHub() {
+      const lvl = (activeLevel === 'A1' || activeLevel === 'A2') ? activeLevel : 'A2';
+      const gb = document.getElementById('games-level-badge');
+      const gt = document.getElementById('games-level-title');
+      if (gb) gb.textContent = lvl === 'A1' ? '🟢 A1 专属游戏补漏大厅' : '🟠 A2 专属游戏补漏大厅';
+      if (gt) gt.textContent = lvl === 'A1' ? '🎮 A1 趣味闯关游戏 · 一键清零 A1 薄弱项' : '🎮 A2 趣味闯关游戏 · 一键清零 A2 薄弱项';
+      // Hide A2-only games (bodygame, audio) when in A1!
+      document.querySelectorAll('.gmode-btn').forEach(b => {
+        const m = b.dataset.gmode;
+        const hideInA1 = (lvl === 'A1' && (m === 'bodygame' || m === 'audio'));
+        b.classList.toggle('hidden', hideInA1);
+      });
+      // Rebuild Memory theme dropdown for current level
+      const memSel = document.getElementById('mem-theme-sel');
+      if (memSel) {
+        const lvlItems = (window.ENCYCLOPEDIA_ITEMS || []).filter(x => (x.level || '').includes(lvl));
+        const lvlCats = (window.ENCYCLOPEDIA_CATS || []).filter(c => lvlItems.filter(x => x.cat === c.id).length >= 6);
+        memSel.innerHTML = `<option value="all">🌈 ${lvl} 全图随机 (${lvlItems.length}张)</option>` +
+          lvlCats.map(c => `<option value="${c.id}">${c.icon} ${c.label} (${lvlItems.filter(x=>x.cat===c.id).length})</option>`).join('');
+      }
+      // Update level tags on games
+      ['blz-lvl-tag', 'conj-lvl-tag', 'lis-lvl-tag'].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = lvl + ' 题库'; });
+      const qt = document.getElementById('quiz-lvl-title');
+      if (qt) qt.textContent = `🚨 ${lvl} 专属高频排雷（错题自动入本）`;
+      renderLeakRadar();
+      setGameMode(activeGameMode);
+    }
 
     // GAME 1: 🃏 MEMORY MATCH (PHOTO <-> SPANISH PAIRS!)
     let memCards = [], memFlipped = [], memMatched = 0, memMoves = 0, memLocked = false;
     function startMemoryGame() {
       const theme = document.getElementById('mem-theme-sel').value;
-      const pool = theme === 'all' ? (window.ENCYCLOPEDIA_ITEMS || []) : (window.ENCYCLOPEDIA_ITEMS || []).filter(x => x.cat === theme);
+      const lvl = (activeLevel === 'A1' || activeLevel === 'A2') ? activeLevel : 'A2';
+      const basePool = (window.ENCYCLOPEDIA_ITEMS || []).filter(x => (x.level || '').includes(lvl));
+      const pool = theme === 'all' ? basePool : basePool.filter(x => x.cat === theme);
       const picked = [...pool].sort(() => Math.random() - 0.5).slice(0, 6);
       memCards = [];
       picked.forEach(it => {
@@ -2789,10 +2785,9 @@
     // GAME 2: ⚡ GRAMMAR BLITZ (60 FAST A1+A2 TRAPS WITH LEVEL FILTER)
     let blzIdx = 0, blzScore = 0, blzStreak = 0, blzLocked = false, blzLvl = 'all';
     function getBlitzList() {
-      const all = window.BLITZ_QUESTIONS || [];
-      return blzLvl === 'all' ? all : all.filter(x => (x.level || '').includes(blzLvl) || (x.lvl || '').includes(blzLvl));
+      const lvl = (activeLevel === 'A1' || activeLevel === 'A2') ? activeLevel : 'A2';
+      return (window.BLITZ_QUESTIONS || []).filter(x => (x.level || '').includes(lvl) || (x.lvl || '').includes(lvl));
     }
-    document.getElementById('blz-lvl-sel').addEventListener('change', e => { blzLvl = e.target.value; blzIdx = 0; renderBlitz(); });
     function renderBlitz() {
       const list = getBlitzList();
       if (!list.length) return;
@@ -2838,8 +2833,12 @@
 
     // GAME 3: 🧩 SENTENCE PUZZLE BUILDER (24 A1+A2)
     let pzIdx = 0, pzScore = 0, pzPicked = [], pzPool = [];
+    function getPuzzleList() {
+      const lvl = (activeLevel === 'A1' || activeLevel === 'A2') ? activeLevel : 'A2';
+      return (window.SENTENCE_PUZZLES_ALL || []).filter(x => (x.level || '').includes(lvl) || (x.lesson || '').includes(lvl));
+    }
     function loadPuzzle() {
-      const list = window.SENTENCE_PUZZLES_ALL || [];
+      const list = getPuzzleList(); if (!list.length) return;
       const item = list[pzIdx % list.length];
       pzPicked = [];
       pzPool = item.tokens.map((t, i) => ({ id: i, text: t, used: false })).sort(() => Math.random() - 0.5);
@@ -2873,7 +2872,7 @@
     }
     document.getElementById('pz-clear').addEventListener('click', () => { pzPicked = []; pzPool.forEach(x => x.used = false); document.getElementById('pz-fb').classList.add('hidden'); renderPuzzleTiles(); });
     document.getElementById('pz-check').addEventListener('click', () => {
-      const list = window.SENTENCE_PUZZLES_ALL || [];
+      const list = getPuzzleList(); if (!list.length) return;
       const item = list[pzIdx % list.length];
       const got = pzPicked.map(x => x.text).join(' '), exp = item.tokens.join(' ');
       const fb = document.getElementById('pz-fb'); fb.classList.remove('hidden');
@@ -2891,8 +2890,10 @@
     // GAME 4: 🔍 67-PHOTO STREAK CHALLENGE
     let pqCat = 'all', pqIdx = 0, pqScore = 0;
     function renderFoodPhotoQuiz() {
-      const all = window.ENCYCLOPEDIA_ITEMS || [];
-      const cats = [{ id: 'all', icon: '🌈', label: '全137图' }, ...(window.ENCYCLOPEDIA_CATS || [])];
+      const lvl = (activeLevel === 'A1' || activeLevel === 'A2') ? activeLevel : 'A2';
+      const all = (window.ENCYCLOPEDIA_ITEMS || []).filter(x => (x.level || '').includes(lvl));
+      const lvlCats = (window.ENCYCLOPEDIA_CATS || []).filter(c => all.some(x => x.cat === c.id));
+      const cats = [{ id: 'all', icon: '🌈', label: `${lvl}全${all.length}图` }, ...lvlCats];
       const bar = document.getElementById('pq-cat-bar'); bar.innerHTML = '';
       cats.forEach(c => {
         const b = document.createElement('button'); b.type = 'button';
@@ -2974,10 +2975,9 @@
     // ==================== NEW GAME 5: 🎰 VERB CONJUGATION SLOT MACHINE (42 ROUNDS) ====================
     let conjIdx = 0, conjScore = 0, conjStreak = 0, conjLvl = 'all', conjLocked = false;
     function getConjList() {
-      const all = window.CONJ_SLOTS || [];
-      return conjLvl === 'all' ? all : all.filter(x => x.level === conjLvl);
+      const lvl = (activeLevel === 'A1' || activeLevel === 'A2') ? activeLevel : 'A2';
+      return (window.CONJ_SLOTS || []).filter(x => x.level === lvl);
     }
-    document.getElementById('conj-lvl-sel').addEventListener('change', e => { conjLvl = e.target.value; conjIdx = 0; renderConjSlot(); });
     function renderConjSlot() {
       const list = getConjList(); if (!list.length) return;
       const it = list[conjIdx % list.length];
@@ -3060,10 +3060,9 @@
     // ==================== NEW GAME 7: 🎧 BLIND AUDIO LISTENING CHALLENGE ====================
     let lisIdx = 0, lisScore = 0, lisLvl = 'all', lisLocked = false;
     function getLisList() {
-      const all = window.LISTEN_CHALLENGES || [];
-      return lisLvl === 'all' ? all : all.filter(x => x.level === lisLvl);
+      const lvl = (activeLevel === 'A1' || activeLevel === 'A2') ? activeLevel : 'A2';
+      return (window.LISTEN_CHALLENGES || []).filter(x => x.level === lvl);
     }
-    document.getElementById('lis-lvl-sel').addEventListener('change', e => { lisLvl = e.target.value; lisIdx = 0; renderListenGame(); });
     function renderListenGame() {
       const list = getLisList(); if (!list.length) return;
       const it = list[lisIdx % list.length];
@@ -3107,14 +3106,14 @@
     function startMatchGame() {
       const poolMode = document.getElementById('mat-pool-sel').value;
       let raw = [];
+      const lvl = (activeLevel === 'A1' || activeLevel === 'A2') ? activeLevel : 'A2';
       if (poolMode === 'atlas') {
-        raw = (window.ENCYCLOPEDIA_ITEMS || []).map(x => ({ es: x.es.split(' (')[0], zh: x.zh.split('（')[0] }));
-      } else if (poolMode === 'a1') {
-        raw = (window.A1_CURRICULUM || []).flatMap(u => (u.vocab || []).map(v => ({ es: v.es.split(' / ')[0], zh: v.zh.split('（')[0] })));
-      } else if (poolMode === 'a2') {
-        raw = (window.A2_TEXTBOOK_FULL || []).flatMap(u => (u.vocab || []).map(v => ({ es: v.es.split(' / ')[0], zh: v.zh.split('（')[0] })));
+        raw = (window.ENCYCLOPEDIA_ITEMS || []).filter(x => (x.level || '').includes(lvl)).map(x => ({ es: x.es.split(' (')[0], zh: x.zh.split('（')[0] }));
+      } else if (poolMode === 'a1' || poolMode === 'a2') {
+        const srcU = lvl === 'A1' ? (window.A1_CURRICULUM || []) : (window.A2_TEXTBOOK_FULL || []);
+        raw = srcU.flatMap(u => (u.vocab || []).map(v => ({ es: v.es.split(' / ')[0], zh: v.zh.split('（')[0] })));
       } else {
-        const decks = (window.OBSIDIAN_VAULT_DATA || { decks: [] }).decks || [];
+        const decks = ((window.OBSIDIAN_VAULT_DATA || { decks: [] }).decks || []).filter(d => d.level === lvl);
         raw = decks.flatMap(d => (d.cards || []).filter(c => c.tts && c.q).map(c => ({ es: c.tts.slice(0, 32), zh: c.q.replace(/^[A-Z0-9]+｜/, '').slice(0, 22) })));
       }
       const picked = [...raw].sort(() => Math.random() - 0.5).slice(0, 5);
@@ -3166,8 +3165,12 @@
 
     // ==================== GAME 10: 🗣️ 8-SCENARIO A1+A2 LIVE RPG ====================
     let rpgScIdx = 0, rpgStepIdx = 0, rpgBlind = false;
+    function getLvlRpgList() {
+      const lvl = (activeLevel === 'A1' || activeLevel === 'A2') ? activeLevel : 'A2';
+      return (window.RPG_SCENARIOS_ALL || []).filter(sc => sc.level === lvl);
+    }
     function initV5Rpg() {
-      const list = window.RPG_SCENARIOS_ALL || [];
+      const list = getLvlRpgList();
       const bar = document.getElementById('rpg-v5-pills');
       if (!bar || !list.length) return;
       bar.innerHTML = '';
@@ -3181,7 +3184,7 @@
       renderV5RpgStep();
     }
     function renderV5RpgStep() {
-      const list = window.RPG_SCENARIOS_ALL || [];
+      const list = getLvlRpgList();
       const sc = list[rpgScIdx] || list[0];
       const hist = document.getElementById('chat-history');
       const ctrl = document.getElementById('chat-controls');
@@ -3224,13 +3227,26 @@
     document.getElementById('chat-restart-btn').onclick = () => { rpgStepIdx = 0; renderV5RpgStep(); };
 
     // ==================== UPGRADED FLASHCARDS (42 CORE + ALL 41 OBSIDIAN DECKS = 1,165 CARDS!) ====================
-    let cardFilter = 'all', fcIdx = 0, fcDeckKey = 'core';
+    let cardFilter = 'all', fcIdx = 0, fcDeckKey = '', fcSelBound = false;
     function populateFcDeckSelect() {
       const sel = document.getElementById('fc-deck-sel');
-      if (!sel || sel.options.length > 0) return;
-      sel.innerHTML = `<option value="core">⭐ 精选核心语音卡 (42张)</option>` +
-        ((window.OBSIDIAN_VAULT_DATA || { decks: [] }).decks || []).map((d, i) => `<option value="ob_${i}">📚 ${d.title || d.name} (${(d.cards||[]).length}张)</option>`).join('');
-      sel.addEventListener('change', () => { fcDeckKey = sel.value; fcIdx = 0; renderFlashcard(); });
+      if (!sel) return;
+      const lvl = (activeLevel === 'A1' || activeLevel === 'A2') ? activeLevel : 'A2';
+      if (sel.dataset.lvl === lvl && sel.options.length > 0 && fcDeckKey) return;
+      sel.dataset.lvl = lvl;
+      const allDecks = (window.OBSIDIAN_VAULT_DATA || { decks: [] }).decks || [];
+      const opts = [];
+      if (lvl === 'A2') opts.push(`<option value="core">⭐ A2 精选核心语音卡 (42张)</option>`);
+      allDecks.forEach((d, i) => {
+        if (d.level === lvl) opts.push(`<option value="ob_${i}">📚 ${d.title || d.name} (${(d.cards||[]).length}张)</option>`);
+      });
+      sel.innerHTML = opts.join('');
+      fcDeckKey = sel.options[0] ? sel.options[0].value : 'core';
+      sel.value = fcDeckKey;
+      if (!fcSelBound) {
+        fcSelBound = true;
+        sel.addEventListener('change', () => { fcDeckKey = sel.value; fcIdx = 0; renderFlashcard(); });
+      }
     }
     function getDeckCards() {
       if (fcDeckKey === 'core') return FLASHCARDS;
@@ -3288,20 +3304,21 @@
     });
 
     // ==================== UPGRADED 55-Q A1+A2 TRAP QUIZ ====================
-    let quizFilter = 'all';
+    let quizFilter = 'level';
     function getAllQuizItems() {
       const a2Core = QUIZ_DATA.map(q => ({ ...q, level: 'A2' }));
       const extra = window.QUIZ_BANK_EXTRA || [];
       return [...extra, ...a2Core];
     }
     function renderQuiz() {
+      const lvl = (activeLevel === 'A1' || activeLevel === 'A2') ? activeLevel : 'A2';
       document.querySelectorAll('.qf-btn').forEach(b => {
         const on = b.dataset.qf === quizFilter;
         b.className = 'qf-btn px-2.5 py-1 rounded-lg font-bold border cursor-pointer ' + (on ? 'bg-[var(--primary)] text-white border-[var(--primary)]' : 'bg-[var(--content)] border-[var(--border)]');
       });
       const box = document.getElementById('quiz-container');
-      const allQ = getAllQuizItems();
-      const items = quizFilter === 'all' ? allQ : quizFilter === 'wrong' ? allQ.filter(q => state.quizWrong.includes(q.id)) : allQ.filter(q => q.level === quizFilter || q.lesson === quizFilter);
+      const lvlQ = getAllQuizItems().filter(q => q.level === lvl);
+      const items = quizFilter === 'wrong' ? getAllQuizItems().filter(q => state.quizWrong.includes(q.id)) : lvlQ;
       box.innerHTML = items.length ? '' : '<div class="p-5 text-center text-xs text-[var(--muted-foreground)] rounded-2xl bg-[var(--content)]">🎉 错题本已清空！</div>';
       items.forEach((q, idx) => {
         const card = document.createElement('div');
@@ -3331,78 +3348,7 @@
     }
     document.querySelectorAll('.qf-btn').forEach(b => b.addEventListener('click', () => { quizFilter = b.dataset.qf; renderQuiz(); }));
 
-    // ===================== EXTRA TAB: DAILY VOCAB + GLOBAL 1157-CARD OBSIDIAN SEARCH =====================
-    let activeExtraTab = 'daily', activeDailyCat = 'all', obLevelFilter = 'all', obQuery = '', obDeckFile = '';
-    function setExtraTab(t) {
-      activeExtraTab = t;
-      document.querySelectorAll('.ext-tab-btn').forEach(b => {
-        const on = b.dataset.ext === t;
-        b.className = 'ext-tab-btn px-3 py-1 rounded-lg cursor-pointer ' + (on ? 'bg-[var(--primary)] text-white' : 'text-[var(--muted-foreground)]');
-      });
-      document.getElementById('ext-panel-daily').classList.toggle('hidden', t !== 'daily');
-      document.getElementById('ext-panel-search').classList.toggle('hidden', t !== 'search');
-      if (t === 'daily') renderDailyVocab(); else renderObsidianSearch();
-    }
-    document.querySelectorAll('.ext-tab-btn').forEach(b => b.addEventListener('click', () => setExtraTab(b.dataset.ext)));
-
-    function getAllDailyVocab() { return [...(state.customDailyVocab || []), ...(window.DAILY_VOCAB_INIT || [])]; }
-    function renderDailyVocab() {
-      const all = getAllDailyVocab();
-      const cats = ['all', ...Array.from(new Set(all.map(x => x.cat)))];
-      const pw = document.getElementById('dv-cat-pills'); pw.innerHTML = '';
-      cats.forEach(c => {
-        const b = document.createElement('button'); b.type = 'button';
-        b.className = 'px-2.5 py-1 rounded-xl text-xs font-bold border cursor-pointer ' + (c === activeDailyCat ? 'bg-[var(--primary)] text-white border-[var(--primary)]' : 'bg-[var(--content)] border-[var(--border)]');
-        b.textContent = c === 'all' ? `全部(${all.length})` : c;
-        b.addEventListener('click', () => { activeDailyCat = c; renderDailyVocab(); });
-        pw.appendChild(b);
-      });
-      const list = activeDailyCat === 'all' ? all : all.filter(x => x.cat === activeDailyCat);
-      document.getElementById('daily-vocab-grid').innerHTML = list.map(v => {
-        const s = (v.es || '').split('(')[0].replace(/'/g, "\'");
-        return `<div class="card-elevated rounded-2xl p-3.5 space-y-1.5 text-xs"><div class="flex justify-between gap-2"><div><span class="text-[11px] font-bold text-[var(--primary)]">${v.cat}</span><div class="text-sm font-black">${v.es}</div><div class="text-[var(--primary)] font-semibold">${v.zh}</div></div><button type="button" onclick="speakES('${s}')" class="px-2.5 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)] cursor-pointer self-start">🔊</button></div>${v.ex ? `<div class="p-2 rounded-xl bg-[var(--content)]"><strong>${v.ex}</strong>${v.exZh ? '<div class="text-[var(--muted-foreground)]">🇨🇳 ' + v.exZh + '</div>' : ''}</div>` : ''}${v.note ? `<div class="text-[var(--muted-foreground)]">💡 ${v.note}</div>` : ''}</div>`;
-      }).join('');
-    }
-    document.getElementById('btn-add-daily-word').addEventListener('click', () => {
-      const es = document.getElementById('dv-in-es').value.trim(), zh = document.getElementById('dv-in-zh').value.trim(), ex = document.getElementById('dv-in-ex').value.trim(), cat = document.getElementById('dv-in-cat').value;
-      const fb = document.getElementById('dv-feedback');
-      if (!es || !zh) { fb.classList.remove('hidden'); fb.style.color = 'var(--error)'; fb.textContent = '请填写西语与中文！'; return; }
-      state.customDailyVocab.unshift({ id: 'USR' + Date.now().toString().slice(-4), cat, level: '自记', es, zh, ex, exZh: '', note: '随手记入新词本' });
-      addXP(5); renderDailyVocab();
-      document.getElementById('dv-in-es').value = ''; document.getElementById('dv-in-zh').value = ''; document.getElementById('dv-in-ex').value = '';
-      fb.classList.remove('hidden'); fb.style.color = 'var(--success)'; fb.textContent = '✅ 已保存并同步云端 (+5 XP)！';
-    });
-    document.getElementById('btn-export-daily-md').addEventListener('click', () => {
-      const md = getAllDailyVocab().map((v, i) => `<details>\n<summary><strong>SUP${String(i+1).padStart(2,'0')}｜${v.zh}</strong></summary>\n\n**${v.es}**${v.ex ? '  \n例：' + v.ex : ''}\n</details>`).join('\n\n');
-      if (navigator.clipboard) navigator.clipboard.writeText(md).catch(() => {});
-      const fb = document.getElementById('dv-feedback'); fb.classList.remove('hidden'); fb.style.color = 'var(--success)'; fb.textContent = '📋 已复制为 Obsidian 折叠复习卡 Markdown！';
-    });
-
-    function renderObsidianSearch() {
-      const data = window.OBSIDIAN_VAULT_DATA || { decks: [] };
-      document.querySelectorAll('.ob-lvl-btn').forEach(b => {
-        const on = b.dataset.oblvl === obLevelFilter;
-        b.className = 'ob-lvl-btn px-2.5 py-1.5 rounded-xl font-bold border cursor-pointer ' + (on ? 'bg-[var(--primary)] text-white border-[var(--primary)]' : 'bg-[var(--content)] border-[var(--border)]');
-      });
-      const q = obQuery.trim().toLowerCase();
-      const decks = data.decks.filter(d => (obLevelFilter === 'all' || d.level.includes(obLevelFilter)) && (!q || d.title.toLowerCase().includes(q) || d.cards.some(c => (c.id + c.q + c.a).toLowerCase().includes(q))));
-      const pw = document.getElementById('ob-deck-pills'); pw.innerHTML = '';
-      if (!decks.length) { document.getElementById('ob-deck-stage').innerHTML = '<div class="p-4 text-center text-xs text-[var(--muted-foreground)]">未找到匹配卡片</div>'; return; }
-      if (!decks.some(d => d.file === obDeckFile)) obDeckFile = decks[0].file;
-      decks.forEach(d => {
-        const b = document.createElement('button'); b.type = 'button';
-        b.className = 'shrink-0 px-2.5 py-1 rounded-xl font-bold border cursor-pointer ' + (d.file === obDeckFile ? 'bg-[var(--primary)] text-white border-[var(--primary)]' : 'bg-[var(--content)] border-[var(--border)]');
-        b.textContent = `${d.title} (${d.count})`;
-        b.addEventListener('click', () => { obDeckFile = d.file; renderObsidianSearch(); });
-        pw.appendChild(b);
-      });
-      const cur = decks.find(d => d.file === obDeckFile) || decks[0];
-      const cards = q ? cur.cards.filter(c => (c.id + c.q + c.a).toLowerCase().includes(q) || cur.title.toLowerCase().includes(q)) : cur.cards;
-      const md = s => (s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>');
-      document.getElementById('ob-deck-stage').innerHTML = cards.map(c => `<details class="p-3 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs"><summary class="font-bold cursor-pointer flex justify-between gap-2 list-none"><span><span class="font-mono text-[var(--primary)] mr-1">${c.id}</span>${c.q}</span>${c.tts ? `<button type="button" onclick="event.preventDefault();event.stopPropagation();speakES('${c.tts.replace(/'/g, "\'")}')" class="px-2 py-0.5 rounded bg-[var(--card)] border border-[var(--border)] cursor-pointer shrink-0">🔊</button>` : ''}</summary><div class="mt-2 pt-2 border-t border-[var(--border)]">${md(c.a)}</div></details>`).join('');
-    }
-    document.querySelectorAll('.ob-lvl-btn').forEach(b => b.addEventListener('click', () => { obLevelFilter = b.dataset.oblvl; renderObsidianSearch(); }));
-    document.getElementById('ob-search-input').addEventListener('input', e => { obQuery = e.target.value; renderObsidianSearch(); });
+    // (All 41 Obsidian decks / 1,165 cards are now strictly embedded inside A1 & A2!)
 
     // ===================== PRESERVED ENGINES: 30-EX WORKBOOK + LIVE CHAT RPG + BLIND AUDIO =====================
     const WORKBOOK_VOCAB = {
