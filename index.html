@@ -11,13 +11,14 @@
   <link rel="apple-touch-icon" href="assets/app_icon.png" />
   <title>西语闯关工作站 · A1 / A2 趣味图文与云同步</title>
   <script src="assets/tailwindcss.min.js"></script>
-  <script src="data/a1_curriculum.js?v=6.1"></script>
-  <script src="data/a2_textbook_full.js?v=6.1"></script>
-  <script src="data/obsidian_vault_sync.js?v=6.1"></script>
-  <script src="data/daily_vocab.js?v=6.1"></script>
-  <script src="data/visual_encyclopedia.js?v=6.1"></script>
-  <script src="data/grammar_theater.js?v=6.1"></script>
-  <script src="data/games_pack.js?v=6.1"></script>
+  <script src="data/a1_curriculum.js?v=7.1"></script>
+  <script src="data/a2_textbook_full.js?v=7.1"></script>
+  <script src="data/obsidian_vault_sync.js?v=7.1"></script>
+  <script src="data/daily_vocab.js?v=7.1"></script>
+  <script src="data/visual_encyclopedia.js?v=7.1"></script>
+  <script src="data/grammar_theater.js?v=7.1"></script>
+  <script src="data/games_pack.js?v=7.1"></script>
+  <script src="data/arcade_worlds.js?v=7.1"></script>
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
@@ -77,6 +78,47 @@
     .path-offset-6 { transform: translateX(-52px); }
     .path-offset-7 { transform: translateX(-34px); }
     .body-hotspot { cursor: pointer; }
+    /* ===== V7 DUOLINGO LIVELY 3D TACTILE UI & CARTOON ARCADE ANIMATIONS ===== */
+    .duo-btn {
+      background: var(--primary);
+      color: var(--primary-foreground);
+      border: 2px solid rgba(0,0,0,0.08);
+      border-bottom: 4px solid #8f2d14;
+      box-shadow: 0 3px 10px rgba(200, 75, 44, 0.22);
+      transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.12s ease, border-bottom-width 0.1s ease;
+    }
+    .duo-btn:active { transform: translateY(2px); border-bottom-width: 2px; box-shadow: none; }
+    .duo-btn-green {
+      background: #16a34a; color: #fff;
+      border-bottom: 4px solid #14532d;
+      transition: transform 0.12s ease, border-bottom-width 0.1s ease;
+    }
+    .duo-btn-green:active { transform: translateY(2px); border-bottom-width: 2px; }
+    .duo-btn-ghost {
+      background: var(--card); color: var(--foreground);
+      border: 1.5px solid var(--border); border-bottom: 3.5px solid var(--border);
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+    .duo-btn-ghost:hover { border-color: var(--primary); }
+    .duo-btn-ghost:active { transform: translateY(2px); border-bottom-width: 1.5px; }
+    @keyframes loroJump { 0%,100% { transform: translateY(0) rotate(0deg) scale(1); } 35% { transform: translateY(-10px) rotate(-6deg) scale(1.08); } 70% { transform: translateY(-4px) rotate(5deg) scale(1.04); } }
+    @keyframes loroDizzy { 0%,100% { transform: translateX(0) rotate(0deg); } 25% { transform: translateX(-6px) rotate(-8deg); } 75% { transform: translateX(6px) rotate(8deg); } }
+    @keyframes frogHopAnim { 0% { transform: translateY(0) scale(1); } 45% { transform: translateY(-34px) scale(1.16, 0.92); } 100% { transform: translateY(0) scale(1); } }
+    @keyframes frogSplashAnim { 0% { transform: translateY(0) rotate(0deg); opacity: 1; } 45% { transform: translateY(18px) rotate(-18deg) scale(0.85); opacity: 0.55; } 100% { transform: translateY(0) rotate(0deg); opacity: 1; } }
+    @keyframes sirenFlash { 0%,100% { fill: #ef4444; } 50% { fill: #3b82f6; } }
+    @keyframes entityBob { 0%,100% { transform: translate(-50%,-50%) translateY(0px); } 50% { transform: translate(-50%,-50%) translateY(-6px); } }
+    @keyframes sparkFlicker { 0%,100% { transform: scale(1) rotate(0deg); opacity: 1; } 50% { transform: scale(1.35) rotate(22deg); opacity: 0.7; } }
+    @keyframes xpRise { 0% { transform: translate(-50%, 0) scale(0.8); opacity: 0; } 25% { opacity: 1; transform: translate(-50%, -18px) scale(1.15); } 100% { transform: translate(-50%, -68px) scale(0.95); opacity: 0; } }
+    @keyframes bannerSlideUp { 0% { transform: translateY(100%); opacity: 0; } 100% { transform: translateY(0); opacity: 1; } }
+    .anim-loro-ok { animation: loroJump 0.65s ease-in-out 2; }
+    .anim-loro-err { animation: loroDizzy 0.42s ease-in-out 2; }
+    .anim-frog-hop { animation: frogHopAnim 0.55s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .anim-frog-splash { animation: frogSplashAnim 0.65s ease; }
+    .anim-siren { animation: sirenFlash 0.45s infinite; }
+    .anim-entity { animation: entityBob 2.2s ease-in-out infinite; }
+    .anim-spark { transform-origin: center; animation: sparkFlicker 0.35s infinite; }
+    .anim-banner-in { animation: bannerSlideUp 0.28s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .xp-float { position: fixed; left: 50%; top: 38%; z-index: 70; pointer-events: none; font-weight: 900; font-size: 20px; color: #16a34a; text-shadow: 0 2px 8px rgba(255,255,255,0.95); animation: xpRise 1.05s ease-out forwards; }
     /* Native Bottom Tab Bar */
     .bottom-dock {
       position: fixed;
@@ -139,9 +181,20 @@
               <p class="text-xs text-[var(--muted-foreground)]">① 趣味语法笔记 (33%) → ② 词汇卡片盲听 (33%) → ③ 练习册实战 (34%)</p>
             </div>
           </div>
-          <button id="btn-continue-next-unit" type="button" class="hidden sm:inline-flex px-4 py-2.5 rounded-2xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-extrabold cursor-pointer shrink-0 shadow-sm">🚀 继续下一课 →</button>
+          <button id="btn-continue-next-unit" type="button" class="hidden sm:inline-flex px-4 py-2.5 rounded-2xl duo-btn text-xs font-extrabold cursor-pointer shrink-0">🚀 继续下一课 →</button>
         </div>
-        <button id="btn-continue-next-unit-mob" type="button" class="sm:hidden w-full py-2.5 rounded-2xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-extrabold cursor-pointer shadow-sm">🚀 继续当前推荐课 →</button>
+        <button id="btn-continue-next-unit-mob" type="button" class="sm:hidden w-full py-2.5 rounded-2xl duo-btn text-xs font-extrabold cursor-pointer">🚀 继续当前推荐课 →</button>
+        <!-- Lively Mascot Loro + Limited-Time 2x XP Shortcut Strip -->
+        <div class="pt-2.5 border-t border-[var(--border)] flex items-center justify-between gap-2 text-xs">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="w-8 h-8 rounded-2xl bg-[var(--content)] border border-[var(--border)] flex items-center justify-center text-lg anim-float shrink-0">🦜</span>
+            <div class="min-w-0">
+              <div id="loro-cheer-msg" class="font-extrabold text-[var(--foreground)] truncate">¡Hola! 小辣椒 Loro 陪你轻松打卡西语！</div>
+              <div class="text-[11px] text-[var(--muted-foreground)] truncate">答对有欢呼动画与清脆音效 · 点右侧直达限时 2× 奇遇</div>
+            </div>
+          </div>
+          <button type="button" onclick="jumpToLimitedEvent()" class="shrink-0 px-2.5 py-1.5 rounded-xl duo-btn-green text-[11px] font-black cursor-pointer whitespace-nowrap">⏳ 2× 奇遇</button>
+        </div>
       </div>
 
       <!-- S-CURVE VERTICAL STEPPING-STONE MAP (ALL 15 UNITS!) -->
@@ -427,12 +480,35 @@
             <span id="games-level-badge" class="px-2.5 py-0.5 rounded-full text-white text-xs font-extrabold" style="background:var(--chart-2)">当前等级专属游戏补漏</span>
             <h2 id="games-level-title" class="text-base sm:text-lg font-black mt-1">🎮 玩游戏涨经验 · 一键清零薄弱项</h2>
           </div>
-          <span id="radar-stars-pill" class="px-2.5 py-1 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs font-bold text-[var(--warning)]">⭐ 0/10</span>
+          <span id="radar-stars-pill" class="px-2.5 py-1 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs font-bold text-[var(--warning)]">⭐ 0/14</span>
         </div>
+        <!-- ⏳ LIMITED-TIME 2X XP ARCADE EVENT BANNER -->
+        <div id="limited-event-banner" class="p-3.5 rounded-2xl text-white flex flex-wrap items-center justify-between gap-2.5 shadow-sm" style="background:linear-gradient(135deg,#c84b2c,#ea580c)">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span id="lim-ev-icon" class="text-2xl anim-float shrink-0">🐸</span>
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="px-2 py-0.5 rounded-full bg-white/25 text-[10px] font-black">🔥 限时开放 · 2× 双倍经验</span>
+                <span id="lim-ev-timer" class="font-mono text-[11px] font-bold bg-black/25 px-2 py-0.5 rounded-full">剩余 01:59:59</span>
+              </div>
+              <div id="lim-ev-title" class="text-xs sm:text-sm font-black mt-0.5 truncate">限时奇遇：荷塘青蛙极速跳</div>
+              <div id="lim-ev-sub" class="text-[11px] opacity-90 truncate">完成 6 片荷叶填空过河，享 2× 双倍经验！</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0 text-xs">
+            <button type="button" id="btn-spin-event" class="px-2.5 py-1.5 rounded-xl bg-black/25 hover:bg-black/35 font-bold cursor-pointer">🎲 换奇遇</button>
+            <button type="button" id="btn-play-event" class="px-3 py-1.5 rounded-xl bg-white text-[var(--primary)] font-black cursor-pointer shadow">立刻开玩 →</button>
+          </div>
+        </div>
+
         <!-- Leak-Plugging Quick Action Strip -->
         <div id="leak-radar-strip" class="grid grid-cols-3 gap-2 text-xs"></div>
-        <!-- 10 Games + 3 Leak-Plugging Drills Selector Pills -->
+        <!-- 4 Bold Cartoon Arcade Worlds + Classic Games + Leak-Plugging Drills -->
         <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-2 border-t border-[var(--border)] text-xs">
+          <button type="button" data-gmode="frog" class="gmode-btn shrink-0 px-3 py-1.5 rounded-xl font-extrabold border cursor-pointer">🐸 青蛙过河</button>
+          <button type="button" data-gmode="chase" class="gmode-btn shrink-0 px-3 py-1.5 rounded-xl font-extrabold border cursor-pointer">🚓 警察抓小偷</button>
+          <button type="button" data-gmode="simvida" class="gmode-btn shrink-0 px-3 py-1.5 rounded-xl font-extrabold border cursor-pointer">🏡 模拟人生</button>
+          <button type="button" data-gmode="bomb" class="gmode-btn shrink-0 px-3 py-1.5 rounded-xl font-extrabold border cursor-pointer">💣 语法拆弹</button>
           <button type="button" data-gmode="memory" class="gmode-btn shrink-0 px-3 py-1.5 rounded-xl font-extrabold border cursor-pointer">🃏 翻牌连连看</button>
           <button type="button" data-gmode="blitz" class="gmode-btn shrink-0 px-3 py-1.5 rounded-xl font-extrabold border cursor-pointer">⚡ 语法快闪</button>
           <button type="button" data-gmode="conj" class="gmode-btn shrink-0 px-3 py-1.5 rounded-xl font-extrabold border cursor-pointer">🎰 变位老虎机</button>
@@ -449,7 +525,142 @@
         </div>
       </div>
 
-      <!-- GAME 1: 🃏 MEMORY MATCH (BRAND NEW ADDICTIVE MOBILE GAME!) -->
+      <!-- ARCADE A: 🐸 FROG POND CROSSING (ANIMATED SVG POND + TYPING FILL-IN-THE-BLANK!) -->
+      <div id="gpanel-frog" class="gpanel card-elevated rounded-3xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div>
+            <h3 class="text-sm sm:text-base font-black">🐸 青蛙过河 · 卡通动画填空（填对跃荷叶，填错扑通落水！）</h3>
+            <div class="text-[var(--muted-foreground)]">进度 <strong id="frog-step-txt" class="font-mono text-[var(--primary)]">0/6</strong> · 生命 <span id="frog-hearts">❤️❤️❤️</span></div>
+          </div>
+          <button id="frog-restart" type="button" class="px-3 py-1.5 rounded-xl duo-btn-ghost font-extrabold cursor-pointer">🔄 新荷塘</button>
+        </div>
+        <!-- Animated SVG Pond Stage -->
+        <div class="rounded-2xl overflow-hidden border-2 border-[#0ea5e9]/35 bg-gradient-to-b from-[#bae6fd] via-[#38bdf8] to-[#0284c7] p-2 relative">
+          <svg id="frog-svg" viewBox="0 0 600 185" class="w-full h-auto select-none">
+            <!-- Ripples -->
+            <ellipse cx="140" cy="145" rx="44" ry="8" fill="#ffffff" opacity="0.22"/>
+            <ellipse cx="380" cy="70" rx="52" ry="9" fill="#ffffff" opacity="0.22"/>
+            <!-- Start & Finish Shores -->
+            <rect x="0" y="36" width="54" height="122" rx="18" fill="#4ade80" stroke="#15803d" stroke-width="3"/>
+            <text x="27" y="102" text-anchor="middle" font-size="13" font-weight="900" fill="#14532d">起点</text>
+            <rect x="542" y="36" width="58" height="122" rx="18" fill="#fde047" stroke="#ca8a04" stroke-width="3"/>
+            <text x="571" y="92" text-anchor="middle" font-size="22">👑</text>
+            <text x="571" y="114" text-anchor="middle" font-size="11" font-weight="900" fill="#854d0e">对岸</text>
+            <!-- 6 Lily Pads -->
+            <g id="frog-pads-layer"></g>
+            <!-- Splash effect (hidden unless wrong) -->
+            <g id="frog-splash-fx" opacity="0">
+              <circle cx="0" cy="0" r="24" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="7 5"/>
+              <text x="0" y="-26" text-anchor="middle" font-size="18">💦 ¡Glup!</text>
+            </g>
+            <!-- Cartoon Frog Sprite -->
+            <g id="frog-sprite" style="transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);">
+              <g id="frog-body-anim">
+                <ellipse cx="0" cy="6" rx="22" ry="17" fill="#22c55e" stroke="#14532d" stroke-width="2.5"/>
+                <ellipse cx="0" cy="11" rx="13" ry="9" fill="#bbf7d0"/>
+                <circle cx="-10" cy="-10" r="8" fill="#22c55e" stroke="#14532d" stroke-width="2"/>
+                <circle cx="10" cy="-10" r="8" fill="#22c55e" stroke="#14532d" stroke-width="2"/>
+                <circle cx="-10" cy="-10" r="4" fill="#fff"/><circle cx="10" cy="-10" r="4" fill="#fff"/>
+                <circle cx="-9" cy="-10" r="2" fill="#111"/><circle cx="11" cy="-10" r="2" fill="#111"/>
+                <path d="M-7 6 Q0 12 7 6" fill="none" stroke="#14532d" stroke-width="2.2" stroke-linecap="round"/>
+              </g>
+            </g>
+          </svg>
+        </div>
+        <!-- Fill-in-the-blank Typing + Accent Bar + Word Chips -->
+        <div id="frog-q-box" class="p-4 rounded-2xl bg-[var(--content)] border border-[var(--border)] space-y-3 text-xs"></div>
+      </div>
+
+      <!-- ARCADE B: 🚓 POLICE CHASES THIEF (ANIMATED CITY STREET CHASE!) -->
+      <div id="gpanel-chase" class="gpanel hidden card-elevated rounded-3xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div>
+            <h3 class="text-sm sm:text-base font-black">🚓 警察抓小偷 · 马德里街头追捕（答对鸣笛加速，答错小偷溜远！）</h3>
+            <div class="text-[var(--muted-foreground)]">距离小偷 <strong id="chase-dist-txt" class="font-mono text-[var(--primary)]">50m</strong> · 连击 <strong id="chase-streak-txt" class="font-mono text-[var(--success)]">0</strong></div>
+          </div>
+          <button id="chase-restart" type="button" class="px-3 py-1.5 rounded-xl duo-btn-ghost font-extrabold cursor-pointer">🔄 重新追捕</button>
+        </div>
+        <!-- Animated SVG Street Chase Stage -->
+        <div class="rounded-2xl overflow-hidden border-2 border-[var(--border)] bg-gradient-to-b from-[#e0f2fe] via-[#fef3c7] to-[#475569] relative">
+          <svg viewBox="0 0 600 160" class="w-full h-auto select-none">
+            <!-- Madrid skyline silhouettes -->
+            <rect x="20" y="34" width="62" height="58" rx="4" fill="#fed7aa" stroke="#c2410c" stroke-width="1.5"/>
+            <rect x="108" y="22" width="76" height="70" rx="4" fill="#fde68a" stroke="#b45309" stroke-width="1.5"/>
+            <rect x="230" y="38" width="84" height="54" rx="4" fill="#fecdd3" stroke="#be123c" stroke-width="1.5"/>
+            <rect x="358" y="26" width="72" height="66" rx="4" fill="#fed7aa" stroke="#c2410c" stroke-width="1.5"/>
+            <rect x="466" y="32" width="102" height="60" rx="4" fill="#fde68a" stroke="#b45309" stroke-width="1.5"/>
+            <!-- Road -->
+            <rect x="0" y="92" width="600" height="68" fill="#334155"/>
+            <line x1="0" y1="126" x2="600" y2="126" stroke="#facc15" stroke-width="4" stroke-dasharray="22 18"/>
+            <!-- Police Car Sprite -->
+            <g id="chase-police-g" style="transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);" transform="translate(80, 102)">
+              <rect x="-34" y="-8" width="68" height="24" rx="7" fill="#f8fafc" stroke="#1e293b" stroke-width="2.2"/>
+              <rect x="-20" y="-22" width="38" height="16" rx="6" fill="#2563eb" stroke="#1e293b" stroke-width="2"/>
+              <rect x="-6" y="-28" width="12" height="6" rx="2" class="anim-siren"/>
+              <circle cx="-18" cy="18" r="8" fill="#0f172a"/><circle cx="18" cy="18" r="8" fill="#0f172a"/>
+              <text x="0" y="8" text-anchor="middle" font-size="9" font-weight="900" fill="#1e3a8a">POLICÍA</text>
+            </g>
+            <!-- Banana Peel Trap (appears on wrong!) -->
+            <text id="chase-banana" x="260" y="132" font-size="22" opacity="0" style="transition:opacity 0.3s">🍌</text>
+            <!-- Thief Sprite -->
+            <g id="chase-thief-g" style="transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);" transform="translate(420, 96)">
+              <text x="0" y="20" text-anchor="middle" font-size="38">🦝</text>
+              <text x="26" y="4" font-size="20">🥘</text>
+              <text id="chase-thief-bubble" x="0" y="-14" text-anchor="middle" font-size="11" font-weight="900" fill="#1e293b">¡Jaja!</text>
+            </g>
+          </svg>
+        </div>
+        <div id="chase-q-box" class="p-4 rounded-2xl bg-[var(--content)] border border-[var(--border)] space-y-3 text-xs"></div>
+      </div>
+
+      <!-- ARCADE C: 🏡 SIMVIDA EN MADRID (CLICKABLE ILLUSTRATED SCENE ENTITY FILL-IN-THE-BLANK!) -->
+      <div id="gpanel-simvida" class="gpanel hidden card-elevated rounded-3xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div>
+            <h3 class="text-sm sm:text-base font-black">🏡 西语模拟人生 · 马德里一天（点击场景实体 → 填词解锁生活！）</h3>
+            <div class="text-[var(--muted-foreground)]">场景探索 <strong id="sim-prog-txt" class="font-mono text-[var(--primary)]">0/6</strong> · 快乐值 <strong id="sim-mood-txt" class="font-mono text-[var(--success)]">😊 100</strong></div>
+          </div>
+          <div id="sim-scene-pills" class="flex gap-1.5"></div>
+        </div>
+        <!-- Clickable Illustrated Cartoon Scene Canvas -->
+        <div id="sim-scene-canvas" class="relative w-full h-60 sm:h-64 rounded-2xl border-2 border-[var(--border)] overflow-hidden select-none shadow-inner"></div>
+        <!-- Entity Interaction Speech Bubble & Typing Input -->
+        <div id="sim-entity-box" class="p-4 rounded-2xl bg-[var(--content)] border border-[var(--border)] space-y-3 text-xs">
+          <div class="text-center text-[var(--muted-foreground)] font-bold py-2">👆 点击上方卡通场景里任意一个跳动的小物品/角色，开启西语填词互动！</div>
+        </div>
+      </div>
+
+      <!-- ARCADE D: 💣 GRAMMAR BOMB DEFUSAL (CUT THE ONLY SAFE WIRE!) -->
+      <div id="gpanel-bomb" class="gpanel hidden card-elevated rounded-3xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div>
+            <h3 class="text-sm sm:text-base font-black">💣 语法拆弹专家（剪断唯一正确的语法导线，剪错就变黑脸！）</h3>
+            <div class="text-[var(--muted-foreground)]">已拆弹 <strong id="bomb-score-txt" class="font-mono text-[var(--success)]">0</strong> · 连胜 <strong id="bomb-streak-txt" class="font-mono text-[var(--primary)]">0</strong></div>
+          </div>
+          <button id="bomb-next-btn" type="button" class="px-3 py-1.5 rounded-xl duo-btn-ghost font-extrabold cursor-pointer">下一颗炸弹 →</button>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center p-3.5 rounded-2xl bg-[var(--content)] border border-[var(--border)]">
+          <div class="sm:col-span-4 flex flex-col items-center justify-center p-2">
+            <svg id="bomb-svg" viewBox="0 0 180 155" class="w-36 h-auto">
+              <!-- Fuse -->
+              <path d="M90 48 Q108 22 132 24" fill="none" stroke="#92400e" stroke-width="5" stroke-linecap="round"/>
+              <g id="bomb-spark" class="anim-spark" transform="translate(134, 24)">
+                <polygon points="0,-13 4,-4 13,0 4,4 0,13 -4,4 -13,0 -4,-4" fill="#f59e0b"/>
+                <circle cx="0" cy="0" r="4" fill="#fef08a"/>
+              </g>
+              <!-- Bomb Body -->
+              <rect x="76" y="42" width="28" height="14" rx="4" fill="#475569"/>
+              <circle id="bomb-body-circle" cx="90" cy="96" r="46" fill="#1e293b" stroke="#0f172a" stroke-width="4"/>
+              <ellipse cx="74" cy="78" rx="10" ry="6" fill="#fff" opacity="0.22" transform="rotate(-30 74 78)"/>
+              <text id="bomb-face-txt" x="90" y="106" text-anchor="middle" font-size="28">😬</text>
+            </svg>
+            <div id="bomb-status-lbl" class="text-[11px] font-black text-[var(--error)]">⏳ 滋滋冒火花中…选对导线剪断！</div>
+          </div>
+          <div id="bomb-q-box" class="sm:col-span-8 space-y-2.5 text-xs"></div>
+        </div>
+      </div>
+
+            <!-- GAME 1: 🃏 MEMORY MATCH (BRAND NEW ADDICTIVE MOBILE GAME!) -->
       <div id="gpanel-memory" class="gpanel card-elevated rounded-3xl p-4 sm:p-5 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
@@ -770,6 +981,30 @@
     </div>
   </div>
 
+  <!-- Global Duolingo-Style Cartoon Mascot Right/Wrong Animated Banner -->
+  <div id="duo-reaction-banner" class="hidden fixed left-3 right-3 bottom-20 z-50 max-w-2xl mx-auto pointer-events-auto">
+    <div id="duo-reaction-card" class="rounded-3xl p-3.5 sm:p-4 shadow-2xl border-2 flex items-center gap-3 anim-banner-in">
+      <div id="duo-mascot-wrap" class="w-12 h-12 rounded-2xl bg-white/95 flex items-center justify-center shrink-0 shadow-sm">
+        <svg id="duo-loro-svg" viewBox="0 0 64 64" class="w-11 h-11">
+          <!-- Cute Spanish Sombrero Parrot Loro -->
+          <ellipse cx="32" cy="18" rx="22" ry="5.5" fill="#dc2626"/>
+          <path d="M21 17 Q32 4 43 17 Z" fill="#facc15" stroke="#dc2626" stroke-width="2"/>
+          <circle cx="32" cy="39" r="18" fill="#22c55e" stroke="#14532d" stroke-width="2.2"/>
+          <ellipse cx="32" cy="44" rx="11" ry="9" fill="#fef9c3"/>
+          <circle id="loro-eye-l" cx="25" cy="34" r="3.2" fill="#111"/>
+          <circle id="loro-eye-r" cx="39" cy="34" r="3.2" fill="#111"/>
+          <polygon points="32,37 27,43 37,43" fill="#f97316"/>
+          <text id="loro-mood-fx" x="50" y="28" font-size="14">✨</text>
+        </svg>
+      </div>
+      <div class="min-w-0 flex-1 text-xs">
+        <div id="duo-react-title" class="text-sm font-black"></div>
+        <div id="duo-react-sub" class="opacity-95 leading-snug mt-0.5"></div>
+      </div>
+      <button type="button" onclick="document.getElementById('duo-reaction-banner').classList.add('hidden')" class="px-2.5 py-1 rounded-xl bg-black/15 text-xs font-black cursor-pointer shrink-0">✕</button>
+    </div>
+  </div>
+
   <!-- Confetti Overlay Layer -->
   <div id="confetti-layer" class="pointer-events-none fixed inset-0 z-50 overflow-hidden"></div>
 
@@ -838,6 +1073,65 @@
         layer.appendChild(dot);
         setTimeout(() => dot.remove(), 1600);
       }
+    }
+
+    // ===================== V7 WEB AUDIO SFX + DUOLINGO MASCOT REACTION ENGINE =====================
+    let sfxCtx = null;
+    function playSfx(kind) {
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        if (!sfxCtx) sfxCtx = new AC();
+        if (sfxCtx.state === 'suspended') sfxCtx.resume();
+        const now = sfxCtx.currentTime;
+        const tone = (freq, start, dur, type='sine', vol=0.12) => {
+          const o = sfxCtx.createOscillator(), g = sfxCtx.createGain();
+          o.type = type; o.frequency.setValueAtTime(freq, now + start);
+          g.gain.setValueAtTime(vol, now + start);
+          g.gain.exponentialRampToValueAtTime(0.001, now + start + dur);
+          o.connect(g); g.connect(sfxCtx.destination);
+          o.start(now + start); o.stop(now + start + dur);
+        };
+        if (kind === 'ok') { tone(523.25, 0, 0.11, 'triangle', 0.14); tone(659.25, 0.09, 0.14, 'triangle', 0.15); tone(783.99, 0.18, 0.22, 'triangle', 0.14); }
+        else if (kind === 'err') { tone(240, 0, 0.14, 'sawtooth', 0.08); tone(185, 0.13, 0.22, 'sawtooth', 0.08); }
+        else if (kind === 'jump') { tone(330, 0, 0.08, 'sine', 0.12); tone(587, 0.07, 0.15, 'sine', 0.14); }
+        else if (kind === 'splash') { tone(260, 0, 0.09, 'triangle', 0.11); tone(150, 0.08, 0.18, 'sawtooth', 0.07); }
+        else if (kind === 'siren') { tone(660, 0, 0.12, 'square', 0.06); tone(880, 0.12, 0.14, 'square', 0.06); }
+        else if (kind === 'win') { [523, 659, 784, 1046].forEach((f, i) => tone(f, i * 0.09, 0.24, 'triangle', 0.15)); }
+        else if (kind === 'boom') { tone(120, 0, 0.28, 'sawtooth', 0.12); tone(70, 0.1, 0.35, 'square', 0.08); }
+      } catch (e) {}
+    }
+
+    function floatXpPop(pts) {
+      const el = document.createElement('div');
+      el.className = 'xp-float';
+      el.textContent = `+${pts} XP ✨`;
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 1100);
+    }
+
+    let duoBannerTimer = null;
+    const OK_CHEERS = ['🎉 ¡Genial! 太棒了！', '🔥 ¡Olé! 精准命中！', '🌟 ¡Perfecto! 满分表现！', '🦜 ¡Bravo! 小辣椒为你欢呼！'];
+    const ERR_CHEERS = ['😅 ¡Uy! 差点就对啦！', '💦 踩到小坑啦，记住这个口诀！', '🦜 别灰心，小辣椒给你提示！'];
+    function showDuoReaction(isOk, headline, detail, xpPts=0) {
+      const wrap = document.getElementById('duo-reaction-banner');
+      const card = document.getElementById('duo-reaction-card');
+      const mWrap = document.getElementById('duo-mascot-wrap');
+      const fx = document.getElementById('loro-mood-fx');
+      if (!wrap || !card) return;
+      wrap.classList.remove('hidden');
+      card.style.background = isOk ? '#15803d' : '#dc2626';
+      card.style.borderColor = isOk ? '#86efac' : '#fca5a5';
+      card.style.color = '#ffffff';
+      mWrap.classList.remove('anim-loro-ok', 'anim-loro-err');
+      void mWrap.offsetWidth;
+      mWrap.classList.add(isOk ? 'anim-loro-ok' : 'anim-loro-err');
+      if (fx) fx.textContent = isOk ? '✨' : '💦';
+      document.getElementById('duo-react-title').textContent = headline || (isOk ? OK_CHEERS[Math.floor(Math.random()*OK_CHEERS.length)] : ERR_CHEERS[Math.floor(Math.random()*ERR_CHEERS.length)]);
+      document.getElementById('duo-react-sub').textContent = detail || '';
+      if (isOk && xpPts > 0) floatXpPop(xpPts);
+      clearTimeout(duoBannerTimer);
+      duoBannerTimer = setTimeout(() => wrap.classList.add('hidden'), isOk ? 2400 : 3400);
     }
     function markGameStar(gKey) {
       if (!state.gameStars.includes(gKey)) {
@@ -1536,6 +1830,7 @@
         quizFilter = 'level';
         fcDeckKey = ''; // force rebuild deck selector for new level
         memCards = []; // force fresh memory game for new level
+        frogQueue = []; chaseIdx = 0; simSceneIdx = 0; simActiveEntId = null; bombIdx = 0; const seb=document.getElementById('sim-entity-box'); if(seb) seb.innerHTML='<div class="text-center text-[var(--muted-foreground)] font-bold py-2">👆 点击上方卡通场景里任意一个跳动的小物品/角色，开启西语填词互动！</div>';
         matPairs = []; // force fresh match game for new level
         if (lvl === 'A1' && (activeGameMode === 'bodygame' || activeGameMode === 'audio')) activeGameMode = 'memory';
         updateAllUI();
@@ -1630,7 +1925,7 @@
       const wc = document.getElementById('wrong-count');
       if (wc) wc.textContent = state.quizWrong.length;
       const stPill = document.getElementById('radar-stars-pill');
-      if (stPill) stPill.textContent = `⭐ ${state.gameStars.length}/10`;
+      if (stPill) stPill.textContent = `⭐ ${state.gameStars.length}/14`;
       renderLeakRadar();
     }
     function updateHeaderStats() { updateAllUI(); }
@@ -1924,11 +2219,13 @@
                   if (oi === ex.ans) {
                     b.style.borderColor = 'var(--success)'; b.style.background = 'rgba(22,163,74,0.12)';
                     fb.style.borderColor = 'var(--success)'; fb.innerHTML = `✅ 答对了！${ex.exp}`;
+                    playSfx('ok'); showDuoReaction(true, '🎉 ¡Genial! 真题答对！', ex.exp, 8);
                     if (!state.doneWorkbookEx.includes(exKey)) { state.doneWorkbookEx.push(exKey); addXP(8); saveState(); }
                     speakES(txt.split('/')[0]);
                   } else {
                     b.style.borderColor = 'var(--error)'; b.classList.add('anim-shake');
                     fb.style.borderColor = 'var(--error)'; fb.innerHTML = `❌ 正解 <strong>${['A','B','C','D'][ex.ans]}</strong>：${ex.exp}`;
+                    playSfx('err'); showDuoReaction(false, '😅 ¡Uy! 差点就对了！', ex.exp, 0);
                   }
                 });
                 ow.appendChild(b);
@@ -2627,7 +2924,7 @@
     }
 
     // ===================== TAB 4: 🎮 6 GAMES + LEAK-PLUGGING RADAR =====================
-    let activeGameMode = 'memory';
+    let activeGameMode = 'frog';
     function renderLeakRadar() {
       const el = document.getElementById('leak-radar-strip');
       if (!el) return;
@@ -2660,6 +2957,10 @@
           (on ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)] shadow-sm' : 'bg-[var(--content)] text-[var(--muted-foreground)] border-[var(--border)]') +
           (hideInA1 ? ' hidden' : '');
       });
+      if (m === 'frog') initFrogGame();
+      if (m === 'chase') initChaseGame();
+      if (m === 'simvida') initSimVida();
+      if (m === 'bomb') initBombGame();
       if (m === 'memory' && !memCards.length) startMemoryGame();
       if (m === 'blitz') renderBlitz();
       if (m === 'conj') renderConjSlot();
@@ -2700,7 +3001,418 @@
       setGameMode(activeGameMode);
     }
 
-    // GAME 1: 🃏 MEMORY MATCH (PHOTO <-> SPANISH PAIRS!)
+    // ===================== V7 LIMITED-TIME 2X XP EVENT ROTATOR =====================
+    let activeEventIdx = new Date().getHours() % 4;
+    function getActiveEvent() {
+      const evs = window.LIMITED_EVENTS || [];
+      return evs[activeEventIdx % Math.max(evs.length, 1)] || null;
+    }
+    function isBonusGame(gKey) {
+      const ev = getActiveEvent();
+      return ev && ev.game === gKey;
+    }
+    function rewardGameXP(gKey, basePts) {
+      const mult = isBonusGame(gKey) ? 2 : 1;
+      addXP(basePts * mult);
+      return basePts * mult;
+    }
+    function renderLimitedEventBanner() {
+      const ev = getActiveEvent();
+      if (!ev) return;
+      const b = document.getElementById('limited-event-banner');
+      if (b) b.style.background = `linear-gradient(135deg, ${ev.color}, #ea580c)`;
+      const ic = document.getElementById('lim-ev-icon'); if (ic) ic.textContent = ev.icon;
+      const tt = document.getElementById('lim-ev-title'); if (tt) tt.textContent = ev.title;
+      const sb = document.getElementById('lim-ev-sub'); if (sb) sb.textContent = ev.sub;
+    }
+    function updateEventCountdown() {
+      const el = document.getElementById('lim-ev-timer');
+      if (!el) return;
+      const now = new Date();
+      const remSec = 3600 - (now.getMinutes() * 60 + now.getSeconds()) + 3600;
+      const h = String(Math.floor(remSec / 3600)).padStart(2, '0');
+      const m = String(Math.floor((remSec % 3600) / 60)).padStart(2, '0');
+      const s = String(remSec % 60).padStart(2, '0');
+      el.textContent = `剩余 ${h}:${m}:${s}`;
+    }
+    setInterval(updateEventCountdown, 1000);
+    function jumpToLimitedEvent() {
+      const ev = getActiveEvent();
+      setBottomTab('games');
+      if (ev) setGameMode(ev.game);
+    }
+    document.getElementById('btn-spin-event').addEventListener('click', () => {
+      activeEventIdx = (activeEventIdx + 1) % Math.max((window.LIMITED_EVENTS || []).length, 1);
+      renderLimitedEventBanner();
+      playSfx('jump');
+    });
+    document.getElementById('btn-play-event').addEventListener('click', () => {
+      const ev = getActiveEvent();
+      if (ev) setGameMode(ev.game);
+    });
+
+    // Helper: normalize Spanish text for forgiving typing check (optional accent leniency!)
+    const normES = s => (s || '').trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+    const ACCENT_CHARS = ['á','é','í','ó','ú','ñ','ü'];
+
+    // ===================== ARCADE A: 🐸 FROG POND CROSSING =====================
+    const FROG_PADS = [
+      { x: 27, y: 84 }, { x: 112, y: 120 }, { x: 196, y: 66 }, { x: 282, y: 122 },
+      { x: 368, y: 66 }, { x: 454, y: 120 }, { x: 516, y: 74 }, { x: 571, y: 84 }
+    ];
+    let frogQueue = [], frogStep = 0, frogHearts = 3, frogLocked = false, frogLvlCache = '';
+
+    function initFrogGame(forceNew=false) {
+      const lvl = (activeLevel === 'A1' || activeLevel === 'A2') ? activeLevel : 'A2';
+      renderLimitedEventBanner();
+      updateEventCountdown();
+      if (!forceNew && frogQueue.length && frogLvlCache === lvl) { renderFrogScene(); return; }
+      frogLvlCache = lvl;
+      const pool = (window.FROG_LEVELS || {})[lvl] || [];
+      frogQueue = [...pool].sort(() => Math.random() - 0.5).slice(0, 6);
+      frogStep = 0; frogHearts = 3; frogLocked = false;
+      renderFrogScene();
+    }
+    function renderFrogScene() {
+      document.getElementById('frog-step-txt').textContent = `${Math.min(frogStep, 6)}/6`;
+      document.getElementById('frog-hearts').textContent = '❤️'.repeat(Math.max(frogHearts, 0)) + '🤍'.repeat(Math.max(3 - frogHearts, 0));
+      const padsG = document.getElementById('frog-pads-layer');
+      padsG.innerHTML = FROG_PADS.slice(1, 7).map((p, i) => `
+        <g transform="translate(${p.x}, ${p.y})">
+          <ellipse cx="0" cy="6" rx="34" ry="18" fill="${i < frogStep ? '#86efac' : '#16a34a'}" stroke="#14532d" stroke-width="2.5"/>
+          <path d="M0 6 L28 -2" stroke="#0284c7" stroke-width="3.5"/>
+          <text x="0" y="10" text-anchor="middle" font-size="11" font-weight="900" fill="#fff">${i < frogStep ? '✓' : i + 1}</text>
+        </g>
+      `).join('');
+      const pos = FROG_PADS[Math.min(frogStep, 7)];
+      const spr = document.getElementById('frog-sprite');
+      if (spr) spr.setAttribute('transform', `translate(${pos.x}, ${pos.y - 10})`);
+
+      const qBox = document.getElementById('frog-q-box');
+      if (frogStep >= 6) {
+        const bonus = rewardGameXP('frog', 25);
+        markGameStar('frog'); playSfx('win'); burstConfetti();
+        qBox.innerHTML = `<div class="text-center space-y-2.5 py-2"><div class="text-lg font-black text-[var(--success)]">🏆 呱呱通关！青蛙成功跳到金色对岸！（+${bonus} XP）</div><button type="button" onclick="initFrogGame(true)" class="px-5 py-2.5 rounded-2xl duo-btn font-black cursor-pointer">🐸 再跳一局新荷塘！</button></div>`;
+        return;
+      }
+      if (frogHearts <= 0) {
+        qBox.innerHTML = `<div class="text-center space-y-2.5 py-2"><div class="text-base font-black text-[var(--error)]">💦 扑通！小青蛙掉进水里游回岸边啦~</div><button type="button" onclick="initFrogGame(true)" class="px-5 py-2.5 rounded-2xl duo-btn font-black cursor-pointer">🐸 擦干水珠再来一次！</button></div>`;
+        return;
+      }
+      const q = frogQueue[frogStep];
+      const safeFull = `${q.before} ${q.ans} ${q.after}`.trim().replace(/'/g, "\'");
+      qBox.innerHTML = `
+        <div class="flex items-center justify-between gap-2">
+          <span class="px-2.5 py-0.5 rounded-full bg-[var(--card)] border border-[var(--border)] font-extrabold text-[var(--primary)]">第 ${frogStep + 1} 片荷叶 · ${q.zh}</span>
+          <button type="button" onclick="speakES('${safeFull}')" class="px-2.5 py-1 rounded-xl bg-[var(--card)] border border-[var(--border)] font-bold cursor-pointer shrink-0">🔊 听句提示</button>
+        </div>
+        <div class="p-3 rounded-2xl bg-[var(--card)] border border-[var(--border)] text-center text-sm sm:text-base font-black flex flex-wrap items-center justify-center gap-1.5">
+          <span>${q.before}</span>
+          <input id="frog-input" type="text" autocomplete="off" autocapitalize="off" placeholder="输入或点下方词块…" class="w-36 px-3 py-1.5 rounded-xl bg-[var(--content)] border-2 border-[var(--primary)] text-center font-black text-[var(--primary)] focus:outline-none"/>
+          <span>${q.after}</span>
+        </div>
+        <div class="flex flex-wrap items-center justify-center gap-1">
+          ${ACCENT_CHARS.map(ch => `<button type="button" onclick="insertChar('frog-input','${ch}')" class="px-2.5 py-1 rounded-lg bg-[var(--card)] border border-[var(--border)] font-mono font-black cursor-pointer">${ch}</button>`).join('')}
+        </div>
+        <div class="flex flex-wrap items-center justify-center gap-1.5">
+          <span class="text-[11px] text-[var(--muted-foreground)]">懒人直点词块：</span>
+          ${[...q.chips].sort(() => Math.random() - 0.5).map(c => `<button type="button" onclick="fillAndCheckFrog('${c.replace(/'/g, "\'")}')" class="px-3 py-1.5 rounded-xl duo-btn-ghost font-extrabold cursor-pointer">${c}</button>`).join('')}
+        </div>
+        <div class="flex justify-center">
+          <button type="button" onclick="checkFrogAnswer()" class="px-6 py-2.5 rounded-2xl duo-btn-green font-black cursor-pointer">🐸 确认起跳！</button>
+        </div>
+      `;
+      const inp = document.getElementById('frog-input');
+      if (inp) inp.addEventListener('keydown', e => { if (e.key === 'Enter') checkFrogAnswer(); });
+    }
+    function insertChar(inputId, ch) {
+      const el = document.getElementById(inputId);
+      if (!el) return;
+      el.value += ch; el.focus();
+    }
+    function fillAndCheckFrog(word) {
+      const el = document.getElementById('frog-input');
+      if (el) el.value = word;
+      checkFrogAnswer();
+    }
+    function checkFrogAnswer() {
+      if (frogLocked || frogStep >= 6 || frogHearts <= 0) return;
+      const el = document.getElementById('frog-input');
+      if (!el || !el.value.trim()) return;
+      frogLocked = true;
+      const q = frogQueue[frogStep];
+      const ok = normES(el.value) === normES(q.ans);
+      const bodyAnim = document.getElementById('frog-body-anim');
+      const splash = document.getElementById('frog-splash-fx');
+      if (ok) {
+        const xp = rewardGameXP('frog', 10);
+        playSfx('jump');
+        speakES(`${q.before} ${q.ans} ${q.after}`);
+        if (bodyAnim) { bodyAnim.classList.remove('anim-frog-hop'); void bodyAnim.offsetWidth; bodyAnim.classList.add('anim-frog-hop'); }
+        frogStep++;
+        showDuoReaction(true, `🐸 跃上第 ${frogStep} 片荷叶！${isBonusGame('frog') ? ' (2×双倍!)' : ''}`, `${q.before} ${q.ans} ${q.after} · ${q.exp}`, xp);
+        setTimeout(() => { frogLocked = false; renderFrogScene(); }, 650);
+      } else {
+        frogHearts--;
+        playSfx('splash');
+        const curPos = FROG_PADS[Math.min(frogStep, 7)];
+        if (splash) { splash.setAttribute('transform', `translate(${curPos.x}, ${curPos.y})`); splash.setAttribute('opacity', '1'); setTimeout(() => splash.setAttribute('opacity', '0'), 750); }
+        if (bodyAnim) { bodyAnim.classList.remove('anim-frog-splash'); void bodyAnim.offsetWidth; bodyAnim.classList.add('anim-frog-splash'); }
+        showDuoReaction(false, `💦 扑通落水！正解是 “${q.ans}”`, q.exp, 0);
+        setTimeout(() => { frogLocked = false; renderFrogScene(); }, 800);
+      }
+    }
+    document.getElementById('frog-restart').addEventListener('click', () => initFrogGame(true));
+
+    // ===================== ARCADE B: 🚓 POLICE CHASES THIEF =====================
+    let chaseIdx = 0, chaseDist = 50, chaseStreak = 0, chaseLocked = false, chaseLvlCache = '';
+    function initChaseGame(forceNew=false) {
+      const lvl = (activeLevel === 'A1' || activeLevel === 'A2') ? activeLevel : 'A2';
+      renderLimitedEventBanner();
+      if (forceNew || chaseLvlCache !== lvl) {
+        chaseLvlCache = lvl; chaseDist = 50; chaseStreak = 0; chaseLocked = false;
+      }
+      renderChaseStage();
+    }
+    function renderChaseStage() {
+      const lvl = (activeLevel === 'A1' || activeLevel === 'A2') ? activeLevel : 'A2';
+      const list = (window.CHASE_QUESTIONS || {})[lvl] || [];
+      if (!list.length) return;
+      document.getElementById('chase-dist-txt').textContent = chaseDist <= 0 ? '0m (已抓捕!)' : `${chaseDist}m`;
+      document.getElementById('chase-streak-txt').textContent = chaseStreak;
+
+      // Map distance (0..80m) -> police X (80..370), thief X (415..520)
+      const polX = Math.max(60, Math.min(395, 395 - chaseDist * 5.2));
+      const thfX = Math.max(415, Math.min(545, 420 + Math.max(0, chaseDist - 50) * 3.5));
+      const pG = document.getElementById('chase-police-g');
+      const tG = document.getElementById('chase-thief-g');
+      const tB = document.getElementById('chase-thief-bubble');
+      if (pG) pG.setAttribute('transform', `translate(${polX}, 102)`);
+      if (tG) tG.setAttribute('transform', `translate(${thfX}, 96)`);
+      if (tB) tB.textContent = chaseDist <= 0 ? '😭 投降!' : chaseDist <= 20 ? '😱 救命!' : '😜 追不上!';
+
+      const box = document.getElementById('chase-q-box');
+      if (chaseDist <= 0) {
+        const bonus = rewardGameXP('chase', 30);
+        markGameStar('chase'); playSfx('win'); burstConfetti();
+        box.innerHTML = `<div class="text-center space-y-2.5 py-2"><div class="text-lg font-black text-[var(--success)]">🚔 ¡Atrapado! 抓捕归案，海鲜饭夺回来了！（+${bonus} XP）</div><button type="button" onclick="initChaseGame(true)" class="px-5 py-2.5 rounded-2xl duo-btn font-black cursor-pointer">🚓 开启下一场追捕！</button></div>`;
+        return;
+      }
+      if (chaseDist >= 80) {
+        box.innerHTML = `<div class="text-center space-y-2.5 py-2"><div class="text-base font-black text-[var(--error)]">💨 哎呀！小偷溜进小巷逃跑了！</div><button type="button" onclick="initChaseGame(true)" class="px-5 py-2.5 rounded-2xl duo-btn font-black cursor-pointer">🚓 立刻重新追捕！</button></div>`;
+        return;
+      }
+      const q = list[chaseIdx % list.length];
+      const opts = q.opts.map((t, i) => ({ t, ok: i === q.ans })).sort(() => Math.random() - 0.5);
+      box.innerHTML = `
+        <div class="text-sm font-black">🚨 警情通报：${q.q}</div>
+        <div id="chase-opts" class="grid grid-cols-1 sm:grid-cols-3 gap-2"></div>
+      `;
+      const ow = document.getElementById('chase-opts');
+      opts.forEach(o => {
+        const b = document.createElement('button'); b.type = 'button';
+        b.className = 'p-3 rounded-2xl duo-btn-ghost font-extrabold text-xs sm:text-sm cursor-pointer';
+        b.textContent = o.t;
+        b.addEventListener('click', () => {
+          if (chaseLocked) return; chaseLocked = true;
+          const ban = document.getElementById('chase-banana');
+          if (o.ok) {
+            chaseDist = Math.max(0, chaseDist - 15); chaseStreak++;
+            const xp = rewardGameXP('chase', 10);
+            playSfx('siren'); speakES(o.t);
+            b.style.background = '#16a34a'; b.style.color = '#fff';
+            showDuoReaction(true, `🚓 鸣笛加速！拉近 15 米！${isBonusGame('chase') ? ' (2×!)' : ''}`, q.exp, xp);
+          } else {
+            chaseDist = Math.min(80, chaseDist + 15); chaseStreak = 0;
+            playSfx('err');
+            if (ban) { ban.setAttribute('opacity', '1'); setTimeout(() => ban.setAttribute('opacity', '0'), 900); }
+            b.classList.add('anim-shake'); b.style.borderColor = 'var(--error)';
+            showDuoReaction(false, '🍌 踩到小偷香蕉皮！拉远 15 米！', `正解：${q.opts[q.ans]} · ${q.exp}`, 0);
+          }
+          chaseIdx++;
+          setTimeout(() => { chaseLocked = false; renderChaseStage(); }, 750);
+        });
+        ow.appendChild(b);
+      });
+    }
+    document.getElementById('chase-restart').addEventListener('click', () => initChaseGame(true));
+
+    // ===================== ARCADE C: 🏡 SIMVIDA EN MADRID (CLICKABLE SCENE RPG) =====================
+    let simSceneIdx = 0, simDoneIds = [], simActiveEntId = null, simMood = 100;
+    function initSimVida() {
+      const lvl = (activeLevel === 'A1' || activeLevel === 'A2') ? activeLevel : 'A2';
+      renderLimitedEventBanner();
+      const scenes = (window.SIMVIDA_SCENES || {})[lvl] || [];
+      const pills = document.getElementById('sim-scene-pills');
+      if (pills) {
+        pills.innerHTML = scenes.map((sc, i) => `<button type="button" onclick="simSceneIdx=${i}; simActiveEntId=null; renderSimVida()" class="px-2.5 py-1 rounded-xl font-bold border cursor-pointer ${i === simSceneIdx ? 'bg-[var(--primary)] text-white border-[var(--primary)]' : 'bg-[var(--content)] border-[var(--border)]'}">${sc.title.split('（')[0]}</button>`).join('');
+      }
+      renderSimVida();
+    }
+    function renderSimVida() {
+      const lvl = (activeLevel === 'A1' || activeLevel === 'A2') ? activeLevel : 'A2';
+      const scenes = (window.SIMVIDA_SCENES || {})[lvl] || [];
+      const sc = scenes[simSceneIdx % Math.max(scenes.length, 1)];
+      if (!sc) return;
+      const doneInSc = sc.entities.filter(e => simDoneIds.includes(e.id)).length;
+      document.getElementById('sim-prog-txt').textContent = `${doneInSc}/${sc.entities.length}`;
+      document.getElementById('sim-mood-txt').textContent = `😊 ${simMood}`;
+      const pills = document.getElementById('sim-scene-pills');
+      if (pills) {
+        pills.innerHTML = scenes.map((s2, i) => `<button type="button" onclick="simSceneIdx=${i}; simActiveEntId=null; renderSimVida()" class="px-2.5 py-1 rounded-xl font-bold border cursor-pointer ${i === simSceneIdx ? 'bg-[var(--primary)] text-white border-[var(--primary)]' : 'bg-[var(--content)] border-[var(--border)]'}">${s2.title.split('（')[0]}</button>`).join('');
+      }
+      const cvs = document.getElementById('sim-scene-canvas');
+      cvs.style.background = sc.bg;
+      cvs.innerHTML = `
+        <div class="absolute top-2 left-2.5 px-2.5 py-0.5 rounded-full bg-white/85 text-[11px] font-black text-[var(--foreground)] shadow-sm">${sc.title}</div>
+        ${sc.entities.map((e, idx) => {
+          const done = simDoneIds.includes(e.id);
+          const sel = simActiveEntId === e.id;
+          return `
+            <button type="button" onclick="openSimEntity('${e.id}')" style="left:${e.x}%; top:${e.y}%; animation-delay:${(idx*0.25).toFixed(2)}s"
+              class="absolute anim-entity flex flex-col items-center cursor-pointer group">
+              <span class="w-12 h-12 rounded-2xl flex items-center justify-center text-2xl shadow-md border-2 transition ${done ? 'bg-[#dcfce7] border-[#16a34a]' : sel ? 'bg-[#ffedd5] border-[var(--primary)] scale-110' : 'bg-white/95 border-white hover:border-[var(--primary)]'}">${e.emoji}</span>
+              <span class="mt-0.5 px-2 py-0.5 rounded-full text-[10px] font-black shadow-sm whitespace-nowrap ${done ? 'bg-[#16a34a] text-white' : 'bg-black/75 text-white'}">${done ? '✅ ' : ''}${e.label}</span>
+            </button>
+          `;
+        }).join('')}
+      `;
+      if (doneInSc >= sc.entities.length) {
+        markGameStar('simvida');
+      }
+    }
+    function openSimEntity(eid) {
+      simActiveEntId = eid;
+      renderSimVida();
+      const lvl = (activeLevel === 'A1' || activeLevel === 'A2') ? activeLevel : 'A2';
+      const sc = ((window.SIMVIDA_SCENES || {})[lvl] || [])[simSceneIdx];
+      const ent = sc && sc.entities.find(x => x.id === eid);
+      if (!ent) return;
+      const done = simDoneIds.includes(ent.id);
+      const box = document.getElementById('sim-entity-box');
+      const safeFull = ent.full.replace(/'/g, "\'");
+      if (done) {
+        speakES(ent.full);
+        box.innerHTML = `<div class="flex items-center justify-between gap-2"><div><div class="font-black text-sm text-[var(--success)]">✅ ${ent.emoji} ${ent.label} 已点亮！</div><div class="font-bold mt-1">${ent.full}</div><div class="text-[var(--muted-foreground)]">🇨🇳 ${ent.zh}</div></div><button type="button" onclick="speakES('${safeFull}')" class="px-3 py-1.5 rounded-xl duo-btn-ghost font-bold cursor-pointer">🔊 复听</button></div>`;
+        return;
+      }
+      box.innerHTML = `
+        <div class="flex items-center justify-between gap-2">
+          <div class="font-black text-sm text-[var(--primary)]">${ent.emoji} 遇到【${ent.label}】：${ent.npc}</div>
+          <button type="button" onclick="speakES('${safeFull}')" class="px-2.5 py-1 rounded-xl bg-[var(--card)] border border-[var(--border)] font-bold cursor-pointer shrink-0">🔊 语音提示</button>
+        </div>
+        <div class="p-3 rounded-2xl bg-[var(--card)] border border-[var(--border)] space-y-2.5">
+          <div class="font-extrabold text-sm">${ent.prompt}</div>
+          <div class="flex gap-2">
+            <input id="sim-input" type="text" autocomplete="off" autocapitalize="off" placeholder="输入学过的西语词…" class="flex-1 px-3 py-2 rounded-xl bg-[var(--content)] border-2 border-[var(--primary)] font-black text-[var(--primary)] focus:outline-none"/>
+            <button type="button" onclick="checkSimAnswer('${ent.id}')" class="px-4 py-2 rounded-xl duo-btn-green font-black cursor-pointer shrink-0">提交</button>
+          </div>
+          <div class="flex flex-wrap gap-1">
+            ${ACCENT_CHARS.map(ch => `<button type="button" onclick="insertChar('sim-input','${ch}')" class="px-2 py-0.5 rounded bg-[var(--content)] border border-[var(--border)] font-mono font-bold cursor-pointer">${ch}</button>`).join('')}
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5 pt-1">
+            <span class="text-[11px] text-[var(--muted-foreground)]">或点词块填入：</span>
+            ${[...ent.chips].sort(() => Math.random() - 0.5).map(c => `<button type="button" onclick="document.getElementById('sim-input').value='${c.replace(/'/g, "\'")}'; checkSimAnswer('${ent.id}')" class="px-2.5 py-1 rounded-xl duo-btn-ghost font-extrabold cursor-pointer">${c}</button>`).join('')}
+          </div>
+        </div>
+      `;
+      const inp = document.getElementById('sim-input');
+      if (inp) { inp.focus(); inp.addEventListener('keydown', e => { if (e.key === 'Enter') checkSimAnswer(ent.id); }); }
+    }
+    function checkSimAnswer(eid) {
+      const lvl = (activeLevel === 'A1' || activeLevel === 'A2') ? activeLevel : 'A2';
+      const sc = ((window.SIMVIDA_SCENES || {})[lvl] || [])[simSceneIdx];
+      const ent = sc && sc.entities.find(x => x.id === eid);
+      const inp = document.getElementById('sim-input');
+      if (!ent || !inp || !inp.value.trim()) return;
+      const val = normES(inp.value);
+      const validSet = [ent.ans, ...(ent.alts || [])].map(normES);
+      if (validSet.includes(val)) {
+        if (!simDoneIds.includes(ent.id)) simDoneIds.push(ent.id);
+        simMood = Math.min(200, simMood + 10);
+        const xp = rewardGameXP('simvida', 12);
+        playSfx('ok'); speakES(ent.full);
+        const doneInSc = sc.entities.filter(e => simDoneIds.includes(e.id)).length;
+        if (doneInSc >= sc.entities.length) { playSfx('win'); burstConfetti(); }
+        showDuoReaction(true, `🏡 解锁【${ent.label}】！${isBonusGame('simvida') ? ' (2×!)' : ''}`, `${ent.full} — ${ent.zh}`, xp);
+        openSimEntity(ent.id);
+      } else {
+        simMood = Math.max(50, simMood - 5);
+        playSfx('err'); inp.classList.add('anim-shake');
+        showDuoReaction(false, `😅 还差一点！再想想【${ent.label}】怎么说？`, `小提示：答案是 “${ent.ans}” (${ent.full})`, 0);
+        renderSimVida();
+      }
+    }
+
+    // ===================== ARCADE D: 💣 GRAMMAR BOMB DEFUSAL =====================
+    let bombIdx = 0, bombScore = 0, bombStreak = 0, bombLocked = false;
+    function initBombGame() { renderLimitedEventBanner(); renderBombStage(); }
+    function renderBombStage() {
+      const lvl = (activeLevel === 'A1' || activeLevel === 'A2') ? activeLevel : 'A2';
+      const list = (window.BOMB_DEFUSAL_Q || {})[lvl] || [];
+      if (!list.length) return;
+      const q = list[bombIdx % list.length];
+      document.getElementById('bomb-score-txt').textContent = bombScore;
+      document.getElementById('bomb-streak-txt').textContent = bombStreak;
+      document.getElementById('bomb-body-circle').setAttribute('fill', '#1e293b');
+      document.getElementById('bomb-face-txt').textContent = '😬';
+      document.getElementById('bomb-spark').setAttribute('opacity', '1');
+      document.getElementById('bomb-status-lbl').textContent = '⏳ 滋滋冒火花中…选对导线剪断！';
+      document.getElementById('bomb-status-lbl').style.color = 'var(--error)';
+
+      const wireColors = [
+        { name: '🔴 红线', bg: '#ef4444', bd: '#991b1b' },
+        { name: '🟡 黄线', bg: '#eab308', bd: '#854d0e' },
+        { name: '🟢 绿线', bg: '#22c55e', bd: '#166534' }
+      ];
+      const box = document.getElementById('bomb-q-box');
+      box.innerHTML = `
+        <div class="text-sm font-black">${q.q}</div>
+        <div id="bomb-wires" class="space-y-2"></div>
+        <div id="bomb-fb" class="hidden p-2.5 rounded-xl bg-[var(--card)] border text-xs"></div>
+      `;
+      const ww = document.getElementById('bomb-wires'), fb = document.getElementById('bomb-fb');
+      q.wires.forEach((txt, i) => {
+        const wc = wireColors[i % 3];
+        const b = document.createElement('button'); b.type = 'button';
+        b.className = 'w-full p-3 rounded-2xl bg-[var(--card)] border-2 border-[var(--border)] hover:border-[var(--primary)] flex items-center justify-between gap-2 text-left font-extrabold cursor-pointer transition';
+        b.innerHTML = `<span class="flex items-center gap-2"><span class="px-2 py-0.5 rounded-lg text-white text-[11px] font-black shrink-0" style="background:${wc.bg}">${wc.name}</span><span>${txt}</span></span><span class="shrink-0">✂️</span>`;
+        b.addEventListener('click', () => {
+          if (bombLocked) return; bombLocked = true; fb.classList.remove('hidden');
+          document.getElementById('bomb-spark').setAttribute('opacity', '0');
+          if (i === q.ans) {
+            bombScore++; bombStreak++;
+            const xp = rewardGameXP('bomb', 12);
+            playSfx('ok'); speakES(txt);
+            if (bombScore >= 4) markGameStar('bomb');
+            document.getElementById('bomb-body-circle').setAttribute('fill', '#16a34a');
+            document.getElementById('bomb-face-txt').textContent = '💐';
+            document.getElementById('bomb-status-lbl').textContent = '✅ 拆弹成功！炸弹变成了鲜花！';
+            document.getElementById('bomb-status-lbl').style.color = 'var(--success)';
+            b.style.borderColor = '#16a34a'; b.style.background = '#dcfce7';
+            fb.style.borderColor = '#16a34a'; fb.innerHTML = `✂️ <strong>拆弹成功！</strong>${q.exp}`;
+            showDuoReaction(true, `💐 拆弹成功！连胜 ${bombStreak}${isBonusGame('bomb') ? ' (2×!)' : ''}`, q.exp, xp);
+          } else {
+            bombStreak = 0; playSfx('boom');
+            document.getElementById('bomb-body-circle').setAttribute('fill', '#dc2626');
+            document.getElementById('bomb-face-txt').textContent = '💥';
+            document.getElementById('bomb-status-lbl').textContent = '💥 ¡PUM! 剪错线炸成小黑脸啦！';
+            document.getElementById('bomb-svg').classList.add('anim-shake');
+            setTimeout(() => document.getElementById('bomb-svg').classList.remove('anim-shake'), 500);
+            b.style.borderColor = '#dc2626';
+            fb.style.borderColor = '#dc2626'; fb.innerHTML = `💥 正解是 <strong>${q.wires[q.ans]}</strong>！${q.exp}`;
+            showDuoReaction(false, '💥 ¡PUM! 脸黑啦！快记住这条语法！', q.exp, 0);
+          }
+          document.getElementById('bomb-score-txt').textContent = bombScore;
+          document.getElementById('bomb-streak-txt').textContent = bombStreak;
+          setTimeout(() => { bombLocked = false; bombIdx++; renderBombStage(); }, 1800);
+        });
+        ww.appendChild(b);
+      });
+    }
+    document.getElementById('bomb-next-btn').addEventListener('click', () => { bombLocked = false; bombIdx++; renderBombStage(); });
+
+        // GAME 1: 🃏 MEMORY MATCH (PHOTO <-> SPANISH PAIRS!)
     let memCards = [], memFlipped = [], memMatched = 0, memMoves = 0, memLocked = false;
     function startMemoryGame() {
       const theme = document.getElementById('mem-theme-sel').value;
@@ -3334,10 +4046,12 @@
             fb.classList.remove('hidden');
             if (oi === q.ans) {
               b.style.borderColor = 'var(--success)'; fb.style.borderColor = 'var(--success)'; fb.innerHTML = `✅ ${q.exp}`;
+              playSfx('ok'); showDuoReaction(true, '🌟 排雷成功！', q.exp, 10);
               state.quizWrong = state.quizWrong.filter(x => x !== q.id);
               if (!state.quizCorrect.includes(q.id)) { state.quizCorrect.push(q.id); addXP(10); }
             } else {
               b.style.borderColor = 'var(--error)'; fb.style.borderColor = 'var(--error)'; fb.innerHTML = `❌ 正解 ${['A','B','C','D'][q.ans]}：${q.exp}`;
+              playSfx('err'); showDuoReaction(false, '💥 踩雷啦（已收进错题本）', q.exp, 0);
               if (!state.quizWrong.includes(q.id)) state.quizWrong.push(q.id);
             }
             saveState(); updateAllUI();
