@@ -813,7 +813,7 @@
     const hdr = `
       <div class="relative rounded-2xl overflow-hidden border border-[var(--border)]">
         <img src="assets/cover_espamon.jpg" class="w-full h-36 object-cover"/>
-        <div class="absolute inset-0 bg-gradient-to-t from-black/92 via-black/48 to-transparent p-3 flex flex-col justify-end text-white space-y-1.5">
+        <div class="absolute inset-0 p-3 flex flex-col justify-end text-white space-y-1.5" style="background:linear-gradient(to top,rgba(0,0,0,0.92),rgba(0,0,0,0.50),transparent)">
           <div class="flex items-center justify-between gap-2">
             <div>
               <div class="text-sm sm:text-base font-black">🐉 口袋西语 · Lv.${em.lv} · 🏅 徽章 ${em.badges.length}/${maps.length}</div>
@@ -908,17 +908,17 @@
                   <span class="px-2.5 py-0.5 rounded-full bg-black/75 text-white font-black">${m.name}</span>
                   <span class="px-2 py-0.5 rounded-full bg-white/90 text-[var(--foreground)] font-mono font-black text-[10px]">⏱️ ${m.timerSec}s · 需T${reqM}</span>
                 </div>
-                <div class="p-2.5 rounded-xl bg-white/92 text-[var(--foreground)] space-y-1.5">
-                  <div class="flex items-center justify-between text-[11px] font-bold">
-                    <span class="text-[var(--primary)]">${m.cefr}</span>
-                    <span>${hasBadge ? '🏅 已通关' : unlocked ? (devUnlockMaps && !(badgeOk && mastOk) ? '🧪 测试放行' : '🟢 已解锁') : '🔒 锁区封印'}</span>
+                <div class="p-3 rounded-xl shadow-sm space-y-1.5" style="background:rgba(255,255,255,0.96);color:#111827;">
+                  <div class="flex items-center justify-between text-[11px] font-black">
+                    <span class="text-[#b91c1c]">${m.cefr}</span>
+                    <span class="px-2 py-0.5 rounded-full ${hasBadge ? 'bg-[#dcfce7] text-[#15803d]' : unlocked ? 'bg-[#dbeafe] text-[#1d4ed8]' : 'bg-[#f3f4f6] text-[#374151]'}">${hasBadge ? '🏅 已通关' : unlocked ? (devUnlockMaps && !(badgeOk && mastOk) ? '🧪 测试放行' : '🟢 已解锁') : '🔒 锁区封印'}</span>
                   </div>
-                  <div class="text-[11px] text-[var(--muted-foreground)] leading-snug">${m.desc}</div>
-                  <div class="flex flex-wrap items-center justify-between gap-1 text-[10px] font-extrabold bg-[#fef3c7] text-[#92400e] px-2 py-1 rounded-lg">
+                  <div class="text-[11px] text-[#374151] font-medium leading-snug">${m.desc}</div>
+                  <div class="flex flex-wrap items-center justify-between gap-1 text-[10px] font-extrabold bg-[#fef3c7] border border-[#fcd34d] text-[#78350f] px-2 py-1 rounded-lg">
                     <span>🎫 BOSS门票：${costStr}</span>
                     <span>🐉 栖息 ${mCnt} 种 · 🧩 ${sqs}</span>
                   </div>
-                  <div class="text-[10px] font-bold text-[#b91c1c]">👑 道馆BOSS：${boss.evos[2]}（${boss.hp} HP · 甲${boss.armor} · ${boss.shield}盾 · 攻${boss.atk} · 技能:${(boss.monSkills||[]).map(k=>(window.ESPAMON_MON_SKILLS[k]||{}).icon||'').join('')}）</div>
+                  <div class="text-[10px] font-extrabold bg-[#fef2f2] border border-[#fecaca] text-[#991b1b] px-2 py-1 rounded-lg leading-snug">👑 道馆BOSS：${boss.evos[2]}（${boss.hp} HP · 甲${boss.armor} · ${boss.shield}盾 · 攻${boss.atk} · 技能:${(boss.monSkills||[]).map(k=>(window.ESPAMON_MON_SKILLS[k]||{}).icon||'').join('')}）</div>
                 </div>
                 ${unlocked ? `
                   <div class="grid grid-cols-2 gap-1.5">
