@@ -1326,18 +1326,84 @@
       const btn = document.getElementById('tts-rate-btn');
       if (btn) btn.textContent = `🔊 ${(state.ttsRate || 0.5).toFixed(1)}×`;
     }
-    function speakES(text) {
-      if (!text || !('speechSynthesis' in window)) return;
+    window._esVoicesCache = [];
+    if ('speechSynthesis' in window) {
+      const _loadEsVoices = () => {
+        try {
+          const vs = window.speechSynthesis.getVoices() || [];
+          if (vs.length) window._esVoicesCache = vs;
+        } catch (e) {}
+      };
+      _loadEsVoices();
+      window.speechSynthesis.onvoiceschanged = _loadEsVoices;
+    }
+    window._esAudioEl = null;
+    window._activeUtter = null;
+    window._esSpeakTimer = null;
+
+    function _pulseSpeakerBtn(on) {
+      const btn = document.getElementById('tts-rate-btn');
+      if (!btn) return;
+      btn.style.borderColor = on ? 'var(--primary)' : '';
+      btn.style.background = on ? 'rgba(200,75,44,0.14)' : '';
+    }
+
+    function _speakViaWebSpeech(cleanText, rate) {
+      if (!('speechSynthesis' in window)) return;
       try {
-        window.speechSynthesis.cancel();
-        const u = new SpeechSynthesisUtterance(text);
-        u.lang = 'es-ES';
-        u.rate = state.ttsRate || 0.5;
-        const voices = window.speechSynthesis.getVoices();
-        const esV = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('es'));
-        if (esV) u.voice = esV;
-        window.speechSynthesis.speak(u);
+        const synth = window.speechSynthesis;
+        const wasBusy = synth.speaking || synth.pending;
+        if (wasBusy) synth.cancel();
+        if (synth.paused) synth.resume();
+        clearTimeout(window._esSpeakTimer);
+        window._esSpeakTimer = setTimeout(() => {
+          try {
+            const u = new SpeechSynthesisUtterance(cleanText);
+            u.lang = 'es-ES';
+            u.rate = rate;
+            u.volume = 1.0;
+            const voices = (synth.getVoices && synth.getVoices().length) ? synth.getVoices() : (window._esVoicesCache || []);
+            const esV = voices.find(v => /m[oó]nica|paulina|jorge|marisol/i.test(v.name || '') && /^es/i.test(v.lang || ''))
+              || voices.find(v => /^es-ES/i.test(v.lang || ''))
+              || voices.find(v => /^es/i.test(v.lang || ''));
+            if (esV) u.voice = esV;
+            window._activeUtter = u;
+            u.onstart = () => _pulseSpeakerBtn(true);
+            u.onend = () => _pulseSpeakerBtn(false);
+            u.onerror = () => _pulseSpeakerBtn(false);
+            if (synth.paused) synth.resume();
+            synth.speak(u);
+          } catch (e) { _pulseSpeakerBtn(false); }
+        }, wasBusy ? 65 : 0);
       } catch (e) {}
+    }
+
+    function speakES(text) {
+      const cleanText = String(text || '').replace(/[🔊🗣️🎯✅❌]/g, '').replace(/\s+/g, ' ').trim();
+      if (!cleanText) return;
+      const rate = Number(state.ttsRate) || 0.5;
+      // Stop any previous audio playback
+      try {
+        if (window._esAudioEl) { window._esAudioEl.pause(); window._esAudioEl.currentTime = 0; }
+      } catch (e) {}
+
+      const isLocalServer = (location.port === '18423' || location.hostname === '127.0.0.1' || location.hostname === 'localhost' || /^(192\.168\.|10\.|172\.)/.test(location.hostname));
+      if (isLocalServer) {
+        try {
+          _pulseSpeakerBtn(true);
+          const url = `/api/tts?text=${encodeURIComponent(cleanText)}&rate=${rate}`;
+          const audio = new Audio(url);
+          window._esAudioEl = audio;
+          audio.onended = () => _pulseSpeakerBtn(false);
+          audio.onerror = () => { _pulseSpeakerBtn(false); _speakViaWebSpeech(cleanText, rate); };
+          const p = audio.play();
+          if (p && typeof p.catch === 'function') {
+            p.catch(() => { _pulseSpeakerBtn(false); _speakViaWebSpeech(cleanText, rate); });
+          }
+          return;
+        } catch (e) {}
+      }
+      _speakViaWebSpeech(cleanText, rate);
     }
     document.getElementById('tts-rate-btn').addEventListener('click', () => {
       const i = TTS_RATES.indexOf(state.ttsRate);
