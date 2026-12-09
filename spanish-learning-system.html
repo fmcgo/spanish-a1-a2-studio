@@ -11,14 +11,14 @@
   <link rel="apple-touch-icon" href="assets/app_icon.png" />
   <title>西语闯关工作站 · A1 / A2 趣味图文与云同步</title>
   <script src="assets/tailwindcss.min.js"></script>
-  <script src="data/a1_curriculum.js?v=8.1"></script>
-  <script src="data/a2_textbook_full.js?v=8.1"></script>
-  <script src="data/obsidian_vault_sync.js?v=8.1"></script>
-  <script src="data/daily_vocab.js?v=8.1"></script>
-  <script src="data/visual_encyclopedia.js?v=8.1"></script>
-  <script src="data/grammar_theater.js?v=8.1"></script>
-  <script src="data/games_pack.js?v=8.1"></script>
-  <script src="data/arcade_worlds.js?v=8.1"></script>
+  <script src="data/a1_curriculum.js?v=8.2"></script>
+  <script src="data/a2_textbook_full.js?v=8.2"></script>
+  <script src="data/obsidian_vault_sync.js?v=8.2"></script>
+  <script src="data/daily_vocab.js?v=8.2"></script>
+  <script src="data/visual_encyclopedia.js?v=8.2"></script>
+  <script src="data/grammar_theater.js?v=8.2"></script>
+  <script src="data/games_pack.js?v=8.2"></script>
+  <script src="data/arcade_worlds.js?v=8.2"></script>
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
@@ -1135,7 +1135,8 @@
       checkinDates: [],
       checkinStreak: 0,
       aiLevel: 1,      // 🤖 自适应人机初始 Lv.1 萌新波比 (55% 正确率)
-      arcadeWins: 0
+      arcadeWins: 0,
+      xpUpdatedAt: 0
     };
     let state = Object.assign({}, defaultState);
     try {
@@ -1147,7 +1148,7 @@
       // 🧪 测试阶段首次自动赠送 100 万测试积分（保留你的真实积分备份，随时可一键切回真实积分！）
       if (!state.testGrantInitDone) {
         state.realXpBackup = Number(state.xp) || 0;
-        state.xp = (Number(state.xp) || 0) + 1000000;
+        state.xp = (Number(state.xp) || 0) + 1000000; state.xpUpdatedAt = Date.now();
         state.testGrantActive = true;
         state.testGrantInitDone = true;
         state.testMode = false;
@@ -1162,6 +1163,7 @@
     }
     function addXP(pts) {
       state.xp = (Number(state.xp) || 0) + pts;
+      state.xpUpdatedAt = Date.now();
       saveState();
       updateAllUI();
     }
@@ -3533,12 +3535,12 @@
     }
     document.getElementById('btn-toggle-test-grant').addEventListener('click', () => {
       if (state.testGrantActive) {
-        state.xp = Number(state.realXpBackup || 0);
+        state.xp = Number(state.realXpBackup || 0); state.xpUpdatedAt = Date.now();
         state.testGrantActive = false;
         showDuoReaction(true, '🔄 已恢复你的真实手打积分！', `当前真实余额：${state.xp.toLocaleString()} XP（随时可再次领取 100 万测试分）`, 0);
       } else {
         state.realXpBackup = Number(state.xp) || 0;
-        state.xp = (Number(state.xp) || 0) + 1000000;
+        state.xp = (Number(state.xp) || 0) + 1000000; state.xpUpdatedAt = Date.now();
         state.testGrantActive = true;
         playSfx('win'); burstConfetti();
         showDuoReaction(true, '🎁 已到账 1,000,000 测试积分！', '现在你可以尽情测试所有 5 级门槛游戏与限时 2× 门票扣费流程啦！', 0);
@@ -3603,7 +3605,7 @@
         <button type="button" id="${gateElId}-pay-btn" class="px-5 py-2.5 rounded-2xl duo-btn-green font-black cursor-pointer">🪙 支付 -${actualFee} XP 立即开局！</button>
       `;
       document.getElementById(`${gateElId}-pay-btn`).onclick = () => {
-        state.xp = Math.max(0, (state.xp || 0) - actualFee);
+        state.xp = Math.max(0, (state.xp || 0) - actualFee); state.xpUpdatedAt = Date.now();
         saveState(); updateAllUI();
         gate.classList.add('hidden');
         if (arena) arena.classList.remove('hidden');
@@ -6582,7 +6584,7 @@
       const dvMap = {}, dvOrd = [];
       [...(b.customDailyVocab || []), ...(a.customDailyVocab || [])].forEach(it => { if (it && it.id && !dvMap[it.id]) { dvMap[it.id] = it; dvOrd.push(it.id); } });
       return Object.assign({}, defaultState, a, b, {
-        xp: Math.max(Number(a.xp) || 0, Number(b.xp) || 0),
+        xp: ((Number(b.xpUpdatedAt)||0) > (Number(a.xpUpdatedAt)||0)) ? (Number(b.xp)||0) : ((Number(a.xpUpdatedAt)||0) > (Number(b.xpUpdatedAt)||0)) ? (Number(a.xp)||0) : Math.max(Number(a.xp)||0, Number(b.xp)||0), xpUpdatedAt: Math.max(Number(a.xpUpdatedAt)||0, Number(b.xpUpdatedAt)||0),
         doneDays: u(a.doneDays, b.doneDays), masteredCards: mCards,
         weakCards: u(a.weakCards, b.weakCards).filter(x => !mCards.includes(x)),
         quizCorrect: qOk, quizWrong: u(a.quizWrong, b.quizWrong).filter(x => !qOk.includes(x)),
