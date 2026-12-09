@@ -11,14 +11,14 @@
   <link rel="apple-touch-icon" href="assets/app_icon.png" />
   <title>西语闯关工作站 · A1 / A2 趣味图文与云同步</title>
   <script src="assets/tailwindcss.min.js"></script>
-  <script src="data/a1_curriculum.js?v=7.1"></script>
-  <script src="data/a2_textbook_full.js?v=7.1"></script>
-  <script src="data/obsidian_vault_sync.js?v=7.1"></script>
-  <script src="data/daily_vocab.js?v=7.1"></script>
-  <script src="data/visual_encyclopedia.js?v=7.1"></script>
-  <script src="data/grammar_theater.js?v=7.1"></script>
-  <script src="data/games_pack.js?v=7.1"></script>
-  <script src="data/arcade_worlds.js?v=7.1"></script>
+  <script src="data/a1_curriculum.js?v=8.1"></script>
+  <script src="data/a2_textbook_full.js?v=8.1"></script>
+  <script src="data/obsidian_vault_sync.js?v=8.1"></script>
+  <script src="data/daily_vocab.js?v=8.1"></script>
+  <script src="data/visual_encyclopedia.js?v=8.1"></script>
+  <script src="data/grammar_theater.js?v=8.1"></script>
+  <script src="data/games_pack.js?v=8.1"></script>
+  <script src="data/arcade_worlds.js?v=8.1"></script>
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
@@ -193,7 +193,10 @@
               <div class="text-[11px] text-[var(--muted-foreground)] truncate">答对有欢呼动画与清脆音效 · 点右侧直达限时 2× 奇遇</div>
             </div>
           </div>
-          <button type="button" onclick="jumpToLimitedEvent()" class="shrink-0 px-2.5 py-1.5 rounded-xl duo-btn-green text-[11px] font-black cursor-pointer whitespace-nowrap">⏳ 2× 奇遇</button>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" id="btn-hero-checkin" onclick="doDailyCheckin()" class="px-2.5 py-1.5 rounded-xl duo-btn text-[11px] font-black cursor-pointer whitespace-nowrap">📅 签到</button>
+            <button type="button" onclick="jumpToLimitedEvent()" class="px-2.5 py-1.5 rounded-xl duo-btn-green text-[11px] font-black cursor-pointer whitespace-nowrap">⏳ 2×奇遇</button>
+          </div>
         </div>
       </div>
 
@@ -482,6 +485,36 @@
           </div>
           <span id="radar-stars-pill" class="px-2.5 py-1 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs font-bold text-[var(--warning)]">⭐ 0/14</span>
         </div>
+        <!-- 💰 DAILY CHECK-IN + 100万 TEST BANKROLL + 5-TIER XP LADDER -->
+        <div id="economy-mode-bar" class="p-3 rounded-2xl bg-[var(--content)] border border-[var(--border)] space-y-2.5 text-xs">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span id="econ-badge" class="px-2.5 py-0.5 rounded-full bg-[#c84b2c] text-white font-black">🪙 真实5级门槛扣分中</span>
+              <span class="px-2 py-0.5 rounded-xl bg-[var(--card)] border border-[var(--border)] font-mono font-bold">💰 余额 <strong id="econ-xp-full" class="text-[var(--primary)]">1,000,000</strong></span>
+              <span class="px-2 py-0.5 rounded-xl bg-[var(--card)] border border-[var(--border)] font-mono font-bold">🏆 胜局 <strong id="hdr-arcade-wins" class="text-[var(--success)]">0</strong></span>
+            </div>
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <button id="btn-games-checkin" type="button" onclick="doDailyCheckin()" class="px-2.5 py-1 rounded-xl duo-btn-green font-black cursor-pointer">📅 每日签到 +50</button>
+              <button id="btn-toggle-test-grant" type="button" class="px-2.5 py-1 rounded-xl duo-btn-ghost font-extrabold cursor-pointer">🔄 恢复真实积分</button>
+              <button id="btn-toggle-economy" type="button" class="px-2.5 py-1 rounded-xl duo-btn-ghost font-bold cursor-pointer">🧪 免扣开关</button>
+            </div>
+          </div>
+          <div id="econ-desc" class="text-[11px] text-[var(--muted-foreground)]"></div>
+          <details class="p-2.5 rounded-xl bg-[var(--card)] border border-[var(--border)]">
+            <summary class="font-extrabold cursor-pointer text-[var(--primary)] flex justify-between list-none">
+              <span>📊 查看 5 级游戏积分阶梯与门票回报规则</span><span>展开 ▾</span>
+            </summary>
+            <div class="mt-2 pt-2 border-t border-[var(--border)] grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-[11px]">
+              <div class="p-2 rounded-lg bg-[var(--content)]"><strong>🆓 Tier 0 · 免费基础局</strong>（0门槛/免费）：翻牌、快闪、积木、秒认、分拣、闪卡、排雷（稳赚积分！）</div>
+              <div class="p-2 rounded-lg bg-[var(--content)]"><strong>🥉 Tier 1 · 青铜荷塘</strong>（100门槛 · 门票 -20 → 赢局 <strong class="text-[var(--success)]">+100</strong>）：🐸 青蛙过河</div>
+              <div class="p-2 rounded-lg bg-[var(--content)]"><strong>🥈 Tier 2 · 白银街区</strong>（300门槛 · 门票 -40 → 赢局 <strong class="text-[var(--success)]">+180</strong>）：🚓 警察抓小偷 · 🏡 模拟人生</div>
+              <div class="p-2 rounded-lg bg-[var(--content)]"><strong>🥇 Tier 3 · 黄金拆弹</strong>（600门槛 · 门票 -60 → 赢局 <strong class="text-[var(--success)]">+260</strong>）：💣 连贯 5 步拆弹</div>
+              <div class="p-2 rounded-lg bg-[var(--content)]"><strong>💎 Tier 4 · 钻石擂台</strong>（1000门槛 · 门票 -80 → 赢局 <strong class="text-[var(--success)]">+360</strong>）：🤖 自适应 AI 擂台赛</div>
+              <div class="p-2 rounded-lg bg-[var(--content)]"><strong>👑 Tier 5 · 限时 2× 奇遇</strong>（500门槛 · 门票 -100 → 赢局 <strong class="text-[var(--success)]">2× 最高 +720!</strong>）</div>
+            </div>
+          </details>
+        </div>
+
         <!-- ⏳ LIMITED-TIME 2X XP ARCADE EVENT BANNER -->
         <div id="limited-event-banner" class="p-3.5 rounded-2xl text-white flex flex-wrap items-center justify-between gap-2.5 shadow-sm" style="background:linear-gradient(135deg,#c84b2c,#ea580c)">
           <div class="flex items-center gap-2.5 min-w-0">
@@ -508,7 +541,8 @@
           <button type="button" data-gmode="frog" class="gmode-btn shrink-0 px-3 py-1.5 rounded-xl font-extrabold border cursor-pointer">🐸 青蛙过河</button>
           <button type="button" data-gmode="chase" class="gmode-btn shrink-0 px-3 py-1.5 rounded-xl font-extrabold border cursor-pointer">🚓 警察抓小偷</button>
           <button type="button" data-gmode="simvida" class="gmode-btn shrink-0 px-3 py-1.5 rounded-xl font-extrabold border cursor-pointer">🏡 模拟人生</button>
-          <button type="button" data-gmode="bomb" class="gmode-btn shrink-0 px-3 py-1.5 rounded-xl font-extrabold border cursor-pointer">💣 语法拆弹</button>
+          <button type="button" data-gmode="bomb" class="gmode-btn shrink-0 px-3 py-1.5 rounded-xl font-extrabold border cursor-pointer">💣 连贯拆弹</button>
+          <button type="button" data-gmode="aibot" class="gmode-btn shrink-0 px-3 py-1.5 rounded-xl font-extrabold border cursor-pointer">🤖 人机擂台</button>
           <button type="button" data-gmode="memory" class="gmode-btn shrink-0 px-3 py-1.5 rounded-xl font-extrabold border cursor-pointer">🃏 翻牌连连看</button>
           <button type="button" data-gmode="blitz" class="gmode-btn shrink-0 px-3 py-1.5 rounded-xl font-extrabold border cursor-pointer">⚡ 语法快闪</button>
           <button type="button" data-gmode="conj" class="gmode-btn shrink-0 px-3 py-1.5 rounded-xl font-extrabold border cursor-pointer">🎰 变位老虎机</button>
@@ -534,6 +568,7 @@
           </div>
           <button id="frog-restart" type="button" class="px-3 py-1.5 rounded-xl duo-btn-ghost font-extrabold cursor-pointer">🔄 新荷塘</button>
         </div>
+        <div id="frog-econ-gate" class="hidden p-4 rounded-2xl bg-[var(--content)] border-2 border-[var(--primary)] text-center space-y-2.5 text-xs"></div>
         <!-- Animated SVG Pond Stage -->
         <div class="rounded-2xl overflow-hidden border-2 border-[#0ea5e9]/35 bg-gradient-to-b from-[#bae6fd] via-[#38bdf8] to-[#0284c7] p-2 relative">
           <svg id="frog-svg" viewBox="0 0 600 185" class="w-full h-auto select-none">
@@ -580,6 +615,7 @@
           </div>
           <button id="chase-restart" type="button" class="px-3 py-1.5 rounded-xl duo-btn-ghost font-extrabold cursor-pointer">🔄 重新追捕</button>
         </div>
+        <div id="chase-econ-gate" class="hidden p-4 rounded-2xl bg-[var(--content)] border-2 border-[var(--primary)] text-center space-y-2.5 text-xs"></div>
         <!-- Animated SVG Street Chase Stage -->
         <div class="rounded-2xl overflow-hidden border-2 border-[var(--border)] bg-gradient-to-b from-[#e0f2fe] via-[#fef3c7] to-[#475569] relative">
           <svg viewBox="0 0 600 160" class="w-full h-auto select-none">
@@ -622,6 +658,7 @@
           </div>
           <div id="sim-scene-pills" class="flex gap-1.5"></div>
         </div>
+        <div id="sim-econ-gate" class="hidden p-4 rounded-2xl bg-[var(--content)] border-2 border-[var(--primary)] text-center space-y-2.5 text-xs"></div>
         <!-- Clickable Illustrated Cartoon Scene Canvas -->
         <div id="sim-scene-canvas" class="relative w-full h-60 sm:h-64 rounded-2xl border-2 border-[var(--border)] overflow-hidden select-none shadow-inner"></div>
         <!-- Entity Interaction Speech Bubble & Typing Input -->
@@ -630,33 +667,81 @@
         </div>
       </div>
 
-      <!-- ARCADE D: 💣 GRAMMAR BOMB DEFUSAL (CUT THE ONLY SAFE WIRE!) -->
+      <!-- ARCADE D: 💣 COHESIVE 5-STEP GRAMMAR BOMB DEFUSAL WITH DANGER FUSE & RECOVERY! -->
       <div id="gpanel-bomb" class="gpanel hidden card-elevated rounded-3xl p-4 sm:p-5 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
           <div>
-            <h3 class="text-sm sm:text-base font-black">💣 语法拆弹专家（剪断唯一正确的语法导线，剪错就变黑脸！）</h3>
-            <div class="text-[var(--muted-foreground)]">已拆弹 <strong id="bomb-score-txt" class="font-mono text-[var(--success)]">0</strong> · 连胜 <strong id="bomb-streak-txt" class="font-mono text-[var(--primary)]">0</strong></div>
+            <h3 class="text-sm sm:text-base font-black">💣 连贯 5 步语法拆弹（错满 3 格直接爆炸重来 · 答对立降危险挽回！）</h3>
+            <div class="text-[var(--muted-foreground)]">拆弹进度 <strong id="bomb-step-txt" class="font-mono text-[var(--success)]">0/5</strong> · 危险引信 <strong id="bomb-danger-txt" class="font-mono text-[var(--error)]">🟢 安全 (0/3)</strong></div>
           </div>
-          <button id="bomb-next-btn" type="button" class="px-3 py-1.5 rounded-xl duo-btn-ghost font-extrabold cursor-pointer">下一颗炸弹 →</button>
+          <button id="bomb-restart-btn" type="button" class="px-3 py-1.5 rounded-xl duo-btn-ghost font-extrabold cursor-pointer">🔄 新一轮拆弹</button>
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center p-3.5 rounded-2xl bg-[var(--content)] border border-[var(--border)]">
-          <div class="sm:col-span-4 flex flex-col items-center justify-center p-2">
-            <svg id="bomb-svg" viewBox="0 0 180 155" class="w-36 h-auto">
-              <!-- Fuse -->
-              <path d="M90 48 Q108 22 132 24" fill="none" stroke="#92400e" stroke-width="5" stroke-linecap="round"/>
-              <g id="bomb-spark" class="anim-spark" transform="translate(134, 24)">
-                <polygon points="0,-13 4,-4 13,0 4,4 0,13 -4,4 -13,0 -4,-4" fill="#f59e0b"/>
-                <circle cx="0" cy="0" r="4" fill="#fef08a"/>
-              </g>
-              <!-- Bomb Body -->
-              <rect x="76" y="42" width="28" height="14" rx="4" fill="#475569"/>
-              <circle id="bomb-body-circle" cx="90" cy="96" r="46" fill="#1e293b" stroke="#0f172a" stroke-width="4"/>
-              <ellipse cx="74" cy="78" rx="10" ry="6" fill="#fff" opacity="0.22" transform="rotate(-30 74 78)"/>
-              <text id="bomb-face-txt" x="90" y="106" text-anchor="middle" font-size="28">😬</text>
-            </svg>
-            <div id="bomb-status-lbl" class="text-[11px] font-black text-[var(--error)]">⏳ 滋滋冒火花中…选对导线剪断！</div>
+        <!-- Cohesive 5-Wire Progress + 3-Slot Fuse Danger Bar -->
+        <div id="bomb-econ-gate" class="hidden p-4 rounded-2xl bg-[var(--content)] border-2 border-[var(--primary)] text-center space-y-2.5 text-xs"></div>
+        <div id="bomb-arena-wrap" class="space-y-3">
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <div class="p-2.5 rounded-2xl bg-[var(--content)] border border-[var(--border)]">
+              <div class="flex justify-between font-bold mb-1"><span>✂️ 导线进度</span><span id="bomb-step-pct" class="font-mono text-[var(--success)]">0/5</span></div>
+              <div id="bomb-step-dots" class="grid grid-cols-5 gap-1"></div>
+            </div>
+            <div class="p-2.5 rounded-2xl bg-[var(--content)] border border-[var(--border)]">
+              <div class="flex justify-between font-bold mb-1"><span>🔥 引信危险（满3即爆）</span><span id="bomb-danger-pct" class="font-mono text-[var(--error)]">0/3</span></div>
+              <div id="bomb-danger-dots" class="grid grid-cols-3 gap-1"></div>
+            </div>
           </div>
-          <div id="bomb-q-box" class="sm:col-span-8 space-y-2.5 text-xs"></div>
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center p-3.5 rounded-2xl bg-[var(--content)] border border-[var(--border)]">
+            <div class="sm:col-span-4 flex flex-col items-center justify-center p-2">
+              <svg id="bomb-svg" viewBox="0 0 180 155" class="w-36 h-auto">
+                <path id="bomb-fuse-path" d="M90 48 Q108 22 132 24" fill="none" stroke="#92400e" stroke-width="5" stroke-linecap="round"/>
+                <g id="bomb-spark" class="anim-spark" transform="translate(134, 24)">
+                  <polygon points="0,-13 4,-4 13,0 4,4 0,13 -4,4 -13,0 -4,-4" fill="#f59e0b"/>
+                  <circle cx="0" cy="0" r="4" fill="#fef08a"/>
+                </g>
+                <rect x="76" y="42" width="28" height="14" rx="4" fill="#475569"/>
+                <circle id="bomb-body-circle" cx="90" cy="96" r="46" fill="#1e293b" stroke="#0f172a" stroke-width="4"/>
+                <ellipse cx="74" cy="78" rx="10" ry="6" fill="#fff" opacity="0.22" transform="rotate(-30 74 78)"/>
+                <text id="bomb-face-txt" x="90" y="106" text-anchor="middle" font-size="28">😬</text>
+              </svg>
+              <div id="bomb-status-lbl" class="text-[11px] font-black text-center text-[var(--primary)]">⏳ 连续剪对 5 根导线赢 +260 XP！</div>
+            </div>
+            <div id="bomb-q-box" class="sm:col-span-8 space-y-2.5 text-xs"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ARCADE E: 🤖 ADAPTIVE AI BOT ARENA (5-ROUND DUEL WITH AUTO-SCALING BOT!) -->
+      <div id="gpanel-aibot" class="gpanel hidden card-elevated rounded-3xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div>
+            <h3 class="text-sm sm:text-base font-black">🤖 自适应人机西语擂台赛（AI 随你的水平动态升降档！）</h3>
+            <div class="text-[var(--muted-foreground)]">当前对手：<strong id="ai-opponent-lbl" class="text-[var(--primary)]">Lv.1 萌新波比 🤖 (55%胜率)</strong></div>
+          </div>
+          <button id="ai-restart-btn" type="button" class="px-3 py-1.5 rounded-xl duo-btn-ghost font-extrabold cursor-pointer">🔄 开新一局</button>
+        </div>
+        <div id="ai-econ-gate" class="hidden p-4 rounded-2xl bg-[var(--content)] border-2 border-[var(--primary)] text-center space-y-2.5 text-xs"></div>
+        <div id="ai-arena-wrap" class="space-y-3">
+          <!-- VS Scoreboard -->
+          <div class="grid grid-cols-11 gap-2 items-center p-3 rounded-2xl bg-[var(--content)] border border-[var(--border)] text-center text-xs">
+            <div class="col-span-4 p-2 rounded-xl bg-[var(--card)] border-2 border-[#16a34a]">
+              <div class="font-extrabold">🙋 你</div>
+              <div id="ai-me-score" class="text-xl font-black font-mono text-[#16a34a]">0</div>
+            </div>
+            <div class="col-span-3 space-y-0.5">
+              <div class="text-xs font-black text-[var(--primary)]">VS</div>
+              <div id="ai-round-lbl" class="px-2 py-0.5 rounded-full bg-[var(--card)] border border-[var(--border)] font-mono font-bold text-[11px]">第 1/5 局</div>
+            </div>
+            <div class="col-span-4 p-2 rounded-xl bg-[var(--card)] border-2 border-[#2563eb]">
+              <div id="ai-bot-name" class="font-extrabold truncate">🤖 波比</div>
+              <div id="ai-bot-score" class="text-xl font-black font-mono text-[#2563eb]">0</div>
+            </div>
+          </div>
+          <!-- AI Live Thought Bubble -->
+          <div id="ai-thought-bar" class="px-3 py-2 rounded-2xl bg-[var(--content)] border border-[var(--border)] text-xs font-bold flex items-center justify-between gap-2">
+            <span id="ai-thought-txt">🤖 波比正在歪头看题…</span>
+            <span id="ai-tier-badge" class="px-2 py-0.5 rounded-full bg-[var(--card)] border border-[var(--border)] font-mono text-[11px] shrink-0">自适应 Lv.1</span>
+          </div>
+          <!-- Question Box -->
+          <div id="ai-q-box" class="p-4 rounded-2xl bg-[var(--content)] border border-[var(--border)] space-y-3 text-xs"></div>
         </div>
       </div>
 
@@ -1042,7 +1127,15 @@
       doneWorkbookEx: [], clearedVocabLessons: [], courseScope: 'all', ttsRate: 0.5,
       s1Done: [], learnedPhotos: [], gameStars: [], audioDone: [], doneA1Units: [],
       customDailyVocab: [],
-      unitSteps: {} // e.g. { 'A2-L1': [1,2], 'A1-L1': [1,2,3] } -> exact transparent progress!
+      unitSteps: {}, // e.g. { 'A2-L1': [1,2], 'A1-L1': [1,2,3] } -> exact transparent progress!
+      testMode: false, // 🪙 启用真实5级积分门槛与门票消耗（测试阶段先送100万测试积分畅玩！）
+      testGrantActive: false,
+      testGrantInitDone: false,
+      realXpBackup: null,
+      checkinDates: [],
+      checkinStreak: 0,
+      aiLevel: 1,      // 🤖 自适应人机初始 Lv.1 萌新波比 (55% 正确率)
+      arcadeWins: 0
     };
     let state = Object.assign({}, defaultState);
     try {
@@ -1050,6 +1143,15 @@
       if (saved) state = Object.assign({}, defaultState, saved);
       if (!state.unitSteps || typeof state.unitSteps !== 'object') state.unitSteps = {};
       if (![0.5, 0.7, 1.0].includes(state.ttsRate)) state.ttsRate = 0.5;
+      if (!Array.isArray(state.checkinDates)) state.checkinDates = [];
+      // 🧪 测试阶段首次自动赠送 100 万测试积分（保留你的真实积分备份，随时可一键切回真实积分！）
+      if (!state.testGrantInitDone) {
+        state.realXpBackup = Number(state.xp) || 0;
+        state.xp = (Number(state.xp) || 0) + 1000000;
+        state.testGrantActive = true;
+        state.testGrantInitDone = true;
+        state.testMode = false;
+      }
     } catch (e) {}
 
     let syncTimer = null;
@@ -1830,7 +1932,7 @@
         quizFilter = 'level';
         fcDeckKey = ''; // force rebuild deck selector for new level
         memCards = []; // force fresh memory game for new level
-        frogQueue = []; chaseIdx = 0; simSceneIdx = 0; simActiveEntId = null; bombIdx = 0; const seb=document.getElementById('sim-entity-box'); if(seb) seb.innerHTML='<div class="text-center text-[var(--muted-foreground)] font-bold py-2">👆 点击上方卡通场景里任意一个跳动的小物品/角色，开启西语填词互动！</div>';
+        frogQueue = []; chaseIdx = 0; simSceneIdx = 0; simActiveEntId = null; bombQueue = []; aiQueue = []; const seb=document.getElementById('sim-entity-box'); if(seb) seb.innerHTML='<div class="text-center text-[var(--muted-foreground)] font-bold py-2">👆 点击上方卡通场景里任意一个跳动的小物品/角色，开启西语填词互动！</div>';
         matPairs = []; // force fresh match game for new level
         if (lvl === 'A1' && (activeGameMode === 'bodygame' || activeGameMode === 'audio')) activeGameMode = 'memory';
         updateAllUI();
@@ -1889,7 +1991,8 @@
     }
 
     function updateAllUI() {
-      document.getElementById('hdr-xp').textContent = state.xp || 0;
+      const xpVal = Number(state.xp) || 0;
+      document.getElementById('hdr-xp').textContent = xpVal >= 100000 ? (xpVal / 10000).toFixed(1) + '万' : xpVal;
       const lvl = (activeLevel === 'A1' || activeLevel === 'A2') ? activeLevel : 'A2';
       const units = getUnitsForLevel(lvl);
       let sumPct = 0, fullCnt = 0;
@@ -1925,7 +2028,10 @@
       const wc = document.getElementById('wrong-count');
       if (wc) wc.textContent = state.quizWrong.length;
       const stPill = document.getElementById('radar-stars-pill');
-      if (stPill) stPill.textContent = `⭐ ${state.gameStars.length}/14`;
+      if (stPill) stPill.textContent = `⭐ ${state.gameStars.length}/15`;
+      const aw = document.getElementById('hdr-arcade-wins');
+      if (aw) aw.textContent = state.arcadeWins || 0;
+      renderEconomyBar();
       renderLeakRadar();
     }
     function updateHeaderStats() { updateAllUI(); }
@@ -2961,6 +3067,7 @@
       if (m === 'chase') initChaseGame();
       if (m === 'simvida') initSimVida();
       if (m === 'bomb') initBombGame();
+      if (m === 'aibot') initAiBotGame();
       if (m === 'memory' && !memCards.length) startMemoryGame();
       if (m === 'blitz') renderBlitz();
       if (m === 'conj') renderConjSlot();
@@ -3060,7 +3167,7 @@
       { x: 27, y: 84 }, { x: 112, y: 120 }, { x: 196, y: 66 }, { x: 282, y: 122 },
       { x: 368, y: 66 }, { x: 454, y: 120 }, { x: 516, y: 74 }, { x: 571, y: 84 }
     ];
-    let frogQueue = [], frogStep = 0, frogHearts = 3, frogLocked = false, frogLvlCache = '';
+    let frogQueue = [], frogStep = 0, frogHearts = 3, frogConsecOk = 0, frogLocked = false, frogLvlCache = '', frogPaid = false;
 
     function initFrogGame(forceNew=false) {
       const lvl = (activeLevel === 'A1' || activeLevel === 'A2') ? activeLevel : 'A2';
@@ -3070,7 +3177,14 @@
       frogLvlCache = lvl;
       const pool = (window.FROG_LEVELS || {})[lvl] || [];
       frogQueue = [...pool].sort(() => Math.random() - 0.5).slice(0, 6);
-      frogStep = 0; frogHearts = 3; frogLocked = false;
+      frogStep = 0; frogHearts = 3; frogConsecOk = 0; frogLocked = false;
+      if (forceNew) frogPaid = false;
+      if (!frogPaid && state.testMode === false) {
+        const blk = renderEconomyGate('frog-econ-gate', 'frog-q-box', 'frog', () => { frogPaid = true; renderFrogScene(); });
+        if (blk) return;
+      } else {
+        renderEconomyGate('frog-econ-gate', 'frog-q-box', 'frog', () => {});
+      }
       renderFrogScene();
     }
     function renderFrogScene() {
@@ -3090,7 +3204,7 @@
 
       const qBox = document.getElementById('frog-q-box');
       if (frogStep >= 6) {
-        const bonus = rewardGameXP('frog', 25);
+        const bonus = rewardGameXP('frog', 100); state.arcadeWins = (state.arcadeWins || 0) + 1; frogPaid = false;
         markGameStar('frog'); playSfx('win'); burstConfetti();
         qBox.innerHTML = `<div class="text-center space-y-2.5 py-2"><div class="text-lg font-black text-[var(--success)]">🏆 呱呱通关！青蛙成功跳到金色对岸！（+${bonus} XP）</div><button type="button" onclick="initFrogGame(true)" class="px-5 py-2.5 rounded-2xl duo-btn font-black cursor-pointer">🐸 再跳一局新荷塘！</button></div>`;
         return;
@@ -3150,10 +3264,13 @@
         speakES(`${q.before} ${q.ans} ${q.after}`);
         if (bodyAnim) { bodyAnim.classList.remove('anim-frog-hop'); void bodyAnim.offsetWidth; bodyAnim.classList.add('anim-frog-hop'); }
         frogStep++;
-        showDuoReaction(true, `🐸 跃上第 ${frogStep} 片荷叶！${isBonusGame('frog') ? ' (2×双倍!)' : ''}`, `${q.before} ${q.ans} ${q.after} · ${q.exp}`, xp);
+        frogConsecOk = (frogConsecOk || 0) + 1;
+        let healNote = '';
+        if (frogConsecOk >= 2 && frogHearts < 3) { frogHearts++; frogConsecOk = 0; healNote = ' 💖 连对回血 +1心!'; }
+        showDuoReaction(true, `🐸 跃上第 ${frogStep} 片荷叶！${healNote}${isBonusGame('frog') ? ' (2×!)' : ''}`, `${q.before} ${q.ans} ${q.after} · ${q.exp}`, xp);
         setTimeout(() => { frogLocked = false; renderFrogScene(); }, 650);
       } else {
-        frogHearts--;
+        frogHearts--; frogConsecOk = 0;
         playSfx('splash');
         const curPos = FROG_PADS[Math.min(frogStep, 7)];
         if (splash) { splash.setAttribute('transform', `translate(${curPos.x}, ${curPos.y})`); splash.setAttribute('opacity', '1'); setTimeout(() => splash.setAttribute('opacity', '0'), 750); }
@@ -3165,12 +3282,19 @@
     document.getElementById('frog-restart').addEventListener('click', () => initFrogGame(true));
 
     // ===================== ARCADE B: 🚓 POLICE CHASES THIEF =====================
-    let chaseIdx = 0, chaseDist = 50, chaseStreak = 0, chaseLocked = false, chaseLvlCache = '';
+    let chaseIdx = 0, chaseDist = 50, chaseStreak = 0, chaseLocked = false, chaseLvlCache = '', chasePaid = false;
     function initChaseGame(forceNew=false) {
       const lvl = (activeLevel === 'A1' || activeLevel === 'A2') ? activeLevel : 'A2';
       renderLimitedEventBanner();
       if (forceNew || chaseLvlCache !== lvl) {
         chaseLvlCache = lvl; chaseDist = 50; chaseStreak = 0; chaseLocked = false;
+        if (forceNew) chasePaid = false;
+      }
+      if (!chasePaid && state.testMode === false) {
+        const blk = renderEconomyGate('chase-econ-gate', 'chase-q-box', 'chase', () => { chasePaid = true; renderChaseStage(); });
+        if (blk) return;
+      } else {
+        renderEconomyGate('chase-econ-gate', 'chase-q-box', 'chase', () => {});
       }
       renderChaseStage();
     }
@@ -3193,7 +3317,7 @@
 
       const box = document.getElementById('chase-q-box');
       if (chaseDist <= 0) {
-        const bonus = rewardGameXP('chase', 30);
+        const bonus = rewardGameXP('chase', 180); state.arcadeWins = (state.arcadeWins || 0) + 1; chasePaid = false;
         markGameStar('chase'); playSfx('win'); burstConfetti();
         box.innerHTML = `<div class="text-center space-y-2.5 py-2"><div class="text-lg font-black text-[var(--success)]">🚔 ¡Atrapado! 抓捕归案，海鲜饭夺回来了！（+${bonus} XP）</div><button type="button" onclick="initChaseGame(true)" class="px-5 py-2.5 rounded-2xl duo-btn font-black cursor-pointer">🚓 开启下一场追捕！</button></div>`;
         return;
@@ -3344,30 +3468,223 @@
       }
     }
 
-    // ===================== ARCADE D: 💣 GRAMMAR BOMB DEFUSAL =====================
-    let bombIdx = 0, bombScore = 0, bombStreak = 0, bombLocked = false;
-    function initBombGame() { renderLimitedEventBanner(); renderBombStage(); }
-    function renderBombStage() {
-      const lvl = (activeLevel === 'A1' || activeLevel === 'A2') ? activeLevel : 'A2';
-      const list = (window.BOMB_DEFUSAL_Q || {})[lvl] || [];
-      if (!list.length) return;
-      const q = list[bombIdx % list.length];
-      document.getElementById('bomb-score-txt').textContent = bombScore;
-      document.getElementById('bomb-streak-txt').textContent = bombStreak;
-      document.getElementById('bomb-body-circle').setAttribute('fill', '#1e293b');
-      document.getElementById('bomb-face-txt').textContent = '😬';
-      document.getElementById('bomb-spark').setAttribute('opacity', '1');
-      document.getElementById('bomb-status-lbl').textContent = '⏳ 滋滋冒火花中…选对导线剪断！';
-      document.getElementById('bomb-status-lbl').style.color = 'var(--error)';
+    // ===================== V8.1 DAILY CHECK-IN + 1M TEST CREDITS + 5-TIER XP ECONOMY =====================
+    const GAME_ECONOMY = {
+      frog:    { tier: '🥉 Tier 1 青铜', name: '🐸 青蛙过河',   minXP: 100,  fee: 20, jackpot: 100 },
+      chase:   { tier: '🥈 Tier 2 白银', name: '🚓 警察抓小偷', minXP: 300,  fee: 40, jackpot: 180 },
+      simvida: { tier: '🥈 Tier 2 白银', name: '🏡 模拟人生',   minXP: 300,  fee: 40, jackpot: 180 },
+      bomb:    { tier: '🥇 Tier 3 黄金', name: '💣 连贯拆弹',   minXP: 600,  fee: 60, jackpot: 260 },
+      aibot:   { tier: '💎 Tier 4 钻石', name: '🤖 人机擂台',   minXP: 1000, fee: 80, jackpot: 360 }
+    };
+    const CHECKIN_REWARDS = [50, 80, 100, 120, 150, 180, 200];
+    function getTodayStr() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+    }
+    function hasCheckedInToday() {
+      return (state.checkinDates || []).includes(getTodayStr());
+    }
+    function doDailyCheckin() {
+      const today = getTodayStr();
+      if (!Array.isArray(state.checkinDates)) state.checkinDates = [];
+      if (state.checkinDates.includes(today)) {
+        playSfx('jump');
+        showDuoReaction(true, `✅ 今日已签到（已连签 ${state.checkinStreak || 1} 天）！`, '明天记得再来领更高额连签积分哦~', 0);
+        return;
+      }
+      const yest = new Date(Date.now() - 86400000);
+      const yStr = `${yest.getFullYear()}-${String(yest.getMonth()+1).padStart(2,'0')}-${String(yest.getDate()).padStart(2,'0')}`;
+      state.checkinStreak = state.checkinDates.includes(yStr) ? (Number(state.checkinStreak) || 0) + 1 : 1;
+      state.checkinDates.push(today);
+      const reward = CHECKIN_REWARDS[Math.min(state.checkinStreak - 1, CHECKIN_REWARDS.length - 1)];
+      addXP(reward);
+      playSfx('win'); burstConfetti();
+      showDuoReaction(true, `📅 每日签到成功！连签第 ${state.checkinStreak} 天`, `获得每日签到奖励 +${reward} XP（连签7天最高 +200 XP/天）！`, reward);
+    }
 
-      const wireColors = [
-        { name: '🔴 红线', bg: '#ef4444', bd: '#991b1b' },
-        { name: '🟡 黄线', bg: '#eab308', bd: '#854d0e' },
-        { name: '🟢 绿线', bg: '#22c55e', bd: '#166534' }
-      ];
+    function renderEconomyBar() {
+      const isFreeMode = (state.testMode === true);
+      const b = document.getElementById('econ-badge');
+      const d = document.getElementById('econ-desc');
+      const btn = document.getElementById('btn-toggle-economy');
+      const gBtn = document.getElementById('btn-toggle-test-grant');
+      const fullXp = document.getElementById('econ-xp-full');
+      if (fullXp) fullXp.textContent = (Number(state.xp) || 0).toLocaleString();
+      if (b) {
+        b.textContent = isFreeMode ? '🧪 免扣试玩模式' : (state.testGrantActive ? '🪙 5级真实扣分 (含100万测试金)' : '🪙 5级正式积分模式');
+        b.style.background = isFreeMode ? '#16a34a' : '#c84b2c';
+      }
+      if (d) {
+        d.textContent = state.testGrantActive
+          ? '🎁 当前账户已赠送 100 万测试积分（体验真实 5 级门槛与门票扣费，用不完！）；随时可点「恢复真实积分」切回纯手打积分。'
+          : '🔥 当前为纯手打真实积分模式：每日签到 + 免费基础局赚积分，逐级解锁青铜/白银/黄金/钻石与限时 2× 场！';
+      }
+      if (btn) btn.textContent = isFreeMode ? '🪙 开启真实扣分' : '🧪 临时免扣';
+      if (gBtn) gBtn.textContent = state.testGrantActive ? '🔄 恢复真实积分' : '🎁 领100万测试分';
+
+      // Update Daily Check-In buttons in Hero & Games bar
+      const doneToday = hasCheckedInToday();
+      const nextR = CHECKIN_REWARDS[Math.min((Number(state.checkinStreak) || 0), CHECKIN_REWARDS.length - 1)];
+      ['btn-hero-checkin', 'btn-games-checkin'].forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.textContent = doneToday ? `✅ 已签(${state.checkinStreak||1}天)` : (id === 'btn-hero-checkin' ? `📅 签到+${nextR}` : `📅 每日签到 +${nextR}`);
+      });
+    }
+    document.getElementById('btn-toggle-test-grant').addEventListener('click', () => {
+      if (state.testGrantActive) {
+        state.xp = Number(state.realXpBackup || 0);
+        state.testGrantActive = false;
+        showDuoReaction(true, '🔄 已恢复你的真实手打积分！', `当前真实余额：${state.xp.toLocaleString()} XP（随时可再次领取 100 万测试分）`, 0);
+      } else {
+        state.realXpBackup = Number(state.xp) || 0;
+        state.xp = (Number(state.xp) || 0) + 1000000;
+        state.testGrantActive = true;
+        playSfx('win'); burstConfetti();
+        showDuoReaction(true, '🎁 已到账 1,000,000 测试积分！', '现在你可以尽情测试所有 5 级门槛游戏与限时 2× 门票扣费流程啦！', 0);
+      }
+      saveState(); updateAllUI();
+      if (activeGameMode === 'frog') initFrogGame(true);
+      if (activeGameMode === 'chase') initChaseGame(true);
+      if (activeGameMode === 'bomb') initBombGame(true);
+      if (activeGameMode === 'aibot') initAiBotGame(true);
+    });
+    document.getElementById('btn-toggle-economy').addEventListener('click', () => {
+      state.testMode = (state.testMode !== true);
+      saveState();
+      renderEconomyBar();
+      playSfx('jump');
+      showDuoReaction(true, state.testMode ? '🧪 已切换为【临时免扣模式】' : '🪙 已开启【5级真实门槛扣分模式】！',
+        state.testMode ? '临时免除门票扣分~' : '所有门槛游戏与限时 2× 活动将按 5 级阶梯扣除门票并派发高额奖金！', 0);
+      if (activeGameMode === 'frog') initFrogGame(true);
+      if (activeGameMode === 'chase') initChaseGame(true);
+      if (activeGameMode === 'bomb') initBombGame(true);
+      if (activeGameMode === 'aibot') initAiBotGame(true);
+    });
+
+    function renderEconomyGate(gateElId, arenaElId, gameKey, onPaidStart) {
+      const gate = document.getElementById(gateElId);
+      const arena = arenaElId ? document.getElementById(arenaElId) : null;
+      const cfg = GAME_ECONOMY[gameKey];
+      if (!gate || !cfg) return false;
+      const isTest = (state.testMode === true);
+      const bonus = isBonusGame(gameKey);
+      const actualMin = bonus ? Math.max(cfg.minXP, 500) : cfg.minXP;
+      const actualFee = bonus ? 100 : cfg.fee;
+      const actualWin = bonus ? cfg.jackpot * 2 : cfg.jackpot;
+      if (isTest) {
+        gate.classList.remove('hidden');
+        gate.innerHTML = `<div class="flex flex-wrap items-center justify-between gap-2 text-left"><span>🧪 <strong>测试期免扣费</strong> · 正式规则：门槛 <strong>${cfg.minXP} XP</strong> · 门票 <strong>-${actualFee} XP</strong> · 赢整局大奖 <strong class="text-[var(--success)]">+${actualWin} XP${bonus ? ' (2×限时!)' : ''}</strong></span></div>`;
+        if (arena) arena.classList.remove('hidden');
+        return false; // not blocked
+      }
+      // Official Economy Mode!
+      if (arena) arena.classList.add('hidden');
+      gate.classList.remove('hidden');
+      const curXP = state.xp || 0;
+      if (curXP < actualMin) {
+        gate.innerHTML = `
+          <div class="text-sm font-black text-[var(--error)]">🔒 积分门槛未达到（需 ${actualMin} XP，当前 ${curXP} XP）</div>
+          <div class="text-[var(--muted-foreground)]">先去免费局（翻牌连连看 / 语法快闪 / 闪卡）赚够 ${actualMin - curXP} XP 即可解锁！</div>
+          <button type="button" onclick="setGameMode('blitz')" class="px-4 py-2 rounded-xl duo-btn font-black cursor-pointer">⚡ 去免费语法快闪赚 XP →</button>
+        `;
+        return true;
+      }
+      if (curXP < actualFee) {
+        gate.innerHTML = `
+          <div class="text-sm font-black text-[var(--error)]">🪙 积分不足支付门票（需 ${actualFee} XP，当前 ${curXP} XP）</div>
+          <button type="button" onclick="setGameMode('memory')" class="px-4 py-2 rounded-xl duo-btn font-black cursor-pointer">🃏 去免费翻牌局赚积分 →</button>
+        `;
+        return true;
+      }
+      gate.innerHTML = `
+        <div class="text-sm font-black text-[var(--primary)]">🪙 ${cfg.tier} · 【${cfg.name}】${bonus ? ' · 🔥 限时 2× 双倍场！' : ''}</div>
+        <div class="text-[var(--muted-foreground)]">本局入场门票 <strong>-${actualFee} XP</strong> · 赢下整局狂赚 <strong class="text-[var(--success)]">+${actualWin} XP</strong>（回本超 5 倍！）</div>
+        <button type="button" id="${gateElId}-pay-btn" class="px-5 py-2.5 rounded-2xl duo-btn-green font-black cursor-pointer">🪙 支付 -${actualFee} XP 立即开局！</button>
+      `;
+      document.getElementById(`${gateElId}-pay-btn`).onclick = () => {
+        state.xp = Math.max(0, (state.xp || 0) - actualFee);
+        saveState(); updateAllUI();
+        gate.classList.add('hidden');
+        if (arena) arena.classList.remove('hidden');
+        playSfx('jump');
+        onPaidStart();
+      };
+      return true;
+    }
+
+    // ===================== ARCADE D: 💣 COHESIVE 5-STEP GRAMMAR BOMB DEFUSAL =====================
+    let bombQueue = [], bombStep = 0, bombDanger = 0, bombLocked = false, bombLvlCache = '', bombPaid = false;
+    function initBombGame(forceNew=false) {
+      const lvl = (activeLevel === 'A1' || activeLevel === 'A2') ? activeLevel : 'A2';
+      renderLimitedEventBanner();
+      if (forceNew || bombLvlCache !== lvl || !bombQueue.length) {
+        bombLvlCache = lvl;
+        const pool = (window.BOMB_DEFUSAL_Q || {})[lvl] || [];
+        bombQueue = [...pool].sort(() => Math.random() - 0.5).slice(0, 8);
+        bombStep = 0; bombDanger = 0; bombLocked = false;
+        if (forceNew) bombPaid = false;
+      }
+      if (!bombPaid && state.testMode === false) {
+        const blocked = renderEconomyGate('bomb-econ-gate', 'bomb-arena-wrap', 'bomb', () => {
+          bombPaid = true; renderBombStage();
+        });
+        if (blocked) return;
+      } else {
+        renderEconomyGate('bomb-econ-gate', 'bomb-arena-wrap', 'bomb', () => {});
+      }
+      renderBombStage();
+    }
+    function renderBombStage() {
+      if (!bombQueue.length) return;
+      document.getElementById('bomb-step-txt').textContent = `${Math.min(bombStep, 5)}/5`;
+      document.getElementById('bomb-step-pct').textContent = `${Math.min(bombStep, 5)}/5`;
+      const dLabels = ['🟢 安全 (0/3)', '🟡 冒烟警告 (1/3)', '🔴 极度危急 (2/3)', '💥 彻底引爆 (3/3)'];
+      document.getElementById('bomb-danger-txt').textContent = dLabels[Math.min(bombDanger, 3)];
+      document.getElementById('bomb-danger-pct').textContent = `${Math.min(bombDanger, 3)}/3`;
+
+      document.getElementById('bomb-step-dots').innerHTML = [0,1,2,3,4].map(i =>
+        `<div class="h-2.5 rounded-full ${i < bombStep ? 'bg-[#16a34a]' : 'bg-[var(--card)] border border-[var(--border)]'}"></div>`
+      ).join('');
+      document.getElementById('bomb-danger-dots').innerHTML = [0,1,2].map(i =>
+        `<div class="h-2.5 rounded-full ${i < bombDanger ? (bombDanger >= 2 ? 'bg-[#dc2626] anim-shake' : 'bg-[#f59e0b]') : 'bg-[var(--card)] border border-[var(--border)]'}"></div>`
+      ).join('');
+
+      const bodyCol = bombStep >= 5 ? '#16a34a' : bombDanger >= 3 ? '#dc2626' : bombDanger === 2 ? '#991b1b' : bombDanger === 1 ? '#78350f' : '#1e293b';
+      const face = bombStep >= 5 ? '💐' : bombDanger >= 3 ? '💥' : bombDanger === 2 ? '😱' : bombDanger === 1 ? '😰' : '😬';
+      document.getElementById('bomb-body-circle').setAttribute('fill', bodyCol);
+      document.getElementById('bomb-face-txt').textContent = face;
+      document.getElementById('bomb-spark').setAttribute('opacity', (bombStep >= 5 || bombDanger >= 3) ? '0' : '1');
+
       const box = document.getElementById('bomb-q-box');
+      if (bombStep >= 5) {
+        const bonus = rewardGameXP('bomb', 260);
+        state.arcadeWins = (state.arcadeWins || 0) + 1; bombPaid = false;
+        markGameStar('bomb'); playSfx('win'); burstConfetti(); saveState(); updateAllUI();
+        document.getElementById('bomb-status-lbl').textContent = '💐 超级炸弹已彻底拆除！';
+        document.getElementById('bomb-status-lbl').style.color = 'var(--success)';
+        box.innerHTML = `<div class="text-center space-y-2.5 py-2"><div class="text-base font-black text-[var(--success)]">🏆 拆弹大师！连贯剪完 5 根导线赢下整局！（+${bonus} XP）</div><button type="button" onclick="initBombGame(true)" class="px-5 py-2.5 rounded-2xl duo-btn font-black cursor-pointer">💣 再拆一颗新炸弹！</button></div>`;
+        return;
+      }
+      if (bombDanger >= 3) {
+        bombPaid = false;
+        document.getElementById('bomb-status-lbl').textContent = '💥 危险满 3 格彻底爆炸！本局失败！';
+        document.getElementById('bomb-status-lbl').style.color = 'var(--error)';
+        box.innerHTML = `<div class="text-center space-y-2.5 py-2"><div class="text-base font-black text-[var(--error)]">💥 ¡BOOOOM! 连续失误引爆了整颗炸弹，需要重头再来！</div><div class="text-[var(--muted-foreground)]">记住技巧：中间只要答对 1 根导线，就能冷却引信 -1 格实现挽回！</div><button type="button" onclick="initBombGame(true)" class="px-5 py-2.5 rounded-2xl duo-btn font-black cursor-pointer">🔄 从 0/5 重新拆弹！</button></div>`;
+        return;
+      }
+
+      document.getElementById('bomb-status-lbl').textContent = bombDanger === 2 ? '🚨 最后一次挽回机会！答对立降危险！' : bombDanger === 1 ? '💨 引信冒烟了！答对即可降温挽回！' : `⏳ 第 ${bombStep + 1}/5 根导线 · 剪断唯一正确语法！`;
+      document.getElementById('bomb-status-lbl').style.color = bombDanger >= 1 ? 'var(--error)' : 'var(--primary)';
+
+      const q = bombQueue[(bombStep + bombDanger) % bombQueue.length];
+      const wireColors = [
+        { name: '🔴 红线', bg: '#ef4444' },
+        { name: '🟡 黄线', bg: '#eab308' },
+        { name: '🟢 绿线', bg: '#22c55e' }
+      ];
       box.innerHTML = `
-        <div class="text-sm font-black">${q.q}</div>
+        <div class="text-sm font-black">导线 #${bombStep + 1}：${q.q}</div>
         <div id="bomb-wires" class="space-y-2"></div>
         <div id="bomb-fb" class="hidden p-2.5 rounded-xl bg-[var(--card)] border text-xs"></div>
       `;
@@ -3379,38 +3696,136 @@
         b.innerHTML = `<span class="flex items-center gap-2"><span class="px-2 py-0.5 rounded-lg text-white text-[11px] font-black shrink-0" style="background:${wc.bg}">${wc.name}</span><span>${txt}</span></span><span class="shrink-0">✂️</span>`;
         b.addEventListener('click', () => {
           if (bombLocked) return; bombLocked = true; fb.classList.remove('hidden');
-          document.getElementById('bomb-spark').setAttribute('opacity', '0');
           if (i === q.ans) {
-            bombScore++; bombStreak++;
-            const xp = rewardGameXP('bomb', 12);
+            bombStep++;
+            let recoverTxt = '';
+            if (bombDanger > 0) { bombDanger--; recoverTxt = ' 🛡️ 引信降温挽回 -1 格！'; }
+            const xp = rewardGameXP('bomb', 10);
             playSfx('ok'); speakES(txt);
-            if (bombScore >= 4) markGameStar('bomb');
-            document.getElementById('bomb-body-circle').setAttribute('fill', '#16a34a');
-            document.getElementById('bomb-face-txt').textContent = '💐';
-            document.getElementById('bomb-status-lbl').textContent = '✅ 拆弹成功！炸弹变成了鲜花！';
-            document.getElementById('bomb-status-lbl').style.color = 'var(--success)';
             b.style.borderColor = '#16a34a'; b.style.background = '#dcfce7';
-            fb.style.borderColor = '#16a34a'; fb.innerHTML = `✂️ <strong>拆弹成功！</strong>${q.exp}`;
-            showDuoReaction(true, `💐 拆弹成功！连胜 ${bombStreak}${isBonusGame('bomb') ? ' (2×!)' : ''}`, q.exp, xp);
+            fb.style.borderColor = '#16a34a'; fb.innerHTML = `✂️ <strong>剪对了 (${bombStep}/5)！${recoverTxt}</strong> ${q.exp}`;
+            showDuoReaction(true, `✂️ 导线 #${bombStep} 拆除！${recoverTxt}`, q.exp, xp);
           } else {
-            bombStreak = 0; playSfx('boom');
-            document.getElementById('bomb-body-circle').setAttribute('fill', '#dc2626');
-            document.getElementById('bomb-face-txt').textContent = '💥';
-            document.getElementById('bomb-status-lbl').textContent = '💥 ¡PUM! 剪错线炸成小黑脸啦！';
+            bombDanger++;
+            playSfx('boom');
             document.getElementById('bomb-svg').classList.add('anim-shake');
             setTimeout(() => document.getElementById('bomb-svg').classList.remove('anim-shake'), 500);
             b.style.borderColor = '#dc2626';
-            fb.style.borderColor = '#dc2626'; fb.innerHTML = `💥 正解是 <strong>${q.wires[q.ans]}</strong>！${q.exp}`;
-            showDuoReaction(false, '💥 ¡PUM! 脸黑啦！快记住这条语法！', q.exp, 0);
+            fb.style.borderColor = '#dc2626'; fb.innerHTML = `🔥 <strong>剪错线！危险度升至 ${bombDanger}/3！</strong>正解：<strong>${q.wires[q.ans]}</strong> · ${q.exp}`;
+            showDuoReaction(false, bombDanger >= 3 ? '💥 危险满 3 格！炸弹引爆啦！' : `🔥 引信危险 ${bombDanger}/3！下一题答对即可挽回！`, q.exp, 0);
           }
-          document.getElementById('bomb-score-txt').textContent = bombScore;
-          document.getElementById('bomb-streak-txt').textContent = bombStreak;
-          setTimeout(() => { bombLocked = false; bombIdx++; renderBombStage(); }, 1800);
+          setTimeout(() => { bombLocked = false; renderBombStage(); }, 1200);
         });
         ww.appendChild(b);
       });
     }
-    document.getElementById('bomb-next-btn').addEventListener('click', () => { bombLocked = false; bombIdx++; renderBombStage(); });
+    document.getElementById('bomb-restart-btn').addEventListener('click', () => initBombGame(true));
+
+    // ===================== ARCADE E: 🤖 ADAPTIVE AI BOT ARENA (5-ROUND DUEL!) =====================
+    const AI_TIERS = [
+      { lv: 1, name: '🤖 萌新波比', acc: 0.55, tag: 'Lv.1 新手陪练 (55%)', winLine: '波比挠头：你进步太快啦！下次我认真点！', loseLine: '波比加油：差一点点，我故意放慢一点陪你练~' },
+      { lv: 2, name: '🦊 认真露西', acc: 0.68, tag: 'Lv.2 进阶陪练 (68%)', winLine: '露西鼓掌：¡Increíble! 你的语感超棒！', loseLine: '露西鼓励：这一局节奏有点快，下局稍微降点难度！' },
+      { lv: 3, name: '🦉 学霸卡洛斯', acc: 0.78, tag: 'Lv.3 高手陪练 (78%)', winLine: '卡洛斯惊叹：居然赢了学霸，太强了！', loseLine: '卡洛斯提示：别急，复盘错题下局就能反杀！' },
+      { lv: 4, name: '🦁 马德里冠军', acc: 0.88, tag: 'Lv.4 巅峰王者 (88%)', winLine: '马德里冠军鞠躬：¡Campeón! 你已经是西语大师！', loseLine: '冠军致意：能和我打这么胶着已经超厉害了！' }
+    ];
+    let aiQueue = [], aiRound = 0, aiMeScore = 0, aiBotScore = 0, aiLocked = false, aiLvlCache = '', aiPaid = false;
+
+    function getCurrentAiTier() {
+      const lv = Math.max(1, Math.min(4, Number(state.aiLevel) || 1));
+      return AI_TIERS[lv - 1];
+    }
+    function initAiBotGame(forceNew=false) {
+      const lvl = (activeLevel === 'A1' || activeLevel === 'A2') ? activeLevel : 'A2';
+      renderLimitedEventBanner();
+      if (forceNew || aiLvlCache !== lvl || !aiQueue.length) {
+        aiLvlCache = lvl;
+        // Build rich 5-round question pool from current level's Blitz + Conj + Bomb questions!
+        const bPool = (window.BLITZ_QUESTIONS || []).filter(x => (x.level || '').includes(lvl) || (x.lvl || '').includes(lvl))
+          .map(x => ({ q: x.q, opts: [x.a, x.b], ansText: x.ans === 'a' ? x.a : x.b, exp: x.exp }));
+        const cPool = (window.CONJ_SLOTS || []).filter(x => x.level === lvl)
+          .map(x => ({ q: `动词变位：${x.verb} · 【${x.pronoun} / ${x.tense}】`, opts: [...x.opts], ansText: x.ans, exp: x.tip }));
+        aiQueue = [...bPool, ...cPool].sort(() => Math.random() - 0.5).slice(0, 5);
+        aiRound = 0; aiMeScore = 0; aiBotScore = 0; aiLocked = false;
+        if (forceNew) aiPaid = false;
+      }
+      if (!aiPaid && state.testMode === false) {
+        const blocked = renderEconomyGate('ai-econ-gate', 'ai-arena-wrap', 'aibot', () => {
+          aiPaid = true; renderAiBotStage();
+        });
+        if (blocked) return;
+      } else {
+        renderEconomyGate('ai-econ-gate', 'ai-arena-wrap', 'aibot', () => {});
+      }
+      renderAiBotStage();
+    }
+    function renderAiBotStage() {
+      const tier = getCurrentAiTier();
+      document.getElementById('ai-opponent-lbl').textContent = `${tier.name} · ${tier.tag}`;
+      document.getElementById('ai-bot-name').textContent = tier.name;
+      document.getElementById('ai-tier-badge').textContent = `自适应 Lv.${tier.lv}`;
+      document.getElementById('ai-me-score').textContent = aiMeScore;
+      document.getElementById('ai-bot-score').textContent = aiBotScore;
+      document.getElementById('ai-round-lbl').textContent = `第 ${Math.min(aiRound + 1, 5)}/5 局`;
+
+      const box = document.getElementById('ai-q-box');
+      if (aiRound >= 5) {
+        aiPaid = false;
+        const won = aiMeScore > aiBotScore;
+        const draw = aiMeScore === aiBotScore;
+        if (won) {
+          const bonus = rewardGameXP('aibot', 360);
+          state.arcadeWins = (state.arcadeWins || 0) + 1;
+          state.aiLevel = Math.min(4, (Number(state.aiLevel) || 1) + 1);
+          markGameStar('aibot'); playSfx('win'); burstConfetti(); saveState(); updateAllUI();
+          document.getElementById('ai-thought-txt').textContent = tier.winLine;
+          box.innerHTML = `<div class="text-center space-y-2.5 py-2"><div class="text-lg font-black text-[var(--success)]">🏆 胜出 (${aiMeScore} : ${aiBotScore})！击败 ${tier.name} 赢取大奖 +${bonus} XP！</div><div class="text-[var(--muted-foreground)]">🤖 自适应引擎提示：你的实力已获认证，下局 AI 自动升至 <strong>Lv.${state.aiLevel}</strong> 陪练！</div><button type="button" onclick="initAiBotGame(true)" class="px-5 py-2.5 rounded-2xl duo-btn font-black cursor-pointer">🤖 迎战下一位 AI 对手！</button></div>`;
+        } else {
+          const cons = rewardGameXP('aibot', draw ? 40 : 15);
+          if (!draw) state.aiLevel = Math.max(1, (Number(state.aiLevel) || 1) - 1);
+          saveState(); updateAllUI();
+          document.getElementById('ai-thought-txt').textContent = tier.loseLine;
+          box.innerHTML = `<div class="text-center space-y-2.5 py-2"><div class="text-base font-black ${draw ? 'text-[var(--warning)]' : 'text-[var(--primary)]'}">${draw ? '🤝 平局握手' : '💪 惜败一筹'} (${aiMeScore} : ${aiBotScore}) · 参与奖励 +${cons} XP</div><div class="text-[var(--muted-foreground)]">🤖 自适应引擎已贴心调整对手强度至 <strong>Lv.${state.aiLevel}</strong>，下局更顺手！</div><button type="button" onclick="initAiBotGame(true)" class="px-5 py-2.5 rounded-2xl duo-btn font-black cursor-pointer">🔄 再战一局反杀！</button></div>`;
+        }
+        return;
+      }
+
+      const q = aiQueue[aiRound];
+      if (!q) return;
+      document.getElementById('ai-thought-txt').textContent = `${tier.name} 正在挠头看第 ${aiRound + 1} 题…快抢答！`;
+      const shuffled = [...q.opts].sort(() => Math.random() - 0.5);
+      box.innerHTML = `
+        <div class="text-sm sm:text-base font-black text-center">${q.q}</div>
+        <div id="ai-opts" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+        <div id="ai-round-fb" class="hidden p-2.5 rounded-xl bg-[var(--card)] border text-xs"></div>
+      `;
+      const ow = document.getElementById('ai-opts'), fb = document.getElementById('ai-round-fb');
+      shuffled.forEach(optTxt => {
+        const b = document.createElement('button'); b.type = 'button';
+        b.className = 'p-3 rounded-2xl duo-btn-ghost font-extrabold text-xs sm:text-sm cursor-pointer';
+        b.textContent = optTxt;
+        b.addEventListener('click', () => {
+          if (aiLocked) return; aiLocked = true; fb.classList.remove('hidden');
+          const meOk = (optTxt === q.ansText);
+          // Adaptive AI rolls according to its current tier accuracy!
+          const botOk = Math.random() < tier.acc;
+          if (meOk) { aiMeScore += 20; playSfx('ok'); speakES(q.ansText); b.style.background = '#16a34a'; b.style.color = '#fff'; }
+          else { playSfx('err'); b.classList.add('anim-shake'); b.style.borderColor = '#dc2626'; }
+          if (botOk) aiBotScore += 20;
+          const botMsg = botOk ? `${tier.name} 也答对了 (+20)` : `${tier.name} 居然踩雷答错了 😅 (+0)`;
+          document.getElementById('ai-thought-txt').textContent = botMsg;
+          document.getElementById('ai-me-score').textContent = aiMeScore;
+          document.getElementById('ai-bot-score').textContent = aiBotScore;
+          fb.style.borderColor = meOk ? '#16a34a' : '#dc2626';
+          fb.innerHTML = `${meOk ? '✅ 你答对了 (+20分)！' : '❌ 正解是 <strong>' + q.ansText + '</strong>。'} · ${botMsg}<br>💡 ${q.exp}`;
+          showDuoReaction(meOk, meOk ? `🤖 回合 #${aiRound+1} 得分！` : `😅 正解：${q.ansText}`, botMsg, meOk ? 10 : 0);
+          if (meOk) rewardGameXP('aibot', 10);
+          aiRound++;
+          setTimeout(() => { aiLocked = false; renderAiBotStage(); }, 1550);
+        });
+        ow.appendChild(b);
+      });
+    }
+    document.getElementById('ai-restart-btn').addEventListener('click', () => initAiBotGame(true));
 
         // GAME 1: 🃏 MEMORY MATCH (PHOTO <-> SPANISH PAIRS!)
     let memCards = [], memFlipped = [], memMatched = 0, memMoves = 0, memLocked = false;

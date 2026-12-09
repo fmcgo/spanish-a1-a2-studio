@@ -1516,5 +1516,13 @@ window.LIMITED_EVENTS = [
     "title": "限时排爆：语法拆弹大师赛",
     "sub": "剪断唯一正确的语法导线，拆弹成功 2× 双倍经验！",
     "color": "#d97706"
+  },
+  {
+    "id": "ev_aibot",
+    "game": "aibot",
+    "icon": "🤖",
+    "title": "限时擂台：自适应 AI 陪练争霸赛",
+    "sub": "5 回合击败自适应 AI 赢取 2× 双倍超级大奖 (+320 XP)！",
+    "color": "#7c3aed"
   }
 ];
