@@ -1,0 +1,617 @@
+// ==================== V10 RANKED GLOBAL ENGINE + SUPER NUMBER LISTENING + LESSON DIALOGUE LOOP ====================
+(function () {
+  function escHtml(s) {
+    return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+  function escJs(s) {
+    return String(s || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/\n/g, ' ');
+  }
+
+  // ==================== 1. 🏆 王者荣耀式 10 大段位排位自适应系统 ====================
+  const RANK_TIERS = [
+    { tier: 1,  id: 'bronze',    icon: '🥉', name: '倔强青铜', minTotal: 0,   span: 3,  cefr: 'A1 入门', color: '#92400e', grad: 'linear-gradient(135deg,#92400e,#d97706)', desc: 'A1 高频问候、基础名词与生活词（新手保星不掉段）', protected: true },
+    { tier: 2,  id: 'silver',    icon: '🥈', name: '秩序白银', minTotal: 3,   span: 3,  cefr: 'A1 基础', color: '#475569', grad: 'linear-gradient(135deg,#475569,#94a3b8)', desc: 'A1 阴阳性辨析、数字星期与日常实拍词（新手保星）', protected: true },
+    { tier: 3,  id: 'gold',      icon: '🥇', name: '荣耀黄金', minTotal: 6,   span: 4,  cefr: 'A1 核心', color: '#b45309', grad: 'linear-gradient(135deg,#ca8a04,#facc15)', desc: 'A1 规则现在时变位、ser/estar/hay 核心句型' },
+    { tier: 4,  id: 'platinum',  icon: '💠', name: '尊贵铂金', minTotal: 10,  span: 4,  cefr: 'A1 进阶', color: '#0284c7', grad: 'linear-gradient(135deg,#0369a1,#38bdf8)', desc: 'A1 不规则动词、gustar、反身动词与购物点餐' },
+    { tier: 5,  id: 'diamond',   icon: '💎', name: '永恒钻石', minTotal: 14,  span: 5,  cefr: 'A1→A2',   color: '#4f46e5', grad: 'linear-gradient(135deg,#4338ca,#818cf8)', desc: 'A1 全量 + A2 过渡：健康身体、比较级与正在进行时' },
+    { tier: 6,  id: 'starlight', icon: '✨', name: '至尊星耀', minTotal: 19,  span: 5,  cefr: 'A2 核心', color: '#9333ea', grad: 'linear-gradient(135deg,#7e22ce,#c084fc)', desc: 'A2 三大过去时（完成时/简单过去/未完成时）混战' },
+    { tier: 7,  id: 'king',      icon: '👑', name: '最强王者', minTotal: 24,  span: 25, cefr: 'A2 满配', color: '#dc2626', grad: 'linear-gradient(135deg,#b91c1c,#f59e0b)', desc: 'A2 全量复合句、双宾语代词与命令式（王者无限加星 ★）', kingBase: 24 },
+    { tier: 8,  id: 'glory',     icon: '🔥', name: '荣耀王者', minTotal: 49,  span: 25, cefr: 'A2→B1',   color: '#ea580c', grad: 'linear-gradient(135deg,#c2410c,#facc15)', desc: '王者 25★ 晋升 · 解锁 B1 虚拟式入门与条件式高阶池', kingBase: 24 },
+    { tier: 9,  id: 'legend',    icon: '⚡', name: '传奇王者', minTotal: 74,  span: 50, cefr: 'B1 进阶', color: '#be185d', grad: 'linear-gradient(135deg,#9d174d,#f43f5e)', desc: '王者 50★ 晋升 · B1-B2 长难句与极速 AI 反应压迫', kingBase: 24 },
+    { tier: 10, id: 'mythic',    icon: '🌌', name: '百星传说', minTotal: 124, span: 999,cefr: 'B2 巅峰', color: '#1e1b4b', grad: 'linear-gradient(135deg,#1e1b4b,#7c3aed,#f59e0b)', desc: '王者 100★+ 封神 · 全西语知识库大师级终极试炼', kingBase: 24 }
+  ];
+  window.RANK_TIERS = RANK_TIERS;
+
+  // High-tier B1/B2 reserve questions for Glory / Legend / Mythic tiers (T8-T10)!
+  const B1_B2_RESERVE_BLITZ = [
+    { q: '【B1 虚拟式入门】我希望你明天能来参加派对：Espero que ____ a la fiesta mañana.', a: 'vengas', b: 'vienes', ans: 'a', exp: '表达愿望/希望 (esperar que + 主语不同) 必须用虚拟式现在时：venir → vengas！', level: 'B1', tier: 8 },
+    { q: '【B1 虚拟式】我不认为今天会下雨：No creo que ____ hoy.', a: 'llueva', b: 'llueve', ans: 'a', exp: 'no creer que 否定观点触发虚拟式：llover → llueva。', level: 'B1', tier: 8 },
+    { q: '【B1 简单条件式】如果我有钱，我会买栋海边房子：Si tuviera dinero, ____ una casa en la playa.', a: 'compraría', b: 'compraré', ans: 'a', exp: '非真实假设句：Si + 虚拟式过去未完成时，主句用简单条件式 -ría！', level: 'B1', tier: 8 },
+    { q: '【B1 por vs para】为了通过 DELE 考试，我每天学习：Estudio todos los días ____ aprobar el DELE.', a: 'para', b: 'por', ans: 'a', exp: '表目的/目标（为了……）用 para + 动词原形。', level: 'B1', tier: 8 },
+    { q: '【B1 过去完成时】我到车站时，火车已经开走了：Cuando llegué, el tren ya ____.', a: 'había salido', b: 'ha salido', ans: 'a', exp: '“过去的过去”用过去完成时：había + 过去分词。', level: 'B1', tier: 9 },
+    { q: '【B1 虚拟式时间从句】当你到马德里时给我打电话：Llámame cuando ____ a Madrid.', a: 'llegues', b: 'llegas', ans: 'a', exp: 'cuando 引导尚未发生的将来时间从句必须用虚拟式：llegues！', level: 'B1', tier: 9 },
+    { q: '【B2 让步从句】虽然很贵（即使可能贵），我还是想买：Aunque ____ caro, lo compraré.', a: 'sea', b: 'es', ans: 'a', exp: 'aunque + 虚拟式表尚未证实/假设的让步（“就算贵我也买”）。', level: 'B2', tier: 9 },
+    { q: '【B2 双宾语 le→se】我把钥匙给他了：____ la di ayer.', a: 'Se', b: 'Le', ans: 'a', exp: '间接宾语 le/les 遇到直接宾语 lo/la/los/las 必须变音为 se！', level: 'B2', tier: 8 },
+    { q: '【B2 虚拟式情感】很遗憾你不能来：Qué pena que no ____ venir.', a: 'puedas', b: 'puedes', ans: 'a', exp: '情感评价句型（Qué pena que / Me alegra que）后必须接虚拟式！', level: 'B2', tier: 9 },
+    { q: '【B2 被动语态】这本书是塞万提斯写的：Este libro ____ por Cervantes.', a: 'fue escrito', b: 'estuvo escrito', ans: 'a', exp: '动作被动语态用 ser + 过去分词 + por 施事者（escribir 不规则分词 escrito）。', level: 'B2', tier: 10 },
+    { q: '【B2 条件完成时】早知道我就带伞了：Si lo hubiera sabido, ____ paraguas.', a: 'habría traído', b: 'traería', ans: 'a', exp: '与过去事实相反的虚拟条件句：Si + hubiera/hubiese + pp，主句用 habría + pp！', level: 'B2', tier: 10 },
+    { q: '【B2 高级连词】只要你提前告诉我，我就等你：Te espero con tal de que me ____ antes.', a: 'avises', b: 'avisas', ans: 'a', exp: 'con tal de que（只要）、antes de que、sin que 永远接虚拟式！', level: 'B2', tier: 10 }
+  ];
+  window.B1_B2_RESERVE_BLITZ = B1_B2_RESERVE_BLITZ;
+
+  let sessionPreviewTier = undefined; // undefined = read from state.rank; null/1..10 = authoritative local choice
+  function ensureRankState() {
+    if (typeof state === 'undefined' || !state) return { totalStars: 0, streak: 0, bestStars: 0, previewTier: null, updatedAt: 0 };
+    if (!state.rank || typeof state.rank !== 'object') {
+      state.rank = { totalStars: 0, streak: 0, bestStars: 0, previewTier: null, updatedAt: 0 };
+    }
+    if (sessionPreviewTier !== undefined) state.rank.previewTier = sessionPreviewTier;
+    return state.rank;
+  }
+
+  window.getRankInfo = function () {
+    const r = ensureRankState();
+    const total = Math.max(0, Number(r.totalStars) || 0);
+    let actual = RANK_TIERS[0];
+    for (let i = RANK_TIERS.length - 1; i >= 0; i--) {
+      if (total >= RANK_TIERS[i].minTotal) { actual = RANK_TIERS[i]; break; }
+    }
+    const isKing = actual.tier >= 7;
+    const displayStars = isKing ? (total - 24) : (total - actual.minTotal);
+    const nextTier = RANK_TIERS[actual.tier] || null;
+    const needStars = isKing ? (nextTier ? (nextTier.minTotal - 24) : 100) : actual.span;
+    const effectiveTier = r.previewTier ? (RANK_TIERS.find(t => t.tier === r.previewTier) || actual) : actual;
+    return {
+      actual,
+      effective: effectiveTier,
+      isPreview: Boolean(r.previewTier && r.previewTier !== actual.tier),
+      totalStars: total,
+      displayStars,
+      needStars,
+      isKing,
+      streak: r.streak || 0,
+      bestStars: Math.max(total, r.bestStars || 0),
+      labelShort: isKing ? `${actual.icon} ${actual.name} ${displayStars}★` : `${actual.icon} ${actual.name} ${displayStars}/${actual.span}★`
+    };
+  };
+
+  window.recordRankMatch = function (won, gameName) {
+    const r = ensureRankState();
+    const before = window.getRankInfo();
+    if (won) {
+      r.streak = (r.streak || 0) + 1;
+      const bonus = r.streak >= 3 ? 2 : 1;
+      r.totalStars = (r.totalStars || 0) + bonus;
+      r.bestStars = Math.max(r.bestStars || 0, r.totalStars);
+      r.updatedAt = Date.now();
+      saveState();
+      const after = window.getRankInfo();
+      window.renderRankUI();
+      if (after.actual.tier > before.actual.tier) {
+        playSfx('win'); burstConfetti();
+        showDuoReaction(true, `🎊 晋级成功！${after.actual.icon} ${after.actual.name}！`, `已解锁【${after.actual.cefr}】自适应题库难度！`, 50);
+      } else if (bonus === 2) {
+        showDuoReaction(true, `🔥 ${r.streak} 连胜触发双星！排位 +2★`, `当前段位：${after.labelShort}`, 0);
+      }
+    } else {
+      r.streak = 0;
+      if (!before.actual.protected && (r.totalStars || 0) > 0) {
+        r.totalStars = Math.max(0, (r.totalStars || 0) - 1);
+      }
+      r.updatedAt = Date.now();
+      saveState();
+      window.renderRankUI();
+    }
+  };
+
+  window.setRankPreviewTier = function (tierNum) {
+    const val = tierNum ? Number(tierNum) : null;
+    sessionPreviewTier = val;
+    const r = ensureRankState();
+    r.previewTier = val;
+    r.updatedAt = Date.now();
+    saveState();
+    window.renderRankUI();
+    playSfx('jump');
+    if (window.renderIllustratedLobby) window.renderIllustratedLobby();
+  };
+
+  // Global Adaptive Question Pool Selector by Current Effective Tier (T1-T10)!
+  window.getRankedBlitzPool = function () {
+    const info = window.getRankInfo();
+    const t = info.effective.tier;
+    const all = window.BLITZ_QUESTIONS || [];
+    const a1 = all.filter(x => (x.level || x.lvl || '').includes('A1'));
+    const a2 = all.filter(x => (x.level || x.lvl || '').includes('A2'));
+    if (t <= 2) return a1.slice(0, Math.max(12, Math.ceil(a1.length * 0.6)));
+    if (t <= 4) return a1.length ? a1 : all;
+    if (t === 5) return [...a1.slice(-15), ...a2.slice(0, 20)];
+    if (t === 6) return a2.length ? a2 : all;
+    if (t === 7) return [...a1, ...a2];
+    // T8-T10: Mix B1/B2 reserve questions heavily with A2 high-level questions!
+    const bPool = B1_B2_RESERVE_BLITZ.filter(x => x.tier <= t);
+    return [...bPool, ...bPool, ...a2, ...a1.slice(-10)];
+  };
+
+  window.getRankedConjPool = function () {
+    const t = window.getRankInfo().effective.tier;
+    const all = window.CONJ_SLOTS || [];
+    const a1 = all.filter(x => x.level === 'A1');
+    const a2 = all.filter(x => x.level === 'A2');
+    if (t <= 4) return a1.length ? a1 : all;
+    if (t === 5) return [...a1, ...a2.slice(0, 12)];
+    if (t === 6) return a2.length ? a2 : all;
+    return [...a1, ...a2];
+  };
+
+  window.getRankedEncycPool = function () {
+    // Encyclopedia / Memory / Flip / Photo games use the ENTIRE Spanish photo library (A1+A2)!
+    const t = window.getRankInfo().effective.tier;
+    const all = window.ENCYCLOPEDIA_ITEMS || [];
+    if (t <= 2) return all.filter(x => (x.level || '').includes('A1'));
+    return all;
+  };
+
+  window.renderRankUI = function () {
+    const info = window.getRankInfo();
+    const ef = info.effective;
+
+    // 1. Update Top Header Global Rank Chip (visible on Memory / Atlas / Games tabs)
+    const chip = document.getElementById('top-rank-chip');
+    if (chip) {
+      chip.style.background = ef.grad;
+      chip.innerHTML = `<span class="text-sm leading-none">${ef.icon}</span><span class="truncate">${ef.name}</span><span class="px-1.5 py-0.5 rounded-md bg-black/25 font-mono text-[10px]">${info.isPreview ? '试玩T' + ef.tier : info.isKing ? info.displayStars + '★' : info.displayStars + '/' + info.actual.span + '★'}</span>`;
+    }
+
+    // 2. Update Game Lobby Ranked Banner
+    const banner = document.getElementById('rank-lobby-banner');
+    if (banner) {
+      const pct = info.isKing
+        ? Math.min(100, Math.round((info.displayStars / Math.max(info.needStars, 1)) * 100))
+        : Math.min(100, Math.round((info.displayStars / Math.max(info.actual.span, 1)) * 100));
+      banner.innerHTML = `
+        <div class="rounded-2xl p-3.5 text-white shadow-sm space-y-2.5" style="background:${ef.grad}">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div class="w-11 h-11 rounded-2xl bg-white/20 backdrop-blur flex items-center justify-center text-2xl shrink-0 shadow-inner">${ef.icon}</div>
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="text-sm sm:text-base font-black">${ef.name}</span>
+                  <span class="px-2 py-0.5 rounded-full bg-black/25 text-[10px] font-black">T${ef.tier}/10 · ${ef.cefr}</span>
+                  ${info.isPreview ? '<span class="px-1.5 py-0.5 rounded-full bg-white text-[var(--primary)] text-[10px] font-black">手动试玩中</span>' : ''}
+                  ${info.streak >= 2 ? `<span class="px-1.5 py-0.5 rounded-full bg-[#facc15] text-black text-[10px] font-black">🔥 ${info.streak}连胜</span>` : ''}
+                </div>
+                <div class="text-[11px] opacity-90 truncate mt-0.5">${ef.desc}</div>
+              </div>
+            </div>
+            <button type="button" onclick="window.openRankLadderModal()" class="px-2.5 py-1.5 rounded-xl bg-white text-[var(--foreground)] text-[11px] font-black cursor-pointer shadow shrink-0">🏆 10段天梯</button>
+          </div>
+          <div class="flex items-center gap-2 text-[11px]">
+            <span class="font-mono font-black whitespace-nowrap">${info.isKing ? `👑 王者 ${info.displayStars}★` : `⭐ ${info.displayStars}/${info.actual.span} 升段`}</span>
+            <div class="flex-1 h-2 rounded-full bg-black/25 overflow-hidden"><div class="h-full bg-white rounded-full transition-all" style="width:${pct}%"></div></div>
+            <span class="text-[10px] opacity-90 whitespace-nowrap">赢+1★ · 3连胜+2★</span>
+          </div>
+        </div>
+      `;
+    }
+  };
+
+  window.openRankLadderModal = function () {
+    let modal = document.getElementById('rank-ladder-modal');
+    if (!modal) {
+      modal = document.createElement('div');
+      modal.id = 'rank-ladder-modal';
+      modal.className = 'fixed inset-0 z-50 bg-black/65 backdrop-blur-sm flex items-center justify-center p-3';
+      modal.addEventListener('click', e => { if (e.target === modal) modal.classList.add('hidden'); });
+      document.body.appendChild(modal);
+    }
+    const info = window.getRankInfo();
+    modal.classList.remove('hidden');
+    modal.innerHTML = `
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-3xl max-w-lg w-full max-h-[85vh] overflow-y-auto p-4 sm:p-5 space-y-3 shadow-2xl text-xs">
+        <div class="flex items-center justify-between gap-2 pb-2 border-b border-[var(--border)]">
+          <div>
+            <div class="text-base font-black text-[var(--primary)]">🏆 西语王者荣耀 10 大排位天梯</div>
+            <div class="text-[11px] text-[var(--muted-foreground)]">全局知识库自动按段位调难 · 达到最强王者后无限加星 ★</div>
+          </div>
+          <button type="button" onclick="document.getElementById('rank-ladder-modal').classList.add('hidden')" class="w-8 h-8 rounded-full bg-[var(--content)] font-black cursor-pointer">✕</button>
+        </div>
+        <div class="p-2.5 rounded-2xl bg-[var(--content)] border border-[var(--border)] flex flex-wrap items-center justify-between gap-2">
+          <div>当前真实段位：<strong>${info.labelShort}</strong>（历史最高 ${info.bestStars}★）</div>
+          ${info.isPreview
+            ? `<button type="button" onclick="window.setRankPreviewTier(null); window.openRankLadderModal()" class="px-2.5 py-1 rounded-xl bg-[var(--primary)] text-white font-black cursor-pointer">🔄 恢复自动自适应</button>`
+            : '<span class="text-[11px] text-[var(--success)] font-bold">✅ 自动自适应已开启</span>'}
+        </div>
+        <div class="space-y-1.5">
+          ${RANK_TIERS.map(t => {
+            const isActual = t.tier === info.actual.tier;
+            const isEff = t.tier === info.effective.tier;
+            return `
+              <div class="p-2.5 rounded-2xl border-2 ${isEff ? 'border-[var(--primary)] bg-[var(--content)]' : 'border-[var(--border)] bg-[var(--card)]'} flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="w-9 h-9 rounded-xl text-white flex items-center justify-center text-lg shrink-0" style="background:${t.grad}">${t.icon}</span>
+                  <div class="min-w-0">
+                    <div class="font-black flex items-center gap-1.5 flex-wrap">
+                      <span>T${t.tier} ${t.name}</span>
+                      <span class="px-1.5 py-0.5 rounded bg-[var(--content)] border border-[var(--border)] text-[10px] font-bold">${t.cefr}</span>
+                      ${isActual ? '<span class="px-1.5 py-0.5 rounded bg-[#16a34a] text-white text-[10px]">我的段位</span>' : ''}
+                    </div>
+                    <div class="text-[11px] text-[var(--muted-foreground)] leading-snug">${t.desc}</div>
+                  </div>
+                </div>
+                <button type="button" onclick="window.setRankPreviewTier(${t.tier}); window.openRankLadderModal()" class="px-2.5 py-1.5 rounded-xl font-bold cursor-pointer shrink-0 ${isEff ? 'bg-[var(--primary)] text-white' : 'bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)]'}">${isEff ? '生效中' : '试玩此段'}</button>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      </div>
+    `;
+  };
+
+  // ==================== 2. 🔢 超级全能数字与句子盲听引擎（基数/序数/小数/分数/实景句） ====================
+  function numToSpanish(n) {
+    n = Math.floor(Math.abs(n));
+    const units = ['cero','uno','dos','tres','cuatro','cinco','seis','siete','ocho','nueve','diez','once','doce','trece','catorce','quince','dieciséis','diecisiete','dieciocho','diecinueve','veinte','veintiuno','veintidós','veintitrés','veinticuatro','veinticinco','veintiséis','veintisiete','veintiocho','veintinueve'];
+    const tens = ['','','veinte','treinta','cuarenta','cincuenta','sesenta','setenta','ochenta','noventa'];
+    const hundreds = ['','ciento','doscientos','trescientos','cuatrocientos','quinientos','seiscientos','setecientos','ochocientos','novecientos'];
+    if (n < 30) return units[n];
+    if (n < 100) {
+      const t = Math.floor(n / 10), u = n % 10;
+      return u === 0 ? tens[t] : `${tens[t]} y ${units[u]}`;
+    }
+    if (n === 100) return 'cien';
+    if (n < 1000) {
+      const h = Math.floor(n / 100), rem = n % 100;
+      return rem === 0 ? hundreds[h] : `${hundreds[h]} ${numToSpanish(rem)}`;
+    }
+    if (n < 10000) {
+      const th = Math.floor(n / 1000), rem = n % 1000;
+      const thStr = th === 1 ? 'mil' : `${units[th]} mil`;
+      return rem === 0 ? thStr : `${thStr} ${numToSpanish(rem)}`;
+    }
+    return String(n);
+  }
+  window.numToSpanish = numToSpanish;
+
+  const ORDINAL_BANK = [
+    { es: 'primero (el primer piso)', ans: '第 1（一楼）', zh: 'primero 在阳性单数名词前短尾为 primer！', opts: ['第 1（一楼）', '第 2（二楼）', '第 3（三楼）', '第 4（四楼）'] },
+    { es: 'segunda (la segunda calle a la derecha)', ans: '第 2（右边第二条街）', zh: '阴性单数名词 calle 配合 segunda！', opts: ['第 2（右边第二条街）', '第 1（右边第一条街）', '第 6（右边第六条街）', '第 7（右边第七条街）'] },
+    { es: 'tercero (el tercer día del viaje)', ans: '第 3（旅行第三天）', zh: 'tercero 在阳性单数名词前短尾为 tercer！', opts: ['第 3（旅行第三天）', '第 4（旅行第四天）', '第 5（旅行第五天）', '第 13（旅行第十三天）'] },
+    { es: 'cuarto (el cuarto capítulo)', ans: '第 4（第四章）', zh: 'cuarto = 第4（注意不是 cuatro 基数词4！）', opts: ['第 4（第四章）', '第 5（第五章）', '第 14（第十四章）', '第 40（第四十章）'] },
+    { es: 'quinta (la quinta planta)', ans: '第 5（五楼）', zh: 'quinto/quinta = 第5（联想音乐五重奏 quinteto）', opts: ['第 5（五楼）', '第 4（四楼）', '第 15（十五楼）', '第 50（五十楼）'] },
+    { es: 'sexto (el sexto mes es junio)', ans: '第 6（六月是第六个月）', zh: 'sexto = 第6，septimo = 第7，不要混淆！', opts: ['第 6（六月是第六个月）', '第 7（七月是第七个月）', '第 8（八月是第八个月）', '第 16（第十六）'] },
+    { es: 'séptimo (el séptimo arte es el cine)', ans: '第 7（第七艺术是电影）', zh: 'séptimo = 第7（重音在 é 上）', opts: ['第 7（第七艺术是电影）', '第 6（第六艺术）', '第 9（第九艺术）', '第 10（第十艺术）'] },
+    { es: 'octavo (el octavo lugar)', ans: '第 8（第八名）', zh: 'octavo = 第8（联想章鱼 octopus 8条腿！）', opts: ['第 8（第八名）', '第 9（第九名）', '第 10（第十名）', '第 4（第四名）'] },
+    { es: 'noveno (el noveno piso)', ans: '第 9（九楼）', zh: 'noveno = 第9（源自 nueve）', opts: ['第 9（九楼）', '第 8（八楼）', '第 10（十楼）', '第 19（十九楼）'] },
+    { es: 'décimo (el décimo aniversario)', ans: '第 10（十周年）', zh: 'décimo = 第10（源自 diez）', opts: ['第 10（十周年）', '第 2（二周年）', '第 12（十二周年）', '第 20（二十周年）'] }
+  ];
+
+  const DECIMAL_BANK = [
+    { es: 'tres coma catorce', ans: '3,14（圆周率小数）', zh: '西班牙语小数点读作 coma（逗号），如 3,14 = tres coma catorce！', opts: ['3,14（圆周率小数）', '3,40', '31,4', '13,4'] },
+    { es: 'diecinueve coma noventa y cinco euros', ans: '19,95 €', zh: '超市标价高频读法：diecinueve coma noventa y cinco（也可说 con noventa y cinco）', opts: ['19,95 €', '19,59 €', '90,95 €', '19,05 €'] },
+    { es: 'treinta y siete coma ocho grados', ans: '37,8 °C（发烧体温）', zh: '看医生报体温必考：treinta y siete coma ocho grados！', opts: ['37,8 °C（发烧体温）', '38,7 °C', '37,08 °C', '36,8 °C'] },
+    { es: 'dos coma cinco kilos de naranjas', ans: '2,5 kg 橙子', zh: '买水果重量：dos coma cinco（也可说 dos kilos y medio）', opts: ['2,5 kg 橙子', '2,05 kg 橙子', '12,5 kg 橙子', '5,2 kg 橙子'] },
+    { es: 'cero coma setenta y cinco litros', ans: '0,75 L', zh: '0点几读 cero coma ...：cero coma setenta y cinco', opts: ['0,75 L', '0,65 L', '7,5 L', '0,57 L'] },
+    { es: 'cuarenta y dos coma tres kilómetros', ans: '42,3 km', zh: '距离小数：cuarenta y dos coma tres', opts: ['42,3 km', '43,2 km', '24,3 km', '42,13 km'] },
+    { es: 'nueve coma ocho metros por segundo', ans: '9,8 m/s', zh: 'nueve coma ocho = 9,8', opts: ['9,8 m/s', '8,9 m/s', '19,8 m/s', '9,18 m/s'] }
+  ];
+
+  const FRACTION_BANK = [
+    { es: 'un medio (o la mitad)', ans: '1/2（二分之一 / 一半）', zh: '1/2 是 un medio，接名词时常用 medio/media（如 media hora 半小时）', opts: ['1/2（二分之一 / 一半）', '1/3（三分之一）', '1/4（四分之一）', '2/3（三分之二）'] },
+    { es: 'un tercio', ans: '1/3（三分之一）', zh: '分母 3 用 tercio（注意不是 tercero！）；2/3 是 dos tercios', opts: ['1/3（三分之一）', '1/4（四分之一）', '3/4（四分之三）', '1/2（二分之一）'] },
+    { es: 'tres cuartos de hora', ans: '3/4 小时（45分钟）', zh: '分母 4 用 cuarto：un cuarto = 1/4，tres cuartos = 3/4', opts: ['3/4 小时（45分钟）', '1/4 小时（15分钟）', '2/3 小时（40分钟）', '4/3 小时'] },
+    { es: 'dos quintos del pastel', ans: '2/5（五分之二）', zh: '分子用基数词 dos，分母 5–10 用序数词复数 quintos！', opts: ['2/5（五分之二）', '5/2（二分之五）', '2/15（十五分之二）', '4/5（五分之四）'] },
+    { es: 'un cuarto de kilo de jamón', ans: '1/4 公斤火腿（250克）', zh: '菜市场买火腿超高频句：un cuarto de kilo！', opts: ['1/4 公斤火腿（250克）', '1/2 公斤火腿（500克）', '3/4 公斤火腿（750克）', '4 公斤火腿'] },
+    { es: 'cinco octavos', ans: '5/8（八分之五）', zh: '分子 cinco (5)，分母 octavos (8 复数)', opts: ['5/8（八分之五）', '8/5（五分之八）', '5/6（六分之五）', '5/9（九分之五）'] },
+    { es: 'dos tercios de la clase', ans: '2/3（全班的三分之二）', zh: 'dos tercios = 2/3', opts: ['2/3（全班的三分之二）', '1/3（全班的三分之一）', '3/2（二分之三）', '2/4（四分之二）'] },
+    { es: 'un décimo de lotería', ans: '1/10（西班牙圣诞彩票十分之一注）', zh: '西班牙圣诞大彩票最经典词：un décimo（1/10 份）！', opts: ['1/10（十分之一注）', '1/12（十二分之一）', '1/20（二十分之一）', '1/5（五分之一）'] }
+  ];
+
+  let superLisCat = 'mix'; // 'mix' | 'cardinal' | 'ordinal' | 'decimal' | 'fraction' | 'sentence'
+  let superLisScore = 0;
+  let superLisLocked = false;
+  let superLisCur = null;
+
+  function genCardinalQuestion() {
+    const t = window.getRankInfo().effective.tier;
+    const maxVal = t <= 2 ? 99 : t <= 4 ? 999 : 9999;
+    const n = t <= 2 ? (10 + Math.floor(Math.random() * 89)) : Math.floor(Math.random() * (maxVal - 15)) + 15;
+    const es = numToSpanish(n);
+    const distractors = new Set([String(n)]);
+    while (distractors.size < 4) {
+      const delta = [1, -1, 10, -10, 100, -100, 11, -9, 20, -20][Math.floor(Math.random() * 10)];
+      const cand = Math.max(1, n + delta * (1 + Math.floor(Math.random() * 2)));
+      if (cand !== n) distractors.add(String(cand));
+    }
+    return {
+      catLabel: `1️⃣ 基数词 (0–${maxVal})`,
+      es,
+      ans: String(n),
+      zh: `基数词 ${n} 读作：${es}`,
+      opts: Array.from(distractors).sort(() => Math.random() - 0.5)
+    };
+  }
+
+  function pickSuperListenQ() {
+    let cat = superLisCat;
+    if (cat === 'mix') {
+      const cats = ['cardinal', 'ordinal', 'decimal', 'fraction', 'sentence'];
+      cat = cats[Math.floor(Math.random() * cats.length)];
+    }
+    if (cat === 'cardinal') return genCardinalQuestion();
+    if (cat === 'ordinal') {
+      const x = ORDINAL_BANK[Math.floor(Math.random() * ORDINAL_BANK.length)];
+      return { catLabel: '🏅 序数词 (1º–10º)', es: x.es.split(' (')[0], fullEs: x.es, ans: x.ans, zh: x.zh, opts: [...x.opts].sort(() => Math.random() - 0.5) };
+    }
+    if (cat === 'decimal') {
+      const x = DECIMAL_BANK[Math.floor(Math.random() * DECIMAL_BANK.length)];
+      return { catLabel: '🔸 小数点 (coma)', es: x.es, ans: x.ans, zh: x.zh, opts: [...x.opts].sort(() => Math.random() - 0.5) };
+    }
+    if (cat === 'fraction') {
+      const x = FRACTION_BANK[Math.floor(Math.random() * FRACTION_BANK.length)];
+      return { catLabel: '🍕 分数 (fracciones)', es: x.es, ans: x.ans, zh: x.zh, opts: [...x.opts].sort(() => Math.random() - 0.5) };
+    }
+    const allSent = window.LISTEN_CHALLENGES || [];
+    const x = allSent[Math.floor(Math.random() * allSent.length)] || { es: 'Son las tres y cuarto.', ans: '现在三点一刻', zh: '报时：y cuarto = 15分', opts: ['现在三点一刻','现在三点半','现在四点一刻','现在两点四十五'] };
+    return { catLabel: `💬 实景句子 (${x.cat || '全库'})`, es: x.es, ans: x.ans, zh: x.zh, opts: [...x.opts].sort(() => Math.random() - 0.5) };
+  }
+
+  window.renderSuperListenTrainer = function () {
+    const stage = document.getElementById('listen-stage');
+    if (!stage) return;
+    superLisLocked = false;
+    superLisCur = pickSuperListenQ();
+    const it = superLisCur;
+    const scEl = document.getElementById('lis-score');
+    if (scEl) scEl.textContent = superLisScore;
+    const tagEl = document.getElementById('lis-lvl-tag');
+    if (tagEl) tagEl.textContent = '🌐 全西语数字与句子库';
+
+    const cats = [
+      { id: 'mix', label: '🎯 全能混考' },
+      { id: 'cardinal', label: '1️⃣ 基数词' },
+      { id: 'ordinal', label: '🏅 序数词' },
+      { id: 'decimal', label: '🔸 小数点' },
+      { id: 'fraction', label: '🍕 分数' },
+      { id: 'sentence', label: '💬 实景句子' }
+    ];
+    stage.innerHTML = `
+      <div class="flex flex-wrap justify-center gap-1.5 pb-2 border-b border-[var(--border)] text-[11px] font-extrabold">
+        ${cats.map(c => `<button type="button" onclick="window._setSuperLisCat('${c.id}')" class="px-2.5 py-1 rounded-xl border cursor-pointer ${superLisCat === c.id ? 'bg-[var(--primary)] text-white border-[var(--primary)]' : 'bg-[var(--card)] border-[var(--border)]'}">${c.label}</button>`).join('')}
+      </div>
+      <span class="inline-block px-2.5 py-0.5 rounded-full bg-[var(--card)] border border-[var(--border)] text-xs font-extrabold text-[var(--primary)]">${it.catLabel}</span>
+      <div class="py-2 flex flex-col items-center gap-2">
+        <button type="button" onclick="speakES('${escJs(it.es)}')" class="tap-card px-6 py-3.5 rounded-2xl duo-btn text-sm font-black shadow cursor-pointer">🔊 点我盲听（0.5× 慢速西语）</button>
+        <span class="text-[11px] text-[var(--muted-foreground)]">涵盖基数词 0–9999 · 序数词 · 小数点 coma · 分数 · 日常价格时间句！</span>
+      </div>
+      <div id="super-lis-opts" class="grid grid-cols-2 gap-2">
+        ${it.opts.map(o => `<button type="button" onclick="window._pickSuperLis(this, '${escJs(o)}')" class="tap-card p-3 rounded-2xl bg-[var(--card)] border-2 border-[var(--border)] hover:border-[var(--primary)] text-xs sm:text-sm font-extrabold cursor-pointer">${escHtml(o)}</button>`).join('')}
+      </div>
+      <div id="super-lis-fb" class="hidden p-3 rounded-xl bg-[var(--card)] border text-xs text-left leading-relaxed"></div>
+    `;
+  };
+  window._setSuperLisCat = c => { superLisCat = c; window.renderSuperListenTrainer(); };
+  window._pickSuperLis = (btn, picked) => {
+    if (superLisLocked || !superLisCur) return;
+    superLisLocked = true;
+    const it = superLisCur;
+    const fb = document.getElementById('super-lis-fb');
+    if (fb) fb.classList.remove('hidden');
+    if (picked === it.ans) {
+      superLisScore++; addXP(8); playSfx('ok');
+      btn.style.background = 'var(--success)'; btn.style.color = '#fff'; btn.style.borderColor = 'var(--success)';
+      if (fb) { fb.style.borderColor = 'var(--success)'; fb.innerHTML = `✅ 盲听命中！西语原文：<strong>${escHtml(it.fullEs || it.es)}</strong><br>🇨🇳 ${escHtml(it.zh)}`; }
+      if (superLisScore >= 5) markGameStar('listen');
+    } else {
+      playSfx('err');
+      btn.style.borderColor = 'var(--error)'; btn.classList.add('anim-shake');
+      if (fb) { fb.style.borderColor = 'var(--error)'; fb.innerHTML = `❌ 原文是 <strong>${escHtml(it.fullEs || it.es)}</strong>（正解：<strong>${escHtml(it.ans)}</strong>）<br>🇨🇳 ${escHtml(it.zh)}`; }
+    }
+    const scEl = document.getElementById('lis-score');
+    if (scEl) scEl.textContent = superLisScore;
+    setTimeout(() => { window.renderSuperListenTrainer(); }, 1900);
+  };
+
+  // ==================== 3. 🎯 百科图鉴内嵌「人体实图听音点穴测试」 ====================
+  let atlasBodyQuizTarget = null;
+  let atlasBodyQuizScore = 0;
+
+  window.renderAtlasBodyQuiz = function () {
+    const box = document.getElementById('body-view-quiz');
+    if (!box) return;
+    const parts = window.BODY_PARTS || [];
+    if (!atlasBodyQuizTarget && parts.length) {
+      atlasBodyQuizTarget = parts[Math.floor(Math.random() * parts.length)];
+    }
+    const tgt = atlasBodyQuizTarget || { id: 'espalda', es: 'la espalda', zh: '后背' };
+    box.innerHTML = `
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start text-xs">
+        <div class="lg:col-span-6 p-3 rounded-2xl bg-[var(--content)] border border-[var(--border)] space-y-2">
+          <div class="grid grid-cols-2 text-center font-bold text-[var(--muted-foreground)]"><span>👤 正面</span><span>🔄 背面（后背）</span></div>
+          <svg id="atlas-bq-svg" viewBox="0 0 960 1118" class="w-full max-w-[350px] mx-auto h-auto select-none rounded-xl bg-white p-1 border border-[var(--border)]">
+            <image href="assets/body_front_back.png" x="0" y="0" width="960" height="1118" />
+            <g id="atlas-bq-dots"></g>
+          </svg>
+        </div>
+        <div class="lg:col-span-6 space-y-3">
+          <div class="p-4 rounded-2xl bg-[var(--content)] border-2 border-[var(--primary)]/40 space-y-2.5 text-center">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-0.5 rounded-full bg-[var(--primary)] text-white font-black">🎯 百科实图听音点穴</span>
+              <span class="font-mono font-black text-[var(--success)]">已点对 ${atlasBodyQuizScore} 处</span>
+            </div>
+            <div class="text-sm font-black">听西语，在左侧正/背面人体实图上点出对应圆点！</div>
+            <div class="text-lg font-black text-[var(--primary)]">Tócate ${escHtml(tgt.es.split(' / ')[0])}</div>
+            <div class="flex justify-center gap-2">
+              <button type="button" onclick="speakES('Tócate ${escJs(tgt.es.split(' / ')[0])}')" class="px-4 py-2 rounded-xl duo-btn font-black cursor-pointer">🔊 听指令 (0.5×)</button>
+              <button type="button" onclick="window._nextAtlasBodyQuiz()" class="px-3 py-2 rounded-xl duo-btn-ghost font-bold cursor-pointer">⏭️ 换一部位</button>
+            </div>
+            <div id="atlas-bq-fb" class="hidden p-2.5 rounded-xl bg-[var(--card)] border font-bold"></div>
+          </div>
+          <div class="p-3 rounded-2xl bg-[var(--content)] border border-[var(--border)] text-[var(--muted-foreground)] leading-relaxed">
+            💡 <strong>为什么放在百科图鉴？</strong>人体部位是集中词汇图谱，边查「正/背面全身」与「五官放大」，边切换本页「🎯 听音点穴测试」，学完立刻实战检验！
+          </div>
+        </div>
+      </div>
+    `;
+    const dots = document.getElementById('atlas-bq-dots');
+    parts.forEach(p => {
+      const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+      g.setAttribute('class', 'body-hotspot');
+      g.innerHTML = `<circle cx="${p.x}" cy="${p.y}" r="22" fill="#c84b2c" opacity="0.88" stroke="#fff" stroke-width="5"/>`;
+      g.addEventListener('click', () => {
+        const fb = document.getElementById('atlas-bq-fb');
+        if (fb) fb.classList.remove('hidden');
+        if (p.id === tgt.id) {
+          atlasBodyQuizScore++; addXP(6); playSfx('ok');
+          if (fb) { fb.style.borderColor = 'var(--success)'; fb.innerHTML = `✅ 点穴精准！<strong>${escHtml(p.es)}</strong> = ${escHtml(p.zh)}`; }
+          setTimeout(() => window._nextAtlasBodyQuiz(), 1100);
+        } else {
+          playSfx('err');
+          if (fb) { fb.style.borderColor = 'var(--error)'; fb.innerHTML = `❌ 你点的是 <strong>${escHtml(p.es)} (${escHtml(p.zh)})</strong>，再找找 ${escHtml(tgt.es.split(' / ')[0])}！`; }
+        }
+      });
+      dots.appendChild(g);
+    });
+  };
+  window._nextAtlasBodyQuiz = () => {
+    const parts = window.BODY_PARTS || [];
+    if (parts.length) atlasBodyQuizTarget = parts[Math.floor(Math.random() * parts.length)];
+    window.renderAtlasBodyQuiz();
+  };
+
+  // ==================== 4. 🗣️ 闯关每课内嵌「说 · 实景互动对话 RPG」引擎 ====================
+  let unitDlgStep = 0;
+  let unitDlgUid = '';
+  let unitDlgScore = 0;
+
+  function buildLessonDialogue(u, lvl, idx) {
+    const rpgs = (window.RPG_SCENARIOS_ALL || []).filter(s => s.level === lvl);
+    const titleLow = ((u.title || '') + ' ' + (u.zh || '')).toLowerCase();
+    // Smart thematic match against rich RPG_SCENARIOS_ALL first!
+    let matched = null;
+    if (titleLow.includes('医') || titleLow.includes('病') || titleLow.includes('salud') || titleLow.includes('cuerpo')) matched = rpgs.find(s => s.title.includes('看病') || s.title.includes('药'));
+    else if (titleLow.includes('餐') || titleLow.includes('食') || titleLow.includes('comida') || titleLow.includes('mesa')) matched = rpgs.find(s => s.title.includes('餐') || s.title.includes('咖啡'));
+    else if (titleLow.includes('购') || titleLow.includes('衣') || titleLow.includes('ropa') || titleLow.includes('tienda')) matched = rpgs.find(s => s.title.includes('购') || s.title.includes('衣'));
+    else if (titleLow.includes('路') || titleLow.includes('城') || titleLow.includes('ciudad') || titleLow.includes('casa')) matched = rpgs.find(s => s.title.includes('问路') || s.title.includes('租房') || s.title.includes('地铁'));
+    else if (titleLow.includes('招呼') || titleLow.includes('你好') || titleLow.includes('hola') || titleLow.includes('presenta')) matched = rpgs.find(s => s.title.includes('初见') || s.title.includes('自我'));
+
+    if (matched && matched.turns && matched.turns.length) {
+      return {
+        title: matched.title,
+        npc: matched.npc || '🇪🇸 马德里本地伙伴',
+        steps: matched.turns.map(t => ({
+          npcEs: t.npcEs || t.npc || t.es,
+          npcZh: t.npcZh || t.zh,
+          opts: (t.opts || []).map(o => ({
+            es: o.es || o.text,
+            zh: o.zh || '',
+            ok: Boolean(o.ok || o.good),
+            fb: o.fb || o.tip || (o.ok || o.good ? '¡Perfecto! 地道满分！' : '再试一下更地道的表达吧！')
+          }))
+        }))
+      };
+    }
+
+    // Synthesize a tailored 2-turn interactive dialogue directly from this unit's vocab + audio!
+    const v0 = (u.vocab && u.vocab[0]) || { es: '¡Hola! Mucho gusto.', zh: '你好！很高兴认识你。' };
+    const v1 = (u.vocab && u.vocab[1]) || { es: 'Muchas gracias, muy amable.', zh: '非常感谢，你真热心。' };
+    const v2 = (u.vocab && u.vocab[2]) || { es: '¿Puedes repetir más despacio?', zh: '你能说慢一点吗？' };
+    const a0 = (u.audio && u.audio[0]) || null;
+    return {
+      title: `🗣️ 本课实景演练 · ${u.zh.split(/[：:]/)[0]}`,
+      npc: lvl === 'A1' ? '🇪🇸 马德里同学 Carlos' : '🇪🇸 马德里房东/店长 Lucía',
+      steps: [
+        {
+          npcEs: a0 ? a0.es : `¡Hola! Hoy practicamos "${u.title}". ¿Cómo dices "${v0.zh}" en español?`,
+          npcZh: a0 ? a0.zh : `嗨！今天我们演练本课主题《${u.zh}》。“${v0.zh}”用地道西语怎么说？`,
+          opts: [
+            { es: v0.es, zh: v0.zh, ok: true, fb: `¡Perfecto! 非常地道：${v0.es}（${v0.zh}）！` },
+            { es: v2.es, zh: v2.zh, ok: false, fb: `这句意思是“${v2.zh}”，本轮应该用 ${v0.es} 哦~` }
+          ]
+        },
+        {
+          npcEs: `¡Genial! Y si quieres decir "${v1.zh}", ¿qué respondes ahora?`,
+          npcZh: `太棒了！那现在轮到你开口表达“${v1.zh}”，你会怎么回复？`,
+          opts: [
+            { es: v1.es, zh: v1.zh, ok: true, fb: `¡Bravo! 本课实景口语过关：${v1.es}！` },
+            { es: 'No sé nada, adiós.', zh: '我什么都不知道，再见。', ok: false, fb: '别溜呀！用本课核心表达更有礼貌：' + v1.es }
+          ]
+        }
+      ]
+    };
+  }
+
+  window.renderUnitDialogueStep = function (u, lvl, idx, stepDone) {
+    if (unitDlgUid !== u.id) { unitDlgUid = u.id; unitDlgStep = 0; unitDlgScore = 0; }
+    const sc = buildLessonDialogue(u, lvl, idx);
+    const steps = sc.steps || [];
+    const finished = unitDlgStep >= steps.length;
+    const cur = steps[Math.min(unitDlgStep, steps.length - 1)];
+
+    return `
+      <div class="card-elevated rounded-3xl p-4 sm:p-5 space-y-4 text-xs">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="px-2.5 py-0.5 rounded-full bg-[var(--primary)] text-white font-black">🗣️ Step ③ · 说 · 本课实景互动对话</span>
+            <div class="text-sm font-black mt-1">${escHtml(sc.title)}</div>
+          </div>
+          <span class="px-2.5 py-1 rounded-xl bg-[var(--content)] border border-[var(--border)] font-mono font-bold">轮次 ${Math.min(unitDlgStep + 1, steps.length)}/${steps.length}</span>
+        </div>
+
+        ${finished ? `
+          <div class="p-5 rounded-2xl bg-[#dcfce7] border-2 border-[#16a34a] text-center space-y-2.5">
+            <div class="text-3xl">🎤🎉</div>
+            <div class="text-base font-black text-[#15803d]">本课实景互动对话顺利通关！</div>
+            <div class="text-[var(--muted-foreground)]">听、说已打通！还可以去游戏大厅的「🗣️ 自由实景对话 RPG」自由畅聊更多马德里生活场景。</div>
+            <div class="flex justify-center gap-2 pt-1">
+              <button type="button" onclick="window._resetUnitDlg('${u.id}')" class="px-3 py-2 rounded-xl duo-btn-ghost font-bold cursor-pointer">🔄 再练一遍</button>
+              <button type="button" onclick="if(!getUnitDoneSteps('${u.id}').includes(3)) toggleUnitStep('${u.id}', 3); activeLessonStep=4; renderLessonDetail('${u.id}')" class="px-4 py-2 rounded-xl duo-btn-green font-black cursor-pointer">✍️ 进入 Step ④ 写（真题闯关）→</button>
+            </div>
+          </div>
+        ` : `
+          <div class="p-4 rounded-2xl bg-[var(--content)] border border-[var(--border)] space-y-3">
+            <div class="flex items-start justify-between gap-2">
+              <div class="space-y-1">
+                <div class="font-black text-[var(--primary)]">${escHtml(sc.npc || '🇪🇸 马德里本地伙伴')} 说：</div>
+                <div class="text-sm font-black">${escHtml(cur.npcEs || cur.es)}</div>
+                <div class="text-[var(--muted-foreground)]">🇨🇳 ${escHtml(cur.npcZh || cur.zh)}</div>
+              </div>
+              <button type="button" onclick="speakES('${escJs(cur.npcEs || cur.es)}')" class="px-3 py-1.5 rounded-xl duo-btn font-black cursor-pointer shrink-0">🔊 0.5×</button>
+            </div>
+            <div class="pt-2 border-t border-[var(--border)] space-y-2">
+              <div class="font-bold text-[var(--muted-foreground)]">👇 轮到你开口回复（点击选项并大声跟读！）：</div>
+              ${(cur.opts || []).map((o, oi) => `
+                <button type="button" onclick="window._pickUnitDlg('${u.id}', ${oi}, ${o.ok ? 'true' : 'false'}, '${escJs(o.es)}', '${escJs(o.fb || (o.ok ? '回答地道！' : '再试一次！'))}')" class="w-full tap-card p-3 rounded-2xl bg-[var(--card)] border-2 border-[var(--border)] hover:border-[var(--primary)] text-left cursor-pointer space-y-0.5">
+                  <div class="font-extrabold text-[var(--foreground)]">🗣️ ${escHtml(o.es)}</div>
+                  <div class="text-[11px] text-[var(--muted-foreground)]">🇨🇳 ${escHtml(o.zh)}</div>
+                </button>
+              `).join('')}
+            </div>
+            <div id="unit-dlg-fb" class="hidden p-3 rounded-xl bg-[var(--card)] border font-bold"></div>
+          </div>
+        `}
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--border)]">
+          <button type="button" onclick="toggleUnitStep('${u.id}', 3)" class="flex-1 py-2.5 rounded-2xl font-extrabold cursor-pointer ${stepDone ? 'bg-[var(--success)] text-white' : 'bg-[var(--primary)] text-[var(--primary-foreground)]'}">
+            ${stepDone ? '✅ Step ③（说）已达标 (75%)' : '✅ 标记 Step ③（说）已过关 (+15 XP)'}
+          </button>
+          <button type="button" onclick="activeLessonStep=4; renderLessonDetail('${u.id}')" class="px-4 py-2.5 rounded-2xl bg-[var(--content)] border border-[var(--border)] font-extrabold cursor-pointer">去 Step ④ 写 →</button>
+        </div>
+      </div>
+    `;
+  };
+  window._resetUnitDlg = uid => { unitDlgStep = 0; renderLessonDetail(uid); };
+  window._pickUnitDlg = (uid, oi, ok, es, fbText) => {
+    const fb = document.getElementById('unit-dlg-fb');
+    if (fb) fb.classList.remove('hidden');
+    speakES(es);
+    if (ok) {
+      playSfx('ok'); addXP(10); unitDlgScore++;
+      if (fb) { fb.style.borderColor = 'var(--success)'; fb.innerHTML = `✅ ${escHtml(fbText)}`; }
+      setTimeout(() => { unitDlgStep++; renderLessonDetail(uid); }, 1100);
+    } else {
+      playSfx('err');
+      if (fb) { fb.style.borderColor = 'var(--error)'; fb.innerHTML = `❌ ${escHtml(fbText)}`; }
+    }
+  };
+})();

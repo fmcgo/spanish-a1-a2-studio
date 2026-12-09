@@ -11,16 +11,17 @@
   <link rel="apple-touch-icon" href="assets/app_icon.png" />
   <title>西语闯关工作站 · A1 / A2 趣味图文与云同步</title>
   <script src="assets/tailwindcss.min.js"></script>
-  <script src="data/a1_curriculum.js?v=9.0"></script>
-  <script src="data/a2_textbook_full.js?v=9.0"></script>
-  <script src="data/obsidian_vault_sync.js?v=9.0"></script>
-  <script src="data/daily_vocab.js?v=9.0"></script>
-  <script src="data/visual_encyclopedia.js?v=9.0"></script>
-  <script src="data/grammar_theater.js?v=9.0"></script>
-  <script src="data/games_pack.js?v=9.0"></script>
-  <script src="data/arcade_worlds.js?v=9.0"></script>
-  <script src="data/espamon_world.js?v=9.0"></script>
-  <script src="data/v9_engines.js?v=9.0"></script>
+  <script src="data/a1_curriculum.js?v=10.0"></script>
+  <script src="data/a2_textbook_full.js?v=10.0"></script>
+  <script src="data/obsidian_vault_sync.js?v=10.0"></script>
+  <script src="data/daily_vocab.js?v=10.0"></script>
+  <script src="data/visual_encyclopedia.js?v=10.0"></script>
+  <script src="data/grammar_theater.js?v=10.0"></script>
+  <script src="data/games_pack.js?v=10.0"></script>
+  <script src="data/arcade_worlds.js?v=10.0"></script>
+  <script src="data/espamon_world.js?v=10.0"></script>
+  <script src="data/v9_engines.js?v=10.0"></script>
+  <script src="data/v10_rank_and_loop.js?v=10.0"></script>
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
@@ -138,13 +139,17 @@
   <!-- ==================== SLIM SINGLE-ROW TOP APP BAR ==================== -->
   <header class="sticky top-0 z-30 border-b border-[var(--border)] bg-[var(--card)]/95 backdrop-blur">
     <div class="max-w-4xl mx-auto px-2.5 sm:px-5 h-14 flex items-center justify-between gap-1.5 sm:gap-2">
-      <!-- 4 Strict CEFR Level Pills: A1 / A2 / B1 / B2 (Drives ALL 4 Bottom Tabs!) -->
-      <div class="flex items-center bg-[var(--content)] p-0.5 sm:p-1 rounded-2xl border border-[var(--border)] text-[11px] sm:text-xs font-extrabold shrink-0">
+      <!-- Course CEFR Level Pills (Shown on 🗺️ 闯关 & 🎬 语法剧场) -->
+      <div id="top-cefr-pills" class="flex items-center bg-[var(--content)] p-0.5 sm:p-1 rounded-2xl border border-[var(--border)] text-[11px] sm:text-xs font-extrabold shrink-0">
         <button type="button" data-lvl="A1" class="lvl-pill whitespace-nowrap px-2.5 sm:px-3.5 py-1.5 rounded-xl cursor-pointer transition">A1</button>
         <button type="button" data-lvl="A2" class="lvl-pill whitespace-nowrap px-2.5 sm:px-3.5 py-1.5 rounded-xl cursor-pointer transition">A2</button>
         <button type="button" data-lvl="B1" class="lvl-pill whitespace-nowrap px-2.5 sm:px-3.5 py-1.5 rounded-xl cursor-pointer transition">B1</button>
         <button type="button" data-lvl="B2" class="lvl-pill whitespace-nowrap px-2.5 sm:px-3.5 py-1.5 rounded-xl cursor-pointer transition">B2</button>
       </div>
+      <!-- Global Full-KB Rank Chip (Shown on 🧠 每日记忆 / 🖼️ 百科图鉴 / 🎮 游戏大厅!) -->
+      <button type="button" id="top-rank-chip" onclick="window.openRankLadderModal && window.openRankLadderModal()" class="hidden items-center gap-1.5 px-2.5 py-1.5 rounded-2xl text-white text-[11px] sm:text-xs font-black shadow-sm cursor-pointer max-w-[195px] shrink-0" style="background:linear-gradient(135deg,#92400e,#d97706)">
+        <span>🥉</span><span>倔强青铜</span>
+      </button>
 
       <!-- Minimal Right Status Pills -->
       <div class="flex items-center gap-1 sm:gap-1.5 text-[11px] sm:text-xs font-extrabold shrink-0">
@@ -179,8 +184,8 @@
                 <span id="lvl-title-badge" class="px-2 py-0.5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-extrabold">A2 进阶全册</span>
                 <span id="lvl-units-done" class="text-xs font-mono font-bold text-[var(--muted-foreground)]">0/15 课满分</span>
               </div>
-              <h1 id="lvl-hero-title" class="text-base sm:text-lg font-black mt-0.5">每课点亮 3 枚徽章 = 100% 通关</h1>
-              <p class="text-xs text-[var(--muted-foreground)]">① 趣味语法笔记 (33%) → ② 词汇卡片盲听 (33%) → ③ 练习册实战 (34%)</p>
+              <h1 id="lvl-hero-title" class="text-base sm:text-lg font-black mt-0.5">每课「读·听·说·写」4 步闭环 = 100% 通关</h1>
+              <p class="text-xs text-[var(--muted-foreground)]">① 📖读(语法笔记) → ② 🎧听(盲听与教材听写) → ③ 🗣️说(本课实景对话) → ④ ✍️写(真题通关)</p>
             </div>
           </div>
           <button id="btn-continue-next-unit" type="button" class="hidden sm:inline-flex px-4 py-2.5 rounded-2xl duo-btn text-xs font-extrabold cursor-pointer shrink-0">🚀 继续下一课 →</button>
@@ -222,11 +227,12 @@
             <h2 id="ld-title" class="text-lg sm:text-xl font-black mt-0.5"></h2>
             <p id="ld-sub" class="text-xs text-[var(--muted-foreground)] mt-0.5"></p>
           </div>
-          <!-- Crystal-clear 3-Step Bar (Each Step = 1/3 of this lesson!) -->
-          <div class="grid grid-cols-3 gap-1.5 pt-2 border-t border-[var(--border)] text-xs">
-            <button type="button" data-lstep="1" class="lstep-btn py-2 px-2 rounded-xl font-extrabold border cursor-pointer transition text-center">① 语法笔记</button>
-            <button type="button" data-lstep="2" class="lstep-btn py-2 px-2 rounded-xl font-extrabold border cursor-pointer transition text-center">② 词卡盲听</button>
-            <button type="button" data-lstep="3" class="lstep-btn py-2 px-2 rounded-xl font-extrabold border cursor-pointer transition text-center">③ 练习实战</button>
+          <!-- Crystal-clear 4-Step 读·听·说·写 Closed-Loop Bar (Each Step = 25% of this lesson!) -->
+          <div class="grid grid-cols-4 gap-1 pt-2 border-t border-[var(--border)] text-[11px] sm:text-xs">
+            <button type="button" data-lstep="1" class="lstep-btn py-2 px-1 rounded-xl font-extrabold border cursor-pointer transition text-center">① 📖读</button>
+            <button type="button" data-lstep="2" class="lstep-btn py-2 px-1 rounded-xl font-extrabold border cursor-pointer transition text-center">② 🎧听</button>
+            <button type="button" data-lstep="3" class="lstep-btn py-2 px-1 rounded-xl font-extrabold border cursor-pointer transition text-center">③ 🗣️说</button>
+            <button type="button" data-lstep="4" class="lstep-btn py-2 px-1 rounded-xl font-extrabold border cursor-pointer transition text-center">④ ✍️写</button>
           </div>
         </div>
 
@@ -396,6 +402,7 @@
           <button type="button" data-bview="full" class="bview-btn px-3 py-1.5 rounded-xl font-bold border cursor-pointer">🧍 正/背面全身 (17)</button>
           <button type="button" data-bview="face" class="bview-btn px-3 py-1.5 rounded-xl font-bold border cursor-pointer">🔍 五官放大 (11)</button>
           <button type="button" data-bview="illness" class="bview-btn px-3 py-1.5 rounded-xl font-bold border cursor-pointer">🤒 生病卡通馆 (6)</button>
+          <button type="button" data-bview="quiz" class="bview-btn px-3 py-1.5 rounded-xl font-bold border cursor-pointer">🎯 听音点穴测试</button>
         </div>
 
         <div id="body-diagram-wrap" class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
@@ -442,6 +449,7 @@
           </div>
         </div>
         <div id="body-view-illness" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+        <div id="body-view-quiz" class="hidden"></div>
       </div>
 
       <!-- Steak Doneness + Fish 3 Cuts Panel -->
@@ -492,6 +500,8 @@
           </div>
           <span id="radar-stars-pill" class="px-2.5 py-1 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs font-bold text-[var(--warning)]">⭐ 0/14</span>
         </div>
+        <!-- 🏆 KING-OF-GLORY 10-TIER RANKED ADAPTIVE BANNER -->
+        <div id="rank-lobby-banner"></div>
         <!-- 💰 DAILY CHECK-IN + 100万 TEST BANKROLL + 5-TIER XP LADDER -->
         <div id="economy-mode-bar" class="p-3 rounded-2xl bg-[var(--content)] border border-[var(--border)] space-y-2.5 text-xs">
           <div class="flex flex-wrap items-center justify-between gap-2">
@@ -552,14 +562,14 @@
       <div id="game-active-backbar" class="hidden card-elevated rounded-2xl px-4 py-2.5 flex items-center justify-between gap-2 text-xs">
         <button type="button" onclick="window.backToGameLobby()" class="px-3 py-1.5 rounded-xl duo-btn-ghost font-black cursor-pointer">← 返回游戏大厅</button>
         <span id="game-active-title" class="font-black text-sm text-[var(--primary)] truncate"></span>
-        <span class="text-[11px] text-[var(--muted-foreground)] shrink-0">按顶部 A1/A2 自动切题</span>
+        <span class="text-[11px] text-[var(--muted-foreground)] shrink-0">🏆 全西语库 · 排位自适应</span>
       </div>
 
       <!-- 🎨 ILLUSTRATED GAME LOBBY (REPLACES LONG TEXT PILL ROW!) -->
       <div id="games-lobby-view" class="space-y-5">
         <div class="space-y-2.5">
           <div class="flex items-center justify-between px-1">
-            <h3 class="text-sm sm:text-base font-black">🕹️ 趣味动画游戏厅（点击精美插画封面立即开玩！）</h3>
+            <h3 class="text-sm sm:text-base font-black">🕹️ 全西语排位游戏大厅（11 款封面大图 · 胜负实时升降星！）</h3>
             <span class="text-[11px] font-bold text-[var(--primary)]">🔥 带火标 = 今日双倍</span>
           </div>
           <div id="lobby-featured-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
@@ -568,8 +578,8 @@
 
         <div class="card-elevated rounded-3xl p-4 space-y-2.5">
           <div class="flex items-center justify-between">
-            <h3 class="text-sm font-black text-[var(--primary)]">🎯 专项查漏补缺训练营（高效刷题 · 免费赚积分！）</h3>
-            <span class="text-[11px] text-[var(--muted-foreground)]">独立于游戏厅</span>
+            <h3 class="text-sm font-black text-[var(--primary)]">🎯 通用基本功专项训练营（全等级通用 · 无教材束缚）</h3>
+            <span class="text-[11px] text-[var(--muted-foreground)]">基数/序数/小数/分数/阴阳性</span>
           </div>
           <div id="lobby-drills-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
         </div>
@@ -1170,7 +1180,8 @@
       xpUpdatedAt: 0,
       chaseRank: 1,
       srs: {},
-      espamon: null
+      espamon: null,
+      rank: { totalStars: 0, streak: 0, bestStars: 0, previewTier: null }
     };
     let state = Object.assign({}, defaultState);
     try {
@@ -1948,7 +1959,7 @@
           (on ? 'bg-[var(--primary)] text-[var(--primary-foreground)] shadow-sm' : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]');
       });
       const isCourse = (lvl === 'A1' || lvl === 'A2');
-      document.getElementById('bottom-nav-dock').classList.toggle('hidden', !isCourse);
+      document.getElementById('bottom-nav-dock').classList.remove('hidden');
       document.getElementById('view-future').classList.toggle('hidden', isCourse);
       document.querySelectorAll('.app-tab').forEach(el => el.classList.add('hidden'));
 
@@ -1983,7 +1994,18 @@
 
     function setBottomTab(tab) {
       activeBTab = tab;
-      if (activeLevel !== 'A1' && activeLevel !== 'A2') { setLevel('A2'); return; }
+      const isGlobalTab = (tab === 'memory' || tab === 'atlas' || tab === 'games');
+      // Only lock to A1/A2 course level on path/grammar tabs; Memory, Atlas & Games use the ENTIRE Spanish KB!
+      if (!isGlobalTab && activeLevel !== 'A1' && activeLevel !== 'A2') { setLevel('A2'); return; }
+      const cefrEl = document.getElementById('top-cefr-pills');
+      const rankEl = document.getElementById('top-rank-chip');
+      if (cefrEl) cefrEl.classList.toggle('hidden', isGlobalTab);
+      if (rankEl) {
+        rankEl.classList.toggle('hidden', !isGlobalTab);
+        rankEl.classList.toggle('flex', isGlobalTab);
+      }
+      if (window.renderRankUI) window.renderRankUI();
+      document.getElementById('view-future').classList.add('hidden');
       document.querySelectorAll('.app-tab').forEach(el => el.classList.toggle('hidden', el.id !== 'tab-' + tab));
       document.querySelectorAll('.btab-btn').forEach(b => {
         const on = b.dataset.btab === tab;
@@ -2005,21 +2027,20 @@
     }
     function getUnitDoneSteps(uid) {
       const arr = Array.isArray(state.unitSteps[uid]) ? [...state.unitSteps[uid]] : [];
-      // Backward compatibility: if old A1 unit was marked done, all 3 steps count!
-      if (state.doneA1Units && state.doneA1Units.includes(uid)) return [1, 2, 3];
+      if (state.doneA1Units && state.doneA1Units.includes(uid)) return [1, 2, 3, 4];
       return arr;
     }
     function getUnitPct(uid) {
       const n = getUnitDoneSteps(uid).length;
-      return n >= 3 ? 100 : n === 2 ? 67 : n === 1 ? 33 : 0;
+      return Math.min(100, n * 25);
     }
     function toggleUnitStep(uid, stepNum) {
       const cur = new Set(getUnitDoneSteps(uid));
-      const wasFull = cur.size >= 3;
+      const wasFull = cur.size >= 4;
       if (cur.has(stepNum)) cur.delete(stepNum);
-      else { cur.add(stepNum); state.xp += (stepNum === 3 ? 20 : 15); }
+      else { cur.add(stepNum); state.xp += (stepNum === 4 ? 25 : 15); state.xpUpdatedAt = Date.now(); }
       state.unitSteps[uid] = Array.from(cur).sort();
-      if (cur.size >= 3 && !wasFull) {
+      if (cur.size >= 4 && !wasFull) {
         burstConfetti();
         if (uid.startsWith('A1-') && !state.doneA1Units.includes(uid)) state.doneA1Units.push(uid);
       }
@@ -2059,10 +2080,10 @@
         }
       });
 
-      const lvlPhotos = (window.ENCYCLOPEDIA_ITEMS || []).filter(x => (x.level || '').includes(lvl));
-      const lvlLearned = lvlPhotos.filter(x => state.learnedPhotos.includes(x.id)).length;
+      const allPhotos = (window.ENCYCLOPEDIA_ITEMS || []);
+      const allLearned = allPhotos.filter(x => state.learnedPhotos.includes(x.id)).length;
       const atlPill = document.getElementById('atlas-learned-pill');
-      if (atlPill) atlPill.textContent = `${lvl} 已认 ${lvlLearned}/${lvlPhotos.length}`;
+      if (atlPill) atlPill.textContent = `全库已认 ${allLearned}/${allPhotos.length}`;
       const wc = document.getElementById('wrong-count');
       if (wc) wc.textContent = state.quizWrong.length;
       const stPill = document.getElementById('radar-stars-pill');
@@ -2071,6 +2092,7 @@
       if (aw) aw.textContent = state.arcadeWins || 0;
       renderEconomyBar();
       renderLeakRadar();
+      if (window.renderRankUI) window.renderRankUI();
     }
     function updateHeaderStats() { updateAllUI(); }
 
@@ -2169,7 +2191,7 @@
       const doneSteps = getUnitDoneSteps(u.id);
       const pct = getUnitPct(u.id);
 
-      document.getElementById('ld-pct-badge').textContent = `本课 ${pct}% (${doneSteps.length}/3步)`;
+      document.getElementById('ld-pct-badge').textContent = `本课 ${pct}% (${doneSteps.length}/4步)`;
       document.getElementById('ld-meta').textContent = `${lvl} · ${u.num || u.lesson} · 教材 ${u.tbPage} · 练习册 ${u.wbPage}`;
       document.getElementById('ld-title').textContent = `${u.title} · ${u.zh}`;
       document.getElementById('ld-sub').textContent = `目标：${(u.objectives || []).join(' ｜ ')}`;
@@ -2182,7 +2204,7 @@
           (active ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)] shadow-sm'
             : done ? 'bg-[var(--content)] text-[var(--success)] border-[var(--success)]'
             : 'bg-[var(--content)] text-[var(--muted-foreground)] border-[var(--border)]');
-        b.textContent = (done ? '✅ ' : '') + ['','① 语法笔记','② 词卡盲听','③ 练习实战'][s];
+        b.textContent = (done ? '✅' : '') + ['','①📖读','②🎧听','③🗣️说','④✍️写'][s];
       });
 
       const body = document.getElementById('lesson-step-body');
@@ -2227,9 +2249,9 @@
             ` : ''}
             <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-[var(--border)]">
               <button type="button" onclick="toggleUnitStep('${u.id}', 1)" class="flex-1 py-2.5 rounded-2xl font-extrabold cursor-pointer ${stepDone ? 'bg-[var(--success)] text-white' : 'bg-[var(--primary)] text-[var(--primary-foreground)]'}">
-                ${stepDone ? '✅ Step ① 已掌握 (33%)' : '✅ 标记 Step ① 已掌握 (+15 XP)'}
+                ${stepDone ? '✅ Step ①（读）已掌握 (25%)' : '✅ 标记 Step ①（读）已掌握 (+15 XP)'}
               </button>
-              <button type="button" onclick="activeLessonStep=2; renderLessonDetail('${u.id}')" class="px-4 py-2.5 rounded-2xl bg-[var(--content)] border border-[var(--border)] font-extrabold cursor-pointer">去 Step ② →</button>
+              <button type="button" onclick="activeLessonStep=2; renderLessonDetail('${u.id}')" class="px-4 py-2.5 rounded-2xl bg-[var(--content)] border border-[var(--border)] font-extrabold cursor-pointer">去 Step ② 听 →</button>
             </div>
           </div>
         `;
@@ -2273,11 +2295,31 @@
                     </div>
                   </div>
                 `).join('')}
-                ${a2Audio.map(ex => `
-                  <div class="p-2.5 rounded-xl bg-[var(--card)] border border-[var(--border)] flex items-center justify-between gap-2">
-                    <div><strong>${ex.lesson} ${ex.num}</strong> · ${ex.title}（${ex.items.length} 句）</div>
-                    <button type="button" onclick="jumpToA2Audio('${ex.id}')" class="px-3 py-1 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-bold cursor-pointer shrink-0">🎧 进入听写 →</button>
-                  </div>
+                ${a2Audio.map((ex, exi) => `
+                  <details class="p-3 rounded-xl bg-[var(--card)] border-2 border-[var(--primary)]/30 space-y-2" open>
+                    <summary class="font-extrabold text-[var(--primary)] cursor-pointer flex items-center justify-between gap-2">
+                      <span>📻 本课原版教材听写 · ${ex.lesson} ${ex.num} ${ex.title}（${ex.items.length} 句）</span>
+                      <span class="text-[11px] font-normal text-[var(--muted-foreground)]">点击展开/收起</span>
+                    </summary>
+                    <div class="space-y-2 pt-1.5 border-t border-[var(--border)]">
+                      ${ex.items.map((it, ii) => `
+                        <div class="p-2.5 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-1.5">
+                          <div class="flex items-center justify-between gap-2">
+                            <span class="font-bold">听写 #${ii + 1}</span>
+                            <div class="flex gap-1.5">
+                              <button type="button" onclick="speakES('${safe(it.es || it.text || it.prompt)}')" class="px-2.5 py-1 rounded-lg bg-[var(--primary)] text-white font-bold cursor-pointer">🔊 0.5× 听写</button>
+                              <button type="button" onclick="document.getElementById('in-a2au-${exi}-${ii}').classList.toggle('hidden'); markAudioDone('${ex.id}')" class="px-2.5 py-1 rounded-lg bg-[var(--card)] border border-[var(--border)] font-bold cursor-pointer">👁️ 核对原文</button>
+                            </div>
+                          </div>
+                          <div id="in-a2au-${exi}-${ii}" class="hidden pt-1 border-t border-[var(--border)] space-y-0.5">
+                            <div class="font-extrabold text-[var(--primary)]">${it.es || it.text || ''}</div>
+                            <div class="text-[var(--foreground)]">🇨🇳 ${it.zh || it.cn || ''}</div>
+                            ${it.tip ? `<div class="text-[var(--muted-foreground)]">💡 ${it.tip}</div>` : ''}
+                          </div>
+                        </div>
+                      `).join('')}
+                    </div>
+                  </details>
                 `).join('')}
               </div>
             ` : ''}
@@ -2303,21 +2345,26 @@
 
             <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-[var(--border)]">
               <button type="button" onclick="toggleUnitStep('${u.id}', 2)" class="flex-1 py-2.5 rounded-2xl font-extrabold cursor-pointer ${stepDone ? 'bg-[var(--success)] text-white' : 'bg-[var(--primary)] text-[var(--primary-foreground)]'}">
-                ${stepDone ? '✅ Step ② 已过关 (67%)' : '✅ 标记 Step ② 已过关 (+15 XP)'}
+                ${stepDone ? '✅ Step ②（听）已过关 (50%)' : '✅ 标记 Step ②（听）已过关 (+15 XP)'}
               </button>
-              <button type="button" onclick="activeLessonStep=3; renderLessonDetail('${u.id}')" class="px-4 py-2.5 rounded-2xl bg-[var(--content)] border border-[var(--border)] font-extrabold cursor-pointer">去 Step ③ →</button>
+              <button type="button" onclick="activeLessonStep=3; renderLessonDetail('${u.id}')" class="px-4 py-2.5 rounded-2xl bg-[var(--content)] border border-[var(--border)] font-extrabold cursor-pointer">去 Step ③ 说 →</button>
             </div>
           </div>
         `;
+      } else if (activeLessonStep === 3) {
+        // STEP 3: 🗣️ 说 · 本课专属实景互动对话 RPG！
+        body.innerHTML = window.renderUnitDialogueStep
+          ? window.renderUnitDialogueStep(u, lvl, idx, stepDone)
+          : '<div class="p-4">加载实景对话中…</div>';
       } else {
-        // STEP 3: Full interactive workbook for A2 L1-L3 OR Workbook Key Drills + Games for A1 & A2 L4-15!
+        // STEP 4: ✍️ 写 · 练习册真题与通关大考！
         const isA2FullWb = (lvl === 'A2' && ['L1','L2','L3'].includes(u.lesson));
         if (isA2FullWb) {
           body.innerHTML = `
             <div class="card-elevated rounded-2xl p-4 flex flex-wrap items-center justify-between gap-2 text-xs">
-              <span>📖 下方已加载 <strong>A2 ${u.lesson} 全部练习册互动真题</strong>，完成后点击右侧点亮本课 100% 金星！</span>
-              <button type="button" onclick="toggleUnitStep('${u.id}', 3)" class="px-4 py-2 rounded-xl font-extrabold cursor-pointer ${stepDone ? 'bg-[var(--success)] text-white' : 'bg-[var(--primary)] text-[var(--primary-foreground)]'}">
-                ${stepDone ? '🏆 本课已 100% 通关！' : '🏆 点亮 Step ③ 通关 (+20 XP)'}
+              <span>✍️ 下方已加载 <strong>A2 ${u.lesson} 全部练习册互动真题</strong>，完成后点击右侧点亮「读·听·说·写」100% 闭环金星！</span>
+              <button type="button" onclick="toggleUnitStep('${u.id}', 4)" class="px-4 py-2 rounded-xl font-extrabold cursor-pointer ${stepDone ? 'bg-[var(--success)] text-white' : 'bg-[var(--primary)] text-[var(--primary-foreground)]'}">
+                ${stepDone ? '🏆 本课 4 步已 100% 通关！' : '🏆 点亮 Step ④（写）通关 (+25 XP)'}
               </button>
             </div>
           `;
@@ -2328,7 +2375,7 @@
           const exList = u.exercises || [];
           body.innerHTML = `
             <div class="card-elevated rounded-3xl p-4 sm:p-5 space-y-4 text-xs">
-              <div class="text-sm font-extrabold text-[var(--primary)]">📖 Step ③ · 本课满配实战真题（${exList.length} 道交互题 + 练习册精讲）</div>
+              <div class="text-sm font-extrabold text-[var(--primary)]">✍️ Step ④ · 写 · 本课实战真题与练习册核对（${exList.length} 道交互题）</div>
               ${exList.length ? `<div id="unit-ex-list" class="space-y-3"></div>` : ''}
               ${wbKeys.length ? `
                 <details class="p-3 rounded-2xl bg-[var(--content)] border border-[var(--border)]">
@@ -2337,11 +2384,11 @@
                 </details>
               ` : ''}
               <div class="grid grid-cols-2 gap-2">
-                <button type="button" onclick="setBottomTab('games'); setGameMode('conj')" class="p-3 rounded-2xl bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] font-extrabold cursor-pointer">🎰 玩变位老虎机 →</button>
-                <button type="button" onclick="setBottomTab('games'); setGameMode('blitz')" class="p-3 rounded-2xl bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] font-extrabold cursor-pointer">⚡ 刷60题语法快闪 →</button>
+                <button type="button" onclick="setBottomTab('games'); window.openLobbyGame('conj')" class="p-3 rounded-2xl bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] font-extrabold cursor-pointer">🎰 去排位玩变位老虎机 →</button>
+                <button type="button" onclick="setBottomTab('games'); window.openLobbyGame('listen')" class="p-3 rounded-2xl bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] font-extrabold cursor-pointer">🔢 去超级数字盲听 →</button>
               </div>
-              <button type="button" onclick="toggleUnitStep('${u.id}', 3)" class="w-full py-3 rounded-2xl font-extrabold cursor-pointer ${stepDone ? 'bg-[var(--success)] text-white' : 'bg-[var(--primary)] text-[var(--primary-foreground)]'}">
-                ${stepDone ? '🏆 本课已 100% 满分通关！' : '🏆 完成本课练习 · 点亮 100% 金星 (+20 XP)'}
+              <button type="button" onclick="toggleUnitStep('${u.id}', 4)" class="w-full py-3 rounded-2xl font-extrabold cursor-pointer ${stepDone ? 'bg-[var(--success)] text-white' : 'bg-[var(--primary)] text-[var(--primary-foreground)]'}">
+                ${stepDone ? '🏆 本课「读·听·说·写」已 100% 通关！' : '🏆 完成 Step ④（写）· 点亮 100% 金星 (+25 XP)'}
               </button>
             </div>
           `;
@@ -2809,19 +2856,21 @@
     let modalPhotoList = [], modalPhotoIdx = 0;
 
     function renderEncyclopedia() {
-      const lvl = (activeLevel === 'A1' || activeLevel === 'A2') ? activeLevel : 'A2';
-      const allItems = (window.ENCYCLOPEDIA_ITEMS || []).filter(x => (x.level || '').includes(lvl));
+      // Independent Global Spanish Visual Encyclopedia (ENTIRE A1-B2 library, never locked to activeLevel!)
+      const allItems = (window.ENCYCLOPEDIA_ITEMS || []);
       const baseCats = (window.ENCYCLOPEDIA_CATS || []).filter(c => allItems.some(x => x.cat === c.id));
-      const specialCats = lvl === 'A1'
-        ? [{ id: 'refchart', icon: '🎨', label: '颜色·数字·时间图谱' }]
-        : [{ id: 'body', icon: '🧍', label: '人体与生病卡通' }, { id: 'steak', icon: '🥩', label: '牛排熟度&鱼切法' }];
+      const specialCats = [
+        { id: 'body', icon: '🧍', label: '人体与听音点穴' },
+        { id: 'refchart', icon: '🎨', label: '颜色·数字·时间图谱' },
+        { id: 'steak', icon: '🥩', label: '牛排熟度&鱼切法' }
+      ];
       const cats = [...baseCats, ...specialCats];
       if (!cats.some(c => c.id === activeEncCat) && cats.length) activeEncCat = cats[0].id;
 
       const bdg = document.getElementById('atlas-level-badge');
       const ttl = document.getElementById('atlas-level-title');
-      if (bdg) bdg.textContent = lvl === 'A1' ? `🟢 A1 专属实拍百科 · ${allItems.length} 张 + 颜色数字时间` : `🟠 A2 专属实拍百科 · ${allItems.length} 张 + 人体/熟度`;
-      if (ttl) ttl.textContent = lvl === 'A1' ? `🖼️ A1 视觉百科图鉴（${baseCats.length} 大生活分类 · 联想记忆口诀）` : `🖼️ A2 视觉百科图鉴（${baseCats.length} 大美食穿搭分类 · 人体诊断）`;
+      if (bdg) bdg.textContent = `🌐 全西语视觉百科总库 · ${allItems.length} 张实拍 + 人体点穴 + 数字色卡`;
+      if (ttl) ttl.textContent = `🖼️ 西语全库视觉百科图鉴（${baseCats.length} 大生活美食分类 · 独立全库随时查）`;
 
       const bar = document.getElementById('enc-cat-pills');
       bar.innerHTML = '';
@@ -2947,6 +2996,13 @@
       });
       const wrap = document.getElementById('body-diagram-wrap');
       const ill = document.getElementById('body-view-illness');
+      const qz = document.getElementById('body-view-quiz');
+      if (qz) qz.classList.add('hidden');
+      if (bodySubView === 'quiz') {
+        wrap.classList.add('hidden'); ill.classList.add('hidden');
+        if (qz) { qz.classList.remove('hidden'); if (window.renderAtlasBodyQuiz) window.renderAtlasBodyQuiz(); }
+        return;
+      }
       if (bodySubView === 'illness') {
         wrap.classList.add('hidden'); ill.classList.remove('hidden');
         ill.innerHTML = ILLNESS_CARTOONS.map(it => `
@@ -3083,9 +3139,9 @@
           <div class="font-extrabold text-[var(--warning)]">🔁 薄弱卡 (${wC})</div>
           <div class="text-[11px] text-[var(--muted-foreground)] mt-0.5">已掌握 ${state.masteredCards.length}/42</div>
         </button>
-        <button type="button" onclick="window.openLobbyGame('audio')" class="tap-card p-2.5 rounded-2xl bg-[var(--content)] border border-[var(--border)] text-left cursor-pointer">
-          <div class="font-extrabold text-[var(--primary)]">🎧 盲听打卡 (${state.audioDone.length})</div>
-          <div class="text-[11px] text-[var(--muted-foreground)] mt-0.5">全书 15 题听写</div>
+        <button type="button" onclick="window.openLobbyGame('listen')" class="tap-card p-2.5 rounded-2xl bg-[var(--content)] border border-[var(--border)] text-left cursor-pointer">
+          <div class="font-extrabold text-[var(--primary)]">🔢 超级数字盲听</div>
+          <div class="text-[11px] text-[var(--muted-foreground)] mt-0.5">基数·序数·小数·分数</div>
         </button>
       `;
     }
@@ -3121,30 +3177,26 @@
     }
     document.querySelectorAll('.gmode-btn').forEach(b => b.addEventListener('click', () => setGameMode(b.dataset.gmode)));
     function renderGamesHub() {
-      const lvl = (activeLevel === 'A1' || activeLevel === 'A2') ? activeLevel : 'A2';
       const gb = document.getElementById('games-level-badge');
       const gt = document.getElementById('games-level-title');
-      if (gb) gb.textContent = lvl === 'A1' ? '🟢 A1 专属游戏补漏大厅' : '🟠 A2 专属游戏补漏大厅';
-      if (gt) gt.textContent = lvl === 'A1' ? '🎮 A1 趣味闯关游戏 · 一键清零 A1 薄弱项' : '🎮 A2 趣味闯关游戏 · 一键清零 A2 薄弱项';
-      // Hide A2-only games (bodygame, audio) when in A1!
-      document.querySelectorAll('.gmode-btn').forEach(b => {
-        const m = b.dataset.gmode;
-        const hideInA1 = (lvl === 'A1' && (m === 'bodygame' || m === 'audio'));
-        b.classList.toggle('hidden', hideInA1);
-      });
-      // Rebuild Memory theme dropdown for current level
+      if (gb) gb.textContent = '🌐 全西语知识库 · 王者 10 段位自适应排位';
+      if (gt) gt.textContent = '🎮 西语排位游乐场 · 赢局升星冲最强王者 ★';
+      // Rebuild Memory theme dropdown using ENTIRE Spanish Encyclopedia (137 photos!)
       const memSel = document.getElementById('mem-theme-sel');
       if (memSel) {
-        const lvlItems = (window.ENCYCLOPEDIA_ITEMS || []).filter(x => (x.level || '').includes(lvl));
-        const lvlCats = (window.ENCYCLOPEDIA_CATS || []).filter(c => lvlItems.filter(x => x.cat === c.id).length >= 6);
-        memSel.innerHTML = `<option value="all">🌈 ${lvl} 全图随机 (${lvlItems.length}张)</option>` +
-          lvlCats.map(c => `<option value="${c.id}">${c.icon} ${c.label} (${lvlItems.filter(x=>x.cat===c.id).length})</option>`).join('');
+        const allItems = (window.ENCYCLOPEDIA_ITEMS || []);
+        const allCats = (window.ENCYCLOPEDIA_CATS || []).filter(c => allItems.filter(x => x.cat === c.id).length >= 6);
+        memSel.innerHTML = `<option value="all">🌈 全西语随机图池 (${allItems.length}张)</option>` +
+          allCats.map(c => `<option value="${c.id}">${c.icon} ${c.label} (${allItems.filter(x=>x.cat===c.id).length})</option>`).join('');
       }
-      // Update level tags on games
-      ['blz-lvl-tag', 'conj-lvl-tag', 'lis-lvl-tag'].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = lvl + ' 题库'; });
+      const rInfo = window.getRankInfo ? window.getRankInfo() : null;
+      const rTag = rInfo ? `${rInfo.effective.icon} T${rInfo.effective.tier} ${rInfo.effective.name}` : '🌐 全西语库';
+      ['blz-lvl-tag', 'conj-lvl-tag'].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = rTag + ' 自适应题库'; });
+      const lt = document.getElementById('lis-lvl-tag'); if (lt) lt.textContent = '🌐 全西语数字与句子库';
       const qt = document.getElementById('quiz-lvl-title');
-      if (qt) qt.textContent = `🚨 ${lvl} 专属高频排雷（错题自动入本）`;
+      if (qt) qt.textContent = '🚨 个人全库错题本定向排雷（错题自动入本）';
       renderLeakRadar();
+      if (window.renderRankUI) window.renderRankUI();
       if (window.renderWeeklyScheduleBanner) window.renderWeeklyScheduleBanner();
       if (window.inGameLobby && window.renderIllustratedLobby) window.renderIllustratedLobby();
       else setGameMode(activeGameMode);
@@ -3213,12 +3265,14 @@
     let frogQueue = [], frogStep = 0, frogHearts = 3, frogConsecOk = 0, frogLocked = false, frogLvlCache = '', frogPaid = false;
 
     function initFrogGame(forceNew=false) {
-      const lvl = (activeLevel === 'A1' || activeLevel === 'A2') ? activeLevel : 'A2';
+      const tier = window.getRankInfo ? window.getRankInfo().effective.tier : 1;
+      const cacheKey = 'T' + tier;
       renderLimitedEventBanner();
       updateEventCountdown();
-      if (!forceNew && frogQueue.length && frogLvlCache === lvl) { renderFrogScene(); return; }
-      frogLvlCache = lvl;
-      const pool = (window.FROG_LEVELS || {})[lvl] || [];
+      if (!forceNew && frogQueue.length && frogLvlCache === cacheKey) { renderFrogScene(); return; }
+      frogLvlCache = cacheKey;
+      const fl = window.FROG_LEVELS || {};
+      const pool = tier <= 3 ? (fl.A1 || []) : tier <= 5 ? [...(fl.A1 || []), ...(fl.A2 || [])] : (fl.A2 || []);
       frogQueue = [...pool].sort(() => Math.random() - 0.5).slice(0, 6);
       frogStep = 0; frogHearts = 3; frogConsecOk = 0; frogLocked = false;
       if (forceNew) frogPaid = false;
@@ -3248,11 +3302,12 @@
       const qBox = document.getElementById('frog-q-box');
       if (frogStep >= 6) {
         const bonus = rewardGameXP('frog', 100); state.arcadeWins = (state.arcadeWins || 0) + 1; frogPaid = false;
-        markGameStar('frog'); playSfx('win'); burstConfetti();
+        markGameStar('frog'); if (window.recordRankMatch) window.recordRankMatch(true, 'frog'); playSfx('win'); burstConfetti();
         qBox.innerHTML = `<div class="text-center space-y-2.5 py-2"><div class="text-lg font-black text-[var(--success)]">🏆 呱呱通关！青蛙成功跳到金色对岸！（+${bonus} XP）</div><button type="button" onclick="initFrogGame(true)" class="px-5 py-2.5 rounded-2xl duo-btn font-black cursor-pointer">🐸 再跳一局新荷塘！</button></div>`;
         return;
       }
       if (frogHearts <= 0) {
+        if (window.recordRankMatch) window.recordRankMatch(false, 'frog');
         qBox.innerHTML = `<div class="text-center space-y-2.5 py-2"><div class="text-base font-black text-[var(--error)]">💦 扑通！小青蛙掉进水里游回岸边啦~</div><button type="button" onclick="initFrogGame(true)" class="px-5 py-2.5 rounded-2xl duo-btn font-black cursor-pointer">🐸 擦干水珠再来一次！</button></div>`;
         return;
       }
@@ -3353,8 +3408,9 @@
       renderChaseStage();
     }
     function renderChaseStage() {
-      const lvl = (activeLevel === 'A1' || activeLevel === 'A2') ? activeLevel : 'A2';
-      const list = (window.CHASE_QUESTIONS || {})[lvl] || [];
+      const tier = window.getRankInfo ? window.getRankInfo().effective.tier : 1;
+      const cq = window.CHASE_QUESTIONS || {};
+      const list = tier <= 3 ? (cq.A1 || []) : tier <= 5 ? [...(cq.A1 || []), ...(cq.A2 || [])] : (cq.A2 || []);
       if (!list.length) return;
       const rk = getChaseRankCfg();
       const phaseLabels = ['🔍 1. 现场锁线索', '🚧 2. 街头障碍追击', '🚔 3. 终极双连击收网'];
@@ -3387,11 +3443,12 @@
         const bonus = Math.round(rk.jackpot * mult);
         addXP(bonus); state.arcadeWins = (state.arcadeWins || 0) + 1;
         state.chaseRank = Math.min(3, (Number(state.chaseRank) || 1) + 1);
-        chasePaid = false; markGameStar('chase'); playSfx('win'); burstConfetti(); saveState(); updateAllUI();
+        chasePaid = false; markGameStar('chase'); if (window.recordRankMatch) window.recordRankMatch(true, 'chase'); playSfx('win'); burstConfetti(); saveState(); updateAllUI();
         box.innerHTML = `<div class="text-center space-y-2.5 py-2"><div class="text-lg font-black text-[var(--success)]">🚔 ¡Atrapado! 3 阶段全胜抓捕归案！（+${bonus} XP）</div><div class="text-[var(--muted-foreground)]">🎖️ 警衔自适应晋升至 <strong>Lv.${state.chaseRank}</strong>，下次追捕更刺激！</div><button type="button" onclick="initChaseGame(true)" class="px-5 py-2.5 rounded-2xl duo-btn font-black cursor-pointer">🚓 接受新通缉令！</button></div>`;
         return;
       }
       if (chaseDist >= rk.maxDist) {
+        if (window.recordRankMatch) window.recordRankMatch(false, 'chase');
         state.chaseRank = Math.max(1, (Number(state.chaseRank) || 1) - 1);
         chasePaid = false; saveState();
         box.innerHTML = `<div class="text-center space-y-2.5 py-2"><div class="text-base font-black text-[var(--error)]">💨 小偷甩开警车溜进小巷啦！</div><div class="text-[var(--muted-foreground)]">自适应系统已将警衔难度微调至 <strong>Lv.${state.chaseRank}</strong>，下一局轻松抓回！</div><button type="button" onclick="initChaseGame(true)" class="px-5 py-2.5 rounded-2xl duo-btn font-black cursor-pointer">🚓 立刻重新追捕！</button></div>`;
@@ -3446,9 +3503,9 @@
     // ===================== ARCADE C: 🏡 SIMVIDA EN MADRID (CLICKABLE SCENE RPG) =====================
     let simSceneIdx = 0, simDoneIds = [], simActiveEntId = null, simMood = 100;
     function initSimVida() {
-      const lvl = (activeLevel === 'A1' || activeLevel === 'A2') ? activeLevel : 'A2';
       renderLimitedEventBanner();
-      const scenes = (window.SIMVIDA_SCENES || {})[lvl] || [];
+      const sv = window.SIMVIDA_SCENES || {};
+      const scenes = [...(sv.A1 || []), ...(sv.A2 || [])];
       const pills = document.getElementById('sim-scene-pills');
       if (pills) {
         pills.innerHTML = scenes.map((sc, i) => `<button type="button" onclick="simSceneIdx=${i}; simActiveEntId=null; renderSimVida()" class="px-2.5 py-1 rounded-xl font-bold border cursor-pointer ${i === simSceneIdx ? 'bg-[var(--primary)] text-white border-[var(--primary)]' : 'bg-[var(--content)] border-[var(--border)]'}">${sc.title.split('（')[0]}</button>`).join('');
@@ -3456,8 +3513,8 @@
       renderSimVida();
     }
     function renderSimVida() {
-      const lvl = (activeLevel === 'A1' || activeLevel === 'A2') ? activeLevel : 'A2';
-      const scenes = (window.SIMVIDA_SCENES || {})[lvl] || [];
+      const sv = window.SIMVIDA_SCENES || {};
+      const scenes = [...(sv.A1 || []), ...(sv.A2 || [])];
       const sc = scenes[simSceneIdx % Math.max(scenes.length, 1)];
       if (!sc) return;
       const doneInSc = sc.entities.filter(e => simDoneIds.includes(e.id)).length;
@@ -3698,11 +3755,13 @@
     // ===================== ARCADE D: 💣 COHESIVE 5-STEP GRAMMAR BOMB DEFUSAL =====================
     let bombQueue = [], bombStep = 0, bombDanger = 0, bombLocked = false, bombLvlCache = '', bombPaid = false;
     function initBombGame(forceNew=false) {
-      const lvl = (activeLevel === 'A1' || activeLevel === 'A2') ? activeLevel : 'A2';
+      const tier = window.getRankInfo ? window.getRankInfo().effective.tier : 1;
+      const cacheKey = 'T' + tier;
       renderLimitedEventBanner();
-      if (forceNew || bombLvlCache !== lvl || !bombQueue.length) {
-        bombLvlCache = lvl;
-        const pool = (window.BOMB_DEFUSAL_Q || {})[lvl] || [];
+      if (forceNew || bombLvlCache !== cacheKey || !bombQueue.length) {
+        bombLvlCache = cacheKey;
+        const bq = window.BOMB_DEFUSAL_Q || {};
+        const pool = tier <= 3 ? (bq.A1 || []) : tier <= 5 ? [...(bq.A1 || []), ...(bq.A2 || [])] : (bq.A2 || []);
         bombQueue = [...pool].sort(() => Math.random() - 0.5).slice(0, 8);
         bombStep = 0; bombDanger = 0; bombLocked = false;
         if (forceNew) bombPaid = false;
@@ -3742,13 +3801,14 @@
       if (bombStep >= 5) {
         const bonus = rewardGameXP('bomb', 260);
         state.arcadeWins = (state.arcadeWins || 0) + 1; bombPaid = false;
-        markGameStar('bomb'); playSfx('win'); burstConfetti(); saveState(); updateAllUI();
+        markGameStar('bomb'); if (window.recordRankMatch) window.recordRankMatch(true, 'bomb'); playSfx('win'); burstConfetti(); saveState(); updateAllUI();
         document.getElementById('bomb-status-lbl').textContent = '💐 超级炸弹已彻底拆除！';
         document.getElementById('bomb-status-lbl').style.color = 'var(--success)';
         box.innerHTML = `<div class="text-center space-y-2.5 py-2"><div class="text-base font-black text-[var(--success)]">🏆 拆弹大师！连贯剪完 5 根导线赢下整局！（+${bonus} XP）</div><button type="button" onclick="initBombGame(true)" class="px-5 py-2.5 rounded-2xl duo-btn font-black cursor-pointer">💣 再拆一颗新炸弹！</button></div>`;
         return;
       }
       if (bombDanger >= 3) {
+        if (window.recordRankMatch) window.recordRankMatch(false, 'bomb');
         bombPaid = false;
         document.getElementById('bomb-status-lbl').textContent = '💥 危险满 3 格彻底爆炸！本局失败！';
         document.getElementById('bomb-status-lbl').style.color = 'var(--error)';
@@ -3817,15 +3877,15 @@
       return AI_TIERS[lv - 1];
     }
     function initAiBotGame(forceNew=false) {
-      const lvl = (activeLevel === 'A1' || activeLevel === 'A2') ? activeLevel : 'A2';
+      const tier = window.getRankInfo ? window.getRankInfo().effective.tier : 1;
+      const cacheKey = 'T' + tier;
       renderLimitedEventBanner();
-      if (forceNew || aiLvlCache !== lvl || !aiQueue.length) {
-        aiLvlCache = lvl;
-        // Build rich 5-round question pool from current level's Blitz + Conj + Bomb questions!
-        const bPool = (window.BLITZ_QUESTIONS || []).filter(x => (x.level || '').includes(lvl) || (x.lvl || '').includes(lvl))
-          .map(x => ({ q: x.q, opts: [x.a, x.b], ansText: x.ans === 'a' ? x.a : x.b, exp: x.exp }));
-        const cPool = (window.CONJ_SLOTS || []).filter(x => x.level === lvl)
-          .map(x => ({ q: `动词变位：${x.verb} · 【${x.pronoun} / ${x.tense}】`, opts: [...x.opts], ansText: x.ans, exp: x.tip }));
+      if (forceNew || aiLvlCache !== cacheKey || !aiQueue.length) {
+        aiLvlCache = cacheKey;
+        const bSrc = window.getRankedBlitzPool ? window.getRankedBlitzPool() : (window.BLITZ_QUESTIONS || []);
+        const cSrc = window.getRankedConjPool ? window.getRankedConjPool() : (window.CONJ_SLOTS || []);
+        const bPool = bSrc.map(x => ({ q: x.q, opts: [x.a, x.b], ansText: x.ans === 'a' ? x.a : x.b, exp: x.exp }));
+        const cPool = cSrc.map(x => ({ q: `动词变位：${x.verb} · 【${x.pronoun} / ${x.tense}】`, opts: [...x.opts], ansText: x.ans, exp: x.tip }));
         aiQueue = [...bPool, ...cPool].sort(() => Math.random() - 0.5).slice(0, 5);
         aiRound = 0; aiMeScore = 0; aiBotScore = 0; aiLocked = false;
         if (forceNew) aiPaid = false;
@@ -3858,12 +3918,12 @@
           const bonus = rewardGameXP('aibot', 360);
           state.arcadeWins = (state.arcadeWins || 0) + 1;
           state.aiLevel = Math.min(4, (Number(state.aiLevel) || 1) + 1);
-          markGameStar('aibot'); playSfx('win'); burstConfetti(); saveState(); updateAllUI();
+          markGameStar('aibot'); if (window.recordRankMatch) window.recordRankMatch(true, 'aibot'); playSfx('win'); burstConfetti(); saveState(); updateAllUI();
           document.getElementById('ai-thought-txt').textContent = tier.winLine;
           box.innerHTML = `<div class="text-center space-y-2.5 py-2"><div class="text-lg font-black text-[var(--success)]">🏆 胜出 (${aiMeScore} : ${aiBotScore})！击败 ${tier.name} 赢取大奖 +${bonus} XP！</div><div class="text-[var(--muted-foreground)]">🤖 自适应引擎提示：你的实力已获认证，下局 AI 自动升至 <strong>Lv.${state.aiLevel}</strong> 陪练！</div><button type="button" onclick="initAiBotGame(true)" class="px-5 py-2.5 rounded-2xl duo-btn font-black cursor-pointer">🤖 迎战下一位 AI 对手！</button></div>`;
         } else {
           const cons = rewardGameXP('aibot', draw ? 40 : 15);
-          if (!draw) state.aiLevel = Math.max(1, (Number(state.aiLevel) || 1) - 1);
+          if (!draw) { state.aiLevel = Math.max(1, (Number(state.aiLevel) || 1) - 1); if (window.recordRankMatch) window.recordRankMatch(false, 'aibot'); }
           saveState(); updateAllUI();
           document.getElementById('ai-thought-txt').textContent = tier.loseLine;
           box.innerHTML = `<div class="text-center space-y-2.5 py-2"><div class="text-base font-black ${draw ? 'text-[var(--warning)]' : 'text-[var(--primary)]'}">${draw ? '🤝 平局握手' : '💪 惜败一筹'} (${aiMeScore} : ${aiBotScore}) · 参与奖励 +${cons} XP</div><div class="text-[var(--muted-foreground)]">🤖 自适应引擎已贴心调整对手强度至 <strong>Lv.${state.aiLevel}</strong>，下局更顺手！</div><button type="button" onclick="initAiBotGame(true)" class="px-5 py-2.5 rounded-2xl duo-btn font-black cursor-pointer">🔄 再战一局反杀！</button></div>`;
@@ -3941,8 +4001,7 @@
     let memCards = [], memFlipped = [], memMatched = 0, memMoves = 0, memLocked = false;
     function startMemoryGame() {
       const theme = document.getElementById('mem-theme-sel').value;
-      const lvl = (activeLevel === 'A1' || activeLevel === 'A2') ? activeLevel : 'A2';
-      const basePool = (window.ENCYCLOPEDIA_ITEMS || []).filter(x => (x.level || '').includes(lvl));
+      const basePool = window.getRankedEncycPool ? window.getRankedEncycPool() : (window.ENCYCLOPEDIA_ITEMS || []);
       const pool = theme === 'all' ? basePool : basePool.filter(x => x.cat === theme);
       const picked = [...pool].sort(() => Math.random() - 0.5).slice(0, 6);
       memCards = [];
@@ -4000,7 +4059,7 @@
           memLocked = false;
           renderMemoryBoard();
           if (memMatched >= 6) {
-            markGameStar('memory');
+            markGameStar('memory'); if (window.recordRankMatch) window.recordRankMatch(true, 'memory');
             burstConfetti();
             const win = document.getElementById('mem-win');
             win.classList.remove('hidden');
@@ -4022,8 +4081,7 @@
     // GAME 2: ⚡ GRAMMAR BLITZ (60 FAST A1+A2 TRAPS WITH LEVEL FILTER)
     let blzIdx = 0, blzScore = 0, blzStreak = 0, blzLocked = false, blzLvl = 'all';
     function getBlitzList() {
-      const lvl = (activeLevel === 'A1' || activeLevel === 'A2') ? activeLevel : 'A2';
-      return (window.BLITZ_QUESTIONS || []).filter(x => (x.level || '').includes(lvl) || (x.lvl || '').includes(lvl));
+      return window.getRankedBlitzPool ? window.getRankedBlitzPool() : (window.BLITZ_QUESTIONS || []);
     }
     function renderBlitz() {
       const list = getBlitzList();
@@ -4071,8 +4129,11 @@
     // GAME 3: 🧩 SENTENCE PUZZLE BUILDER (24 A1+A2)
     let pzIdx = 0, pzScore = 0, pzPicked = [], pzPool = [];
     function getPuzzleList() {
-      const lvl = (activeLevel === 'A1' || activeLevel === 'A2') ? activeLevel : 'A2';
-      return (window.SENTENCE_PUZZLES_ALL || []).filter(x => (x.level || '').includes(lvl) || (x.lesson || '').includes(lvl));
+      const tier = window.getRankInfo ? window.getRankInfo().effective.tier : 1;
+      const all = window.SENTENCE_PUZZLES_ALL || [];
+      if (tier <= 3) return all.filter(x => (x.level || x.lesson || '').includes('A1'));
+      if (tier >= 6) return all.filter(x => (x.level || x.lesson || '').includes('A2'));
+      return all;
     }
     function loadPuzzle() {
       const list = getPuzzleList(); if (!list.length) return;
@@ -4237,8 +4298,7 @@
     // ==================== NEW GAME 5: 🎰 VERB CONJUGATION SLOT MACHINE (42 ROUNDS) ====================
     let conjIdx = 0, conjScore = 0, conjStreak = 0, conjLvl = 'all', conjLocked = false;
     function getConjList() {
-      const lvl = (activeLevel === 'A1' || activeLevel === 'A2') ? activeLevel : 'A2';
-      return (window.CONJ_SLOTS || []).filter(x => x.level === lvl);
+      return window.getRankedConjPool ? window.getRankedConjPool() : (window.CONJ_SLOTS || []);
     }
     function renderConjSlot() {
       const list = getConjList(); if (!list.length) return;
@@ -4326,6 +4386,7 @@
       return (window.LISTEN_CHALLENGES || []).filter(x => x.level === lvl);
     }
     function renderListenGame() {
+      if (window.renderSuperListenTrainer) { window.renderSuperListenTrainer(); return; }
       const list = getLisList(); if (!list.length) return;
       const it = list[lisIdx % list.length];
       document.getElementById('lis-score').textContent = lisScore;
@@ -4368,14 +4429,14 @@
     function startMatchGame() {
       const poolMode = document.getElementById('mat-pool-sel').value;
       let raw = [];
-      const lvl = (activeLevel === 'A1' || activeLevel === 'A2') ? activeLevel : 'A2';
       if (poolMode === 'atlas') {
-        raw = (window.ENCYCLOPEDIA_ITEMS || []).filter(x => (x.level || '').includes(lvl)).map(x => ({ es: x.es.split(' (')[0], zh: x.zh.split('（')[0] }));
-      } else if (poolMode === 'a1' || poolMode === 'a2') {
-        const srcU = lvl === 'A1' ? (window.A1_CURRICULUM || []) : (window.A2_TEXTBOOK_FULL || []);
-        raw = srcU.flatMap(u => (u.vocab || []).map(v => ({ es: v.es.split(' / ')[0], zh: v.zh.split('（')[0] })));
+        raw = (window.ENCYCLOPEDIA_ITEMS || []).map(x => ({ es: x.es.split(' (')[0], zh: x.zh.split('（')[0] }));
+      } else if (poolMode === 'a1') {
+        raw = (window.A1_CURRICULUM || []).flatMap(u => (u.vocab || []).map(v => ({ es: v.es.split(' / ')[0], zh: v.zh.split('（')[0] })));
+      } else if (poolMode === 'a2') {
+        raw = (window.A2_TEXTBOOK_FULL || []).flatMap(u => (u.vocab || []).map(v => ({ es: v.es.split(' / ')[0], zh: v.zh.split('（')[0] })));
       } else {
-        const decks = ((window.OBSIDIAN_VAULT_DATA || { decks: [] }).decks || []).filter(d => d.level === lvl);
+        const decks = (window.OBSIDIAN_VAULT_DATA || { decks: [] }).decks || [];
         raw = decks.flatMap(d => (d.cards || []).filter(c => c.tts && c.q).map(c => ({ es: c.tts.slice(0, 32), zh: c.q.replace(/^[A-Z0-9]+｜/, '').slice(0, 22) })));
       }
       const picked = [...raw].sort(() => Math.random() - 0.5).slice(0, 5);
@@ -4412,7 +4473,7 @@
             matLeft.find(x => x.id === item.id).done = true;
             item.done = true; matSelL = null; matCleared++; addXP(6);
             fb.style.borderColor = 'var(--success)'; fb.textContent = `✅ 配对消除！${item.es} = ${item.zh}`;
-            if (matCleared >= matPairs.length) { markGameStar('match'); burstConfetti(); fb.textContent = '🎉 本局 5 组全部消除！点右上角“换一批”继续刷！'; }
+            if (matCleared >= matPairs.length) { markGameStar('match'); if (window.recordRankMatch) window.recordRankMatch(true, 'match'); burstConfetti(); fb.textContent = '🎉 本局 5 组全部消除！点右上角“换一批”继续刷！'; }
             renderMatchBoard();
           } else {
             b.classList.add('anim-shake');
@@ -4428,8 +4489,8 @@
     // ==================== GAME 10: 🗣️ 8-SCENARIO A1+A2 LIVE RPG ====================
     let rpgScIdx = 0, rpgStepIdx = 0, rpgBlind = false;
     function getLvlRpgList() {
-      const lvl = (activeLevel === 'A1' || activeLevel === 'A2') ? activeLevel : 'A2';
-      return (window.RPG_SCENARIOS_ALL || []).filter(sc => sc.level === lvl);
+      // Free Dialogue RPG opens ALL A1 + A2 real-life Madrid scenarios!
+      return window.RPG_SCENARIOS_ALL || [];
     }
     function initV5Rpg() {
       const list = getLvlRpgList();
@@ -6718,6 +6779,7 @@
       [...(b.customDailyVocab || []), ...(a.customDailyVocab || [])].forEach(it => { if (it && it.id && !dvMap[it.id]) { dvMap[it.id] = it; dvOrd.push(it.id); } });
       return Object.assign({}, defaultState, a, b, {
         xp: ((Number(b.xpUpdatedAt)||0) > (Number(a.xpUpdatedAt)||0)) ? (Number(b.xp)||0) : ((Number(a.xpUpdatedAt)||0) > (Number(b.xpUpdatedAt)||0)) ? (Number(a.xp)||0) : Math.max(Number(a.xp)||0, Number(b.xp)||0), xpUpdatedAt: Math.max(Number(a.xpUpdatedAt)||0, Number(b.xpUpdatedAt)||0),
+        rank: (((b.rank && b.rank.updatedAt) || 0) >= ((a.rank && a.rank.updatedAt) || 0) ? (b.rank || a.rank) : (a.rank || b.rank)) || { totalStars: 0, streak: 0, bestStars: 0, previewTier: null, updatedAt: 0 },
         doneDays: u(a.doneDays, b.doneDays), masteredCards: mCards,
         weakCards: u(a.weakCards, b.weakCards).filter(x => !mCards.includes(x)),
         quizCorrect: qOk, quizWrong: u(a.quizWrong, b.quizWrong).filter(x => !qOk.includes(x)),

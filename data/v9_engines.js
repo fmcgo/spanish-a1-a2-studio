@@ -18,16 +18,17 @@
     return String(s || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/\n/g, ' ');
   }
 
-  // ==================== 1. 🧠 EBBINGHAUS + BAICIZHAN MEMORY STUDIO ====================
+  // ==================== 1. 🧠 EBBINGHAUS + BAICIZHAN MEMORY STUDIO (GLOBAL FULL SPANISH KB!) ====================
   let memSubMode = 'review'; // 'review' | 'preview' | 'curve'
   let memTypeFilter = 'all'; // 'all' | 'photo' | 'grammar'
+  let memScopeFilter = 'ALL'; // 'ALL' | 'A1' | 'A2' (defaults to ENTIRE Spanish Knowledge Base!)
   let memQueue = [];
   let memCurIdx = 0;
   let memRevealed = false;
   let memLastPickOk = null;
 
   function ensureSrsState() {
-    if (!window.state) return {};
+    if (typeof state === 'undefined' || !state) return {};
     if (!state.srs || typeof state.srs !== 'object') state.srs = {};
     return state.srs;
   }
@@ -63,24 +64,25 @@
     ];
   }
 
-  function getMemoryPoolForLevel(lvl) {
+  function getMemoryPoolForLevel(scope) {
+    const isAll = !scope || scope === 'ALL';
     const photos = (window.ENCYCLOPEDIA_ITEMS || [])
-      .filter(x => (x.level || '').includes(lvl))
+      .filter(x => isAll || (x.level || '').includes(scope))
       .map(x => ({
-        id: 'srs_' + x.id, kind: 'photo', level: lvl, cat: x.cat,
+        id: 'srs_' + x.id, kind: 'photo', level: x.level || 'A1/A2', cat: x.cat,
         es: x.es, zh: x.zh, img: x.img, badge: x.badge,
         memory: x.memory || '结合图片画面与慢速读音反复联想！',
         ex: x.ex, exZh: x.exZh, tts: (x.es || '').split(' (')[0].split(' / ')[0]
       }));
-    const decks = ((window.OBSIDIAN_VAULT_DATA || { decks: [] }).decks || []).filter(d => d.level === lvl);
+    const decks = ((window.OBSIDIAN_VAULT_DATA || { decks: [] }).decks || []).filter(d => isAll || d.level === scope);
     const grams = [];
     decks.forEach(d => {
       (d.cards || []).slice(0, 8).forEach(c => {
         grams.push({
-          id: 'srs_g_' + c.id, kind: 'grammar', level: lvl, deckTitle: d.title || d.name,
+          id: 'srs_g_' + c.id, kind: 'grammar', level: d.level || 'A1/A2', deckTitle: d.title || d.name,
           es: c.tts || c.q, prompt: c.q,
           zh: (c.a || '').replace(/\*\*/g, ''),
-          memory: `归属 ${lvl} 语法专题《${d.title || d.name}》· 艾宾浩斯周期复习`,
+          memory: `归属 ${d.level || '全库'} 语法专题《${d.title || d.name}》· 艾宾浩斯周期复习`,
           tts: c.tts || ''
         });
       });
@@ -88,9 +90,9 @@
     return [...photos, ...grams];
   }
 
-  function getSrsStats(lvl) {
+  function getSrsStats(scope) {
     const srs = ensureSrsState();
-    const pool = getMemoryPoolForLevel(lvl);
+    const pool = getMemoryPoolForLevel(scope || 'ALL');
     const now = Date.now();
     let due = [], fresh = [], mastered = 0;
     const stageCounts = [0, 0, 0, 0, 0, 0, 0];
@@ -110,19 +112,19 @@
   }
 
   window.updateMemoryBadges = function () {
-    const lvl = getLvl();
-    const { due, fresh } = getSrsStats(lvl);
+    const { due, fresh } = getSrsStats('ALL');
     const heroBtn = document.getElementById('hero-srs-badge');
     if (heroBtn) {
-      heroBtn.textContent = due.length > 0 ? `🧠 今日待复习 ${due.length} 项` : `🧠 预习新词 (${fresh.length})`;
+      heroBtn.textContent = due.length > 0 ? `🧠 今日待复习 ${due.length} 项` : `🧠 全库预习 (${fresh.length})`;
     }
   };
 
   window.renderMemoryStudio = function () {
     const wrap = document.getElementById('memory-studio-root');
     if (!wrap) return;
-    const lvl = getLvl();
-    const { pool, due, fresh, mastered, stageCounts } = getSrsStats(lvl);
+    const scope = memScopeFilter;
+    const { pool, due, fresh, mastered, stageCounts } = getSrsStats(scope);
+    const scopeLabel = scope === 'ALL' ? '🌐 全西语词库+语法库' : scope === 'A1' ? '🟢 A1 词库' : '🟠 A2 词库';
 
     const filterFn = x => memTypeFilter === 'all' || x.kind === memTypeFilter;
     const dueFilt = due.filter(filterFn);
@@ -141,9 +143,9 @@
       <div class="card-elevated rounded-3xl p-4 sm:p-5 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <span class="px-2.5 py-0.5 rounded-full bg-[var(--primary)] text-white text-xs font-extrabold">${lvl === 'A1' ? '🟢 A1' : '🟠 A2'} 百词斩图文 × 艾宾浩斯遗忘曲线</span>
-            <h2 class="text-base sm:text-lg font-black mt-1">🧠 每日预习与艾宾浩斯智能复习（单词 + 语法）</h2>
-            <p class="text-xs text-[var(--muted-foreground)]">按 1天 → 2天 → 4天 → 7天 → 15天 → 30天 曲线自动排期，看图斩词 + 中文拆解 + 举一反三双例句！</p>
+            <span class="px-2.5 py-0.5 rounded-full bg-[var(--primary)] text-white text-xs font-extrabold">${scopeLabel} · 百词斩图文 × 艾宾浩斯曲线</span>
+            <h2 class="text-base sm:text-lg font-black mt-1">🧠 每日预习与艾宾浩斯智能复习（独立全西语库）</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">默认贯通 A1–B2 全西语单词与语法总库，按 1→2→4→7→15→30 天遗忘曲线智能排期！</p>
           </div>
           <div class="flex items-center gap-1.5 text-xs font-mono font-bold">
             <span class="px-2.5 py-1 rounded-xl bg-[var(--content)] border border-[var(--border)]">🔥 待复习 <strong class="text-[var(--error)]">${due.length}</strong></span>
@@ -156,7 +158,11 @@
             <button type="button" onclick="window._setMemMode('preview')" class="px-3 py-1.5 rounded-xl border cursor-pointer ${memSubMode === 'preview' ? 'bg-[var(--primary)] text-white border-[var(--primary)]' : 'bg-[var(--content)] border-[var(--border)]'}">🌱 预习斩词 (${Math.min(freshFilt.length, 15)})</button>
             <button type="button" onclick="window._setMemMode('curve')" class="px-3 py-1.5 rounded-xl border cursor-pointer ${memSubMode === 'curve' ? 'bg-[var(--primary)] text-white border-[var(--primary)]' : 'bg-[var(--content)] border-[var(--border)]'}">📈 遗忘曲线</button>
           </div>
-          <div class="flex gap-1 font-bold">
+          <div class="flex gap-1 font-bold flex-wrap">
+            <button type="button" onclick="window._setMemScope('ALL')" class="px-2 py-1 rounded-lg border cursor-pointer ${memScopeFilter === 'ALL' ? 'bg-[var(--primary)] text-white border-[var(--primary)]' : 'bg-[var(--content)] border-[var(--border)]'}">🌐 全库</button>
+            <button type="button" onclick="window._setMemScope('A1')" class="px-2 py-1 rounded-lg border cursor-pointer ${memScopeFilter === 'A1' ? 'bg-[var(--primary)] text-white border-[var(--primary)]' : 'bg-[var(--content)] border-[var(--border)]'}">A1</button>
+            <button type="button" onclick="window._setMemScope('A2')" class="px-2 py-1 rounded-lg border cursor-pointer ${memScopeFilter === 'A2' ? 'bg-[var(--primary)] text-white border-[var(--primary)]' : 'bg-[var(--content)] border-[var(--border)]'}">A2</button>
+            <span class="mx-0.5 text-[var(--border)]">|</span>
             <button type="button" onclick="window._setMemType('all')" class="px-2 py-1 rounded-lg border cursor-pointer ${memTypeFilter === 'all' ? 'bg-[var(--foreground)] text-[var(--card)]' : 'bg-[var(--content)] border-[var(--border)]'}">全部</button>
             <button type="button" onclick="window._setMemType('photo')" class="px-2 py-1 rounded-lg border cursor-pointer ${memTypeFilter === 'photo' ? 'bg-[var(--foreground)] text-[var(--card)]' : 'bg-[var(--content)] border-[var(--border)]'}">📷 图词</button>
             <button type="button" onclick="window._setMemType('grammar')" class="px-2 py-1 rounded-lg border cursor-pointer ${memTypeFilter === 'grammar' ? 'bg-[var(--foreground)] text-[var(--card)]' : 'bg-[var(--content)] border-[var(--border)]'}">📘 语法</button>
@@ -170,7 +176,7 @@
       const maxC = Math.max(1, ...stageCounts);
       bodyHtml = `
         <div class="card-elevated rounded-3xl p-4 sm:p-5 space-y-4 text-xs">
-          <div class="font-black text-sm text-[var(--primary)]">📈 ${lvl} 艾宾浩斯记忆曲线分布（总词库 ${pool.length} 项）</div>
+          <div class="font-black text-sm text-[var(--primary)]">📈 ${scopeLabel} 艾宾浩斯记忆曲线分布（总词库 ${pool.length} 项）</div>
           <div class="grid grid-cols-7 gap-1.5 items-end h-40 p-3 rounded-2xl bg-[var(--content)] border border-[var(--border)]">
             ${stageCounts.map((cnt, i) => {
               const hPct = Math.max(12, Math.round((cnt / maxC) * 100));
@@ -192,7 +198,7 @@
         <div class="card-elevated rounded-3xl p-6 text-center space-y-3 text-xs">
           <div class="text-4xl anim-float">🎉</div>
           <div class="text-base font-black text-[var(--success)]">${memSubMode === 'review' ? '今日到期复习任务已全部清零！' : '当前筛选的新词已全部预习完毕！'}</div>
-          <div class="text-[var(--muted-foreground)]">点击下方按钮去预习下一批 ${lvl} 新图词/语法，自动加入艾宾浩斯遗忘曲线！</div>
+          <div class="text-[var(--muted-foreground)]">点击下方按钮去预习下一批新图词/语法，自动加入全西语艾宾浩斯遗忘曲线！</div>
           <button type="button" onclick="window._setMemMode('${memSubMode === 'review' ? 'preview' : 'curve'}')" class="px-5 py-2.5 rounded-2xl duo-btn font-black cursor-pointer">${memSubMode === 'review' ? '🌱 开始预习 15 个新词/语法 →' : '📈 查看我的记忆曲线 →'}</button>
         </div>
       `;
@@ -204,8 +210,8 @@
       const exs = buildExpandExamples(cur);
 
       if (cur.kind === 'photo' && !memRevealed) {
-        // Baicizhan 4-Photo Chop Quiz!
-        const allPhotos = (window.ENCYCLOPEDIA_ITEMS || []).filter(x => (x.level || '').includes(lvl) && x.es !== cur.es);
+        // Baicizhan 4-Photo Chop Quiz from ENTIRE Spanish Encyclopedia!
+        const allPhotos = (window.ENCYCLOPEDIA_ITEMS || []).filter(x => x.es !== cur.es);
         const dists = [...allPhotos].sort(() => Math.random() - 0.5).slice(0, 3);
         const opts = [cur, ...dists].sort(() => Math.random() - 0.5);
         bodyHtml = `
@@ -287,6 +293,7 @@
 
   window._setMemMode = m => { memSubMode = m; memCurIdx = 0; memRevealed = false; memLastPickOk = null; window.renderMemoryStudio(); };
   window._setMemType = t => { memTypeFilter = t; memCurIdx = 0; memRevealed = false; window.renderMemoryStudio(); };
+  window._setMemScope = sc => { memScopeFilter = sc; memCurIdx = 0; memRevealed = false; window.renderMemoryStudio(); };
   window._revealMemCard = ok => { memRevealed = true; memLastPickOk = ok; window.renderMemoryStudio(); };
   window._pickBaicizhan = (picked, target) => {
     const ok = picked === target;
@@ -351,31 +358,27 @@
     playSfx('jump');
   };
 
-  // Illustrated Game Lobby Cards!
+  // ALL 11 Games rendered uniformly as Illustrated Cover Cards (Zero plain text cards, Body Quiz moved to Encyclopedia!)
   const LOBBY_GAMES = [
-    { id: 'espamon', title: '🐉 口袋西语 EspaMon', sub: '4大地图 · 打怪升级 · 捕捉12神兽 · 升级装备', img: 'assets/cover_espamon.jpg', tier: '👑 RPG冒险', fee: '免费探索' },
-    { id: 'frog',    title: '🐸 荷塘青蛙大冒险',   sub: '实景荷塘动画填空 · 连对回血 · 飞虫连击',     img: 'assets/cover_frog.jpg',    tier: '🥉 青铜',   fee: '门票 -20' },
-    { id: 'chase',   title: '🚓 马德里 3 阶段大追捕', sub: '线索→障碍氮气→终极收网 · 警衔自适应',       img: 'assets/cover_chase.jpg',   tier: '🥈 白银',   fee: '门票 -40' },
-    { id: 'puzzle',  title: '🏗️ 西语筑城盖楼',      sub: '铺地基拼砖块 · 吊车逐层盖起5层马德里高楼',   img: 'assets/cover_tower.jpg',   tier: '🥈 白银',   fee: '免费筑城' },
-    { id: 'simvida', title: '🏡 马德里模拟人生',     sub: '点击卡通街景实体填词 · 解锁马德里生活',     img: 'assets/cover_simvida.jpg', tier: '🥈 白银',   fee: '门票 -40' },
-    { id: 'bomb',    title: '💣 连贯 5 步拆弹',      sub: '3格引信危急挽回 · 剪断唯一正确语法线',      img: 'assets/cover_bomb.jpg',    tier: '🥇 黄金',   fee: '门票 -60' },
-    { id: 'aibot',   title: '🤖 抢答人机擂台',       sub: '毫秒级抢答比手速 · AI随你水平自动升降档',    img: 'assets/cover_aibot.jpg',   tier: '💎 钻石',   fee: '门票 -80' }
+    { id: 'espamon', title: '🐉 口袋西语 EspaMon',   sub: '4大地图 · 打怪升级 · 捕捉12神兽 · 升级装备', img: 'assets/cover_espamon.jpg',  tier: '👑 排位RPG', fee: '免费探索' },
+    { id: 'frog',    title: '🐸 荷塘青蛙大冒险',     sub: '实景荷塘动画填空 · 连对回血 · 飞虫连击',     img: 'assets/cover_frog.jpg',     tier: '🥉 青铜+',   fee: '门票 -20' },
+    { id: 'chase',   title: '🚓 马德里 3 阶段大追捕', sub: '线索→障碍氮气→终极收网 · 警衔自适应',       img: 'assets/cover_chase.jpg',    tier: '🥈 白银+',   fee: '门票 -40' },
+    { id: 'puzzle',  title: '🏗️ 西语筑城盖楼',        sub: '铺地基拼砖块 · 吊车逐层盖起5层马德里高楼',   img: 'assets/cover_tower.jpg',    tier: '🥈 白银+',   fee: '免费筑城' },
+    { id: 'simvida', title: '🏡 马德里模拟人生',       sub: '点击卡通街景实体填词 · 解锁马德里生活',     img: 'assets/cover_simvida.jpg',  tier: '🥈 白银+',   fee: '门票 -40' },
+    { id: 'bomb',    title: '💣 连贯 5 步拆弹',        sub: '3格引信危急挽回 · 剪断唯一正确语法线',      img: 'assets/cover_bomb.jpg',     tier: '🥇 黄金+',   fee: '门票 -60' },
+    { id: 'aibot',   title: '🤖 抢答人机擂台',         sub: '毫秒级抢答比手速 · AI随排位自动升降档',     img: 'assets/cover_aibot.jpg',    tier: '💎 钻石+',   fee: '门票 -80' },
+    { id: 'memory',  title: '🃏 图文翻牌连连看',       sub: '全西语 137 张实拍图 3D 翻牌极速配对',       img: 'assets/cover_memory.svg',   tier: '🌐 全库',    fee: '免费排位' },
+    { id: 'conj',    title: '🎰 动词变位老虎机',       sub: '多时态人称霓虹拉杆 · 随段位自动升阶',       img: 'assets/cover_slot.svg',     tier: '🌐 全库',    fee: '免费排位' },
+    { id: 'match',   title: '🔗 西汉连线消消乐',       sub: '全库 1,165+ 词卡池动态极速连消',            img: 'assets/cover_match.svg',    tier: '🌐 全库',    fee: '免费排位' },
+    { id: 'chat',    title: '🗣️ 自由实景对话 RPG',    sub: '马德里餐厅/看病/问路/购物自由多轮对话',     img: 'assets/cover_dialogue.svg', tier: '🗣️ 自由说',  fee: '免费畅聊' }
   ];
-  const CLASSIC_MINI_GAMES = [
-    { id: 'memory',  icon: '🃏', title: '图文翻牌连连看', sub: '实拍图与西语 3D 配对' },
-    { id: 'conj',    icon: '🎰', title: '动词变位老虎机', sub: '4时态人称老虎机' },
-    { id: 'match',   icon: '🔗', title: '西汉连线消消乐', sub: '1165卡池动态连消' },
-    { id: 'chat',    icon: '🗣️', title: '实景互动对话 RPG', sub: 'A1/A2 真实场景多轮对话' },
-    { id: 'bodygame',icon: '🎯', title: '真实人体点名',   sub: '正/背面实图听音点穴', a2Only: true }
-  ];
+  const CLASSIC_MINI_GAMES = [];
+  // Universal Cross-Level Core Fundamental Drills ONLY (No textbook A2 audio dictation — moved into A2 lesson Step ②!)
   const TRAINING_DRILLS = [
-    { id: 'blitz',     icon: '⚡', title: '语法快闪特训', sub: '2选1极速避坑训练' },
-    { id: 'gender',    icon: '⚖️', title: '阴阳性特训',   sub: 'el / la 词性红绿灯' },
-    { id: 'listen',    icon: '🎧', title: '盲听数字词句', sub: '0.5× 慢速听力专项' },
-    { id: 'photoquiz', icon: '🔍', title: '看图秒认特训', sub: '实拍图极速认词' },
-    { id: 'cards',     icon: '🗂️', title: '本级语音闪卡', sub: '刷透本级全部笔记卡' },
-    { id: 'quiz',      icon: '🚨', title: '本级排雷错题', sub: '高频陷阱与错题清零' },
-    { id: 'audio',     icon: '📻', title: 'A2 教材听写',  sub: '全书 15 题听写精练', a2Only: true }
+    { id: 'listen',    icon: '🔢', title: '超级数字与句子盲听', sub: '基数词·序数词·小数点coma·分数·场景句' },
+    { id: 'gender',    icon: '⚖️', title: '名词阴阳性全库特训', sub: 'el / la 规则与高频例外词极速辨析' },
+    { id: 'blitz',     icon: '⚡', title: '全库高频语法快闪',   sub: '按王者排位 T1–T10 自适应2选1排坑' },
+    { id: 'quiz',      icon: '🚨', title: '个人错题本定向排雷', sub: '精准消灭全站答错记录与高频盲点' }
   ];
 
   window.inGameLobby = true;
@@ -414,22 +417,19 @@
     }
     const classicGrid = document.getElementById('lobby-classic-grid');
     if (classicGrid) {
-      classicGrid.innerHTML = CLASSIC_MINI_GAMES.filter(g => !(lvl === 'A1' && g.a2Only)).map(g => `
-        <button type="button" onclick="window.openLobbyGame('${g.id}')" class="tap-card p-3 rounded-2xl bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] text-left cursor-pointer flex items-center gap-2.5">
-          <span class="text-2xl shrink-0">${g.icon}</span>
-          <div class="min-w-0"><div class="text-xs font-black truncate">${g.title}</div><div class="text-[10px] text-[var(--muted-foreground)] truncate">${g.sub}</div></div>
-        </button>
-      `).join('');
+      classicGrid.innerHTML = '';
+      classicGrid.classList.add('hidden');
     }
     const drillsGrid = document.getElementById('lobby-drills-grid');
     if (drillsGrid) {
-      drillsGrid.innerHTML = TRAINING_DRILLS.filter(g => !(lvl === 'A1' && g.a2Only)).map(g => `
-        <button type="button" onclick="window.openLobbyGame('${g.id}')" class="tap-card p-2.5 rounded-2xl bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] text-left cursor-pointer flex items-center gap-2">
-          <span class="text-lg shrink-0">${g.icon}</span>
-          <div class="min-w-0"><div class="text-xs font-extrabold truncate">${g.title}</div><div class="text-[10px] text-[var(--muted-foreground)] truncate">${g.sub}</div></div>
+      drillsGrid.innerHTML = TRAINING_DRILLS.map(g => `
+        <button type="button" onclick="window.openLobbyGame('${g.id}')" class="tap-card p-3 rounded-2xl bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] text-left cursor-pointer flex items-center gap-2.5">
+          <span class="text-xl shrink-0">${g.icon}</span>
+          <div class="min-w-0"><div class="text-xs font-extrabold truncate">${g.title}</div><div class="text-[10px] text-[var(--muted-foreground)] leading-snug">${g.sub}</div></div>
         </button>
       `).join('');
     }
+    if (window.renderRankUI) window.renderRankUI();
   };
 
   window.openLobbyGame = function (gKey) {
@@ -484,10 +484,9 @@
   }
 
   function pickEmQuestion() {
-    const lvl = getLvl();
-    const bPool = (window.BLITZ_QUESTIONS || []).filter(x => (x.level || '').includes(lvl) || (x.lvl || '').includes(lvl))
+    const bPool = (window.getRankedBlitzPool ? window.getRankedBlitzPool() : (window.BLITZ_QUESTIONS || []))
       .map(x => ({ q: x.q, opts: [x.a, x.b], ansText: x.ans === 'a' ? x.a : x.b, exp: x.exp }));
-    const cPool = (window.CONJ_SLOTS || []).filter(x => x.level === lvl)
+    const cPool = (window.getRankedConjPool ? window.getRankedConjPool() : (window.CONJ_SLOTS || []))
       .map(x => ({ q: `释放招式！${x.verb}（${x.pronoun} · ${x.tense}）`, opts: [...x.opts], ansText: x.ans, exp: x.tip }));
     const all = [...bPool, ...cPool];
     return all[Math.floor(Math.random() * all.length)] || { q: '“早上好”怎么说？', opts: ['Buenos días', 'Buenas días'], ansText: 'Buenos días', exp: 'el día 为阳性！' };
@@ -704,6 +703,7 @@
       if (emBattle.monHp <= 0) {
         ensureEmState().wins++;
         markGameStar('espamon');
+        if (window.recordRankMatch) window.recordRankMatch(true, 'espamon');
         grantEmExp(emBattle.mon.exp);
         playSfx('win'); burstConfetti();
       } else {
@@ -728,6 +728,7 @@
       const em = ensureEmState();
       if (!em.caught.includes(emBattle.mon.id)) em.caught.push(emBattle.mon.id);
       markGameStar('espamon');
+      if (window.recordRankMatch) window.recordRankMatch(true, 'espamon');
       grantEmExp(emBattle.mon.exp + 25);
       playSfx('win'); burstConfetti();
       emBattle.log = `🔴 摇一摇…叮！成功收服【${emBattle.mon.name}】！`;

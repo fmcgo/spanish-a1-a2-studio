@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
+  <defs>
+    <linearGradient id="bgM" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fde68a"/>
+      <stop offset="50%" stop-color="#fb923c"/>
+      <stop offset="100%" stop-color="#c2410c"/>
+    </linearGradient>
+    <radialGradient id="glowM" cx="50%" cy="45%" r="50%">
+      <stop offset="0%" stop-color="#fffbeb" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#fb923c" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="shM" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#7c2d12" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+  <rect width="800" height="450" fill="url(#bgM)"/>
+  <circle cx="400" cy="210" r="280" fill="url(#glowM)"/>
+  <!-- Sunbeams -->
+  <g opacity="0.16" fill="#fff">
+    <polygon points="400,210 120,0 240,0"/><polygon points="400,210 560,0 680,0"/>
+    <polygon points="400,210 800,140 800,260"/><polygon points="400,210 0,140 0,260"/>
+    <polygon points="400,210 180,450 320,450"/><polygon points="400,210 500,450 640,450"/>
+  </g>
+  <!-- Background Azulejo arches -->
+  <path d="M0 365 Q200 325 400 355 T800 345 L800 450 L0 450 Z" fill="#9a3412" opacity="0.3"/>
+  <!-- Left Card (Flipped Guitar) -->
+  <g transform="translate(150 95) rotate(-11)" filter="url(#shM)">
+    <rect x="0" y="0" width="175" height="235" rx="24" fill="#fff7ed" stroke="#ffffff" stroke-width="6"/>
+    <rect x="12" y="12" width="151" height="211" rx="16" fill="#fef3c7" stroke="#f59e0b" stroke-width="3"/>
+    <!-- Spanish Guitar illustration -->
+    <g transform="translate(88 122) rotate(22)">
+      <ellipse cx="0" cy="28" rx="34" ry="38" fill="#ea580c" stroke="#7c2d12" stroke-width="4"/>
+      <ellipse cx="0" cy="-16" rx="24" ry="26" fill="#ea580c" stroke="#7c2d12" stroke-width="4"/>
+      <circle cx="0" cy="8" r="13" fill="#431407" stroke="#fde047" stroke-width="3"/>
+      <rect x="-7" y="-92" width="14" height="65" rx="4" fill="#7c2d12"/>
+      <rect x="-11" y="-102" width="22" height="18" rx="5" fill="#9a3412"/>
+    </g>
+  </g>
+  <!-- Back-side Card (Top Center-Right) -->
+  <g transform="translate(495 75) rotate(12)" filter="url(#shM)">
+    <rect x="0" y="0" width="175" height="235" rx="24" fill="#0d9488" stroke="#ffffff" stroke-width="6"/>
+    <rect x="14" y="14" width="147" height="207" rx="15" fill="#14b8a6" stroke="#99f6e4" stroke-width="3" stroke-dasharray="8 6"/>
+    <circle cx="87" cy="118" r="44" fill="#0f766e" stroke="#fde047" stroke-width="4"/>
+    <polygon points="87,82 97,108 125,108 102,124 111,150 87,134 63,150 72,124 49,108 77,108" fill="#fde047"/>
+  </g>
+  <!-- Center Glowing Matched Card (Orange & Sun) -->
+  <g transform="translate(310 110) rotate(2)" filter="url(#shM)">
+    <rect x="0" y="0" width="185" height="248" rx="26" fill="#ffffff" stroke="#fde047" stroke-width="7"/>
+    <rect x="12" y="12" width="161" height="224" rx="18" fill="#ecfdf5" stroke="#10b981" stroke-width="3.5"/>
+    <!-- Juicy Valencia Orange -->
+    <circle cx="92" cy="135" r="52" fill="#f97316" stroke="#c2410c" stroke-width="4"/>
+    <circle cx="75" cy="116" r="14" fill="#fdba74" opacity="0.65"/>
+    <path d="M92 82 Q115 56 134 74 Q112 94 92 82 Z" fill="#16a34a" stroke="#14532d" stroke-width="3"/>
+    <path d="M92 84 Q78 65 86 55" fill="none" stroke="#713f12" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <!-- Magic matching spark arc -->
+  <path d="M265 180 Q385 75 535 160" fill="none" stroke="#fef08a" stroke-width="7" stroke-linecap="round" stroke-dasharray="14 10"/>
+  <g fill="#fef08a">
+    <polygon points="395,70 404,90 424,99 404,108 395,128 386,108 366,99 386,90"/>
+    <circle cx="290" cy="95" r="7"/><circle cx="505" cy="85" r="9"/><circle cx="130" cy="340" r="8"/><circle cx="685" cy="325" r="10"/>
+  </g>
+</svg>

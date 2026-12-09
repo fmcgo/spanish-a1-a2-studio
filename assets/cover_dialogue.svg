@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
+  <defs>
+    <linearGradient id="skyD" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="55%" stop-color="#bae6fd"/>
+      <stop offset="100%" stop-color="#fef3c7"/>
+    </linearGradient>
+    <filter id="shD" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#7c2d12" flood-opacity="0.3"/>
+    </filter>
+  </defs>
+  <rect width="800" height="450" fill="url(#skyD)"/>
+  <!-- Sun -->
+  <circle cx="690" cy="82" r="46" fill="#fde047" opacity="0.9"/>
+  <!-- Madrid Building Facade -->
+  <rect x="0" y="135" width="800" height="215" fill="#fed7aa"/>
+  <rect x="0" y="340" width="800" height="110" fill="#d6d3d1"/>
+  <!-- Striped Cafe Awning -->
+  <g>
+    <rect x="0" y="120" width="800" height="48" fill="#dc2626"/>
+    <rect x="60" y="120" width="60" height="48" fill="#fff7ed"/>
+    <rect x="180" y="120" width="60" height="48" fill="#fff7ed"/>
+    <rect x="300" y="120" width="60" height="48" fill="#fff7ed"/>
+    <rect x="420" y="120" width="60" height="48" fill="#fff7ed"/>
+    <rect x="540" y="120" width="60" height="48" fill="#fff7ed"/>
+    <rect x="660" y="120" width="60" height="48" fill="#fff7ed"/>
+  </g>
+  <!-- Left Friendly Traveler -->
+  <g transform="translate(220 265)" filter="url(#shD)">
+    <path d="M-55 120 C-55 55 -35 32 0 32 C35 32 55 55 55 120 Z" fill="#2563eb" stroke="#1e3a8a" stroke-width="4"/>
+    <circle cx="0" cy="-14" r="46" fill="#fed7aa" stroke="#9a3412" stroke-width="4"/>
+    <path d="M-46 -20 C-44 -64 44 -64 46 -20 C24 -34 -24 -34 -46 -20 Z" fill="#451a03"/>
+    <circle cx="-16" cy="-14" r="6" fill="#1e293b"/><circle cx="16" cy="-14" r="6" fill="#1e293b"/>
+    <circle cx="-18" cy="-16" r="2" fill="#fff"/><circle cx="14" cy="-16" r="2" fill="#fff"/>
+    <path d="M-14 6 Q0 20 14 6" fill="none" stroke="#9a3412" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <!-- Right Friendly Madrid Host -->
+  <g transform="translate(580 265)" filter="url(#shD)">
+    <path d="M-55 120 C-55 55 -35 32 0 32 C35 32 55 55 55 120 Z" fill="#ea580c" stroke="#7c2d12" stroke-width="4"/>
+    <circle cx="0" cy="-14" r="46" fill="#fdba74" stroke="#9a3412" stroke-width="4"/>
+    <path d="M-48 -14 C-46 -68 46 -68 48 -14 C28 -36 -28 -36 -48 -14 Z" fill="#1c1917"/>
+    <circle cx="-16" cy="-14" r="6" fill="#1e293b"/><circle cx="16" cy="-14" r="6" fill="#1e293b"/>
+    <circle cx="-18" cy="-16" r="2" fill="#fff"/><circle cx="14" cy="-16" r="2" fill="#fff"/>
+    <path d="M-14 6 Q0 20 14 6" fill="none" stroke="#9a3412" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <!-- Cafe Table with Tapas & Coffee -->
+  <g filter="url(#shD)">
+    <ellipse cx="400" cy="355" rx="115" ry="28" fill="#fef3c7" stroke="#b45309" stroke-width="5"/>
+    <rect x="392" y="382" width="16" height="68" fill="#78350f"/>
+    <!-- Coffee Cup -->
+    <rect x="352" y="318" width="32" height="28" rx="6" fill="#ffffff" stroke="#b45309" stroke-width="3.5"/>
+    <!-- Paella / Tapas plate -->
+    <ellipse cx="436" cy="342" rx="34" ry="14" fill="#f59e0b" stroke="#92400e" stroke-width="3.5"/>
+    <circle cx="426" cy="340" r="5" fill="#dc2626"/><circle cx="444" cy="342" r="5" fill="#16a34a"/>
+  </g>
+  <!-- Icon-only Speech Bubbles -->
+  <g filter="url(#shD)">
+    <rect x="260" y="64" width="128" height="78" rx="26" fill="#ffffff" stroke="#2563eb" stroke-width="5"/>
+    <polygon points="292,142 274,166 318,142" fill="#ffffff"/>
+    <!-- Coffee icon inside bubble -->
+    <rect x="304" y="88" width="38" height="32" rx="8" fill="#ea580c"/>
+    <path d="M342 94 H350 C356 94 356 112 350 112 H342" fill="none" stroke="#ea580c" stroke-width="5"/>
+  </g>
+  <g filter="url(#shD)">
+    <rect x="424" y="48" width="128" height="78" rx="26" fill="#ffffff" stroke="#16a34a" stroke-width="5"/>
+    <polygon points="502,126 526,152 480,126" fill="#ffffff"/>
+    <!-- Smiling Heart icon inside bubble -->
+    <path d="M488 112 C488 112 460 94 460 78 C460 68 468 62 476 62 C482 62 486 66 488 70 C490 66 494 62 500 62 C508 62 516 68 516 78 C516 94 488 112 488 112 Z" fill="#ef4444"/>
+  </g>
+</svg>

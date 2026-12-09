@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
+  <defs>
+    <linearGradient id="bgS" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7c3aed"/>
+      <stop offset="55%" stop-color="#c026d3"/>
+      <stop offset="100%" stop-color="#f97316"/>
+    </linearGradient>
+    <linearGradient id="machS" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ef4444"/>
+      <stop offset="100%" stop-color="#b91c1c"/>
+    </linearGradient>
+    <linearGradient id="goldS" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="50%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#b45309"/>
+    </linearGradient>
+    <filter id="shS" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="12" stdDeviation="12" flood-color="#3b0764" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+  <rect width="800" height="450" fill="url(#bgS)"/>
+  <!-- Radial starburst -->
+  <g opacity="0.14" fill="#fef08a">
+    <polygon points="400,230 0,0 140,0"/><polygon points="400,230 330,0 470,0"/>
+    <polygon points="400,230 660,0 800,0"/><polygon points="400,230 800,170 800,290"/>
+    <polygon points="400,230 0,170 0,290"/>
+  </g>
+  <!-- Lever on right -->
+  <path d="M585 260 L645 260 L668 140" fill="none" stroke="#e2e8f0" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="670" cy="128" r="28" fill="#ef4444" stroke="#ffffff" stroke-width="5"/>
+  <circle cx="660" cy="118" r="8" fill="#fca5a5"/>
+  <!-- Slot Machine Body -->
+  <g filter="url(#shS)">
+    <!-- Crown Topper -->
+    <path d="M250 115 Q400 30 550 115 Z" fill="url(#goldS)" stroke="#78350f" stroke-width="5"/>
+    <circle cx="400" cy="78" r="14" fill="#fef08a"/>
+    <circle cx="330" cy="95" r="10" fill="#fef08a"/><circle cx="470" cy="95" r="10" fill="#fef08a"/>
+    <!-- Main Chassis -->
+    <rect x="200" y="105" width="400" height="290" rx="34" fill="url(#machS)" stroke="#fde047" stroke-width="8"/>
+    <!-- Screen Bezel -->
+    <rect x="234" y="142" width="332" height="156" rx="20" fill="#1e1b4b" stroke="url(#goldS)" stroke-width="6"/>
+    <!-- 3 Shiny Spinning Reels -->
+    <rect x="252" y="158" width="90" height="124" rx="12" fill="#ffffff"/>
+    <rect x="355" y="158" width="90" height="124" rx="12" fill="#ffffff"/>
+    <rect x="458" y="158" width="90" height="124" rx="12" fill="#ffffff"/>
+    <!-- Reel 1: Crown -->
+    <path d="M268 242 L274 198 L297 216 L320 198 L326 242 Z" fill="#f59e0b" stroke="#92400e" stroke-width="3.5"/>
+    <circle cx="297" cy="192" r="6" fill="#ef4444"/>
+    <!-- Reel 2: Lightning Bolt -->
+    <polygon points="406,174 378,224 402,224 392,268 424,212 400,212" fill="#eab308" stroke="#a16207" stroke-width="3.5"/>
+    <!-- Reel 3: Sun -->
+    <circle cx="503" cy="220" r="24" fill="#f97316" stroke="#c2410c" stroke-width="3.5"/>
+    <g stroke="#f59e0b" stroke-width="5" stroke-linecap="round">
+      <line x1="503" y1="184" x2="503" y2="174"/><line x1="503" y1="256" x2="503" y2="266"/>
+      <line x1="467" y1="220" x2="457" y2="220"/><line x1="539" y1="220" x2="549" y2="220"/>
+    </g>
+    <!-- Bottom Button Deck -->
+    <rect x="242" y="320" width="316" height="48" rx="16" fill="#7f1d1d"/>
+    <rect x="268" y="330" width="76" height="28" rx="10" fill="#22c55e" stroke="#dcfce7" stroke-width="2.5"/>
+    <rect x="362" y="330" width="76" height="28" rx="10" fill="#eab308" stroke="#fef9c3" stroke-width="2.5"/>
+    <rect x="456" y="330" width="76" height="28" rx="10" fill="#38bdf8" stroke="#e0f2fe" stroke-width="2.5"/>
+  </g>
+  <!-- Flying Gold Coins & Confetti -->
+  <g fill="url(#goldS)" stroke="#92400e" stroke-width="3">
+    <circle cx="120" cy="140" r="24"/><circle cx="155" cy="310" r="20"/>
+    <circle cx="705" cy="315" r="26"/><circle cx="675" cy="245" r="16"/>
+    <circle cx="105" cy="245" r="15"/>
+  </g>
+  <g fill="#fef08a">
+    <polygon points="150,70 156,84 170,90 156,96 150,110 144,96 130,90 144,84"/>
+    <polygon points="725,95 731,109 745,115 731,121 725,135 719,121 705,115 719,109"/>
+  </g>
+</svg>
