@@ -11,17 +11,18 @@
   <link rel="apple-touch-icon" href="assets/app_icon.png" />
   <title>西语闯关工作站 · A1 / A2 趣味图文与云同步</title>
   <script src="assets/tailwindcss.min.js"></script>
-  <script src="data/a1_curriculum.js?v=11.0"></script>
-  <script src="data/a2_textbook_full.js?v=11.0"></script>
-  <script src="data/obsidian_vault_sync.js?v=11.0"></script>
-  <script src="data/daily_vocab.js?v=11.0"></script>
-  <script src="data/visual_encyclopedia.js?v=11.0"></script>
-  <script src="data/grammar_theater.js?v=11.0"></script>
-  <script src="data/games_pack.js?v=11.0"></script>
-  <script src="data/arcade_worlds.js?v=11.0"></script>
-  <script src="data/espamon_world.js?v=11.0"></script>
-  <script src="data/v9_engines.js?v=11.0"></script>
-  <script src="data/v10_rank_and_loop.js?v=11.0"></script>
+  <script src="data/a1_curriculum.js?v=12.0"></script>
+  <script src="data/a2_textbook_full.js?v=12.0"></script>
+  <script src="data/obsidian_vault_sync.js?v=12.0"></script>
+  <script src="data/daily_vocab.js?v=12.0"></script>
+  <script src="data/visual_encyclopedia.js?v=12.0"></script>
+  <script src="data/grammar_theater.js?v=12.0"></script>
+  <script src="data/games_pack.js?v=12.0"></script>
+  <script src="data/arcade_worlds.js?v=12.0"></script>
+  <script src="data/espamon_world.js?v=12.0"></script>
+  <script src="data/v9_engines.js?v=12.0"></script>
+  <script src="data/v10_rank_and_loop.js?v=12.0"></script>
+  <script src="data/espamon_v2.js?v=12.0"></script>
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
@@ -1203,7 +1204,8 @@
       srs: {},
       espamon: null,
       rank: { totalStars: 0, streak: 0, bestStars: 0, previewTier: null },
-      mistakeBank: {}
+      mistakeBank: {},
+      espamon2: null
     };
     let state = Object.assign({}, defaultState);
     try {
@@ -6889,6 +6891,7 @@
         xp: ((Number(b.xpUpdatedAt)||0) > (Number(a.xpUpdatedAt)||0)) ? (Number(b.xp)||0) : ((Number(a.xpUpdatedAt)||0) > (Number(b.xpUpdatedAt)||0)) ? (Number(a.xp)||0) : Math.max(Number(a.xp)||0, Number(b.xp)||0), xpUpdatedAt: Math.max(Number(a.xpUpdatedAt)||0, Number(b.xpUpdatedAt)||0),
         rank: (((b.rank && b.rank.updatedAt) || 0) >= ((a.rank && a.rank.updatedAt) || 0) ? (b.rank || a.rank) : (a.rank || b.rank)) || { totalStars: 0, streak: 0, bestStars: 0, previewTier: null, updatedAt: 0 },
         mistakeBank: Object.assign({}, a.mistakeBank || {}, b.mistakeBank || {}),
+        espamon2: ((b.espamon2 && b.espamon2.wins) || 0) >= ((a.espamon2 && a.espamon2.wins) || 0) ? (b.espamon2 || a.espamon2) : (a.espamon2 || b.espamon2),
         doneDays: u(a.doneDays, b.doneDays), masteredCards: mCards,
         weakCards: u(a.weakCards, b.weakCards).filter(x => !mCards.includes(x)),
         quizCorrect: qOk, quizWrong: u(a.quizWrong, b.quizWrong).filter(x => !qOk.includes(x)),
