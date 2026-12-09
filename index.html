@@ -11,22 +11,22 @@
   <link rel="apple-touch-icon" href="assets/app_icon.png" />
   <title>西语闯关工作站 · A1 / A2 趣味图文与云同步</title>
   <script src="assets/tailwindcss.min.js"></script>
-  <script src="data/a1_curriculum.js?v=17.3"></script>
-  <script src="data/a2_textbook_full.js?v=17.3"></script>
-  <script src="data/obsidian_vault_sync.js?v=17.3"></script>
-  <script src="data/daily_vocab.js?v=17.3"></script>
-  <script src="data/visual_encyclopedia.js?v=17.3"></script>
-  <script src="data/grammar_theater.js?v=17.3"></script>
-  <script src="data/games_pack.js?v=17.3"></script>
-  <script src="data/arcade_worlds.js?v=17.3"></script>
-  <script src="data/espamon_gear_108.js?v=17.3"></script>
-  <script src="data/espamon_world.js?v=17.3"></script>
-  <script src="data/espamon_dex_1000.js?v=17.3"></script>
-  <script src="data/v9_engines.js?v=17.3"></script>
-  <script src="data/v10_rank_and_loop.js?v=17.3"></script>
-  <script src="data/espamon_sprites.js?v=17.3"></script>
-  <script src="data/espamon_v2.js?v=17.3"></script>
-  <script src="data/v14_antiai_timer.js?v=17.3"></script>
+  <script src="data/a1_curriculum.js?v=17.4"></script>
+  <script src="data/a2_textbook_full.js?v=17.4"></script>
+  <script src="data/obsidian_vault_sync.js?v=17.4"></script>
+  <script src="data/daily_vocab.js?v=17.4"></script>
+  <script src="data/visual_encyclopedia.js?v=17.4"></script>
+  <script src="data/grammar_theater.js?v=17.4"></script>
+  <script src="data/games_pack.js?v=17.4"></script>
+  <script src="data/arcade_worlds.js?v=17.4"></script>
+  <script src="data/espamon_gear_108.js?v=17.4"></script>
+  <script src="data/espamon_world.js?v=17.4"></script>
+  <script src="data/espamon_dex_1000.js?v=17.4"></script>
+  <script src="data/v9_engines.js?v=17.4"></script>
+  <script src="data/v10_rank_and_loop.js?v=17.4"></script>
+  <script src="data/espamon_sprites.js?v=17.4"></script>
+  <script src="data/espamon_v2.js?v=17.4"></script>
+  <script src="data/v14_antiai_timer.js?v=17.4"></script>
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
@@ -1207,14 +1207,24 @@
       chaseRank: 1,
       srs: {},
       espamon: null,
-      rank: { totalStars: 0, streak: 0, bestStars: 0, previewTier: null },
+      rank: { totalStars: 0, lp: 0, streak: 0, bestStars: 0, previewTier: null, updatedAt: 0 },
       mistakeBank: {},
-      espamon2: null
+      espamon2: null,
+      seasonResetId: 'S1_DELE_2026'
     };
     let state = Object.assign({}, defaultState);
     try {
       const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
-      if (saved) state = Object.assign({}, defaultState, saved);
+      if (saved) {
+        state = Object.assign({}, defaultState, saved);
+        if (saved.seasonResetId !== 'S1_DELE_2026') {
+          state.rank = { totalStars: 0, lp: 0, streak: 0, bestStars: 0, previewTier: null, updatedAt: Date.now() };
+          state.espamon2 = null;
+          state.espamon = null;
+          state.seasonResetId = 'S1_DELE_2026';
+          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e2) {}
+        }
+      }
       if (!state.unitSteps || typeof state.unitSteps !== 'object') state.unitSteps = {};
       if (![0.5, 0.7, 1.0].includes(state.ttsRate)) state.ttsRate = 0.5;
       if (!Array.isArray(state.checkinDates)) state.checkinDates = [];
@@ -7001,9 +7011,14 @@
       [...(b.customDailyVocab || []), ...(a.customDailyVocab || [])].forEach(it => { if (it && it.id && !dvMap[it.id]) { dvMap[it.id] = it; dvOrd.push(it.id); } });
       return Object.assign({}, defaultState, a, b, {
         xp: ((Number(b.xpUpdatedAt)||0) > (Number(a.xpUpdatedAt)||0)) ? (Number(b.xp)||0) : ((Number(a.xpUpdatedAt)||0) > (Number(b.xpUpdatedAt)||0)) ? (Number(a.xp)||0) : Math.max(Number(a.xp)||0, Number(b.xp)||0), xpUpdatedAt: Math.max(Number(a.xpUpdatedAt)||0, Number(b.xpUpdatedAt)||0),
-        rank: (((b.rank && b.rank.updatedAt) || 0) >= ((a.rank && a.rank.updatedAt) || 0) ? (b.rank || a.rank) : (a.rank || b.rank)) || { totalStars: 0, streak: 0, bestStars: 0, previewTier: null, updatedAt: 0 },
+        seasonResetId: (a.seasonResetId === 'S1_DELE_2026' || b.seasonResetId === 'S1_DELE_2026') ? 'S1_DELE_2026' : (b.seasonResetId || a.seasonResetId || null),
+        rank: (a.seasonResetId === 'S1_DELE_2026' && b.seasonResetId !== 'S1_DELE_2026') ? a.rank
+          : (b.seasonResetId === 'S1_DELE_2026' && a.seasonResetId !== 'S1_DELE_2026') ? b.rank
+          : ((((b.rank && b.rank.updatedAt) || 0) >= ((a.rank && a.rank.updatedAt) || 0) ? (b.rank || a.rank) : (a.rank || b.rank)) || { totalStars: 0, lp: 0, streak: 0, bestStars: 0, previewTier: null, updatedAt: 0 }),
         mistakeBank: Object.assign({}, a.mistakeBank || {}, b.mistakeBank || {}),
-        espamon2: ((b.espamon2 && b.espamon2.wins) || 0) >= ((a.espamon2 && a.espamon2.wins) || 0) ? (b.espamon2 || a.espamon2) : (a.espamon2 || b.espamon2),
+        espamon2: (a.seasonResetId === 'S1_DELE_2026' && b.seasonResetId !== 'S1_DELE_2026') ? a.espamon2
+          : (b.seasonResetId === 'S1_DELE_2026' && a.seasonResetId !== 'S1_DELE_2026') ? b.espamon2
+          : (((b.espamon2 && b.espamon2.wins) || 0) >= ((a.espamon2 && a.espamon2.wins) || 0) ? (b.espamon2 || a.espamon2) : (a.espamon2 || b.espamon2)),
         doneDays: u(a.doneDays, b.doneDays), masteredCards: mCards,
         weakCards: u(a.weakCards, b.weakCards).filter(x => !mCards.includes(x)),
         quizCorrect: qOk, quizWrong: u(a.quizWrong, b.quizWrong).filter(x => !qOk.includes(x)),
