@@ -11,17 +11,17 @@
   <link rel="apple-touch-icon" href="assets/app_icon.png" />
   <title>西语闯关工作站 · A1 / A2 趣味图文与云同步</title>
   <script src="assets/tailwindcss.min.js"></script>
-  <script src="data/a1_curriculum.js?v=10.1"></script>
-  <script src="data/a2_textbook_full.js?v=10.1"></script>
-  <script src="data/obsidian_vault_sync.js?v=10.1"></script>
-  <script src="data/daily_vocab.js?v=10.1"></script>
-  <script src="data/visual_encyclopedia.js?v=10.1"></script>
-  <script src="data/grammar_theater.js?v=10.1"></script>
-  <script src="data/games_pack.js?v=10.1"></script>
-  <script src="data/arcade_worlds.js?v=10.1"></script>
-  <script src="data/espamon_world.js?v=10.1"></script>
-  <script src="data/v9_engines.js?v=10.1"></script>
-  <script src="data/v10_rank_and_loop.js?v=10.1"></script>
+  <script src="data/a1_curriculum.js?v=11.0"></script>
+  <script src="data/a2_textbook_full.js?v=11.0"></script>
+  <script src="data/obsidian_vault_sync.js?v=11.0"></script>
+  <script src="data/daily_vocab.js?v=11.0"></script>
+  <script src="data/visual_encyclopedia.js?v=11.0"></script>
+  <script src="data/grammar_theater.js?v=11.0"></script>
+  <script src="data/games_pack.js?v=11.0"></script>
+  <script src="data/arcade_worlds.js?v=11.0"></script>
+  <script src="data/espamon_world.js?v=11.0"></script>
+  <script src="data/v9_engines.js?v=11.0"></script>
+  <script src="data/v10_rank_and_loop.js?v=11.0"></script>
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
@@ -291,15 +291,33 @@
       <div id="memory-studio-root" class="space-y-4"></div>
     </section>
 
-    <!-- ==================== TAB 2: 🎬 趣味语法剧场 (10 ANIMATED MINI-TOYS + ACTION SVGS) ==================== -->
-    <section id="tab-grammar" class="app-tab hidden space-y-5">
+    <!-- ==================== TAB 2: 🎬 全西语综合语法剧场 + 独立专项查漏补缺特训营 ==================== -->
+    <section id="tab-grammar" class="app-tab hidden space-y-4">
       <div class="card-elevated rounded-3xl p-4 sm:p-5 space-y-3">
         <div>
-          <span id="gt-level-pill" class="px-2.5 py-0.5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-extrabold">当前等级专属语法剧场</span>
-          <h2 id="gt-level-title" class="text-base sm:text-lg font-black mt-1">🎬 语法剧场</h2>
-          <p id="gt-level-sub" class="text-xs text-[var(--muted-foreground)] mt-0.5">内容自动随顶部 A1 / A2 切换，只展示当前等级的动画机关与对应 Obsidian 语法卡库！</p>
+          <span id="gt-level-pill" class="px-2.5 py-0.5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-extrabold">🌐 全西语综合语法语料库 · 独立专项特训</span>
+          <h2 id="gt-level-title" class="text-base sm:text-lg font-black mt-1">🎬 语法剧场 & 专项查漏补缺特训营</h2>
+          <p id="gt-level-sub" class="text-xs text-[var(--muted-foreground)] mt-0.5">独立于课程等级之外的全西语语法语料库：随时查 20 个动态机关、1,165 张笔记卡，或进入独立专项特训高效刷题！</p>
+        </div>
+        <!-- 3 Independent Sub-Spaces inside Grammar & Drills Tab -->
+        <div class="grid grid-cols-3 gap-1.5 pt-1 text-[11px] sm:text-xs font-black">
+          <button type="button" data-gtsub="toys" onclick="window._setGtSubMode('toys')" class="gtsub-btn py-2 px-2 rounded-xl border cursor-pointer bg-[var(--primary)] text-white border-[var(--primary)]">🎬 动画机关(20)</button>
+          <button type="button" data-gtsub="vault" onclick="window._setGtSubMode('vault')" class="gtsub-btn py-2 px-2 rounded-xl border cursor-pointer bg-[var(--content)] border-[var(--border)]">📚 语料卡库(1165)</button>
+          <button type="button" data-gtsub="drills" onclick="window._setGtSubMode('drills')" class="gtsub-btn py-2 px-2 rounded-xl border cursor-pointer bg-[var(--content)] border-[var(--border)]">🎯 专项特训营</button>
         </div>
         <div id="grammar-toy-pills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1"></div>
+      </div>
+
+      <!-- Independent Sub-Space 3: 🎯 专项查漏补缺特训营 (Moved cleanly out of Game Lobby!) -->
+      <div id="gt-drills-section" class="hidden card-elevated rounded-3xl p-4 sm:p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="px-2.5 py-0.5 rounded-full bg-[var(--primary)] text-white text-xs font-black">🎯 独立高效刷题空间</span>
+            <h3 class="text-sm sm:text-base font-black mt-1">通用基本功专项查漏补缺训练营（不占游戏大厅空间）</h3>
+            <p class="text-xs text-[var(--muted-foreground)]">涵盖超级数字(基数/序数/小数点/分数)盲听、全库阴阳性、高频语法快闪与个人错题本排雷，答错自动收录至「🧠 每日记忆」易错本！</p>
+          </div>
+        </div>
+        <div id="grammar-drills-portal"></div>
       </div>
 
       <!-- Active Animated Grammar Toy Stage -->
@@ -387,9 +405,12 @@
           </div>
           <span id="atlas-learned-pill" class="px-2.5 py-1 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs font-mono font-bold shrink-0">0/66</span>
         </div>
+        <!-- Global Spanish Corpus Instant Lookup Box -->
+        <input id="atlas-global-q" type="text" oninput="window.renderAtlasGlobalSearch && window.renderAtlasGlobalSearch(this.value)" placeholder="🔍 随时秒查全西语综合语料（词图、数字、星期、人体、语法如 ser/过去时…）" class="w-full px-3.5 py-2 rounded-2xl bg-[var(--content)] border border-[var(--border)] focus:border-[var(--primary)] focus:outline-none text-xs font-bold"/>
         <!-- Clean Horizontal Category Pills -->
         <div id="enc-cat-pills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 text-xs"></div>
       </div>
+      <div id="atlas-search-results" class="hidden"></div>
 
       <!-- Photo Grid Panel (67 compact thumbnails) -->
       <div id="enc-photo-panel" class="space-y-3">
@@ -569,7 +590,7 @@
       <div id="games-lobby-view" class="space-y-5">
         <div class="space-y-2.5">
           <div class="flex items-center justify-between px-1">
-            <h3 class="text-sm sm:text-base font-black">🕹️ 全西语排位游戏大厅（11 款封面大图 · 胜负实时升降星！）</h3>
+            <h3 class="text-sm sm:text-base font-black">🕹️ 全西语排位游戏大厅（10 款大图游戏 · 全自动自适应难度！）</h3>
             <span class="text-[11px] font-bold text-[var(--primary)]">🔥 带火标 = 今日双倍</span>
           </div>
           <div id="lobby-featured-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
@@ -1045,7 +1066,7 @@
       </button>
       <button type="button" data-btab="grammar" class="btab-btn flex flex-col items-center justify-center gap-0.5 cursor-pointer transition">
         <span class="text-lg leading-none">🎬</span>
-        <span class="text-[11px] font-extrabold">语法剧场</span>
+        <span class="text-[11px] font-extrabold">语法特训</span>
       </button>
       <button type="button" data-btab="atlas" class="btab-btn flex flex-col items-center justify-center gap-0.5 cursor-pointer transition">
         <span class="text-lg leading-none">🖼️</span>
@@ -1181,7 +1202,8 @@
       chaseRank: 1,
       srs: {},
       espamon: null,
-      rank: { totalStars: 0, streak: 0, bestStars: 0, previewTier: null }
+      rank: { totalStars: 0, streak: 0, bestStars: 0, previewTier: null },
+      mistakeBank: {}
     };
     let state = Object.assign({}, defaultState);
     try {
@@ -1994,7 +2016,7 @@
 
     function setBottomTab(tab) {
       activeBTab = tab;
-      const isGlobalTab = (tab === 'memory' || tab === 'atlas' || tab === 'games');
+      const isGlobalTab = (tab !== 'path');
       // Only lock to A1/A2 course level on path/grammar tabs; Memory, Atlas & Games use the ENTIRE Spanish KB!
       if (!isGlobalTab && activeLevel !== 'A1' && activeLevel !== 'A2') { setLevel('A2'); return; }
       const cefrEl = document.getElementById('top-cefr-pills');
@@ -2445,23 +2467,44 @@
     let toyFlipped = false;
     let gtVaultLvl = 'all', gtVaultQuery = '', gtVaultDeckIdx = 0;
 
+    let gtSubMode = 'toys'; // 'toys' | 'vault' | 'drills'
+    window._setGtSubMode = function (m) {
+      gtSubMode = m;
+      document.querySelectorAll('.gtsub-btn').forEach(b => {
+        const on = b.dataset.gtsub === m;
+        b.className = 'gtsub-btn py-2 px-2 rounded-xl border cursor-pointer ' +
+          (on ? 'bg-[var(--primary)] text-white border-[var(--primary)] shadow-sm' : 'bg-[var(--content)] text-[var(--foreground)] border-[var(--border)]');
+      });
+      const pillsEl = document.getElementById('grammar-toy-pills');
+      const stageEl = document.getElementById('grammar-toy-stage');
+      const bonusEl = document.getElementById('gt-a2-bonus-widgets');
+      const drillsEl = document.getElementById('gt-drills-section');
+      const vaultCard = document.getElementById('gt-vault-title') ? document.getElementById('gt-vault-title').closest('details') : null;
+      const actCard = document.getElementById('action-gallery-grid') ? document.getElementById('action-gallery-grid').closest('details') : null;
+      if (pillsEl) pillsEl.classList.toggle('hidden', m !== 'toys');
+      if (stageEl) stageEl.classList.toggle('hidden', m !== 'toys');
+      if (bonusEl) bonusEl.classList.toggle('hidden', m !== 'toys');
+      if (actCard) actCard.classList.toggle('hidden', m !== 'toys');
+      if (vaultCard) { vaultCard.classList.toggle('hidden', m !== 'vault'); if (m === 'vault') vaultCard.open = true; }
+      if (drillsEl) drillsEl.classList.toggle('hidden', m !== 'drills');
+      if (m === 'drills' && window.renderGrammarDrillsPortal) window.renderGrammarDrillsPortal();
+      if (m === 'vault') renderGtVaultBrowser();
+    };
+
     function renderGrammarTheater() {
-      const lvl = (activeLevel === 'A1' || activeLevel === 'A2') ? activeLevel : 'A2';
-      activeGtLvl = lvl;
-      gtVaultLvl = lvl;
-      const allToys = window.GRAMMAR_THEATER || [];
-      const toys = allToys.filter(t => (t.level || '').includes(lvl));
+      // Independent Global Spanish Grammar Corpus (ALL 20 animated toys + ALL 41 Obsidian decks!)
+      const toys = window.GRAMMAR_THEATER || [];
       if (toys.length && !toys.some(x => x.id === activeToyId)) { activeToyId = toys[0].id; toySubIdx = 0; toySubIdx2 = 0; }
-      const obDecksLvl = ((window.OBSIDIAN_VAULT_DATA || { decks: [] }).decks || []).filter(d => d.level === lvl);
-      const obCardsCnt = obDecksLvl.reduce((s, d) => s + (d.cards || []).length, 0);
+      const allDecks = (window.OBSIDIAN_VAULT_DATA || { decks: [] }).decks || [];
+      const obCardsCnt = allDecks.reduce((s, d) => s + (d.cards || []).length, 0);
       const pill = document.getElementById('gt-level-pill');
       const ttl = document.getElementById('gt-level-title');
       const vttl = document.getElementById('gt-vault-title');
-      if (pill) pill.textContent = lvl === 'A1' ? `🟢 A1 专属语法剧场 · ${toys.length} 动画机关` : `🟠 A2 专属语法剧场 · ${toys.length} 动画机关`;
-      if (ttl) ttl.textContent = `🎬 西语 ${lvl} 语法剧场（${toys.length} 机关 + ${obDecksLvl.length} 组 ${lvl} 笔记 · ${obCardsCnt} 张卡）`;
-      if (vttl) vttl.textContent = `📚 你的 ${lvl} Obsidian 语法专题卡库（${obDecksLvl.length} 组 · ${obCardsCnt} 张 · 点击直刷）`;
+      if (pill) pill.textContent = `🌐 全西语综合语法语料库 · ${toys.length} 动画机关 + 独立特训营`;
+      if (ttl) ttl.textContent = `🎬 语法剧场 & 专项特训（全库 ${toys.length} 机关 · ${allDecks.length} 组笔记 · ${obCardsCnt} 张卡）`;
+      if (vttl) vttl.textContent = `📚 全西语 Obsidian 语法语料库（${allDecks.length} 组 · ${obCardsCnt} 张 · 随时秒查）`;
       const a2Bonus = document.getElementById('gt-a2-bonus-widgets');
-      if (a2Bonus) a2Bonus.classList.toggle('hidden', lvl !== 'A2');
+      if (a2Bonus) a2Bonus.classList.remove('hidden');
       const pills = document.getElementById('grammar-toy-pills');
       pills.innerHTML = '';
       toys.forEach(t => {
@@ -2793,19 +2836,15 @@
         </div>
       `;
       renderGtVaultBrowser();
+      if (window.renderGrammarDrillsPortal) window.renderGrammarDrillsPortal();
+      if (window._setGtSubMode) window._setGtSubMode(gtSubMode);
     }
 
     function renderGtVaultBrowser() {
       const decksBox = document.getElementById('gt-vault-decks');
       const cardsBox = document.getElementById('gt-vault-cards');
       if (!decksBox || !cardsBox) return;
-      document.querySelectorAll('.gtvlvl-btn').forEach(b => {
-        const on = b.dataset.gtvlvl === gtVaultLvl;
-        b.className = 'gtvlvl-btn px-2.5 py-1.5 rounded-xl border cursor-pointer ' + (on ? 'bg-[var(--primary)] text-white border-[var(--primary)]' : 'bg-[var(--content)] text-[var(--muted-foreground)] border-[var(--border)]');
-      });
-      const lvl = (activeLevel === 'A1' || activeLevel === 'A2') ? activeLevel : 'A2';
-      const allDecks = (window.OBSIDIAN_VAULT_DATA || { decks: [] }).decks || [];
-      const filtDecks = allDecks.filter(d => d.level === lvl);
+      const filtDecks = (window.OBSIDIAN_VAULT_DATA || { decks: [] }).decks || [];
       const q = gtVaultQuery.trim().toLowerCase();
       const safe = s => (s || '').replace(/'/g, "\'");
       const mdH = s => (s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>');
@@ -4121,6 +4160,7 @@
         blzStreak = 0;
         btn.style.borderColor = 'var(--error)'; btn.classList.add('anim-shake');
         fb.style.borderColor = 'var(--error)';
+        if (window.recordWeakMistake) window.recordWeakMistake('blz_' + item.q, item.a, item.q, item.exp, 'grammar');
         fb.innerHTML = `❌ 正解是 <strong>${item.a}</strong>！${item.exp}`;
       }
       document.getElementById('blz-streak').textContent = blzStreak;
@@ -6782,6 +6822,7 @@
       return Object.assign({}, defaultState, a, b, {
         xp: ((Number(b.xpUpdatedAt)||0) > (Number(a.xpUpdatedAt)||0)) ? (Number(b.xp)||0) : ((Number(a.xpUpdatedAt)||0) > (Number(b.xpUpdatedAt)||0)) ? (Number(a.xp)||0) : Math.max(Number(a.xp)||0, Number(b.xp)||0), xpUpdatedAt: Math.max(Number(a.xpUpdatedAt)||0, Number(b.xpUpdatedAt)||0),
         rank: (((b.rank && b.rank.updatedAt) || 0) >= ((a.rank && a.rank.updatedAt) || 0) ? (b.rank || a.rank) : (a.rank || b.rank)) || { totalStars: 0, streak: 0, bestStars: 0, previewTier: null, updatedAt: 0 },
+        mistakeBank: Object.assign({}, a.mistakeBank || {}, b.mistakeBank || {}),
         doneDays: u(a.doneDays, b.doneDays), masteredCards: mCards,
         weakCards: u(a.weakCards, b.weakCards).filter(x => !mCards.includes(x)),
         quizCorrect: qOk, quizWrong: u(a.quizWrong, b.quizWrong).filter(x => !qOk.includes(x)),

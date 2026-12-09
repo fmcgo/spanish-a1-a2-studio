@@ -405,6 +405,7 @@
     } else {
       playSfx('err');
       btn.style.borderColor = 'var(--error)'; btn.classList.add('anim-shake');
+      if (window.recordWeakMistake) window.recordWeakMistake('lis_' + it.es, it.fullEs || it.es, it.ans, it.zh, 'listen');
       if (fb) { fb.style.borderColor = 'var(--error)'; fb.innerHTML = `❌ 原文是 <strong>${escHtml(it.fullEs || it.es)}</strong>（正解：<strong>${escHtml(it.ans)}</strong>）<br>🇨🇳 ${escHtml(it.zh)}`; }
     }
     const scEl = document.getElementById('lis-score');
@@ -720,6 +721,7 @@
     } else {
       playSfx('err');
       btn.style.borderColor = 'var(--error)'; btn.classList.add('anim-shake');
+      if (window.recordWeakMistake) window.recordWeakMistake('ulis_' + cur.es, cur.es, cur.zh, '来自闯关盲听易错', 'listen');
       if (fb) { fb.style.borderColor = 'var(--error)'; fb.innerHTML = `❌ 原文是 <strong>${escHtml(cur.es)}</strong> → <strong>${escHtml(cur.zh)}</strong>`; }
     }
     setTimeout(() => { st.locked = false; st.idx++; renderLessonDetail(uid); }, 1450);
@@ -840,6 +842,7 @@
       setTimeout(() => { st.idx++; renderLessonDetail(uid); }, 1350);
     } else {
       playSfx('err');
+      if (window.recordWeakMistake) window.recordWeakMistake('spell_' + cur.es, cur.es, cur.zh, '来自闯关手写拼写易错', 'spell');
       el.classList.add('anim-shake');
       setTimeout(() => el.classList.remove('anim-shake'), 450);
       fb.style.borderColor = 'var(--error)';
@@ -859,4 +862,82 @@
     setTimeout(() => { st.idx++; renderLessonDetail(uid); }, 1400);
   };
   window._resetUnitSpell = uid => { delete unitSpellState[uid]; renderLessonDetail(uid); };
+
+  // ==================== 7. 🔍 ENCYCLOPEDIA GLOBAL CORPUS INSTANT SEARCH (WORDS + NUMBERS + BODY + GRAMMAR) ====================
+  window.renderAtlasGlobalSearch = function (query) {
+    const q = String(query || '').trim().toLowerCase();
+    const resBox = document.getElementById('atlas-search-results');
+    const photoPanel = document.getElementById('enc-photo-panel');
+    const bodyPanel = document.getElementById('enc-body-panel');
+    const steakPanel = document.getElementById('enc-steak-panel');
+    const refPanel = document.getElementById('enc-refchart-panel');
+    if (!resBox) return;
+    if (!q) {
+      resBox.classList.add('hidden');
+      resBox.innerHTML = '';
+      if (typeof renderEncyclopedia === 'function') renderEncyclopedia();
+      return;
+    }
+    if (photoPanel) photoPanel.classList.add('hidden');
+    if (bodyPanel) bodyPanel.classList.add('hidden');
+    if (steakPanel) steakPanel.classList.add('hidden');
+    if (refPanel) refPanel.classList.add('hidden');
+    resBox.classList.remove('hidden');
+
+    const hits = [];
+    // 1. Photos
+    (window.ENCYCLOPEDIA_ITEMS || []).forEach(it => {
+      if ((it.es + ' ' + it.zh + ' ' + (it.badge || '') + ' ' + (it.memory || '')).toLowerCase().includes(q)) {
+        hits.push({ tag: '📷 实拍词典', es: it.es, zh: it.zh, sub: it.memory || it.visual || '', img: it.img, tts: it.es.split(' (')[0] });
+      }
+    });
+    // 2. Body + Face
+    [...(window.BODY_PARTS || []), ...(window.FACE_PARTS || [])].forEach(p => {
+      if ((p.es + ' ' + p.zh + ' ' + (p.grammar || '')).toLowerCase().includes(q)) {
+        hits.push({ tag: '🧍 人体五官', es: p.es, zh: p.zh, sub: p.grammar || '', tts: p.es.split(' / ')[0] });
+      }
+    });
+    // 3. Colors + Numbers/Calendar tables
+    (window.VISUAL_COLORS_REF || []).forEach(c => {
+      if ((c.es + ' ' + c.zh + ' ' + (c.ex || '')).toLowerCase().includes(q)) {
+        hits.push({ tag: '🎨 颜色词库', es: c.es, zh: c.zh, sub: c.ex || '', tts: c.es });
+      }
+    });
+    (window.A1_CURRICULUM || []).filter(u => u.refTable).forEach(u => {
+      (u.refTable.items || []).forEach(it => {
+        if ((it.es + ' ' + it.zh + ' ' + u.refTable.title).toLowerCase().includes(q)) {
+          hits.push({ tag: '🔢 数字时间', es: it.es, zh: it.zh, sub: u.refTable.title, tts: it.es.replace(/^[0-9.º]+\s*/, '').split(' / ')[0] });
+        }
+      });
+    });
+    // 4. All 41 Obsidian Grammar Decks (1,165 cards!)
+    ((window.OBSIDIAN_VAULT_DATA || { decks: [] }).decks || []).forEach(d => {
+      (d.cards || []).forEach(c => {
+        if ((c.q + ' ' + c.a + ' ' + (d.title || '')).toLowerCase().includes(q)) {
+          hits.push({ tag: '📘 ' + (d.title || d.name), es: c.tts || c.q, zh: (c.a || '').replace(/\*\*/g, '').slice(0, 120), sub: c.q, tts: c.tts || '' });
+        }
+      });
+    });
+
+    resBox.innerHTML = `
+      <div class="card-elevated rounded-3xl p-4 space-y-2.5 text-xs">
+        <div class="flex items-center justify-between gap-2">
+          <span class="font-black text-[var(--primary)]">🔍 全西语综合语料库检索 “${escHtml(query)}” · 共命中 ${hits.length} 条</span>
+          <button type="button" onclick="const inp=document.getElementById('atlas-global-q'); if(inp) inp.value=''; window.renderAtlasGlobalSearch('')" class="px-2.5 py-1 rounded-xl bg-[var(--content)] border border-[var(--border)] font-bold cursor-pointer">✕ 清除搜索</button>
+        </div>
+        ${hits.length ? `<div class="space-y-2 max-h-[520px] overflow-y-auto pr-1">${hits.slice(0, 35).map(h => `
+          <div class="p-2.5 rounded-2xl bg-[var(--content)] border border-[var(--border)] flex items-center gap-2.5">
+            ${h.img ? `<img src="${h.img}" class="w-14 h-14 rounded-xl object-cover shrink-0 border border-[var(--border)]"/>` : ''}
+            <div class="min-w-0 flex-1 space-y-0.5">
+              <span class="px-1.5 py-0.5 rounded bg-[var(--card)] text-[10px] font-bold text-[var(--primary)]">${escHtml(h.tag)}</span>
+              <div class="font-black text-[var(--foreground)]">${escHtml(h.es)}</div>
+              <div class="text-[var(--primary)] font-semibold">${escHtml(h.zh)}</div>
+              ${h.sub ? `<div class="text-[11px] text-[var(--muted-foreground)] truncate">${escHtml(h.sub)}</div>` : ''}
+            </div>
+            ${h.tts ? `<button type="button" onclick="speakES('${escJs(h.tts)}')" class="w-8 h-8 rounded-xl bg-[var(--card)] border border-[var(--border)] flex items-center justify-center cursor-pointer shrink-0">🔊</button>` : ''}
+          </div>
+        `).join('')}</div>` : '<div class="py-6 text-center text-[var(--muted-foreground)]">未找到相关西语条目，试试搜“数字、星期、番茄、ser、过去时、身体”等关键词！</div>'}
+      </div>
+    `;
+  };
 })();
