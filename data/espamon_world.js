@@ -4,88 +4,18 @@
 // 20 Bespoke SVG Weapons & Gear (Quality-Capped +5 / +8 / +10 / +12 / +15 + Spanish Mastery Gates)
 // 4 Spanish Gourmet Pet Feeds
 
-// 10-Level Real Spanish Mastery Ladder (Judged by Total Correct + Recent Accuracy + Average Speed!)
+// 10-Level Multi-Dimensional Real Spanish Assessment Ladder (Total Correct + Accuracy + Speed + Vocab + Assoc Vocab + Grammar!)
 window.ESPAMON_MASTERY_TIERS = [
-  {
-    "lv": 1,
-    "name": "初入伊比利亚",
-    "minOk": 0,
-    "minAcc": 0,
-    "maxSec": 99,
-    "desc": "A1 新手启程 · 装备强化上限 +3 · 仅开放地图 1"
-  },
-  {
-    "lv": 2,
-    "name": "词根学徒",
-    "minOk": 20,
-    "minAcc": 75,
-    "maxSec": 7.5,
-    "desc": "A1 基础扎实 · 解锁绿装(+5) & 地图 2 资格"
-  },
-  {
-    "lv": 3,
-    "name": "语法见习生",
-    "minOk": 45,
-    "minAcc": 78,
-    "maxSec": 7.0,
-    "desc": "A1 变位稳健 · 可强化至 +7"
-  },
-  {
-    "lv": 4,
-    "name": "变位猎手",
-    "minOk": 80,
-    "minAcc": 80,
-    "maxSec": 6.5,
-    "desc": "解锁 🔵 稀有蓝装(+9) & 地图 3 资格"
-  },
-  {
-    "lv": 5,
-    "name": "马德里游侠",
-    "minOk": 115,
-    "minAcc": 82,
-    "maxSec": 6.2,
-    "desc": "A1 融会贯通 · 蓝装冲星突破"
-  },
-  {
-    "lv": 6,
-    "name": "托莱多铸剑师",
-    "minOk": 155,
-    "minAcc": 84,
-    "maxSec": 5.8,
-    "desc": "A2 核心解锁 · 🟣 史诗紫装(+11) & 地图 4 资格"
-  },
-  {
-    "lv": 7,
-    "name": "阿尔罕布拉智者",
-    "minOk": 200,
-    "minAcc": 85,
-    "maxSec": 5.5,
-    "desc": "A2 全库极速 · 紫装满星觉醒"
-  },
-  {
-    "lv": 8,
-    "name": "塞维利亚战神",
-    "minOk": 255,
-    "minAcc": 87,
-    "maxSec": 5.0,
-    "desc": "B1 进阶解锁 · 🟡 传说金装(+13) & 地图 5 资格"
-  },
-  {
-    "lv": 9,
-    "name": "西语大宗师",
-    "minOk": 320,
-    "minAcc": 89,
-    "maxSec": 4.6,
-    "desc": "B1-B2 极速神准 · 传说金装满星"
-  },
-  {
-    "lv": 10,
-    "name": "塞万提斯之巅",
-    "minOk": 400,
-    "minAcc": 91,
-    "maxSec": 4.2,
-    "desc": "B2 终极封神 · 🔴 神话红装(+15) & 王者道馆解封！"
-  }
+  { "lv": 1,  "name": "初入伊比利亚", "minOk": 0,   "minAcc": 0,  "maxSec": 99,  "minVocab": 0,   "minAssoc": 0,   "minGram": 0,   "desc": "A1 新手启程 · 装备强化上限 +3 · 仅开放地图 1" },
+  { "lv": 2,  "name": "词根学徒",     "minOk": 20,  "minAcc": 75, "maxSec": 7.5, "minVocab": 18,  "minAssoc": 10,  "minGram": 12,  "desc": "A1 基础五维达标 · 解锁绿装(+5) & 地图 2 资格" },
+  { "lv": 3,  "name": "语法见习生",   "minOk": 45,  "minAcc": 78, "maxSec": 7.0, "minVocab": 32,  "minAssoc": 18,  "minGram": 24,  "desc": "A1 变位与关联词稳健 · 可强化至 +7" },
+  { "lv": 4,  "name": "变位猎手",     "minOk": 80,  "minAcc": 80, "maxSec": 6.5, "minVocab": 50,  "minAssoc": 28,  "minGram": 38,  "desc": "解锁 🔵 稀有蓝装(+9) & 地图 3 资格" },
+  { "lv": 5,  "name": "马德里游侠",   "minOk": 115, "minAcc": 82, "maxSec": 6.2, "minVocab": 72,  "minAssoc": 42,  "minGram": 55,  "desc": "A1 全维贯通 · 蓝装冲星突破" },
+  { "lv": 6,  "name": "托莱多铸剑师", "minOk": 155, "minAcc": 84, "maxSec": 5.8, "minVocab": 98,  "minAssoc": 58,  "minGram": 75,  "desc": "A2 核心五维达标 · 🟣 史诗紫装(+11) & 地图 4 资格" },
+  { "lv": 7,  "name": "阿尔罕布拉智者","minOk": 200,"minAcc": 85, "maxSec": 5.5, "minVocab": 130, "minAssoc": 78,  "minGram": 100, "desc": "A2 全库词汇网与语法极速 · 紫装满星觉醒" },
+  { "lv": 8,  "name": "塞维利亚战神", "minOk": 255, "minAcc": 87, "maxSec": 5.0, "minVocab": 170, "minAssoc": 105, "minGram": 132, "desc": "B1 进阶五维达标 · 🟡 传说金装(+13) & 地图 5 资格" },
+  { "lv": 9,  "name": "西语大宗师",   "minOk": 320, "minAcc": 89, "maxSec": 4.6, "minVocab": 215, "minAssoc": 132, "minGram": 168, "desc": "B1-B2 极速神准 · 传说金装满星" },
+  { "lv": 10, "name": "塞万提斯之巅", "minOk": 400, "minAcc": 91, "maxSec": 4.2, "minVocab": 265, "minAssoc": 165, "minGram": 210, "desc": "B2 全维封神 · 🔴 神话红装(+15) & 王者道馆解封！" }
 ];
 
 // 6 Progressive Maps with Strict Gym Badge Unlocks, Timers (10s -> 5s), and Armored Bosses!

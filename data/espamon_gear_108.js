@@ -1,89 +1,11 @@
 // ==================== ESPAMON 4.0: 108-ITEM 6-QUALITY (WHITE -> RED MYTHIC) GEAR CODEX ====================
 window.ESPAMON_QUALITY = {
-  "white": {
-    "id": "white",
-    "idx": 1,
-    "label": "⚪ 普通·白",
-    "short": "白装",
-    "color": "#64748b",
-    "bg": "#f1f5f9",
-    "glow": "none",
-    "maxPlus": 5,
-    "maxStar": 2,
-    "craftShards": 3,
-    "reqMastery": 1,
-    "shardName": "⚪ 白铁碎片"
-  },
-  "green": {
-    "id": "green",
-    "idx": 2,
-    "label": "🟢 精良·绿",
-    "short": "绿装",
-    "color": "#16a34a",
-    "bg": "#dcfce7",
-    "glow": "0 0 10px rgba(22,163,74,0.45)",
-    "maxPlus": 7,
-    "maxStar": 3,
-    "craftShards": 5,
-    "reqMastery": 2,
-    "shardName": "🟢 翠钢碎片"
-  },
-  "blue": {
-    "id": "blue",
-    "idx": 3,
-    "label": "🔵 稀有·蓝",
-    "short": "蓝装",
-    "color": "#2563eb",
-    "bg": "#dbeafe",
-    "glow": "0 0 14px rgba(37,99,235,0.55)",
-    "maxPlus": 9,
-    "maxStar": 3,
-    "craftShards": 7,
-    "reqMastery": 4,
-    "shardName": "🔵 秘蓝碎片"
-  },
-  "purple": {
-    "id": "purple",
-    "idx": 4,
-    "label": "🟣 史诗·紫",
-    "short": "紫装",
-    "color": "#9333ea",
-    "bg": "#f3e8ff",
-    "glow": "0 0 18px rgba(147,51,234,0.65)",
-    "maxPlus": 11,
-    "maxStar": 4,
-    "craftShards": 10,
-    "reqMastery": 6,
-    "shardName": "🟣 史诗紫晶"
-  },
-  "gold": {
-    "id": "gold",
-    "idx": 5,
-    "label": "🟡 传说·金",
-    "short": "金装",
-    "color": "#d97706",
-    "bg": "#fef3c7",
-    "glow": "0 0 22px rgba(245,158,11,0.8)",
-    "maxPlus": 13,
-    "maxStar": 5,
-    "craftShards": 14,
-    "reqMastery": 8,
-    "shardName": "🟡 传说金魄"
-  },
-  "red": {
-    "id": "red",
-    "idx": 6,
-    "label": "🔴 神话·红",
-    "short": "红装",
-    "color": "#dc2626",
-    "bg": "#fee2e2",
-    "glow": "0 0 26px rgba(220,38,38,0.95)",
-    "maxPlus": 15,
-    "maxStar": 5,
-    "craftShards": 20,
-    "reqMastery": 10,
-    "shardName": "🔴 神话赤核"
-  }
+  "white":  { "id": "white",  "idx": 1, "label": "⚪ 普通·白", "short": "白装", "color": "#64748b", "bg": "#f1f5f9", "glow": "none", "maxPlus": 5,  "maxStar": 2, "craftShards": 3,  "reqMastery": 1,  "reqVocab": 0,   "reqAssoc": 0,   "reqGram": 0,   "shardName": "⚪ 白铁碎片" },
+  "green":  { "id": "green",  "idx": 2, "label": "🟢 精良·绿", "short": "绿装", "color": "#16a34a", "bg": "#dcfce7", "glow": "0 0 10px rgba(22,163,74,0.45)", "maxPlus": 7,  "maxStar": 3, "craftShards": 5,  "reqMastery": 2,  "reqVocab": 18,  "reqAssoc": 10,  "reqGram": 12,  "shardName": "🟢 翠钢碎片" },
+  "blue":   { "id": "blue",   "idx": 3, "label": "🔵 稀有·蓝", "short": "蓝装", "color": "#2563eb", "bg": "#dbeafe", "glow": "0 0 14px rgba(37,99,235,0.55)", "maxPlus": 9,  "maxStar": 3, "craftShards": 7,  "reqMastery": 4,  "reqVocab": 50,  "reqAssoc": 28,  "reqGram": 38,  "shardName": "🔵 秘蓝碎片" },
+  "purple": { "id": "purple", "idx": 4, "label": "🟣 史诗·紫", "short": "紫装", "color": "#9333ea", "bg": "#f3e8ff", "glow": "0 0 18px rgba(147,51,234,0.65)", "maxPlus": 11, "maxStar": 4, "craftShards": 10, "reqMastery": 6,  "reqVocab": 98,  "reqAssoc": 58,  "reqGram": 75,  "shardName": "🟣 史诗紫晶" },
+  "gold":   { "id": "gold",   "idx": 5, "label": "🟡 传说·金", "short": "金装", "color": "#d97706", "bg": "#fef3c7", "glow": "0 0 22px rgba(245,158,11,0.8)", "maxPlus": 13, "maxStar": 5, "craftShards": 14, "reqMastery": 8,  "reqVocab": 170, "reqAssoc": 105, "reqGram": 132, "shardName": "🟡 传说金魄" },
+  "red":    { "id": "red",    "idx": 6, "label": "🔴 神话·红", "short": "红装", "color": "#dc2626", "bg": "#fee2e2", "glow": "0 0 26px rgba(220,38,38,0.95)", "maxPlus": 15, "maxStar": 5, "craftShards": 20, "reqMastery": 10, "reqVocab": 265, "reqAssoc": 165, "reqGram": 210, "shardName": "🔴 神话赤核" }
 };
 window.ESPAMON_SLOTS = [{"id": "weapon", "icon": "⚔️", "name": "主手兵器"}, {"id": "armor", "icon": "🛡️", "name": "护身战甲"}, {"id": "helm", "icon": "🪖", "name": "战神头盔"}, {"id": "ring", "icon": "💍", "name": "语法魔戒"}, {"id": "boots", "icon": "👟", "name": "疾风战靴"}, {"id": "ball", "icon": "🔴", "name": "捕捉精灵球"}];
 window.ESPAMON_GEAR_108 = [

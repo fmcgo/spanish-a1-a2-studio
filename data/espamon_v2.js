@@ -174,50 +174,120 @@
     return shuffle(raw);
   }
 
-  // ==================== REAL SPANISH MASTERY (T1 -> T12) + 4D PROFICIENCY EVALUATOR ====================
-  function evalMastery(em) {
+  // ==================== UNIFIED 5D REAL SPANISH ASSESSMENT (准度/速度 · 词汇量 · 关联词汇网 · 语法熟练度 · 境界等级) ====================
+  function compute5DMetrics(em) {
     const m = em.mastery || { totalOk: 0, totalAns: 0, recentOk: [], recentSec: [] };
     const rOk = m.recentOk || [];
     const rSec = m.recentSec || [];
     const acc = rOk.length ? Math.round((rOk.filter(Boolean).length / rOk.length) * 100) : 0;
     const avgSec = rSec.length ? +(rSec.reduce((a, b) => a + b, 0) / rSec.length).toFixed(1) : 0;
+    const s = (typeof state !== 'undefined' && state) ? state : {};
+
+    // 1. Real Core Vocabulary Count (Encyclopedia photos + Daily SRS + Completed lessons + Battle vocab hits)
+    const learnedPhotos = Array.isArray(s.learnedPhotos) ? s.learnedPhotos : [];
+    const srsObj = (s.srs && typeof s.srs === 'object') ? s.srs : {};
+    const srsKeys = Object.keys(srsObj);
+    const unitDoneCnt = Array.isArray(s.completedUnits) ? s.completedUnits.length : 0;
+    const vocab = learnedPhotos.length + srsKeys.length + unitDoneCnt * 12 + Math.round((m.vocabHits || 0) + (m.totalOk || 0) * 0.65);
+
+    // 2. Real Associative Vocabulary Network (Cross-category encyclopedia breadth + Multi-stage SRS recall + Cross-deck battle breadth!)
+    const encItems = window.ENCYCLOPEDIA_ITEMS || [];
+    const learnedCats = new Set();
+    learnedPhotos.forEach(id => {
+      const it = encItems.find(x => x.id === id);
+      if (it && it.cat) learnedCats.add(it.cat);
+    });
+    const deepSrsCnt = srsKeys.filter(k => (srsObj[k] && (Number(srsObj[k].stage) || 0) >= 2)).length;
+    const battleThemes = Array.isArray(m.assocTags) ? m.assocTags.length : 0;
+    const assoc = learnedCats.size * 4 + deepSrsCnt * 2 + battleThemes * 2 + unitDoneCnt * 6 + Math.round((m.assocHits || 0) + (m.totalOk || 0) * 0.35);
+
+    // 3. Real Grammar Proficiency (Workbook exercises + Mastered Obsidian grammar cards + Battle grammar/conj hits)
+    const wbCnt = Array.isArray(s.doneWorkbookEx) ? s.doneWorkbookEx.length : 0;
+    const cardCnt = Array.isArray(s.masteredCards) ? s.masteredCards.length : 0;
+    const gram = wbCnt * 2 + cardCnt + unitDoneCnt * 7 + Math.round((m.gramHits || 0) + (m.totalOk || 0) * 0.45);
+
+    return { totalOk: m.totalOk || 0, acc, avgSec, vocab, assoc, gram, trainerLv: em.lv || 1 };
+  }
+
+  function evalMastery(em) {
+    const met = compute5DMetrics(em);
     const tiers = window.ESPAMON_MASTERY_TIERS || [];
-    let cur = tiers[0] || { lv: 1, name: '初入伊比利亚', minOk: 0, minAcc: 0, maxSec: 99 };
+    let cur = tiers[0] || { lv: 1, name: '初入伊比利亚', minOk: 0, minAcc: 0, maxSec: 99, minVocab: 0, minAssoc: 0, minGram: 0 };
     for (let i = tiers.length - 1; i >= 0; i--) {
       const t = tiers[i];
-      if ((m.totalOk || 0) >= t.minOk && (t.lv === 1 || (acc >= t.minAcc && avgSec > 0 && avgSec <= t.maxSec))) {
+      const okCount = met.totalOk >= (t.minOk || 0);
+      const okSpeed = t.lv === 1 || (met.acc >= (t.minAcc || 0) && met.avgSec > 0 && met.avgSec <= (t.maxSec || 99));
+      const okVoc   = met.vocab >= (t.minVocab || 0);
+      const okAssoc = met.assoc >= (t.minAssoc || 0);
+      const okGram  = met.gram >= (t.minGram || 0);
+      if (okCount && okSpeed && okVoc && okAssoc && okGram) {
         cur = t; break;
       }
     }
     const nextTier = tiers.find(x => x.lv === cur.lv + 1) || null;
     const maxPlusByMastery = [0, 3, 5, 7, 9, 10, 11, 12, 13, 14, 15, 15, 15][cur.lv] || 3;
-    return { lv: cur.lv, tier: cur, nextTier, totalOk: m.totalOk || 0, acc, avgSec, maxPlusByMastery };
+    return {
+      lv: cur.lv, tier: cur, nextTier, maxPlusByMastery,
+      totalOk: met.totalOk, acc: met.acc, avgSec: met.avgSec,
+      vocab: met.vocab, assoc: met.assoc, gram: met.gram
+    };
   }
 
   function eval4DProficiency(em) {
     const mast = evalMastery(em);
-    const s = (typeof state !== 'undefined' && state) ? state : {};
-    const photoCnt = Array.isArray(s.learnedPhotos) ? s.learnedPhotos.length : 0;
-    const srsCnt = s.srs && typeof s.srs === 'object' ? Object.keys(s.srs).length : 0;
-    const wbCnt = Array.isArray(s.doneWorkbookEx) ? s.doneWorkbookEx.length : 0;
-    const cardCnt = Array.isArray(s.masteredCards) ? s.masteredCards.length : 0;
-    const unitDoneCnt = Array.isArray(s.completedUnits) ? s.completedUnits.length : 0;
-    const vocab = photoCnt + srsCnt + unitDoneCnt * 12 + Math.round((mast.totalOk || 0) * 1.1);
-    const gram = wbCnt * 2 + cardCnt + unitDoneCnt * 6 + Math.round((mast.totalOk || 0) * 0.7);
     return {
       trainerLv: em.lv || 1,
-      vocab,
-      gram,
+      vocab: mast.vocab,
+      assoc: mast.assoc,
+      gram: mast.gram,
       acc: mast.acc,
       avgSec: mast.avgSec,
+      totalOk: mast.totalOk,
       masteryLv: mast.lv
     };
   }
 
-  function recordMasterySample(em, isOk, secElapsed) {
+  function checkGear5DGate(em, qObj) {
+    const mast = evalMastery(em);
+    if (!qObj || qObj.id === 'white') return { ok: true, fails: [] };
+    const fails = [];
+    if (mast.lv < (qObj.reqMastery || 1)) fails.push(`境界 T${mast.lv}/T${qObj.reqMastery}`);
+    if (mast.vocab < (qObj.reqVocab || 0)) fails.push(`词汇 ${mast.vocab}/${qObj.reqVocab}`);
+    if (mast.assoc < (qObj.reqAssoc || 0)) fails.push(`关联词 ${mast.assoc}/${qObj.reqAssoc}`);
+    if (mast.gram < (qObj.reqGram || 0)) fails.push(`语法 ${mast.gram}/${qObj.reqGram}`);
+    return { ok: devUnlockMaps || fails.length === 0, fails, rawOk: fails.length === 0 };
+  }
+
+  function checkMonster5DGate(em, mon) {
+    const mast = evalMastery(em);
+    const r = (mon && mon.rarity) || 'common';
+    const req = r === 'mythic' ? { vocab: 200, assoc: 120, gram: 155 }
+      : r === 'legendary' ? { vocab: 110, assoc: 65, gram: 85 }
+      : r === 'epic' ? { vocab: 45, assoc: 24, gram: 32 }
+      : null;
+    if (!req) return { gated: false, ok: true, req: null, fails: [] };
+    const fails = [];
+    if (mast.vocab < req.vocab) fails.push(`词汇 ${mast.vocab}/${req.vocab}`);
+    if (mast.assoc < req.assoc) fails.push(`关联词 ${mast.assoc}/${req.assoc}`);
+    if (mast.gram < req.gram) fails.push(`语法 ${mast.gram}/${req.gram}`);
+    return { gated: true, ok: devUnlockMaps || fails.length === 0, req, fails };
+  }
+
+  function recordMasterySample(em, isOk, secElapsed, qTag) {
     const m = em.mastery;
     m.totalAns = (m.totalAns || 0) + 1;
-    if (isOk) m.totalOk = (m.totalOk || 0) + 1;
+    if (isOk) {
+      m.totalOk = (m.totalOk || 0) + 1;
+      const tag = String(qTag || '');
+      if (/变位|语法|完形|C1|C2|B1|B2/.test(tag)) m.gramHits = (m.gramHits || 0) + 1;
+      if (/实拍|笔记|盲听/.test(tag)) m.vocabHits = (m.vocabHits || 0) + 1;
+      if (/笔记|实拍|盲听|完形/.test(tag)) {
+        m.assocHits = (m.assocHits || 0) + 1;
+        if (!Array.isArray(m.assocTags)) m.assocTags = [];
+        const shortTag = tag.slice(0, 14);
+        if (shortTag && !m.assocTags.includes(shortTag) && m.assocTags.length < 60) m.assocTags.push(shortTag);
+      }
+    }
     m.recentOk = [...(m.recentOk || []), Boolean(isOk)].slice(-20);
     m.recentSec = [...(m.recentSec || []), Math.min(10, Math.max(0.4, +secElapsed.toFixed(2)))].slice(-20);
   }
@@ -821,24 +891,34 @@
             </div>
             <span class="px-2.5 py-1 rounded-xl bg-[#f59e0b] text-black text-xs font-black shrink-0">境界 T${mast.lv}/12</span>
           </div>
-          <div class="grid grid-cols-3 gap-1.5 text-[10px] font-bold bg-black/45 backdrop-blur rounded-xl px-2.5 py-1.5">
-            <div>✅ 累计答对: <strong class="text-[#fde047]">${mast.totalOk}</strong> 题</div>
-            <div>🎯 近20题率: <strong class="text-[#86efac]">${mast.acc}%</strong></div>
-            <div>⚡ 平均速度: <strong class="text-[#7dd3fc]">${mast.avgSec ? mast.avgSec + 's' : '待测'}</strong></div>
+          <div class="grid grid-cols-5 gap-1 text-[10px] font-bold bg-black/50 backdrop-blur rounded-xl px-2 py-1.5 text-center">
+            <div>✅ <strong class="text-[#fde047]">${mast.totalOk}</strong>题</div>
+            <div>🎯 <strong class="text-[#86efac]">${mast.acc}%</strong></div>
+            <div>⚡ <strong class="text-[#7dd3fc]">${mast.avgSec ? mast.avgSec + 's' : '待测'}</strong></div>
+            <div>📖 <strong class="text-[#fbcfe8]">${mast.vocab}</strong>词</div>
+            <div>🕸️ <strong class="text-[#c4b5fd]">${mast.assoc}</strong>联</div>
           </div>
           <div class="flex items-center gap-2 text-[10px]">
             <span class="font-mono whitespace-nowrap">EXP ${em.exp}/${st.expNeed}</span>
             <div class="flex-1 h-1.5 rounded-full bg-white/25 overflow-hidden"><div class="h-full bg-[#facc15]" style="width:${expPct}%"></div></div>
-            <span class="whitespace-nowrap">🪨${em.ore} 🔥${em.iron}</span>
+            <span class="whitespace-nowrap">📐语法 ${mast.gram} · 🪨${em.ore} 🔥${em.iron}</span>
           </div>
         </div>
       </div>
-      <div class="p-2.5 rounded-2xl bg-[var(--content)] border border-[var(--border)] text-[11px] space-y-1">
+      <div class="p-2.5 rounded-2xl bg-[var(--content)] border border-[var(--border)] text-[11px] space-y-1.5">
         <div class="flex flex-wrap items-center justify-between gap-1.5">
-          <span>🇪🇸 <strong>T${mast.lv} ${mast.tier.name}</strong>（强化上限 <strong>+${mast.maxPlusByMastery}</strong> · A1→C2 8大地图 · 1,008 独创神兽！）</span>
+          <span>🇪🇸 <strong>T${mast.lv} ${mast.tier.name}</strong>（五维考核：准度/速度 + 词汇 + 关联词 + 语法全部达标方能升境！）</span>
           <button type="button" onclick="window._em2ToggleDevLock()" class="px-2 py-0.5 rounded-lg font-black cursor-pointer border ${devUnlockMaps ? 'bg-[#fef3c7] border-[#f59e0b] text-[#92400e]' : 'bg-[var(--card)] border-[var(--border)] text-[var(--muted-foreground)]'}">${devUnlockMaps ? '🧪 测试解锁中 (点此恢复硬核锁区)' : '🔒 正式硬核锁区'}</button>
         </div>
-        <div class="text-[var(--primary)] font-bold">${mast.nextTier ? `升 T${mast.nextTier.lv} 需：答对≥${mast.nextTier.minOk}题 · 正确率≥${mast.nextTier.minAcc}% · 速度≤${mast.nextTier.maxSec}s` : '👑 已登顶 T12 C2 西语母语神格！万神殿全解封！'}</div>
+        ${mast.nextTier ? `
+          <div class="flex flex-wrap gap-1.5 text-[10px] font-bold">
+            <span class="px-1.5 py-0.5 rounded-md ${mast.totalOk >= mast.nextTier.minOk ? 'bg-[#dcfce7] text-[#15803d]' : 'bg-[#fee2e2] text-[#b91c1c]'}">${mast.totalOk >= mast.nextTier.minOk ? '✅' : '🔒'} 答对 ${mast.totalOk}/${mast.nextTier.minOk}</span>
+            <span class="px-1.5 py-0.5 rounded-md ${mast.acc >= mast.nextTier.minAcc && mast.avgSec > 0 && mast.avgSec <= mast.nextTier.maxSec ? 'bg-[#dcfce7] text-[#15803d]' : 'bg-[#fee2e2] text-[#b91c1c]'}">${mast.acc >= mast.nextTier.minAcc && mast.avgSec > 0 && mast.avgSec <= mast.nextTier.maxSec ? '✅' : '🔒'} 准≥${mast.nextTier.minAcc}% · 速≤${mast.nextTier.maxSec}s</span>
+            <span class="px-1.5 py-0.5 rounded-md ${mast.vocab >= (mast.nextTier.minVocab||0) ? 'bg-[#dcfce7] text-[#15803d]' : 'bg-[#fee2e2] text-[#b91c1c]'}">${mast.vocab >= (mast.nextTier.minVocab||0) ? '✅' : '🔒'} 词汇 ${mast.vocab}/${mast.nextTier.minVocab||0}</span>
+            <span class="px-1.5 py-0.5 rounded-md ${mast.assoc >= (mast.nextTier.minAssoc||0) ? 'bg-[#dcfce7] text-[#15803d]' : 'bg-[#fee2e2] text-[#b91c1c]'}">${mast.assoc >= (mast.nextTier.minAssoc||0) ? '✅' : '🔒'} 关联词 ${mast.assoc}/${mast.nextTier.minAssoc||0}</span>
+            <span class="px-1.5 py-0.5 rounded-md ${mast.gram >= (mast.nextTier.minGram||0) ? 'bg-[#dcfce7] text-[#15803d]' : 'bg-[#fee2e2] text-[#b91c1c]'}">${mast.gram >= (mast.nextTier.minGram||0) ? '✅' : '🔒'} 语法 ${mast.gram}/${mast.nextTier.minGram||0}</span>
+          </div>
+        ` : '<div class="text-[var(--primary)] font-bold">👑 已登顶 T12 C2 西语母语神格！五维全满 · 万神殿全解封！</div>'}
       </div>
       <div class="grid grid-cols-5 gap-1 text-[10px] sm:text-xs font-black">
         <button type="button" onclick="window._em2Tab('map')" class="py-2 px-1 rounded-xl border cursor-pointer ${subTab==='map'||subTab==='battle'?'bg-[var(--primary)] text-white border-[var(--primary)]':'bg-[var(--content)] border-[var(--border)]'}">🗺️ ${maps.length}大地图</button>
@@ -940,7 +1020,9 @@
       const b = battle;
       const monPct = Math.max(0, Math.round((b.monHp / b.monMaxHp) * 100));
       const myPct = Math.max(0, Math.round((b.myHp / b.myMaxHp) * 100));
-      const catchChance = Math.min(0.95, Math.max(0.03, b.mon.catchBase + (1 - b.monHp / b.monMaxHp) * 0.42 + st.catchAdd - (b.shield > 0 ? 0.35 : 0)));
+      const monGate = checkMonster5DGate(em, b.mon);
+      const resCatchMod = monGate.gated ? (monGate.ok ? 0.10 : -0.45) : 0;
+      const catchChance = Math.min(0.95, Math.max(0.02, b.mon.catchBase + (1 - b.monHp / b.monMaxHp) * 0.42 + st.catchAdd + resCatchMod - (b.shield > 0 ? 0.35 : 0)));
       const monSkillIcons = (b.mon.monSkills || []).map(k => {
         const ms = (window.ESPAMON_MON_SKILLS || {})[k];
         return ms ? `${ms.icon}${ms.name}` : '';
@@ -970,6 +1052,7 @@
                 <span id="em2-atb-txt" class="font-black whitespace-nowrap text-[#fde047]">${b.freezeRem > 0 ? `❄️ 时停冻结 ${b.freezeRem.toFixed(1)}s` : `⚔️ 敌方蓄力 ${Math.round(b.enemyAtb || 0)}%`}</span>
                 <div class="flex-1 h-2 rounded-full bg-white/20 overflow-hidden"><div id="em2-atb-bar" class="h-full bg-[#eab308] transition-all duration-75" style="width:${Math.round(b.enemyAtb || 0)}%"></div></div>
               </div>
+              ${monGate.gated ? `<div class="px-2 py-1 rounded-lg text-[10px] font-black ${monGate.ok ? 'bg-[#15803d]/85 text-white' : 'bg-[#7f1d1d]/90 text-[#fecaca]'}">${monGate.ok ? '✨ 西语五维共鸣达标！（全额破甲伤害 + 捕捉率 +10%）' : `🧠 高阶神兽五维共鸣不足（缺：${monGate.fails.join(' · ')}）→ 伤害 -20% · 捕捉率受压制 -45%`}</div>` : ''}
               ${b.chargingUlt ? `
                 <div class="p-1.5 rounded-xl bg-[#dc2626] text-white flex items-center gap-2 animate-pulse">
                   <span id="em2-ult-txt" class="font-black whitespace-nowrap">☄️ 必杀引爆倒计时 ${(b.ultRem||4).toFixed(1)}s！</span>
@@ -1125,28 +1208,32 @@
         <div class="space-y-3 text-xs">
           <div class="p-3.5 rounded-2xl bg-[var(--content)] border-2 border-[#7c3aed]/40 space-y-2.5">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="font-black text-sm text-[#6d28d9]">📚 西语技能学院（4 维真实熟练度 + 材料习得 · +1 → +5 进阶）</div>
+              <div class="font-black text-sm text-[#6d28d9]">📚 西语技能学院（五维综合考核 + 材料习得 · +1 → +5 进阶）</div>
               <span class="px-2.5 py-0.5 rounded-full bg-[#7c3aed] text-white font-black text-[10px]">🪨矿石 ${em.ore} · 🔥精铁 ${em.iron}</span>
             </div>
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-              <div class="p-2.5 rounded-xl bg-[var(--card)] border border-[var(--border)]">
-                <div class="text-[10px] text-[var(--muted-foreground)] font-bold">① 通关准确 & 速度</div>
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-1.5">
+              <div class="p-2 rounded-xl bg-[var(--card)] border border-[var(--border)]">
+                <div class="text-[10px] text-[var(--muted-foreground)] font-bold">① 准确 & 速度</div>
                 <div class="text-sm font-black text-[#16a34a]">${prof.acc}% · ${prof.avgSec ? prof.avgSec + 's' : '待测'}</div>
               </div>
-              <div class="p-2.5 rounded-xl bg-[var(--card)] border border-[var(--border)]">
+              <div class="p-2 rounded-xl bg-[var(--card)] border border-[var(--border)]">
                 <div class="text-[10px] text-[var(--muted-foreground)] font-bold">② 训练师等级</div>
                 <div class="text-sm font-black text-[#ea580c]">Lv.${prof.trainerLv} (T${prof.masteryLv})</div>
               </div>
-              <div class="p-2.5 rounded-xl bg-[var(--card)] border border-[var(--border)]">
-                <div class="text-[10px] text-[var(--muted-foreground)] font-bold">③ 真实西语词汇量</div>
+              <div class="p-2 rounded-xl bg-[var(--card)] border border-[var(--border)]">
+                <div class="text-[10px] text-[var(--muted-foreground)] font-bold">③ 核心词汇量</div>
                 <div class="text-sm font-black text-[#2563eb]">${prof.vocab} 词</div>
               </div>
-              <div class="p-2.5 rounded-xl bg-[var(--card)] border border-[var(--border)]">
-                <div class="text-[10px] text-[var(--muted-foreground)] font-bold">④ 语法熟练度</div>
+              <div class="p-2 rounded-xl bg-[var(--card)] border border-[var(--border)]">
+                <div class="text-[10px] text-[var(--muted-foreground)] font-bold">④ 关联词汇网</div>
+                <div class="text-sm font-black text-[#db2777]">${prof.assoc} 联</div>
+              </div>
+              <div class="p-2 rounded-xl bg-[var(--card)] border border-[var(--border)]">
+                <div class="text-[10px] text-[var(--muted-foreground)] font-bold">⑤ 语法熟练度</div>
                 <div class="text-sm font-black text-[#7c3aed]">${prof.gram} 点</div>
               </div>
             </div>
-            <div class="text-[10px] text-[var(--muted-foreground)]">💡 词汇量与语法熟练度直接联动你的「🖼️ 百科图鉴」「🧠 每日记忆」「🗺️ 闯关练习」「📚 语法特训」与战斗答对数，真学西语才能解锁神技！</div>
+            <div class="text-[10px] text-[var(--muted-foreground)]">💡 五维数据联动全站：百科分类涉猎与艾宾浩斯深化提升「🕸️ 关联词汇网」，语法特训与练习册提升「📐 语法熟练度」，多维全部过关才能证明真正掌握！</div>
           </div>
 
           ${skillFxMsg ? `<div class="p-3 rounded-2xl bg-[#ede9fe] border-2 border-[#7c3aed] font-black text-[#5b21b6] anim-pop">${escH(skillFxMsg)}</div>` : ''}
@@ -1159,10 +1246,11 @@
               const req = sk.req(nextLv);
               const okLv = devUnlockMaps || prof.trainerLv >= req.trainerLv;
               const okVoc = devUnlockMaps || prof.vocab >= req.vocab;
+              const okAssoc = devUnlockMaps || prof.assoc >= (req.assoc || 0);
               const okGram = devUnlockMaps || prof.gram >= req.gram;
               const okAcc = devUnlockMaps || prof.acc >= req.acc;
               const okMat = (em.ore || 0) >= req.ore && (em.iron || 0) >= req.iron;
-              const canLearn = !isMax && okLv && okVoc && okGram && okAcc && okMat;
+              const canLearn = !isMax && okLv && okVoc && okAssoc && okGram && okAcc && okMat;
               return `
                 <div class="p-3.5 rounded-2xl bg-[var(--content)] border-2 ${curLv > 0 ? 'border-[#7c3aed]' : 'border-[var(--border)]'} space-y-2">
                   <div class="flex items-start justify-between gap-2">
@@ -1177,11 +1265,12 @@
                     ${curLv > 0 ? `当前 +${curLv}：${sk.effectText(curLv)}` : `习得 +1 效果：${sk.effectText(1)}`}
                   </div>
                   ${isMax ? `<div class="py-1.5 text-center rounded-xl bg-[#fef3c7] text-[#92400e] font-black">👑 已修至最高境界 +${sk.maxLv}！</div>` : `
-                    <div class="grid grid-cols-2 gap-1 text-[10px] font-bold">
-                      <span class="${okLv ? 'text-[#16a34a]' : 'text-[#dc2626]'}">${okLv ? '✅' : '🔒'} 等级 ≥ Lv.${req.trainerLv}</span>
-                      <span class="${okAcc ? 'text-[#16a34a]' : 'text-[#dc2626]'}">${okAcc ? '✅' : '🔒'} 准确率 ≥ ${req.acc}%</span>
-                      <span class="${okVoc ? 'text-[#16a34a]' : 'text-[#dc2626]'}">${okVoc ? '✅' : '🔒'} 词汇量 ≥ ${req.vocab}</span>
-                      <span class="${okGram ? 'text-[#16a34a]' : 'text-[#dc2626]'}">${okGram ? '✅' : '🔒'} 语法度 ≥ ${req.gram}</span>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-1 text-[10px] font-bold">
+                      <span class="${okLv ? 'text-[#16a34a]' : 'text-[#dc2626]'}">${okLv ? '✅' : '🔒'} Lv.${req.trainerLv}</span>
+                      <span class="${okAcc ? 'text-[#16a34a]' : 'text-[#dc2626]'}">${okAcc ? '✅' : '🔒'} 准≥${req.acc}%</span>
+                      <span class="${okVoc ? 'text-[#16a34a]' : 'text-[#dc2626]'}">${okVoc ? '✅' : '🔒'} 词≥${req.vocab}</span>
+                      <span class="${okAssoc ? 'text-[#16a34a]' : 'text-[#dc2626]'}">${okAssoc ? '✅' : '🔒'} 关联≥${req.assoc || 0}</span>
+                      <span class="${okGram ? 'text-[#16a34a]' : 'text-[#dc2626]'}">${okGram ? '✅' : '🔒'} 语法≥${req.gram}</span>
                     </div>
                     <button type="button" onclick="window._em2LearnSkill('${sk.id}')" class="w-full py-2 rounded-xl font-black cursor-pointer ${canLearn ? 'bg-[#7c3aed] text-white shadow' : 'bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)]'}">
                       ${curLv === 0 ? '✨ 消耗材料习得 +1' : `⬆️ 进阶至 +${nextLv}`} (🪨${req.ore}${req.iron ? ` 🔥${req.iron}` : ''})
@@ -1294,16 +1383,25 @@
       } else if (forgeSub === 'craft') {
         const qMeta = window.ESPAMON_QUALITY[craftQual] || quals[1];
         const haveSh = em.shards[craftQual] || 0;
-        const canMastery = devUnlockMaps || mast.lv >= qMeta.reqMastery;
+        const gGate = checkGear5DGate(em, qMeta);
+        const canMastery = gGate.ok;
         forgeBody = `
           <div class="p-3.5 rounded-2xl bg-[var(--content)] border border-[var(--border)] space-y-3">
-            <div class="font-black text-sm">🧩 碎片神装合成台（白/绿/蓝/紫/金/红神话神装定向打造！）</div>
+            <div class="font-black text-sm">🧩 碎片神装合成台（五维西语考核达标才可锻造与驾驭高阶神装！）</div>
             <div class="flex flex-wrap gap-1.5">
               ${quals.map(q => `<button type="button" onclick="window._em2CraftQual('${q.id}')" class="px-2.5 py-1.5 rounded-xl font-black border-2 cursor-pointer text-[11px]" style="border-color:${q.color};background:${craftQual===q.id?q.color:'var(--card)'};color:${craftQual===q.id?'#fff':q.color}">${q.label} (×${em.shards[q.id]||0})</button>`).join('')}
             </div>
-            <div class="p-2.5 rounded-xl bg-[var(--card)] border text-[11px] flex flex-wrap justify-between gap-2">
-              <span>当前选择：<strong style="color:${qMeta.color}">${qMeta.label}</strong>（强化上限 +${qMeta.maxPlus} · 升星上限 ★${qMeta.maxStar}）</span>
-              <span>合成消耗：<strong>${qMeta.shardName} ×${qMeta.craftShards}</strong>（库存 ${haveSh}）· 需境界 T${qMeta.reqMastery}</span>
+            <div class="p-2.5 rounded-xl bg-[var(--card)] border text-[11px] space-y-1.5">
+              <div class="flex flex-wrap justify-between gap-2">
+                <span>当前选择：<strong style="color:${qMeta.color}">${qMeta.label}</strong>（强化上限 +${qMeta.maxPlus} · 升星上限 ★${qMeta.maxStar}）</span>
+                <span>合成消耗：<strong>${qMeta.shardName} ×${qMeta.craftShards}</strong>（库存 ${haveSh}）</span>
+              </div>
+              <div class="flex flex-wrap gap-1.5 text-[10px] font-bold">
+                <span class="${mast.lv >= qMeta.reqMastery ? 'text-[#16a34a]' : 'text-[#dc2626]'}">${mast.lv >= qMeta.reqMastery ? '✅' : '🔒'} 境界 T${mast.lv}/T${qMeta.reqMastery}</span>
+                <span class="${mast.vocab >= (qMeta.reqVocab||0) ? 'text-[#16a34a]' : 'text-[#dc2626]'}">${mast.vocab >= (qMeta.reqVocab||0) ? '✅' : '🔒'} 词汇 ${mast.vocab}/${qMeta.reqVocab||0}</span>
+                <span class="${mast.assoc >= (qMeta.reqAssoc||0) ? 'text-[#16a34a]' : 'text-[#dc2626]'}">${mast.assoc >= (qMeta.reqAssoc||0) ? '✅' : '🔒'} 关联词 ${mast.assoc}/${qMeta.reqAssoc||0}</span>
+                <span class="${mast.gram >= (qMeta.reqGram||0) ? 'text-[#16a34a]' : 'text-[#dc2626]'}">${mast.gram >= (qMeta.reqGram||0) ? '✅' : '🔒'} 语法 ${mast.gram}/${qMeta.reqGram||0}</span>
+              </div>
             </div>
             <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
               ${slots.map(sl => {
@@ -1313,7 +1411,7 @@
                     <div class="w-14 h-14 mx-auto p-1.5 rounded-2xl" style="background:${qMeta.bg};box-shadow:${qMeta.glow}">${window.renderGearIconSVG(sample, 0, 1)}</div>
                     <div class="font-black">${sl.icon} 合成${qMeta.short}${sl.name}</div>
                     <div class="text-[10px] text-[var(--muted-foreground)]">随机打造 3 款专属造型之一</div>
-                    ${!canMastery ? `<div class="py-1.5 rounded-xl bg-[var(--content)] font-bold text-[10px] text-[var(--muted-foreground)]">🔒 需西语境界 T${qMeta.reqMastery}</div>`
+                    ${!canMastery ? `<div class="py-1.5 px-1 rounded-xl bg-[#fee2e2] text-[#b91c1c] font-bold text-[10px]">🔒 五维西语未达标</div>`
                       : `<button type="button" onclick="window._em2Craft('${sl.id}','${craftQual}')" class="w-full py-1.5 rounded-xl duo-btn font-black text-[11px] cursor-pointer">🔥 消耗 ${qMeta.craftShards} 片合成</button>`}
                   </div>
                 `;
@@ -1688,7 +1786,7 @@
     const em = ensureEm2();
     const st = getTrainerStats(em, battle.activePetId);
     const ok = chosen === battle.q.ans;
-    recordMasterySample(em, ok, elap);
+    recordMasterySample(em, ok, elap, battle.q.tag);
     tickSkillCds();
 
     if (ok) {
@@ -1734,7 +1832,9 @@
       const bossDodged = !isMiracle && (battle.mon.isBoss || battle.mon.rarity === 'mythic' || battle.mon.rarity === 'legendary') && Math.random() < 0.12;
       const effPen = battle.feverRem > 0 ? Math.round(st.pen * 1.3) : st.pen;
       const effArmor = isMiracle ? 0 : Math.max(0, battle.mon.armor - effPen);
-      let rawDmg = Math.round(st.atk * comboMult * feverMult * (isMiracle ? 3.5 : isCrit ? 1.55 : 1.0) - effArmor);
+      const monResGate = checkMonster5DGate(em, battle.mon);
+      const resDmgMult = (monResGate.gated && !monResGate.ok) ? 0.80 : 1.0;
+      let rawDmg = Math.round((st.atk * comboMult * feverMult * (isMiracle ? 3.5 : isCrit ? 1.55 : 1.0) - effArmor) * resDmgMult);
       if (battle.shield > 0) { battle.shield--; rawDmg = Math.max(1, Math.round(rawDmg * 0.26)); }
       if (bossDodged) rawDmg = Math.max(1, Math.round(rawDmg * 0.45));
       const dmg = Math.max(1, rawDmg);
@@ -1783,7 +1883,9 @@
     battle.locked = true; stopBattleTimer();
     const em = ensureEm2();
     const st = getTrainerStats(em, battle.activePetId);
-    const chance = Math.min(0.95, Math.max(0.03, battle.mon.catchBase + (1 - battle.monHp / battle.monMaxHp) * 0.42 + st.catchAdd - (battle.shield > 0 ? 0.35 : 0)));
+    const monResGate = checkMonster5DGate(em, battle.mon);
+    const resCatchMod = monResGate.gated ? (monResGate.ok ? 0.10 : -0.45) : 0;
+    const chance = Math.min(0.95, Math.max(0.02, battle.mon.catchBase + (1 - battle.monHp / battle.monMaxHp) * 0.42 + st.catchAdd + resCatchMod - (battle.shield > 0 ? 0.35 : 0)));
     triggerFx('ball'); playSfx('jump');
     setTimeout(() => {
       if (!battle) return;
@@ -1841,9 +1943,10 @@
       if (prof.trainerLv < req.trainerLv) fails.push(`等级 Lv.${prof.trainerLv}/${req.trainerLv}`);
       if (prof.acc < req.acc) fails.push(`准确率 ${prof.acc}%/${req.acc}%`);
       if (prof.vocab < req.vocab) fails.push(`词汇量 ${prof.vocab}/${req.vocab}`);
+      if (prof.assoc < (req.assoc || 0)) fails.push(`关联词 ${prof.assoc}/${req.assoc || 0}`);
       if (prof.gram < req.gram) fails.push(`语法度 ${prof.gram}/${req.gram}`);
       if (fails.length) {
-        skillFxMsg = `🔒 西语四维熟练度未达标，无法学习【${sk.name} +${nextLv}】：${fails.join(' · ')}！`;
+        skillFxMsg = `🔒 五维西语考核未全部达标，无法学习【${sk.name} +${nextLv}】：${fails.join(' · ')}！`;
         playSfx('err'); window.renderEspaMon(); return;
       }
     }
@@ -1896,8 +1999,15 @@
   // ==================== BLACKSMITH: EQUIP, DISMANTLE, +1 FORGE, ★ STAR-UP, SHARD CRAFT ====================
   window._em2Equip = uid => {
     const em = ensureEm2(); const entry = em.bag.find(x => x.uid === uid); if (!entry) return;
-    const def = getGearDef(entry.itemId); em.equipped[def.slot] = uid;
-    forgeFxMsg = `✨ 已穿戴【${def.name} +${entry.plus} ★${entry.star||1}】！`;
+    const def = getGearDef(entry.itemId);
+    const q = window.ESPAMON_QUALITY[def.quality];
+    const gate = checkGear5DGate(em, q);
+    if (!gate.ok) {
+      forgeFxMsg = `🔒 无法驾驭【${q.label} ${def.name}】！五维西语考核尚缺：${gate.fails.join(' · ')}！`;
+      playSfx('err'); window.renderEspaMon(); return;
+    }
+    em.equipped[def.slot] = uid;
+    forgeFxMsg = `✨ 五维共鸣通过！已穿戴【${def.name} +${entry.plus} ★${entry.star||1}】！`;
     playSfx('ok'); saveState(); window.renderEspaMon();
   };
   window._em2Dismantle = uid => {
@@ -1927,8 +2037,8 @@
   };
   window._em2Craft = (slotId, qualId) => {
     const em = ensureEm2(); const q = window.ESPAMON_QUALITY[qualId]; if (!q) return;
-    const mast = evalMastery(em);
-    if (!devUnlockMaps && mast.lv < q.reqMastery) { playSfx('err'); forgeFxMsg = `🔒 需要西语境界 T${q.reqMastery} 才能锻造 ${q.label}！`; window.renderEspaMon(); return; }
+    const gate = checkGear5DGate(em, q);
+    if (!gate.ok) { playSfx('err'); forgeFxMsg = `🔒 无法锻造 ${q.label}！五维西语考核尚缺：${gate.fails.join(' · ')}！`; window.renderEspaMon(); return; }
     if ((em.shards[qualId] || 0) < q.craftShards) { playSfx('err'); forgeFxMsg = `🧩 碎片不足！需要 ${q.shardName} ×${q.craftShards}！`; window.renderEspaMon(); return; }
     em.shards[qualId] -= q.craftShards;
     const pool = (window.ESPAMON_GEAR_108 || []).filter(g => g.slot === slotId && g.quality === qualId);
