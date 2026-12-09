@@ -251,7 +251,7 @@
     const mast = evalMastery(em);
     if (!qObj || qObj.id === 'white') return { ok: true, fails: [] };
     const fails = [];
-    if (mast.lv < (qObj.reqMastery || 1)) fails.push(`境界 T${mast.lv}/T${qObj.reqMastery}`);
+    if (mast.acc < (qObj.reqAcc || 0)) fails.push(`准确率 ${mast.acc}%/${qObj.reqAcc}%`);
     if (mast.vocab < (qObj.reqVocab || 0)) fails.push(`词汇 ${mast.vocab}/${qObj.reqVocab}`);
     if (mast.assoc < (qObj.reqAssoc || 0)) fails.push(`关联词 ${mast.assoc}/${qObj.reqAssoc}`);
     if (mast.gram < (qObj.reqGram || 0)) fails.push(`语法 ${mast.gram}/${qObj.reqGram}`);
@@ -261,14 +261,16 @@
   function checkMonster5DGate(em, mon) {
     const mast = evalMastery(em);
     const r = (mon && mon.rarity) || 'common';
-    const req = r === 'mythic' ? { vocab: 200, assoc: 120, gram: 155 }
-      : r === 'legendary' ? { vocab: 110, assoc: 65, gram: 85 }
-      : r === 'epic' ? { vocab: 45, assoc: 24, gram: 32 }
+    // Official DELE/CEFR encounter & resonance thresholds (NO trainer level lock!)
+    const req = r === 'mythic' ? { cefr: 'B2+', acc: 90, vocab: 4500, assoc: 2500, gram: 210 }
+      : r === 'legendary' ? { cefr: 'B1+', acc: 87, vocab: 2500, assoc: 1300, gram: 135 }
+      : r === 'epic' ? { cefr: 'A2+', acc: 82, vocab: 1200, assoc: 550, gram: 65 }
       : null;
     if (!req) return { gated: false, ok: true, req: null, fails: [] };
     const fails = [];
+    if (mast.acc < req.acc) fails.push(`准≥${req.acc}%`);
     if (mast.vocab < req.vocab) fails.push(`词汇 ${mast.vocab}/${req.vocab}`);
-    if (mast.assoc < req.assoc) fails.push(`关联词 ${mast.assoc}/${req.assoc}`);
+    if (mast.assoc < req.assoc) fails.push(`关联 ${mast.assoc}/${req.assoc}`);
     if (mast.gram < req.gram) fails.push(`语法 ${mast.gram}/${req.gram}`);
     return { gated: true, ok: devUnlockMaps || fails.length === 0, req, fails };
   }
@@ -795,9 +797,9 @@
     em.feeds[feedKey] = (em.feeds[feedKey] || 0) + (mon.isBoss ? 2 : 1);
     if (feedDef) lootLog.push(`${feedDef.name} ×${mon.isBoss ? 2 : 1}`);
 
-    // Gear Pity Counter (5 wins guarantees equipment discovery!)
+    // Gear Pity Counter (8 wins guarantees equipment discovery!)
     em.pityGear = (em.pityGear || 0) + 1;
-    const gearPityHit = em.pityGear >= 5;
+    const gearPityHit = em.pityGear >= 8;
     if (gearPityHit || mon.isBoss || mon.secretMythic || Math.random() < (0.28 + skLuck * 0.05)) {
       em.pityGear = 0;
       const pool = (window.ESPAMON_GEAR_108 || []).filter(g => g.quality === dropQual);
@@ -817,9 +819,9 @@
       }
     }
 
-    // Mythic Pity Counter (20 battles guarantees ultra-rare Secret Mythic encounter!)
+    // Ultra-Rare Secret Mythic Counter (0.15% ≈ 1/667 battles; 500-battle lifetime pity!)
     if (mon.secretMythic) em.pityMythic = 0;
-    else em.pityMythic = Math.min(20, (em.pityMythic || 0) + 1);
+    else em.pityMythic = Math.min(500, (em.pityMythic || 0) + 1);
 
     if (em.dailyBounty) em.dailyBounty.wins = (em.dailyBounty.wins || 0) + 1;
 
@@ -939,18 +941,21 @@
         { id: 'b_fever', icon: '🔥', name: '词魂狂热', cur: db.fevers || 0,  goal: 1, rew: '🔥3 + 🍊×2' },
         { id: 'b_hunt',  icon: '⚔️', name: '狩猎精英', cur: db.wins || 0,    goal: 3, rew: '⚡150XP + 🧩蓝×2' }
       ];
-      const pityM = Math.min(20, em.pityMythic || 0);
-      const pityG = Math.min(5, em.pityGear || 0);
+      const pityM = Math.min(500, em.pityMythic || 0);
+      const pityG = Math.min(8, em.pityGear || 0);
+      const canMythicEnc = devUnlockMaps || (mast.vocab >= 4500 && mast.assoc >= 2500 && mast.gram >= 210 && mast.acc >= 90);
+      const mythicPct = ((0.0015 + ((em.skills && em.skills.sk_luck) || 0) * 0.0004) * 100).toFixed(2);
       body = `
-        <!-- ADDICTIVE PITY TRACKER + DAILY BOUNTY STRIP -->
+        <!-- DELE/CEFR REALISTIC PITY & ENCOUNTER BENCHMARK + DAILY BOUNTY STRIP -->
         <div class="p-3 rounded-2xl bg-gradient-to-r from-[#fff7ed] via-[#fefce8] to-[#fdf4ff] border-2 border-[#f59e0b]/50 space-y-2.5 text-xs">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="flex items-center gap-2 font-black text-[#b45309]">
-              <span>✨ 隐藏神话保底：<strong class="text-[#dc2626]">${pityM}/20</strong>${pityM >= 20 ? '（下场必遇🔴绝版神话!）' : `（还差 ${20 - pityM} 场必出!）`}</span>
+            <div class="font-black text-[#b45309]">
+              <span>🌌 隐藏神话奇遇：<strong class="text-[#dc2626]">${mythicPct}%</strong> 极罕见概率（约 1/${Math.round(100/Number(mythicPct))} 场 · 500场保底 ${pityM}/500${canMythicEnc ? ' · ✅ B2资格已开' : ' · 🔒 需B2: 4500词/210语法/90%准'}）</span>
             </div>
-            <div class="font-black text-[#7c3aed]">🎁 神装保底：${pityG}/5 · 🔥 最高连击：${em.bestCombo || 0}</div>
+            <div class="font-black text-[#7c3aed]">🎁 神装保底：${pityG}/8 · 🔥 最高连击：${em.bestCombo || 0}</div>
           </div>
-          <div class="h-1.5 rounded-full bg-black/10 overflow-hidden"><div class="h-full bg-gradient-to-r from-[#f59e0b] to-[#dc2626] transition-all" style="width:${Math.round((pityM/20)*100)}%"></div></div>
+          <div class="text-[10px] font-bold text-[#6b7280]">📘 DELE/CEFR 官方量级：A1(650词/35语法) · A2(1,500词/75语法) · B1(2,500词/135语法) · B2(5,000词/240语法) · C1(7,000词/300语法) · C2(10,000词/380语法)</div>
+          <div class="h-1.5 rounded-full bg-black/10 overflow-hidden"><div class="h-full bg-gradient-to-r from-[#f59e0b] to-[#dc2626] transition-all" style="width:${Math.round((pityM/500)*100)}%"></div></div>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-1.5 pt-0.5">
             ${bounties.map(bt => {
               const done = bt.cur >= bt.goal;
@@ -1208,32 +1213,28 @@
         <div class="space-y-3 text-xs">
           <div class="p-3.5 rounded-2xl bg-[var(--content)] border-2 border-[#7c3aed]/40 space-y-2.5">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="font-black text-sm text-[#6d28d9]">📚 西语技能学院（五维综合考核 + 材料习得 · +1 → +5 进阶）</div>
+              <div class="font-black text-sm text-[#6d28d9]">📚 西语技能学院（DELE/CEFR 真实西语能力考核 · 不卡游戏等级 · +1 A1 → +5 C1+）</div>
               <span class="px-2.5 py-0.5 rounded-full bg-[#7c3aed] text-white font-black text-[10px]">🪨矿石 ${em.ore} · 🔥精铁 ${em.iron}</span>
             </div>
-            <div class="grid grid-cols-2 sm:grid-cols-5 gap-1.5">
-              <div class="p-2 rounded-xl bg-[var(--card)] border border-[var(--border)]">
-                <div class="text-[10px] text-[var(--muted-foreground)] font-bold">① 准确 & 速度</div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              <div class="p-2.5 rounded-xl bg-[var(--card)] border border-[var(--border)]">
+                <div class="text-[10px] text-[var(--muted-foreground)] font-bold">① 实战准确率 & 速度</div>
                 <div class="text-sm font-black text-[#16a34a]">${prof.acc}% · ${prof.avgSec ? prof.avgSec + 's' : '待测'}</div>
               </div>
-              <div class="p-2 rounded-xl bg-[var(--card)] border border-[var(--border)]">
-                <div class="text-[10px] text-[var(--muted-foreground)] font-bold">② 训练师等级</div>
-                <div class="text-sm font-black text-[#ea580c]">Lv.${prof.trainerLv} (T${prof.masteryLv})</div>
-              </div>
-              <div class="p-2 rounded-xl bg-[var(--card)] border border-[var(--border)]">
-                <div class="text-[10px] text-[var(--muted-foreground)] font-bold">③ 核心词汇量</div>
+              <div class="p-2.5 rounded-xl bg-[var(--card)] border border-[var(--border)]">
+                <div class="text-[10px] text-[var(--muted-foreground)] font-bold">② 核心词汇量 (B2需5000)</div>
                 <div class="text-sm font-black text-[#2563eb]">${prof.vocab} 词</div>
               </div>
-              <div class="p-2 rounded-xl bg-[var(--card)] border border-[var(--border)]">
-                <div class="text-[10px] text-[var(--muted-foreground)] font-bold">④ 关联词汇网</div>
+              <div class="p-2.5 rounded-xl bg-[var(--card)] border border-[var(--border)]">
+                <div class="text-[10px] text-[var(--muted-foreground)] font-bold">③ 关联词汇网 (B2需3000)</div>
                 <div class="text-sm font-black text-[#db2777]">${prof.assoc} 联</div>
               </div>
-              <div class="p-2 rounded-xl bg-[var(--card)] border border-[var(--border)]">
-                <div class="text-[10px] text-[var(--muted-foreground)] font-bold">⑤ 语法熟练度</div>
+              <div class="p-2.5 rounded-xl bg-[var(--card)] border border-[var(--border)]">
+                <div class="text-[10px] text-[var(--muted-foreground)] font-bold">④ PCIC 语法点 (B2需240)</div>
                 <div class="text-sm font-black text-[#7c3aed]">${prof.gram} 点</div>
               </div>
             </div>
-            <div class="text-[10px] text-[var(--muted-foreground)]">💡 五维数据联动全站：百科分类涉猎与艾宾浩斯深化提升「🕸️ 关联词汇网」，语法特训与练习册提升「📐 语法熟练度」，多维全部过关才能证明真正掌握！</div>
+            <div class="text-[10px] text-[var(--muted-foreground)]">💡 不看虚高游戏等级！完全依据塞万提斯学院 DELE/CEFR 真实标准（词汇 + 关联词 + 语法 + 高准确率）解锁高阶神技！</div>
           </div>
 
           ${skillFxMsg ? `<div class="p-3 rounded-2xl bg-[#ede9fe] border-2 border-[#7c3aed] font-black text-[#5b21b6] anim-pop">${escH(skillFxMsg)}</div>` : ''}
@@ -1244,19 +1245,18 @@
               const isMax = curLv >= sk.maxLv;
               const nextLv = Math.min(sk.maxLv, curLv + 1);
               const req = sk.req(nextLv);
-              const okLv = devUnlockMaps || prof.trainerLv >= req.trainerLv;
               const okVoc = devUnlockMaps || prof.vocab >= req.vocab;
               const okAssoc = devUnlockMaps || prof.assoc >= (req.assoc || 0);
               const okGram = devUnlockMaps || prof.gram >= req.gram;
               const okAcc = devUnlockMaps || prof.acc >= req.acc;
               const okMat = (em.ore || 0) >= req.ore && (em.iron || 0) >= req.iron;
-              const canLearn = !isMax && okLv && okVoc && okAssoc && okGram && okAcc && okMat;
+              const canLearn = !isMax && okVoc && okAssoc && okGram && okAcc && okMat;
               return `
                 <div class="p-3.5 rounded-2xl bg-[var(--content)] border-2 ${curLv > 0 ? 'border-[#7c3aed]' : 'border-[var(--border)]'} space-y-2">
                   <div class="flex items-start justify-between gap-2">
                     <div>
                       <div class="font-black text-sm">${sk.icon} ${sk.name} <span class="text-[#7c3aed]">${curLv > 0 ? `+${curLv}` : '未习得'}</span></div>
-                      <div class="text-[10px] font-mono text-[var(--muted-foreground)]">${sk.es} · ${sk.kind === 'active' ? `主动技 · CD ${sk.cd}回合` : '常驻被动技'}</div>
+                      <div class="text-[10px] font-mono text-[var(--muted-foreground)]">${sk.es} · ${sk.kind === 'active' ? `主动技 · CD ${sk.cd}回合` : '常驻被动技'}${!isMax && req.cefr ? ` · 对应 ${req.cefr}` : ''}</div>
                     </div>
                     <span class="px-2 py-0.5 rounded-full text-[10px] font-black ${curLv > 0 ? 'bg-[#7c3aed] text-white' : 'bg-[var(--card)] text-[var(--muted-foreground)]'}">${curLv}/${sk.maxLv}</span>
                   </div>
@@ -1265,12 +1265,11 @@
                     ${curLv > 0 ? `当前 +${curLv}：${sk.effectText(curLv)}` : `习得 +1 效果：${sk.effectText(1)}`}
                   </div>
                   ${isMax ? `<div class="py-1.5 text-center rounded-xl bg-[#fef3c7] text-[#92400e] font-black">👑 已修至最高境界 +${sk.maxLv}！</div>` : `
-                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-1 text-[10px] font-bold">
-                      <span class="${okLv ? 'text-[#16a34a]' : 'text-[#dc2626]'}">${okLv ? '✅' : '🔒'} Lv.${req.trainerLv}</span>
-                      <span class="${okAcc ? 'text-[#16a34a]' : 'text-[#dc2626]'}">${okAcc ? '✅' : '🔒'} 准≥${req.acc}%</span>
-                      <span class="${okVoc ? 'text-[#16a34a]' : 'text-[#dc2626]'}">${okVoc ? '✅' : '🔒'} 词≥${req.vocab}</span>
-                      <span class="${okAssoc ? 'text-[#16a34a]' : 'text-[#dc2626]'}">${okAssoc ? '✅' : '🔒'} 关联≥${req.assoc || 0}</span>
-                      <span class="${okGram ? 'text-[#16a34a]' : 'text-[#dc2626]'}">${okGram ? '✅' : '🔒'} 语法≥${req.gram}</span>
+                    <div class="grid grid-cols-2 gap-1 text-[10px] font-bold">
+                      <span class="${okAcc ? 'text-[#16a34a]' : 'text-[#dc2626]'}">${okAcc ? '✅' : '🔒'} 准确率 ≥ ${req.acc}%</span>
+                      <span class="${okVoc ? 'text-[#16a34a]' : 'text-[#dc2626]'}">${okVoc ? '✅' : '🔒'} 词汇 ≥ ${req.vocab}</span>
+                      <span class="${okAssoc ? 'text-[#16a34a]' : 'text-[#dc2626]'}">${okAssoc ? '✅' : '🔒'} 关联词 ≥ ${req.assoc || 0}</span>
+                      <span class="${okGram ? 'text-[#16a34a]' : 'text-[#dc2626]'}">${okGram ? '✅' : '🔒'} 语法 ≥ ${req.gram}</span>
                     </div>
                     <button type="button" onclick="window._em2LearnSkill('${sk.id}')" class="w-full py-2 rounded-xl font-black cursor-pointer ${canLearn ? 'bg-[#7c3aed] text-white shadow' : 'bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)]'}">
                       ${curLv === 0 ? '✨ 消耗材料习得 +1' : `⬆️ 进阶至 +${nextLv}`} (🪨${req.ore}${req.iron ? ` 🔥${req.iron}` : ''})
@@ -1397,7 +1396,8 @@
                 <span>合成消耗：<strong>${qMeta.shardName} ×${qMeta.craftShards}</strong>（库存 ${haveSh}）</span>
               </div>
               <div class="flex flex-wrap gap-1.5 text-[10px] font-bold">
-                <span class="${mast.lv >= qMeta.reqMastery ? 'text-[#16a34a]' : 'text-[#dc2626]'}">${mast.lv >= qMeta.reqMastery ? '✅' : '🔒'} 境界 T${mast.lv}/T${qMeta.reqMastery}</span>
+                <span class="px-1.5 py-0.5 rounded bg-[var(--content)] font-black">${qMeta.cefrTag || 'DELE'}</span>
+                <span class="${mast.acc >= (qMeta.reqAcc||0) ? 'text-[#16a34a]' : 'text-[#dc2626]'}">${mast.acc >= (qMeta.reqAcc||0) ? '✅' : '🔒'} 准≥${qMeta.reqAcc||0}%</span>
                 <span class="${mast.vocab >= (qMeta.reqVocab||0) ? 'text-[#16a34a]' : 'text-[#dc2626]'}">${mast.vocab >= (qMeta.reqVocab||0) ? '✅' : '🔒'} 词汇 ${mast.vocab}/${qMeta.reqVocab||0}</span>
                 <span class="${mast.assoc >= (qMeta.reqAssoc||0) ? 'text-[#16a34a]' : 'text-[#dc2626]'}">${mast.assoc >= (qMeta.reqAssoc||0) ? '✅' : '🔒'} 关联词 ${mast.assoc}/${qMeta.reqAssoc||0}</span>
                 <span class="${mast.gram >= (qMeta.reqGram||0) ? 'text-[#16a34a]' : 'text-[#dc2626]'}">${mast.gram >= (qMeta.reqGram||0) ? '✅' : '🔒'} 语法 ${mast.gram}/${qMeta.reqGram||0}</span>
@@ -1640,21 +1640,24 @@
     mapNoticeMsg = '';
     const st = getTrainerStats(em, alivePid);
     const skLuck = (em.skills && em.skills.sk_luck) || 0;
-    const secretRate = devUnlockMaps ? 0.05 : 0.008 * (1 + skLuck * 0.6);
+    // Ultra-rare Secret Mythic encounter: 0.15% base (~1/667 battles!), max 0.35% with sk_luck+5, 500-battle lifetime pity, requires B2 proficiency!
+    const canMythicEnc = devUnlockMaps || (mast.vocab >= 4500 && mast.assoc >= 2500 && mast.gram >= 210 && mast.acc >= 90);
+    const secretRate = devUnlockMaps ? 0.015 : (0.0015 + skLuck * 0.0004);
 
     let mon = null;
     let isSecretAnomaly = false;
-    const mythicPityReady = !isBossBattle && (em.pityMythic || 0) >= 20;
+    const mythicPityReady = !isBossBattle && canMythicEnc && (em.pityMythic || 0) >= 500;
     if (isBossBattle) {
       mon = getPetDef(map.bossId);
-    } else if (mythicPityReady || Math.random() < secretRate) {
+    } else if (canMythicEnc && (mythicPityReady || Math.random() < secretRate)) {
       const secrets = (window.ESPAMON_DEX || []).filter(m => m.secretMythic);
       if (secrets.length) { mon = pickRand(secrets); isSecretAnomaly = true; em.pityMythic = 0; }
     }
     if (!mon) {
-      const normalPool = (map.monsters || []).filter(id => id !== map.bossId);
-      const monId = normalPool.length ? pickRand(normalPool) : 'p01';
-      mon = getPetDef(monId);
+      // Wild encounter pool respects your real DELE/CEFR competency (Epic needs A2+, Legendary needs B1+, Mythic needs B2+!)
+      const rawPool = (map.monsters || []).filter(id => id !== map.bossId).map(id => getPetDef(id)).filter(Boolean);
+      const eligible = rawPool.filter(m => checkMonster5DGate(em, m).ok);
+      mon = eligible.length ? pickRand(eligible) : (rawPool[0] || getPetDef('p01'));
     }
 
     const monName = mon.evos[(mon.isBoss || mon.secretMythic) ? 2 : 0];
@@ -1671,7 +1674,7 @@
       skillCds: { sk_lex: 0, sk_verb: 0, sk_subj: 0, sk_time: 0, sk_heal: 0 },
       locked: false, finished: false, result: null, lootLog: [],
       log: isSecretAnomaly
-        ? `🚨 ${mythicPityReady ? '【20场保底触发】' : ''}宇宙异象！超罕见隐藏神话【${monName}】降临！拼手速与运气收服它吧！`
+        ? `🚨 ${mythicPityReady ? '【500场传奇保底触发】' : '【0.15% 天选奇遇】'}宇宙异象！超罕见隐藏神话【${monName}】降临！拼手速与运气收服它吧！`
         : mon.isBoss
         ? `👑 ${devUnlockMaps ? '[测试模式] ' : `已付门票(⚡${cost.xp} 🪨${cost.ore} 🔥${cost.iron}) · `}BOSS【${monName}】降临！实时互攻开启！`
         : `⚡ 野生【${monName}】突袭！连答集满 5 格词魂可爆发「🔥 词魂狂热 ×2 掉宝」！`
@@ -1940,13 +1943,12 @@
     const prof = eval4DProficiency(em);
     if (!devUnlockMaps) {
       const fails = [];
-      if (prof.trainerLv < req.trainerLv) fails.push(`等级 Lv.${prof.trainerLv}/${req.trainerLv}`);
       if (prof.acc < req.acc) fails.push(`准确率 ${prof.acc}%/${req.acc}%`);
       if (prof.vocab < req.vocab) fails.push(`词汇量 ${prof.vocab}/${req.vocab}`);
       if (prof.assoc < (req.assoc || 0)) fails.push(`关联词 ${prof.assoc}/${req.assoc || 0}`);
-      if (prof.gram < req.gram) fails.push(`语法度 ${prof.gram}/${req.gram}`);
+      if (prof.gram < req.gram) fails.push(`语法点 ${prof.gram}/${req.gram}`);
       if (fails.length) {
-        skillFxMsg = `🔒 五维西语考核未全部达标，无法学习【${sk.name} +${nextLv}】：${fails.join(' · ')}！`;
+        skillFxMsg = `🔒 未达 ${req.cefr || 'DELE'} 真实西语能力标准，无法学习【${sk.name} +${nextLv}】：${fails.join(' · ')}！`;
         playSfx('err'); window.renderEspaMon(); return;
       }
     }

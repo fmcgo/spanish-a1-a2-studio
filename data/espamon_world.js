@@ -4,18 +4,19 @@
 // 20 Bespoke SVG Weapons & Gear (Quality-Capped +5 / +8 / +10 / +12 / +15 + Spanish Mastery Gates)
 // 4 Spanish Gourmet Pet Feeds
 
-// 10-Level Multi-Dimensional Real Spanish Assessment Ladder (Total Correct + Accuracy + Speed + Vocab + Assoc Vocab + Grammar!)
+// 12-Level Official DELE / Instituto Cervantes PCIC Spanish Assessment Ladder (A1 -> C2!)
+// Vocabulary & Grammar counts follow real CEFR/DELE benchmarks: A1(~650词/35语法) -> A2(~1,500词/75语法) -> B1(~2,500词/135语法) -> B2(~5,000词/240语法) -> C1(~7,000词/300语法) -> C2(10,000词/380语法)
 window.ESPAMON_MASTERY_TIERS = [
-  { "lv": 1,  "name": "初入伊比利亚", "minOk": 0,   "minAcc": 0,  "maxSec": 99,  "minVocab": 0,   "minAssoc": 0,   "minGram": 0,   "desc": "A1 新手启程 · 装备强化上限 +3 · 仅开放地图 1" },
-  { "lv": 2,  "name": "词根学徒",     "minOk": 20,  "minAcc": 75, "maxSec": 7.5, "minVocab": 18,  "minAssoc": 10,  "minGram": 12,  "desc": "A1 基础五维达标 · 解锁绿装(+5) & 地图 2 资格" },
-  { "lv": 3,  "name": "语法见习生",   "minOk": 45,  "minAcc": 78, "maxSec": 7.0, "minVocab": 32,  "minAssoc": 18,  "minGram": 24,  "desc": "A1 变位与关联词稳健 · 可强化至 +7" },
-  { "lv": 4,  "name": "变位猎手",     "minOk": 80,  "minAcc": 80, "maxSec": 6.5, "minVocab": 50,  "minAssoc": 28,  "minGram": 38,  "desc": "解锁 🔵 稀有蓝装(+9) & 地图 3 资格" },
-  { "lv": 5,  "name": "马德里游侠",   "minOk": 115, "minAcc": 82, "maxSec": 6.2, "minVocab": 72,  "minAssoc": 42,  "minGram": 55,  "desc": "A1 全维贯通 · 蓝装冲星突破" },
-  { "lv": 6,  "name": "托莱多铸剑师", "minOk": 155, "minAcc": 84, "maxSec": 5.8, "minVocab": 98,  "minAssoc": 58,  "minGram": 75,  "desc": "A2 核心五维达标 · 🟣 史诗紫装(+11) & 地图 4 资格" },
-  { "lv": 7,  "name": "阿尔罕布拉智者","minOk": 200,"minAcc": 85, "maxSec": 5.5, "minVocab": 130, "minAssoc": 78,  "minGram": 100, "desc": "A2 全库词汇网与语法极速 · 紫装满星觉醒" },
-  { "lv": 8,  "name": "塞维利亚战神", "minOk": 255, "minAcc": 87, "maxSec": 5.0, "minVocab": 170, "minAssoc": 105, "minGram": 132, "desc": "B1 进阶五维达标 · 🟡 传说金装(+13) & 地图 5 资格" },
-  { "lv": 9,  "name": "西语大宗师",   "minOk": 320, "minAcc": 89, "maxSec": 4.6, "minVocab": 215, "minAssoc": 132, "minGram": 168, "desc": "B1-B2 极速神准 · 传说金装满星" },
-  { "lv": 10, "name": "塞万提斯之巅", "minOk": 400, "minAcc": 91, "maxSec": 4.2, "minVocab": 265, "minAssoc": 165, "minGram": 210, "desc": "B2 全维封神 · 🔴 神话红装(+15) & 王者道馆解封！" }
+  { "lv": 1,  "name": "A1 启程学徒",   "minOk": 0,    "minAcc": 0,  "maxSec": 99,  "minVocab": 0,    "minAssoc": 0,    "minGram": 0,   "desc": "0 基础启程 · 穿戴白装(+5) · 开放太阳门草坪" },
+  { "lv": 2,  "name": "A1 核心掌握",   "minOk": 40,   "minAcc": 78, "maxSec": 7.5, "minVocab": 350,  "minAssoc": 150,  "minGram": 20,  "desc": "A1 核心（350词/20语法/准≥78%）· 解锁绿装 & 巴塞海滩" },
+  { "lv": 3,  "name": "A1 DELE 毕业",  "minOk": 80,   "minAcc": 80, "maxSec": 7.0, "minVocab": 650,  "minAssoc": 280,  "minGram": 35,  "desc": "A1 完整达标（650词/35语法/准≥80%）· 强化上限 +7" },
+  { "lv": 4,  "name": "A2 基础进阶",   "minOk": 140,  "minAcc": 82, "maxSec": 6.5, "minVocab": 1000, "minAssoc": 450,  "minGram": 55,  "desc": "A2 起步（1,000词/55语法/准≥82%）· 解锁蓝装 & 托莱多古城" },
+  { "lv": 5,  "name": "A2 DELE 满配",  "minOk": 220,  "minAcc": 84, "maxSec": 6.0, "minVocab": 1500, "minAssoc": 700,  "minGram": 75,  "desc": "A2 完整毕业（1,500词/75语法/准≥84%）· 解锁史诗怪遇敌资格" },
+  { "lv": 6,  "name": "B1 独立起步",   "minOk": 320,  "minAcc": 86, "maxSec": 5.5, "minVocab": 2000, "minAssoc": 1000, "minGram": 105, "desc": "B1 起步（2,000词/105语法/准≥86%）· 解锁紫装 & 阿尔罕布拉" },
+  { "lv": 7,  "name": "B1 DELE 毕业",  "minOk": 450,  "minAcc": 87, "maxSec": 5.2, "minVocab": 2500, "minAssoc": 1300, "minGram": 135, "desc": "B1 完整毕业（2,500词/135语法/准≥87%）· 解锁传说怪遇敌资格" },
+  { "lv": 8,  "name": "B2 流利进阶",   "minOk": 620,  "minAcc": 89, "maxSec": 4.8, "minVocab": 3500, "minAssoc": 1900, "minGram": 175, "desc": "B2 进阶（3,500词/175语法/准≥89%）· 解锁金装 & 塞维利亚" },
+  { "lv": 9,  "name": "B2 高阶精通",   "minOk": 820,  "minAcc": 90, "maxSec": 4.4, "minVocab": 4500, "minAssoc": 2500, "minGram": 210, "desc": "B2 精通（4,500词/210语法/准≥90%）· 开启隐藏神话遇敌资格！" },
+  { "lv": 10, "name": "B2 DELE 封神",  "minOk": 1050, "minAcc": 91, "maxSec": 4.0, "minVocab": 5000, "minAssoc": 3000, "minGram": 240, "desc": "B2 巅峰（5,000词/240语法/准≥91%）· 解锁红装 & 马德里王者道馆！" }
 ];
 
 // 6 Progressive Maps with Strict Gym Badge Unlocks, Timers (10s -> 5s), and Armored Bosses!

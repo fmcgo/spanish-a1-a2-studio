@@ -28,12 +28,12 @@
     });
   }
 
-  // Extend Mastery Tiers to T11 (C1) & T12 (C2) with full 5D Spanish thresholds!
+  // Extend Mastery Tiers to T11 (C1: 7,000词/300语法) & T12 (C2: 10,000词/380语法)!
   const tiers = window.ESPAMON_MASTERY_TIERS || [];
   if (!tiers.some(t => t.lv === 11)) {
     tiers.push(
-      { lv: 11, name: '萨拉曼卡学者(C1)', minOk: 550, minAcc: 92, maxSec: 3.9, minVocab: 330, minAssoc: 210, minGram: 270, desc: 'C1 境界 · 解锁古老学宫 & 技能 Lv.4' },
-      { lv: 12, name: '西语母语神格(C2)', minOk: 750, minAcc: 94, maxSec: 3.5, minVocab: 420, minAssoc: 270, minGram: 350, desc: 'C2 终极精通 · 解锁塞万提斯万神殿 & 技能满级 Lv.5！' }
+      { lv: 11, name: 'C1 萨拉曼卡学者', minOk: 1400, minAcc: 92, maxSec: 3.8, minVocab: 7000,  minAssoc: 4200, minGram: 300, desc: 'C1 精通（7,000词/300语法/准≥92%）· 解锁古老学宫' },
+      { lv: 12, name: 'C2 西语母语神格', minOk: 2000, minAcc: 94, maxSec: 3.5, minVocab: 10000, minAssoc: 6000, minGram: 380, desc: 'C2 母语神格（10,000词/380语法/准≥94%）· 解锁塞万提斯万神殿！' }
     );
   }
 
@@ -46,43 +46,52 @@
     frenzy:   { id: 'frenzy',   icon: '⚡', name: '极速狂暴',   desc: '攻击速率提升，压迫感拉满！' }
   };
 
-  // 3. Player's 6 Learnable Spanish Skills (Lv.0 -> +1..+5, gated by 5D Spanish Proficiency: Level + Acc/Speed + Vocab + Assoc Vocab + Grammar + Materials!)
+  // 3. Player's 6 Learnable Spanish Skills (+1 A1 -> +2 A2 -> +3 B1 -> +4 B2 -> +5 C1/C2!)
+  // NO artificial trainer level lock! Strictly gated by real DELE/CEFR Vocab + Assoc Vocab + PCIC Grammar + High Accuracy + Materials!
+  const SK_TIERS = [
+    null,
+    { cefr: 'A1', vocab: 350,  assoc: 150,  gram: 20,  acc: 78 },
+    { cefr: 'A2', vocab: 1200, assoc: 550,  gram: 65,  acc: 83 },
+    { cefr: 'B1', vocab: 2500, assoc: 1300, gram: 135, acc: 87 },
+    { cefr: 'B2', vocab: 4500, assoc: 2500, gram: 210, acc: 90 },
+    { cefr: 'C1+',vocab: 7000, assoc: 4200, gram: 300, acc: 92 }
+  ];
   window.ESPAMON_PLAYER_SKILLS = [
     {
       id: 'sk_lex', icon: '⚡', name: '词根连斩', es: 'Corte Léxico', kind: 'active', cd: 3, maxLv: 5,
       desc: '主动技：发动高倍破甲斩击，直接削减敌人大量血量！',
       effectText: lv => `造成 ${170 + lv * 45}% 破甲伤害（无视 ${25 + lv * 10}% 护甲）`,
-      req: lv => ({ trainerLv: 1 + lv * 2, vocab: 14 + lv * 22, assoc: 8 + lv * 14, gram: 8 + lv * 10, acc: 60 + lv * 6, ore: 4 + lv * 4, iron: lv >= 2 ? lv * 2 : 0 })
+      req: lv => { const t = SK_TIERS[lv]; return { cefr: t.cefr, vocab: t.vocab, assoc: t.assoc, gram: t.gram, acc: t.acc, ore: 4 + lv * 4, iron: lv >= 2 ? lv * 2 : 0 }; }
     },
     {
       id: 'sk_verb', icon: '🔥', name: '变位炎爆', es: 'Explosión Verbal', kind: 'active', cd: 4, maxLv: 5,
       desc: '主动技：引爆动词变位烈焰，瞬间清光 BOSS 分裂小怪并震碎护盾！',
       effectText: lv => `直接击碎 ${1 + Math.ceil(lv / 2)} 层护盾 + 秒杀全部分裂小怪 + ${120 + lv * 35}% 群伤`,
-      req: lv => ({ trainerLv: 2 + lv * 2, vocab: 16 + lv * 16, assoc: 10 + lv * 12, gram: 18 + lv * 20, acc: 64 + lv * 5, ore: 5 + lv * 4, iron: 1 + lv * 2 })
+      req: lv => { const t = SK_TIERS[lv]; return { cefr: t.cefr, vocab: Math.round(t.vocab * 0.9), assoc: t.assoc, gram: Math.round(t.gram * 1.15), acc: Math.min(94, t.acc + 1), ore: 5 + lv * 4, iron: 1 + lv * 2 }; }
     },
     {
       id: 'sk_subj', icon: '🛡️', name: '虚拟式结界', es: 'Escudo Subjuntivo', kind: 'active', cd: 4, maxLv: 5,
       desc: '主动技：展开绝对防御盾，完美格挡 BOSS 蓄力必杀技并反震伤害！',
       effectText: lv => `吸收下 ${lv >= 4 ? 2 : 1} 次敌人攻击并反弹 ${35 + lv * 15}% 真实伤害`,
-      req: lv => ({ trainerLv: 2 + lv * 3, vocab: 20 + lv * 18, assoc: 14 + lv * 14, gram: 22 + lv * 22, acc: 68 + lv * 5, ore: 6 + lv * 4, iron: 2 + lv * 2 })
+      req: lv => { const t = SK_TIERS[lv]; return { cefr: t.cefr, vocab: t.vocab, assoc: Math.round(t.assoc * 1.1), gram: Math.round(t.gram * 1.2), acc: Math.min(95, t.acc + 2), ore: 6 + lv * 4, iron: 2 + lv * 2 }; }
     },
     {
       id: 'sk_time', icon: '⏱️', name: '塞万提斯时停', es: 'Pausa Temporal', kind: 'active', cd: 4, maxLv: 5,
       desc: '主动技：冻结怪物实时 ATB 攻击条并强制打断 BOSS 必杀蓄力！',
       effectText: lv => `冻结敌人进攻 ${(3.5 + lv * 1.1).toFixed(1)} 秒 + 立刻打断蓄力必杀`,
-      req: lv => ({ trainerLv: 3 + lv * 2, vocab: 22 + lv * 18, assoc: 14 + lv * 15, gram: 16 + lv * 16, acc: 66 + lv * 5, ore: 6 + lv * 5, iron: 2 + lv * 2 })
+      req: lv => { const t = SK_TIERS[lv]; return { cefr: t.cefr, vocab: Math.round(t.vocab * 1.05), assoc: Math.round(t.assoc * 1.05), gram: t.gram, acc: Math.min(95, t.acc + 2), ore: 6 + lv * 5, iron: 2 + lv * 2 }; }
     },
     {
       id: 'sk_heal', icon: '💚', name: '弗拉门戈咏叹', es: 'Canto Vital', kind: 'active', cd: 3, maxLv: 5,
       desc: '主动技：奏响生命旋律，瞬间回复大量血量并提升下回合暴击！',
       effectText: lv => `立即回复 ${28 + lv * 10}% 最大生命值 + 下击暴击率 +25%`,
-      req: lv => ({ trainerLv: 1 + lv * 2, vocab: 16 + lv * 16, assoc: 10 + lv * 12, gram: 12 + lv * 12, acc: 58 + lv * 5, ore: 4 + lv * 3, iron: lv >= 2 ? lv : 0 })
+      req: lv => { const t = SK_TIERS[lv]; return { cefr: t.cefr, vocab: Math.round(t.vocab * 0.9), assoc: Math.round(t.assoc * 0.9), gram: Math.round(t.gram * 0.9), acc: t.acc, ore: 4 + lv * 3, iron: lv >= 2 ? lv : 0 }; }
     },
     {
       id: 'sk_luck', icon: '🍀', name: '唐吉诃德幸运星', es: 'Estrella de Suerte', kind: 'passive', cd: 0, maxLv: 5,
-      desc: '被动技：大幅提升暴击、隐藏神话遇敌率、神装碎片掉率与「天启 3.5× 幸运斩」概率！',
-      effectText: lv => `暴击 +${lv * 6}% · 隐藏神话遇敌 ×${(1 + lv * 0.6).toFixed(1)} · 天启斩概率 ${4 + lv * 4}%`,
-      req: lv => ({ trainerLv: 2 + lv * 3, vocab: 26 + lv * 24, assoc: 18 + lv * 18, gram: 18 + lv * 18, acc: 72 + lv * 4, ore: 8 + lv * 5, iron: 3 + lv * 3 })
+      desc: '被动技：提升暴击、隐藏神话遇敌率（仍极罕见!）、神装掉率与「天启 3.5× 幸运斩」概率！',
+      effectText: lv => `暴击 +${lv * 6}% · 隐藏神话遇敌率微幅提升 · 天启斩概率 ${4 + lv * 4}%`,
+      req: lv => { const t = SK_TIERS[lv]; return { cefr: t.cefr, vocab: Math.round(t.vocab * 1.1), assoc: Math.round(t.assoc * 1.15), gram: t.gram, acc: Math.min(95, t.acc + 2), ore: 8 + lv * 5, iron: 3 + lv * 3 }; }
     }
   ];
 
