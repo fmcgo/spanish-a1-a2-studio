@@ -11,14 +11,16 @@
   <link rel="apple-touch-icon" href="assets/app_icon.png" />
   <title>西语闯关工作站 · A1 / A2 趣味图文与云同步</title>
   <script src="assets/tailwindcss.min.js"></script>
-  <script src="data/a1_curriculum.js?v=8.2"></script>
-  <script src="data/a2_textbook_full.js?v=8.2"></script>
-  <script src="data/obsidian_vault_sync.js?v=8.2"></script>
-  <script src="data/daily_vocab.js?v=8.2"></script>
-  <script src="data/visual_encyclopedia.js?v=8.2"></script>
-  <script src="data/grammar_theater.js?v=8.2"></script>
-  <script src="data/games_pack.js?v=8.2"></script>
-  <script src="data/arcade_worlds.js?v=8.2"></script>
+  <script src="data/a1_curriculum.js?v=9.0"></script>
+  <script src="data/a2_textbook_full.js?v=9.0"></script>
+  <script src="data/obsidian_vault_sync.js?v=9.0"></script>
+  <script src="data/daily_vocab.js?v=9.0"></script>
+  <script src="data/visual_encyclopedia.js?v=9.0"></script>
+  <script src="data/grammar_theater.js?v=9.0"></script>
+  <script src="data/games_pack.js?v=9.0"></script>
+  <script src="data/arcade_worlds.js?v=9.0"></script>
+  <script src="data/espamon_world.js?v=9.0"></script>
+  <script src="data/v9_engines.js?v=9.0"></script>
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
@@ -193,9 +195,9 @@
               <div class="text-[11px] text-[var(--muted-foreground)] truncate">答对有欢呼动画与清脆音效 · 点右侧直达限时 2× 奇遇</div>
             </div>
           </div>
-          <div class="flex items-center gap-1.5 shrink-0">
-            <button type="button" id="btn-hero-checkin" onclick="doDailyCheckin()" class="px-2.5 py-1.5 rounded-xl duo-btn text-[11px] font-black cursor-pointer whitespace-nowrap">📅 签到</button>
-            <button type="button" onclick="jumpToLimitedEvent()" class="px-2.5 py-1.5 rounded-xl duo-btn-green text-[11px] font-black cursor-pointer whitespace-nowrap">⏳ 2×奇遇</button>
+          <div class="flex items-center gap-1 shrink-0">
+            <button type="button" id="btn-hero-checkin" onclick="doDailyCheckin()" class="px-2 py-1.5 rounded-xl duo-btn text-[11px] font-black cursor-pointer whitespace-nowrap">📅 签到</button>
+            <button type="button" id="hero-srs-badge" onclick="setBottomTab('memory')" class="px-2 py-1.5 rounded-xl duo-btn-green text-[11px] font-black cursor-pointer whitespace-nowrap">🧠 艾宾浩斯</button>
           </div>
         </div>
       </div>
@@ -276,6 +278,11 @@
           </div>
         </div>
       </div>
+    </section>
+
+    <!-- ==================== NEW TAB: 🧠 每日记忆（百词斩图文 × 艾宾浩斯遗忘曲线） ==================== -->
+    <section id="tab-memory" class="app-tab hidden space-y-4">
+      <div id="memory-studio-root" class="space-y-4"></div>
     </section>
 
     <!-- ==================== TAB 2: 🎬 趣味语法剧场 (10 ANIMATED MINI-TOYS + ACTION SVGS) ==================== -->
@@ -515,48 +522,62 @@
           </details>
         </div>
 
-        <!-- ⏳ LIMITED-TIME 2X XP ARCADE EVENT BANNER -->
-        <div id="limited-event-banner" class="p-3.5 rounded-2xl text-white flex flex-wrap items-center justify-between gap-2.5 shadow-sm" style="background:linear-gradient(135deg,#c84b2c,#ea580c)">
-          <div class="flex items-center gap-2.5 min-w-0">
-            <span id="lim-ev-icon" class="text-2xl anim-float shrink-0">🐸</span>
-            <div class="min-w-0">
-              <div class="flex items-center gap-1.5 flex-wrap">
-                <span class="px-2 py-0.5 rounded-full bg-white/25 text-[10px] font-black">🔥 限时开放 · 2× 双倍经验</span>
-                <span id="lim-ev-timer" class="font-mono text-[11px] font-bold bg-black/25 px-2 py-0.5 rounded-full">剩余 01:59:59</span>
+        <!-- 📅 WEEKLY LIVE-OPS ROTATING SCHEDULE BANNER (MON/WED/FRI · TUE/THU · WEEKEND!) -->
+        <div id="limited-event-banner" class="p-3.5 rounded-2xl text-white space-y-2.5 shadow-sm" style="background:linear-gradient(135deg,#15803d,#ea580c)">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span id="lim-ev-icon" class="text-2xl anim-float shrink-0">🐸</span>
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="px-2 py-0.5 rounded-full bg-white/25 text-[10px] font-black">📅 每周限时狂欢轮换</span>
+                  <span id="lim-ev-timer" class="font-mono text-[11px] font-bold bg-black/25 px-2 py-0.5 rounded-full">今日剩余 08:00:00</span>
+                </div>
+                <div id="lim-ev-title" class="text-xs sm:text-sm font-black mt-0.5">周一三五狂欢：荷塘青蛙 & 黄金拆弹 (2× XP!)</div>
+                <div id="lim-ev-sub" class="text-[11px] opacity-90">按周一三五 / 周二四 / 周末自动切换双倍副本，也可点下方切换预览！</div>
               </div>
-              <div id="lim-ev-title" class="text-xs sm:text-sm font-black mt-0.5 truncate">限时奇遇：荷塘青蛙极速跳</div>
-              <div id="lim-ev-sub" class="text-[11px] opacity-90 truncate">完成 6 片荷叶填空过河，享 2× 双倍经验！</div>
             </div>
+            <button type="button" id="btn-play-event" class="px-3 py-1.5 rounded-xl bg-white text-[var(--primary)] text-xs font-black cursor-pointer shadow shrink-0">立刻开玩 →</button>
           </div>
-          <div class="flex items-center gap-1.5 shrink-0 text-xs">
-            <button type="button" id="btn-spin-event" class="px-2.5 py-1.5 rounded-xl bg-black/25 hover:bg-black/35 font-bold cursor-pointer">🎲 换奇遇</button>
-            <button type="button" id="btn-play-event" class="px-3 py-1.5 rounded-xl bg-white text-[var(--primary)] font-black cursor-pointer shadow">立刻开玩 →</button>
+          <div class="flex items-center gap-1.5 flex-wrap pt-1.5 border-t border-white/20">
+            <div id="weekly-sched-pills" class="flex items-center gap-1.5 flex-wrap"></div>
+            <button type="button" id="btn-spin-event" class="hidden">切</button>
           </div>
         </div>
 
         <!-- Leak-Plugging Quick Action Strip -->
         <div id="leak-radar-strip" class="grid grid-cols-3 gap-2 text-xs"></div>
-        <!-- 4 Bold Cartoon Arcade Worlds + Classic Games + Leak-Plugging Drills -->
-        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-2 border-t border-[var(--border)] text-xs">
-          <button type="button" data-gmode="frog" class="gmode-btn shrink-0 px-3 py-1.5 rounded-xl font-extrabold border cursor-pointer">🐸 青蛙过河</button>
-          <button type="button" data-gmode="chase" class="gmode-btn shrink-0 px-3 py-1.5 rounded-xl font-extrabold border cursor-pointer">🚓 警察抓小偷</button>
-          <button type="button" data-gmode="simvida" class="gmode-btn shrink-0 px-3 py-1.5 rounded-xl font-extrabold border cursor-pointer">🏡 模拟人生</button>
-          <button type="button" data-gmode="bomb" class="gmode-btn shrink-0 px-3 py-1.5 rounded-xl font-extrabold border cursor-pointer">💣 连贯拆弹</button>
-          <button type="button" data-gmode="aibot" class="gmode-btn shrink-0 px-3 py-1.5 rounded-xl font-extrabold border cursor-pointer">🤖 人机擂台</button>
-          <button type="button" data-gmode="memory" class="gmode-btn shrink-0 px-3 py-1.5 rounded-xl font-extrabold border cursor-pointer">🃏 翻牌连连看</button>
-          <button type="button" data-gmode="blitz" class="gmode-btn shrink-0 px-3 py-1.5 rounded-xl font-extrabold border cursor-pointer">⚡ 语法快闪</button>
-          <button type="button" data-gmode="conj" class="gmode-btn shrink-0 px-3 py-1.5 rounded-xl font-extrabold border cursor-pointer">🎰 变位老虎机</button>
-          <button type="button" data-gmode="gender" class="gmode-btn shrink-0 px-3 py-1.5 rounded-xl font-extrabold border cursor-pointer">⚖️ 阴阳性分拣</button>
-          <button type="button" data-gmode="listen" class="gmode-btn shrink-0 px-3 py-1.5 rounded-xl font-extrabold border cursor-pointer">🎧 盲听数字词句</button>
-          <button type="button" data-gmode="match" class="gmode-btn shrink-0 px-3 py-1.5 rounded-xl font-extrabold border cursor-pointer">🔗 西汉消消乐</button>
-          <button type="button" data-gmode="puzzle" class="gmode-btn shrink-0 px-3 py-1.5 rounded-xl font-extrabold border cursor-pointer">🧩 句子积木</button>
-          <button type="button" data-gmode="photoquiz" class="gmode-btn shrink-0 px-3 py-1.5 rounded-xl font-extrabold border cursor-pointer">🔍 看图秒认</button>
-          <button type="button" data-gmode="bodygame" class="gmode-btn shrink-0 px-3 py-1.5 rounded-xl font-extrabold border cursor-pointer">🎯 人体点名</button>
-          <button type="button" data-gmode="chat" class="gmode-btn shrink-0 px-3 py-1.5 rounded-xl font-extrabold border cursor-pointer">🗣️ 实景对话RPG</button>
-          <button type="button" data-gmode="cards" class="gmode-btn shrink-0 px-3 py-1.5 rounded-xl font-extrabold border cursor-pointer">🗂️ 本级语音闪卡</button>
-          <button type="button" data-gmode="quiz" class="gmode-btn shrink-0 px-3 py-1.5 rounded-xl font-extrabold border cursor-pointer">🚨 本级排雷</button>
-          <button type="button" data-gmode="audio" class="gmode-btn shrink-0 px-3 py-1.5 rounded-xl font-extrabold border cursor-pointer">📻 A2教材听写</button>
+      </div>
+
+      <!-- ACTIVE GAME TOP BACK BAR (SHOWN WHEN INSIDE A GAME/DRILL) -->
+      <div id="game-active-backbar" class="hidden card-elevated rounded-2xl px-4 py-2.5 flex items-center justify-between gap-2 text-xs">
+        <button type="button" onclick="window.backToGameLobby()" class="px-3 py-1.5 rounded-xl duo-btn-ghost font-black cursor-pointer">← 返回游戏大厅</button>
+        <span id="game-active-title" class="font-black text-sm text-[var(--primary)] truncate"></span>
+        <span class="text-[11px] text-[var(--muted-foreground)] shrink-0">按顶部 A1/A2 自动切题</span>
+      </div>
+
+      <!-- 🎨 ILLUSTRATED GAME LOBBY (REPLACES LONG TEXT PILL ROW!) -->
+      <div id="games-lobby-view" class="space-y-5">
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between px-1">
+            <h3 class="text-sm sm:text-base font-black">🕹️ 趣味动画游戏厅（点击精美插画封面立即开玩！）</h3>
+            <span class="text-[11px] font-bold text-[var(--primary)]">🔥 带火标 = 今日双倍</span>
+          </div>
+          <div id="lobby-featured-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
+          <div id="lobby-classic-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2 pt-1"></div>
         </div>
+
+        <div class="card-elevated rounded-3xl p-4 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-black text-[var(--primary)]">🎯 专项查漏补缺训练营（高效刷题 · 免费赚积分！）</h3>
+            <span class="text-[11px] text-[var(--muted-foreground)]">独立于游戏厅</span>
+          </div>
+          <div id="lobby-drills-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
+        </div>
+      </div>
+
+      <!-- NEW ARCADE F: 🐉 ESPAMON POKEMON-STYLE SPANISH RPG -->
+      <div id="gpanel-espamon" class="gpanel hidden card-elevated rounded-3xl p-4 sm:p-5 space-y-4">
+        <div id="espamon-root" class="space-y-3.5"></div>
       </div>
 
       <!-- ARCADE A: 🐸 FROG POND CROSSING (ANIMATED SVG POND + TYPING FILL-IN-THE-BLANK!) -->
@@ -569,35 +590,38 @@
           <button id="frog-restart" type="button" class="px-3 py-1.5 rounded-xl duo-btn-ghost font-extrabold cursor-pointer">🔄 新荷塘</button>
         </div>
         <div id="frog-econ-gate" class="hidden p-4 rounded-2xl bg-[var(--content)] border-2 border-[var(--primary)] text-center space-y-2.5 text-xs"></div>
-        <!-- Animated SVG Pond Stage -->
-        <div class="rounded-2xl overflow-hidden border-2 border-[#0ea5e9]/35 bg-gradient-to-b from-[#bae6fd] via-[#38bdf8] to-[#0284c7] p-2 relative">
-          <svg id="frog-svg" viewBox="0 0 600 185" class="w-full h-auto select-none">
-            <!-- Ripples -->
-            <ellipse cx="140" cy="145" rx="44" ry="8" fill="#ffffff" opacity="0.22"/>
-            <ellipse cx="380" cy="70" rx="52" ry="9" fill="#ffffff" opacity="0.22"/>
-            <!-- Start & Finish Shores -->
-            <rect x="0" y="36" width="54" height="122" rx="18" fill="#4ade80" stroke="#15803d" stroke-width="3"/>
-            <text x="27" y="102" text-anchor="middle" font-size="13" font-weight="900" fill="#14532d">起点</text>
-            <rect x="542" y="36" width="58" height="122" rx="18" fill="#fde047" stroke="#ca8a04" stroke-width="3"/>
-            <text x="571" y="92" text-anchor="middle" font-size="22">👑</text>
-            <text x="571" y="114" text-anchor="middle" font-size="11" font-weight="900" fill="#854d0e">对岸</text>
-            <!-- 6 Lily Pads -->
+        <!-- Lush Illustrated Enchanted Lotus Pond Backdrop + Animated Stepping-Stones & Full-Body Frog! -->
+        <div class="rounded-2xl overflow-hidden border-2 border-[#16a34a]/40 relative shadow-md">
+          <svg id="frog-svg" viewBox="0 0 600 225" class="w-full h-auto select-none block">
+            <image href="assets/cover_frog.jpg" x="0" y="0" width="600" height="225" preserveAspectRatio="xMidYMid slice"/>
+            <rect x="0" y="0" width="600" height="225" fill="rgba(0,0,0,0.08)"/>
+            <!-- Glowing Stepping-Stone Markers along the illustrated pond -->
             <g id="frog-pads-layer"></g>
             <!-- Splash effect (hidden unless wrong) -->
             <g id="frog-splash-fx" opacity="0">
-              <circle cx="0" cy="0" r="24" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="7 5"/>
-              <text x="0" y="-26" text-anchor="middle" font-size="18">💦 ¡Glup!</text>
+              <circle cx="0" cy="0" r="28" fill="rgba(255,255,255,0.35)" stroke="#fff" stroke-width="4" stroke-dasharray="8 5"/>
+              <text x="0" y="-30" text-anchor="middle" font-size="18" font-weight="900" fill="#fff">💦 ¡Glup!</text>
             </g>
-            <!-- Cartoon Frog Sprite -->
-            <g id="frog-sprite" style="transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);">
+            <!-- Adorable Full-Body Cartoon Frog Sprite with Legs & Crown -->
+            <g id="frog-sprite" style="transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);">
               <g id="frog-body-anim">
+                <ellipse cx="0" cy="22" rx="22" ry="6" fill="rgba(0,0,0,0.28)"/>
+                <!-- Back legs -->
+                <ellipse cx="-19" cy="14" rx="10" ry="6" fill="#15803d" transform="rotate(-20 -19 14)"/>
+                <ellipse cx="19" cy="14" rx="10" ry="6" fill="#15803d" transform="rotate(20 19 14)"/>
+                <!-- Chubby Body -->
                 <ellipse cx="0" cy="6" rx="22" ry="17" fill="#22c55e" stroke="#14532d" stroke-width="2.5"/>
-                <ellipse cx="0" cy="11" rx="13" ry="9" fill="#bbf7d0"/>
-                <circle cx="-10" cy="-10" r="8" fill="#22c55e" stroke="#14532d" stroke-width="2"/>
-                <circle cx="10" cy="-10" r="8" fill="#22c55e" stroke="#14532d" stroke-width="2"/>
-                <circle cx="-10" cy="-10" r="4" fill="#fff"/><circle cx="10" cy="-10" r="4" fill="#fff"/>
-                <circle cx="-9" cy="-10" r="2" fill="#111"/><circle cx="11" cy="-10" r="2" fill="#111"/>
-                <path d="M-7 6 Q0 12 7 6" fill="none" stroke="#14532d" stroke-width="2.2" stroke-linecap="round"/>
+                <ellipse cx="0" cy="11" rx="13" ry="9" fill="#dcfce7"/>
+                <!-- Rosy cheeks -->
+                <circle cx="-13" cy="5" r="3.5" fill="#fb7185" opacity="0.7"/>
+                <circle cx="13" cy="5" r="3.5" fill="#fb7185" opacity="0.7"/>
+                <!-- Big expressive eyes -->
+                <circle cx="-10" cy="-10" r="8.5" fill="#22c55e" stroke="#14532d" stroke-width="2.2"/>
+                <circle cx="10" cy="-10" r="8.5" fill="#22c55e" stroke="#14532d" stroke-width="2.2"/>
+                <circle cx="-10" cy="-10" r="4.8" fill="#fff"/><circle cx="10" cy="-10" r="4.8" fill="#fff"/>
+                <circle cx="-9" cy="-10" r="2.5" fill="#111"/><circle cx="11" cy="-10" r="2.5" fill="#111"/>
+                <circle cx="-11" cy="-12" r="1.2" fill="#fff"/><circle cx="9" cy="-12" r="1.2" fill="#fff"/>
+                <path d="M-7 6 Q0 13 7 6" fill="none" stroke="#14532d" stroke-width="2.4" stroke-linecap="round"/>
               </g>
             </g>
           </svg>
@@ -606,43 +630,36 @@
         <div id="frog-q-box" class="p-4 rounded-2xl bg-[var(--content)] border border-[var(--border)] space-y-3 text-xs"></div>
       </div>
 
-      <!-- ARCADE B: 🚓 POLICE CHASES THIEF (ANIMATED CITY STREET CHASE!) -->
+      <!-- ARCADE B: 🚓 3-STAGE ADAPTIVE MADRID POLICE CHASE -->
       <div id="gpanel-chase" class="gpanel hidden card-elevated rounded-3xl p-4 sm:p-5 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
           <div>
-            <h3 class="text-sm sm:text-base font-black">🚓 警察抓小偷 · 马德里街头追捕（答对鸣笛加速，答错小偷溜远！）</h3>
-            <div class="text-[var(--muted-foreground)]">距离小偷 <strong id="chase-dist-txt" class="font-mono text-[var(--primary)]">50m</strong> · 连击 <strong id="chase-streak-txt" class="font-mono text-[var(--success)]">0</strong></div>
+            <h3 class="text-sm sm:text-base font-black">🚓 马德里 3 阶段自适应大追捕（线索 → 氮气追击 → 双连击合围！）</h3>
+            <div class="text-[var(--muted-foreground)]">警衔 <strong id="chase-rank-txt" class="text-[var(--primary)]">Lv.1 菜鸟巡警</strong> · 阶段 <strong id="chase-phase-txt" class="text-[var(--warning)]">1/3 勘查</strong> · 距离 <strong id="chase-dist-txt" class="font-mono text-[var(--primary)]">60m</strong> · 连击 <strong id="chase-streak-txt" class="font-mono text-[var(--success)]">0</strong></div>
           </div>
           <button id="chase-restart" type="button" class="px-3 py-1.5 rounded-xl duo-btn-ghost font-extrabold cursor-pointer">🔄 重新追捕</button>
         </div>
         <div id="chase-econ-gate" class="hidden p-4 rounded-2xl bg-[var(--content)] border-2 border-[var(--primary)] text-center space-y-2.5 text-xs"></div>
-        <!-- Animated SVG Street Chase Stage -->
-        <div class="rounded-2xl overflow-hidden border-2 border-[var(--border)] bg-gradient-to-b from-[#e0f2fe] via-[#fef3c7] to-[#475569] relative">
-          <svg viewBox="0 0 600 160" class="w-full h-auto select-none">
-            <!-- Madrid skyline silhouettes -->
-            <rect x="20" y="34" width="62" height="58" rx="4" fill="#fed7aa" stroke="#c2410c" stroke-width="1.5"/>
-            <rect x="108" y="22" width="76" height="70" rx="4" fill="#fde68a" stroke="#b45309" stroke-width="1.5"/>
-            <rect x="230" y="38" width="84" height="54" rx="4" fill="#fecdd3" stroke="#be123c" stroke-width="1.5"/>
-            <rect x="358" y="26" width="72" height="66" rx="4" fill="#fed7aa" stroke="#c2410c" stroke-width="1.5"/>
-            <rect x="466" y="32" width="102" height="60" rx="4" fill="#fde68a" stroke="#b45309" stroke-width="1.5"/>
-            <!-- Road -->
-            <rect x="0" y="92" width="600" height="68" fill="#334155"/>
-            <line x1="0" y1="126" x2="600" y2="126" stroke="#facc15" stroke-width="4" stroke-dasharray="22 18"/>
-            <!-- Police Car Sprite -->
-            <g id="chase-police-g" style="transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);" transform="translate(80, 102)">
-              <rect x="-34" y="-8" width="68" height="24" rx="7" fill="#f8fafc" stroke="#1e293b" stroke-width="2.2"/>
-              <rect x="-20" y="-22" width="38" height="16" rx="6" fill="#2563eb" stroke="#1e293b" stroke-width="2"/>
-              <rect x="-6" y="-28" width="12" height="6" rx="2" class="anim-siren"/>
-              <circle cx="-18" cy="18" r="8" fill="#0f172a"/><circle cx="18" cy="18" r="8" fill="#0f172a"/>
-              <text x="0" y="8" text-anchor="middle" font-size="9" font-weight="900" fill="#1e3a8a">POLICÍA</text>
+        <!-- 3-Phase Progress Strip -->
+        <div id="chase-phase-bar" class="grid grid-cols-3 gap-1.5 text-[11px] font-black text-center"></div>
+        <!-- Lush Illustrated Madrid Street Chase Backdrop -->
+        <div class="rounded-2xl overflow-hidden border-2 border-[var(--border)] relative shadow-md">
+          <svg viewBox="0 0 600 185" class="w-full h-auto select-none block">
+            <image href="assets/cover_chase.jpg" x="0" y="0" width="600" height="185" preserveAspectRatio="xMidYMid slice"/>
+            <rect x="0" y="122" width="600" height="63" fill="rgba(30,41,59,0.72)"/>
+            <line x1="0" y1="154" x2="600" y2="154" stroke="#facc15" stroke-width="4" stroke-dasharray="22 18"/>
+            <g id="chase-police-g" style="transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);" transform="translate(80, 146)">
+              <rect x="-34" y="-12" width="68" height="24" rx="7" fill="#f8fafc" stroke="#1e293b" stroke-width="2.2"/>
+              <rect x="-20" y="-26" width="38" height="16" rx="6" fill="#2563eb" stroke="#1e293b" stroke-width="2"/>
+              <rect x="-6" y="-32" width="12" height="6" rx="2" class="anim-siren"/>
+              <circle cx="-18" cy="14" r="8" fill="#0f172a"/><circle cx="18" cy="14" r="8" fill="#0f172a"/>
+              <text x="0" y="4" text-anchor="middle" font-size="9" font-weight="900" fill="#1e3a8a">POLICÍA</text>
             </g>
-            <!-- Banana Peel Trap (appears on wrong!) -->
-            <text id="chase-banana" x="260" y="132" font-size="22" opacity="0" style="transition:opacity 0.3s">🍌</text>
-            <!-- Thief Sprite -->
-            <g id="chase-thief-g" style="transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);" transform="translate(420, 96)">
-              <text x="0" y="20" text-anchor="middle" font-size="38">🦝</text>
+            <text id="chase-banana" x="280" y="160" font-size="24" opacity="0" style="transition:opacity 0.3s">🍌</text>
+            <g id="chase-thief-g" style="transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);" transform="translate(460, 138)">
+              <text x="0" y="18" text-anchor="middle" font-size="38">🦝</text>
               <text x="26" y="4" font-size="20">🥘</text>
-              <text id="chase-thief-bubble" x="0" y="-14" text-anchor="middle" font-size="11" font-weight="900" fill="#1e293b">¡Jaja!</text>
+              <text id="chase-thief-bubble" x="0" y="-16" text-anchor="middle" font-size="11" font-weight="900" fill="#fff">¡Jaja!</text>
             </g>
           </svg>
         </div>
@@ -735,10 +752,19 @@
               <div id="ai-bot-score" class="text-xl font-black font-mono text-[#2563eb]">0</div>
             </div>
           </div>
-          <!-- AI Live Thought Bubble -->
-          <div id="ai-thought-bar" class="px-3 py-2 rounded-2xl bg-[var(--content)] border border-[var(--border)] text-xs font-bold flex items-center justify-between gap-2">
-            <span id="ai-thought-txt">🤖 波比正在歪头看题…</span>
-            <span id="ai-tier-badge" class="px-2 py-0.5 rounded-full bg-[var(--card)] border border-[var(--border)] font-mono text-[11px] shrink-0">自适应 Lv.1</span>
+          <!-- AI Live Millisecond Speed-Buzzer & Thinking Progress Bar -->
+          <div id="ai-thought-bar" class="p-3 rounded-2xl bg-[var(--content)] border border-[var(--border)] text-xs font-bold space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span id="ai-thought-txt">⚡ 抢答开始！双方都对时比拼手速！</span>
+              <span class="flex items-center gap-1.5 shrink-0">
+                <span id="ai-timer-txt" class="px-2 py-0.5 rounded-full bg-[var(--primary)] text-white font-mono text-[11px]">⏱️ 0.00s</span>
+                <span id="ai-tier-badge" class="px-2 py-0.5 rounded-full bg-[var(--card)] border border-[var(--border)] font-mono text-[11px]">自适应 Lv.1</span>
+              </span>
+            </div>
+            <div class="flex items-center gap-2 text-[10px] text-[var(--muted-foreground)]">
+              <span class="shrink-0">🤖 AI 抢答进度</span>
+              <div class="flex-1 h-2 rounded-full bg-[var(--card)] border border-[var(--border)] overflow-hidden"><div id="ai-buzz-bar" class="h-full bg-[#2563eb] transition-all duration-100" style="width:0%"></div></div>
+            </div>
           </div>
           <!-- Question Box -->
           <div id="ai-q-box" class="p-4 rounded-2xl bg-[var(--content)] border border-[var(--border)] space-y-3 text-xs"></div>
@@ -848,12 +874,13 @@
       <!-- GAME 3: 🧩 SENTENCE PUZZLE BUILDER (24 A1+A2 SENTENCES) -->
       <div id="gpanel-puzzle" class="gpanel hidden card-elevated rounded-3xl p-4 sm:p-5 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
-          <div class="font-extrabold text-sm">🧩 句子积木拼装（A1+A2 共44句）</div>
+          <div class="font-black text-sm">🏗️ 西语筑城盖楼（铺砖拼句盖起 5 层马德里地标 · 封顶赢 +200 XP！）</div>
           <div class="flex items-center gap-2 font-mono whitespace-nowrap shrink-0">
             <span class="whitespace-nowrap"><strong id="pz-num">1/24</strong> · 对 <strong id="pz-score" class="text-[var(--success)]">0</strong></span>
             <button id="pz-restart" type="button" class="whitespace-nowrap px-2.5 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)] cursor-pointer">重开</button>
           </div>
         </div>
+        <div id="tower-visual-stage"></div>
         <div class="p-4 rounded-2xl bg-[var(--content)] border border-[var(--border)] space-y-3.5">
           <div class="flex items-center justify-between">
             <span id="pz-lesson-badge" class="px-2.5 py-0.5 rounded-full bg-[var(--card)] border border-[var(--border)] text-xs font-bold text-[var(--primary)]">A1</span>
@@ -997,22 +1024,26 @@
 
   <!-- ==================== FIXED NATIVE BOTTOM NAVIGATION DOCK (4 THUMB TABS!) ==================== -->
   <nav id="bottom-nav-dock" class="bottom-dock">
-    <div class="max-w-4xl mx-auto grid grid-cols-4 h-16 px-2">
+    <div class="max-w-4xl mx-auto grid grid-cols-5 h-16 px-1">
       <button type="button" data-btab="path" class="btab-btn flex flex-col items-center justify-center gap-0.5 cursor-pointer transition">
         <span class="text-lg leading-none">🗺️</span>
-        <span class="text-xs font-extrabold">闯关</span>
+        <span class="text-[11px] font-extrabold">闯关</span>
+      </button>
+      <button type="button" data-btab="memory" class="btab-btn flex flex-col items-center justify-center gap-0.5 cursor-pointer transition">
+        <span class="text-lg leading-none">🧠</span>
+        <span class="text-[11px] font-extrabold">每日记忆</span>
       </button>
       <button type="button" data-btab="grammar" class="btab-btn flex flex-col items-center justify-center gap-0.5 cursor-pointer transition">
         <span class="text-lg leading-none">🎬</span>
-        <span class="text-xs font-extrabold">语法剧场</span>
+        <span class="text-[11px] font-extrabold">语法剧场</span>
       </button>
       <button type="button" data-btab="atlas" class="btab-btn flex flex-col items-center justify-center gap-0.5 cursor-pointer transition">
         <span class="text-lg leading-none">🖼️</span>
-        <span class="text-xs font-extrabold">百科图鉴</span>
+        <span class="text-[11px] font-extrabold">百科图鉴</span>
       </button>
       <button type="button" data-btab="games" class="btab-btn flex flex-col items-center justify-center gap-0.5 cursor-pointer transition">
         <span class="text-lg leading-none">🎮</span>
-        <span class="text-xs font-extrabold">游戏补漏</span>
+        <span class="text-[11px] font-extrabold">游戏大厅</span>
       </button>
     </div>
   </nav>
@@ -1136,7 +1167,10 @@
       checkinStreak: 0,
       aiLevel: 1,      // 🤖 自适应人机初始 Lv.1 萌新波比 (55% 正确率)
       arcadeWins: 0,
-      xpUpdatedAt: 0
+      xpUpdatedAt: 0,
+      chaseRank: 1,
+      srs: {},
+      espamon: null
     };
     let state = Object.assign({}, defaultState);
     try {
@@ -1865,7 +1899,7 @@
 
 
     // ===================== TOP LEVEL (A1 / A2 / EXTRA / FUTURE) & 4 BOTTOM TABS =====================
-    let activeLevel = 'A2'; // 'A1' | 'A2' | 'EXTRA' | 'FUTURE'
+    let activeLevel = 'A2'; window.activeLevel = 'A2'; // 'A1' | 'A2' | 'EXTRA' | 'FUTURE'
     let activeBTab = 'path'; // 'path' | 'grammar' | 'atlas' | 'games'
     let activeUnitId = null;
     let activeLessonStep = 1;
@@ -1907,6 +1941,7 @@
 
     function setLevel(lvl) {
       activeLevel = lvl;
+      window.activeLevel = lvl;
       document.querySelectorAll('.lvl-pill').forEach(b => {
         const on = b.dataset.lvl === lvl;
         b.className = 'lvl-pill whitespace-nowrap px-2.5 sm:px-3.5 py-1.5 rounded-xl cursor-pointer transition ' +
@@ -1955,7 +1990,8 @@
         b.style.color = on ? 'var(--primary)' : 'var(--muted-foreground)';
         b.style.transform = on ? 'translateY(-1px)' : 'none';
       });
-      if (tab === 'path') renderPathMap();
+      if (tab === 'path') { renderPathMap(); if (window.updateMemoryBadges) window.updateMemoryBadges(); }
+      if (tab === 'memory' && window.renderMemoryStudio) window.renderMemoryStudio();
       if (tab === 'grammar') renderGrammarTheater();
       if (tab === 'atlas') renderEncyclopedia();
       if (tab === 'games') renderGamesHub();
@@ -3039,15 +3075,15 @@
       const wQ = state.quizWrong.length;
       const wC = state.weakCards.length;
       el.innerHTML = `
-        <button type="button" onclick="setGameMode('quiz'); quizFilter='wrong'; renderQuiz()" class="tap-card p-2.5 rounded-2xl bg-[var(--content)] border ${wQ ? 'border-[var(--error)]' : 'border-[var(--border)]'} text-left cursor-pointer">
+        <button type="button" onclick="window.openLobbyGame('quiz'); quizFilter='wrong'; renderQuiz()" class="tap-card p-2.5 rounded-2xl bg-[var(--content)] border ${wQ ? 'border-[var(--error)]' : 'border-[var(--border)]'} text-left cursor-pointer">
           <div class="font-extrabold ${wQ ? 'text-[var(--error)]' : 'text-[var(--success)]'}">🚨 错题清零 (${wQ})</div>
           <div class="text-[11px] text-[var(--muted-foreground)] mt-0.5">${wQ ? '点我立即消灭' : '目前零错题！'}</div>
         </button>
-        <button type="button" onclick="setGameMode('cards'); cardFilter='weak'; fcIdx=0; renderFlashcard()" class="tap-card p-2.5 rounded-2xl bg-[var(--content)] border ${wC ? 'border-[var(--warning)]' : 'border-[var(--border)]'} text-left cursor-pointer">
+        <button type="button" onclick="window.openLobbyGame('cards'); cardFilter='weak'; fcIdx=0; renderFlashcard()" class="tap-card p-2.5 rounded-2xl bg-[var(--content)] border ${wC ? 'border-[var(--warning)]' : 'border-[var(--border)]'} text-left cursor-pointer">
           <div class="font-extrabold text-[var(--warning)]">🔁 薄弱卡 (${wC})</div>
           <div class="text-[11px] text-[var(--muted-foreground)] mt-0.5">已掌握 ${state.masteredCards.length}/42</div>
         </button>
-        <button type="button" onclick="setGameMode('audio')" class="tap-card p-2.5 rounded-2xl bg-[var(--content)] border border-[var(--border)] text-left cursor-pointer">
+        <button type="button" onclick="window.openLobbyGame('audio')" class="tap-card p-2.5 rounded-2xl bg-[var(--content)] border border-[var(--border)] text-left cursor-pointer">
           <div class="font-extrabold text-[var(--primary)]">🎧 盲听打卡 (${state.audioDone.length})</div>
           <div class="text-[11px] text-[var(--muted-foreground)] mt-0.5">全书 15 题听写</div>
         </button>
@@ -3065,7 +3101,9 @@
           (on ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)] shadow-sm' : 'bg-[var(--content)] text-[var(--muted-foreground)] border-[var(--border)]') +
           (hideInA1 ? ' hidden' : '');
       });
+      if (m === 'espamon' && window.initEspaMon) window.initEspaMon();
       if (m === 'frog') initFrogGame();
+      if (m === 'puzzle') loadPuzzle();
       if (m === 'chase') initChaseGame();
       if (m === 'simvida') initSimVida();
       if (m === 'bomb') initBombGame();
@@ -3107,7 +3145,9 @@
       const qt = document.getElementById('quiz-lvl-title');
       if (qt) qt.textContent = `🚨 ${lvl} 专属高频排雷（错题自动入本）`;
       renderLeakRadar();
-      setGameMode(activeGameMode);
+      if (window.renderWeeklyScheduleBanner) window.renderWeeklyScheduleBanner();
+      if (window.inGameLobby && window.renderIllustratedLobby) window.renderIllustratedLobby();
+      else setGameMode(activeGameMode);
     }
 
     // ===================== V7 LIMITED-TIME 2X XP EVENT ROTATOR =====================
@@ -3117,15 +3157,16 @@
       return evs[activeEventIdx % Math.max(evs.length, 1)] || null;
     }
     function isBonusGame(gKey) {
-      const ev = getActiveEvent();
-      return ev && ev.game === gKey;
+      return window.isWeeklyBonusGame ? window.isWeeklyBonusGame(gKey) : false;
     }
     function rewardGameXP(gKey, basePts) {
-      const mult = isBonusGame(gKey) ? 2 : 1;
-      addXP(basePts * mult);
-      return basePts * mult;
+      const mult = window.getWeeklyMultiplier ? window.getWeeklyMultiplier(gKey) : 1;
+      const pts = Math.round(basePts * mult);
+      addXP(pts);
+      return pts;
     }
     function renderLimitedEventBanner() {
+      if (window.renderWeeklyScheduleBanner) { window.renderWeeklyScheduleBanner(); return; }
       const ev = getActiveEvent();
       if (!ev) return;
       const b = document.getElementById('limited-event-banner');
@@ -3156,8 +3197,8 @@
       playSfx('jump');
     });
     document.getElementById('btn-play-event').addEventListener('click', () => {
-      const ev = getActiveEvent();
-      if (ev) setGameMode(ev.game);
+      const sc = window.getTodayWeeklySchedule ? window.getTodayWeeklySchedule() : null;
+      if (sc && window.openLobbyGame) window.openLobbyGame(sc.primaryGame);
     });
 
     // Helper: normalize Spanish text for forgiving typing check (optional accent leniency!)
@@ -3166,8 +3207,8 @@
 
     // ===================== ARCADE A: 🐸 FROG POND CROSSING =====================
     const FROG_PADS = [
-      { x: 27, y: 84 }, { x: 112, y: 120 }, { x: 196, y: 66 }, { x: 282, y: 122 },
-      { x: 368, y: 66 }, { x: 454, y: 120 }, { x: 516, y: 74 }, { x: 571, y: 84 }
+      { x: 48, y: 145 }, { x: 132, y: 162 }, { x: 212, y: 114 }, { x: 294, y: 164 },
+      { x: 374, y: 112 }, { x: 452, y: 160 }, { x: 508, y: 120 }, { x: 556, y: 135 }
     ];
     let frogQueue = [], frogStep = 0, frogHearts = 3, frogConsecOk = 0, frogLocked = false, frogLvlCache = '', frogPaid = false;
 
@@ -3283,13 +3324,24 @@
     }
     document.getElementById('frog-restart').addEventListener('click', () => initFrogGame(true));
 
-    // ===================== ARCADE B: 🚓 POLICE CHASES THIEF =====================
-    let chaseIdx = 0, chaseDist = 50, chaseStreak = 0, chaseLocked = false, chaseLvlCache = '', chasePaid = false;
+    // ===================== ARCADE B: 🚓 3-STAGE ADAPTIVE MADRID HEIST CHASE =====================
+    const CHASE_RANKS = [
+      { lv: 1, title: 'Lv.1 菜鸟巡警', startDist: 60, stepOk: 15, stepErr: 10, maxDist: 95, jackpot: 180 },
+      { lv: 2, title: 'Lv.2 街区探长', startDist: 80, stepOk: 15, stepErr: 15, maxDist: 115, jackpot: 240 },
+      { lv: 3, title: 'Lv.3 马德里神探', startDist: 100, stepOk: 15, stepErr: 15, maxDist: 130, jackpot: 320 }
+    ];
+    let chaseIdx = 0, chaseDist = 60, chasePhase = 1, chaseCuffHits = 0, chaseStreak = 0, chaseLocked = false, chaseLvlCache = '', chasePaid = false;
+
+    function getChaseRankCfg() {
+      const lv = Math.max(1, Math.min(3, Number(state.chaseRank) || 1));
+      return CHASE_RANKS[lv - 1];
+    }
     function initChaseGame(forceNew=false) {
       const lvl = (activeLevel === 'A1' || activeLevel === 'A2') ? activeLevel : 'A2';
-      renderLimitedEventBanner();
+      if (window.renderWeeklyScheduleBanner) window.renderWeeklyScheduleBanner();
+      const rk = getChaseRankCfg();
       if (forceNew || chaseLvlCache !== lvl) {
-        chaseLvlCache = lvl; chaseDist = 50; chaseStreak = 0; chaseLocked = false;
+        chaseLvlCache = lvl; chaseDist = rk.startDist; chasePhase = 1; chaseCuffHits = 0; chaseStreak = 0; chaseLocked = false;
         if (forceNew) chasePaid = false;
       }
       if (!chasePaid && state.testMode === false) {
@@ -3304,34 +3356,53 @@
       const lvl = (activeLevel === 'A1' || activeLevel === 'A2') ? activeLevel : 'A2';
       const list = (window.CHASE_QUESTIONS || {})[lvl] || [];
       if (!list.length) return;
-      document.getElementById('chase-dist-txt').textContent = chaseDist <= 0 ? '0m (已抓捕!)' : `${chaseDist}m`;
+      const rk = getChaseRankCfg();
+      const phaseLabels = ['🔍 1. 现场锁线索', '🚧 2. 街头障碍追击', '🚔 3. 终极双连击收网'];
+      document.getElementById('chase-rank-txt').textContent = rk.title;
+      document.getElementById('chase-phase-txt').textContent = phaseLabels[chasePhase - 1];
+      document.getElementById('chase-dist-txt').textContent = chasePhase === 3 ? `合围中 (${chaseCuffHits}/2)` : `${chaseDist}m`;
       document.getElementById('chase-streak-txt').textContent = chaseStreak;
 
-      // Map distance (0..80m) -> police X (80..370), thief X (415..520)
-      const polX = Math.max(60, Math.min(395, 395 - chaseDist * 5.2));
-      const thfX = Math.max(415, Math.min(545, 420 + Math.max(0, chaseDist - 50) * 3.5));
+      const pbar = document.getElementById('chase-phase-bar');
+      if (pbar) {
+        pbar.innerHTML = phaseLabels.map((pl, idx) => {
+          const st = idx + 1;
+          const cls = st < chasePhase ? 'bg-[#16a34a] text-white' : st === chasePhase ? 'bg-[var(--primary)] text-white shadow' : 'bg-[var(--content)] text-[var(--muted-foreground)] border border-[var(--border)]';
+          return `<div class="py-1.5 px-1 rounded-xl ${cls}">${pl}</div>`;
+        }).join('');
+      }
+
+      const polX = chasePhase === 3 ? 385 : Math.max(60, Math.min(370, 370 - (chaseDist / rk.maxDist) * 300));
+      const thfX = chasePhase === 3 ? 430 : Math.max(430, Math.min(540, 440 + Math.max(0, chaseDist - rk.startDist) * 1.8));
       const pG = document.getElementById('chase-police-g');
       const tG = document.getElementById('chase-thief-g');
       const tB = document.getElementById('chase-thief-bubble');
-      if (pG) pG.setAttribute('transform', `translate(${polX}, 102)`);
-      if (tG) tG.setAttribute('transform', `translate(${thfX}, 96)`);
-      if (tB) tB.textContent = chaseDist <= 0 ? '😭 投降!' : chaseDist <= 20 ? '😱 救命!' : '😜 追不上!';
+      if (pG) pG.setAttribute('transform', `translate(${polX}, 146)`);
+      if (tG) tG.setAttribute('transform', `translate(${thfX}, 138)`);
+      if (tB) tB.textContent = chaseCuffHits >= 2 ? '😭 投降!' : chasePhase === 3 ? '😱 被包围了!' : chaseStreak >= 2 ? '💨 警车开氮气了!' : '😜 追不上!';
 
       const box = document.getElementById('chase-q-box');
-      if (chaseDist <= 0) {
-        const bonus = rewardGameXP('chase', 180); state.arcadeWins = (state.arcadeWins || 0) + 1; chasePaid = false;
-        markGameStar('chase'); playSfx('win'); burstConfetti();
-        box.innerHTML = `<div class="text-center space-y-2.5 py-2"><div class="text-lg font-black text-[var(--success)]">🚔 ¡Atrapado! 抓捕归案，海鲜饭夺回来了！（+${bonus} XP）</div><button type="button" onclick="initChaseGame(true)" class="px-5 py-2.5 rounded-2xl duo-btn font-black cursor-pointer">🚓 开启下一场追捕！</button></div>`;
+      if (chaseCuffHits >= 2) {
+        const mult = window.getWeeklyMultiplier ? window.getWeeklyMultiplier('chase') : 1;
+        const bonus = Math.round(rk.jackpot * mult);
+        addXP(bonus); state.arcadeWins = (state.arcadeWins || 0) + 1;
+        state.chaseRank = Math.min(3, (Number(state.chaseRank) || 1) + 1);
+        chasePaid = false; markGameStar('chase'); playSfx('win'); burstConfetti(); saveState(); updateAllUI();
+        box.innerHTML = `<div class="text-center space-y-2.5 py-2"><div class="text-lg font-black text-[var(--success)]">🚔 ¡Atrapado! 3 阶段全胜抓捕归案！（+${bonus} XP）</div><div class="text-[var(--muted-foreground)]">🎖️ 警衔自适应晋升至 <strong>Lv.${state.chaseRank}</strong>，下次追捕更刺激！</div><button type="button" onclick="initChaseGame(true)" class="px-5 py-2.5 rounded-2xl duo-btn font-black cursor-pointer">🚓 接受新通缉令！</button></div>`;
         return;
       }
-      if (chaseDist >= 80) {
-        box.innerHTML = `<div class="text-center space-y-2.5 py-2"><div class="text-base font-black text-[var(--error)]">💨 哎呀！小偷溜进小巷逃跑了！</div><button type="button" onclick="initChaseGame(true)" class="px-5 py-2.5 rounded-2xl duo-btn font-black cursor-pointer">🚓 立刻重新追捕！</button></div>`;
+      if (chaseDist >= rk.maxDist) {
+        state.chaseRank = Math.max(1, (Number(state.chaseRank) || 1) - 1);
+        chasePaid = false; saveState();
+        box.innerHTML = `<div class="text-center space-y-2.5 py-2"><div class="text-base font-black text-[var(--error)]">💨 小偷甩开警车溜进小巷啦！</div><div class="text-[var(--muted-foreground)]">自适应系统已将警衔难度微调至 <strong>Lv.${state.chaseRank}</strong>，下一局轻松抓回！</div><button type="button" onclick="initChaseGame(true)" class="px-5 py-2.5 rounded-2xl duo-btn font-black cursor-pointer">🚓 立刻重新追捕！</button></div>`;
         return;
       }
       const q = list[chaseIdx % list.length];
       const opts = q.opts.map((t, i) => ({ t, ok: i === q.ans })).sort(() => Math.random() - 0.5);
+      const stageHint = chasePhase === 1 ? '🔍 阶段1 · 答对锁定线索出发追击！' : chasePhase === 2 ? (chaseStreak >= 1 ? '⚡ 再对 1 题触发警笛氮气双倍加速！' : '🚧 阶段2 · 追到 0m 进入最终合围！') : `🚔 阶段3 终极合围 · 连对 2 题戴上手铐 (${chaseCuffHits}/2)！`;
       box.innerHTML = `
-        <div class="text-sm font-black">🚨 警情通报：${q.q}</div>
+        <div class="text-[11px] font-black text-[var(--primary)]">${stageHint}</div>
+        <div class="text-sm font-black">🚨 ${q.q}</div>
         <div id="chase-opts" class="grid grid-cols-1 sm:grid-cols-3 gap-2"></div>
       `;
       const ow = document.getElementById('chase-opts');
@@ -3343,20 +3414,29 @@
           if (chaseLocked) return; chaseLocked = true;
           const ban = document.getElementById('chase-banana');
           if (o.ok) {
-            chaseDist = Math.max(0, chaseDist - 15); chaseStreak++;
-            const xp = rewardGameXP('chase', 10);
-            playSfx('siren'); speakES(o.t);
+            chaseStreak++; playSfx('siren'); speakES(o.t);
             b.style.background = '#16a34a'; b.style.color = '#fff';
-            showDuoReaction(true, `🚓 鸣笛加速！拉近 15 米！${isBonusGame('chase') ? ' (2×!)' : ''}`, q.exp, xp);
+            if (chasePhase === 1) {
+              chasePhase = 2; chaseDist = Math.max(15, chaseDist - 15);
+              showDuoReaction(true, '🔍 线索锁定！警车全速出击！', q.exp, 10); addXP(10);
+            } else if (chasePhase === 2) {
+              const nitro = chaseStreak >= 2 ? 10 : 0;
+              chaseDist = Math.max(0, chaseDist - (rk.stepOk + nitro));
+              if (chaseDist <= 0) chasePhase = 3;
+              showDuoReaction(true, nitro ? `⚡ 氮气加速拉近 ${rk.stepOk + nitro}m！` : `🚓 鸣笛拉近 ${rk.stepOk}m！`, q.exp, 10); addXP(10);
+            } else {
+              chaseCuffHits++;
+              showDuoReaction(true, `🚔 合围成功 (${chaseCuffHits}/2)！`, q.exp, 15); addXP(15);
+            }
           } else {
-            chaseDist = Math.min(80, chaseDist + 15); chaseStreak = 0;
-            playSfx('err');
+            chaseStreak = 0; playSfx('err');
             if (ban) { ban.setAttribute('opacity', '1'); setTimeout(() => ban.setAttribute('opacity', '0'), 900); }
             b.classList.add('anim-shake'); b.style.borderColor = 'var(--error)';
-            showDuoReaction(false, '🍌 踩到小偷香蕉皮！拉远 15 米！', `正解：${q.opts[q.ans]} · ${q.exp}`, 0);
+            if (chasePhase === 3) { chasePhase = 2; chaseDist = 25; chaseCuffHits = 0; showDuoReaction(false, '💨 小偷挣脱包围圈溜出 25m！快追回去！', `正解：${q.opts[q.ans]} · ${q.exp}`, 0); }
+            else { chaseDist = Math.min(rk.maxDist, chaseDist + rk.stepErr); showDuoReaction(false, `🍌 踩到香蕉皮！拉远 ${rk.stepErr}m！`, `正解：${q.opts[q.ans]} · ${q.exp}`, 0); }
           }
           chaseIdx++;
-          setTimeout(() => { chaseLocked = false; renderChaseStage(); }, 750);
+          setTimeout(() => { chaseLocked = false; renderChaseStage(); }, 780);
         });
         ow.appendChild(b);
       });
@@ -3793,7 +3873,25 @@
 
       const q = aiQueue[aiRound];
       if (!q) return;
-      document.getElementById('ai-thought-txt').textContent = `${tier.name} 正在挠头看第 ${aiRound + 1} 题…快抢答！`;
+      if (window._stopAiBuzzer) window._stopAiBuzzer();
+      const tStart = performance.now();
+      // Adaptive AI thinking speed (slower for Lv.1 Bobi, faster for Lv.4 Champion!)
+      const aiBaseSec = [5.2, 3.9, 2.8, 1.9][tier.lv - 1] || 4.5;
+      const aiTimeSec = +(aiBaseSec + (Math.random() * 1.4 - 0.4)).toFixed(2);
+      const buzzBar = document.getElementById('ai-buzz-bar');
+      const timerTxt = document.getElementById('ai-timer-txt');
+      if (buzzBar) buzzBar.style.width = '0%';
+      const iv = setInterval(() => {
+        const elap = (performance.now() - tStart) / 1000;
+        if (timerTxt) timerTxt.textContent = `⏱️ ${elap.toFixed(2)}s`;
+        if (buzzBar) buzzBar.style.width = Math.min(100, Math.round((elap / aiTimeSec) * 100)) + '%';
+        if (elap >= aiTimeSec && !aiLocked) {
+          document.getElementById('ai-thought-txt').textContent = `🔔 ${tier.name} 已在 ${aiTimeSec}s 拍下抢答器！快作答！`;
+        }
+      }, 80);
+      window._stopAiBuzzer = () => clearInterval(iv);
+
+      document.getElementById('ai-thought-txt').textContent = `⚡ 抢答开始！比比谁对得又快又准！`;
       const shuffled = [...q.opts].sort(() => Math.random() - 0.5);
       box.innerHTML = `
         <div class="text-sm sm:text-base font-black text-center">${q.q}</div>
@@ -3806,23 +3904,33 @@
         b.className = 'p-3 rounded-2xl duo-btn-ghost font-extrabold text-xs sm:text-sm cursor-pointer';
         b.textContent = optTxt;
         b.addEventListener('click', () => {
-          if (aiLocked) return; aiLocked = true; fb.classList.remove('hidden');
+          if (aiLocked) return; aiLocked = true; clearInterval(iv); fb.classList.remove('hidden');
+          const mySec = +((performance.now() - tStart) / 1000).toFixed(2);
           const meOk = (optTxt === q.ansText);
-          // Adaptive AI rolls according to its current tier accuracy!
           const botOk = Math.random() < tier.acc;
-          if (meOk) { aiMeScore += 20; playSfx('ok'); speakES(q.ansText); b.style.background = '#16a34a'; b.style.color = '#fff'; }
+          let mePts = 0, botPts = 0, speedMsg = '';
+          if (meOk && botOk) {
+            if (mySec <= aiTimeSec) { mePts = 30; botPts = 15; speedMsg = `⚡ 双方全对·你抢答更快！(${mySec}s vs AI ${aiTimeSec}s → 你+30 / AI+15)`; }
+            else { mePts = 15; botPts = 30; speedMsg = `🤖 双方全对·AI手速略快！(${mySec}s vs AI ${aiTimeSec}s → 你+15 / AI+30)`; }
+          } else if (meOk) {
+            mePts = 25; speedMsg = `✅ 你 ${mySec}s 答对(+25) · ${tier.name} 踩雷翻车 😅 (+0)`;
+          } else if (botOk) {
+            botPts = 25; speedMsg = `❌ 你答错了 · ${tier.name} (${aiTimeSec}s) 抢答得分 (+25)`;
+          } else {
+            speedMsg = `😅 双方双双踩雷！都没得分 (+0)`;
+          }
+          aiMeScore += mePts; aiBotScore += botPts;
+          if (meOk) { playSfx('ok'); speakES(q.ansText); b.style.background = '#16a34a'; b.style.color = '#fff'; }
           else { playSfx('err'); b.classList.add('anim-shake'); b.style.borderColor = '#dc2626'; }
-          if (botOk) aiBotScore += 20;
-          const botMsg = botOk ? `${tier.name} 也答对了 (+20)` : `${tier.name} 居然踩雷答错了 😅 (+0)`;
-          document.getElementById('ai-thought-txt').textContent = botMsg;
+          document.getElementById('ai-thought-txt').textContent = speedMsg;
           document.getElementById('ai-me-score').textContent = aiMeScore;
           document.getElementById('ai-bot-score').textContent = aiBotScore;
           fb.style.borderColor = meOk ? '#16a34a' : '#dc2626';
-          fb.innerHTML = `${meOk ? '✅ 你答对了 (+20分)！' : '❌ 正解是 <strong>' + q.ansText + '</strong>。'} · ${botMsg}<br>💡 ${q.exp}`;
-          showDuoReaction(meOk, meOk ? `🤖 回合 #${aiRound+1} 得分！` : `😅 正解：${q.ansText}`, botMsg, meOk ? 10 : 0);
-          if (meOk) rewardGameXP('aibot', 10);
+          fb.innerHTML = `<strong>${speedMsg}</strong><br>💡 正解：<strong>${q.ansText}</strong> · ${q.exp}`;
+          showDuoReaction(meOk, mePts >= 30 ? `⚡ 极速抢答完胜！(${mySec}s)` : meOk ? `✅ 答对得分 +${mePts}` : `😅 正解：${q.ansText}`, speedMsg, meOk ? 12 : 0);
+          if (meOk) rewardGameXP('aibot', 12);
           aiRound++;
-          setTimeout(() => { aiLocked = false; renderAiBotStage(); }, 1550);
+          setTimeout(() => { aiLocked = false; renderAiBotStage(); }, 1800);
         });
         ow.appendChild(b);
       });
@@ -3978,6 +4086,7 @@
       document.getElementById('pz-fb').classList.add('hidden');
       document.getElementById('pz-listen-hint').onclick = () => speakES(item.tokens.join(' '));
       renderPuzzleTiles();
+      if (window.renderTowerVisual) window.renderTowerVisual();
     }
     function renderPuzzleTiles() {
       const ans = document.getElementById('pz-answer-zone');
@@ -4006,11 +4115,35 @@
       const got = pzPicked.map(x => x.text).join(' '), exp = item.tokens.join(' ');
       const fb = document.getElementById('pz-fb'); fb.classList.remove('hidden');
       if (got === exp) {
-        pzScore++; addXP(8); speakES(exp); if (pzScore >= 3) markGameStar('puzzle');
+        pzScore++; window.towerFloorsBuilt = (window.towerFloorsBuilt || 0) + 1;
+        if (window.towerCracks > 0) window.towerCracks--;
+        playSfx('ok'); speakES(exp);
         document.getElementById('pz-score').textContent = pzScore;
-        fb.style.borderColor = 'var(--success)'; fb.innerHTML = `✅ 完美！<strong>${exp}</strong><br>🔍 ${item.tip}`;
+        if (window.towerFloorsBuilt >= 5) {
+          const mult = window.getWeeklyMultiplier ? window.getWeeklyMultiplier('puzzle') : 1;
+          const bonus = Math.round(200 * mult);
+          addXP(bonus); state.arcadeWins = (state.arcadeWins || 0) + 1; markGameStar('puzzle'); playSfx('win'); burstConfetti();
+          showDuoReaction(true, `👑 5 层马德里地标封顶竣工！（+${bonus} XP）`, `${exp} · 再建一座新地标吧！`, bonus);
+          fb.style.borderColor = 'var(--success)'; fb.innerHTML = `👑 <strong>5 层封顶大吉！</strong>${exp}<br>🔍 ${item.tip}`;
+          if (window.renderTowerVisual) window.renderTowerVisual();
+          setTimeout(() => { window.towerFloorsBuilt = 0; window.towerCracks = 0; pzIdx++; loadPuzzle(); }, 2000);
+        } else {
+          addXP(12);
+          showDuoReaction(true, `🏗️ 成功盖起第 ${window.towerFloorsBuilt}/5 层！`, item.tip, 12);
+          fb.style.borderColor = 'var(--success)'; fb.innerHTML = `✅ <strong>第 ${window.towerFloorsBuilt} 层吊装成功！</strong><strong>${exp}</strong><br>🔍 ${item.tip}`;
+          if (window.renderTowerVisual) window.renderTowerVisual();
+        }
       } else {
+        window.towerCracks = (window.towerCracks || 0) + 1;
+        playSfx('err');
+        if (window.towerCracks >= 3) {
+          showDuoReaction(false, '💥 地基裂纹满 3 条，大楼晃塌重头再建！', `正解：${exp}`, 0);
+          window.towerFloorsBuilt = 0; window.towerCracks = 0;
+        } else {
+          showDuoReaction(false, `🚧 砖块放歪啦！地基裂纹 ${window.towerCracks}/3（拼对可修复！）`, item.tip, 0);
+        }
         fb.style.borderColor = 'var(--error)'; fb.innerHTML = `❌ 语序差一点！提示：${item.tip}`;
+        if (window.renderTowerVisual) window.renderTowerVisual();
       }
     });
     document.getElementById('pz-next').addEventListener('click', () => { pzIdx++; loadPuzzle(); });
