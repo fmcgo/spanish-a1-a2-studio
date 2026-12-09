@@ -413,7 +413,7 @@
 
   // PURE 10 RANKED ARCADE GAMES — 100% Illustrated 16:9 Cover Cards!
   const LOBBY_GAMES = [
-    { id: 'espamon', title: '🐉 口袋西语 2.0 RPG',   sub: '6大限时地图 · 36进化宠 · 铁匠铺+15 · T10王者BOSS', img: 'assets/cover_espamon.jpg',  tier: '👑 T1–T10', fee: '免费冒险' },
+    { id: 'espamon', title: '🐉 口袋西语 2.5 RPG',   sub: '6大限时地图 · 72只8族进化宠 · 铁匠铺+15 · T10龙神BOSS', img: 'assets/cover_espamon.jpg',  tier: '👑 T1–T10', fee: '免费冒险' },
     { id: 'frog',    title: '🐸 荷塘青蛙大冒险',     sub: '实景荷塘动画填空 · 连对回血 · 飞虫连击',     img: 'assets/cover_frog.jpg',     tier: '🥉 青铜+',   fee: '门票 -20' },
     { id: 'chase',   title: '🚓 马德里 3 阶段大追捕', sub: '线索→障碍氮气→终极收网 · 警衔自适应',       img: 'assets/cover_chase.jpg',    tier: '🥈 白银+',   fee: '门票 -40' },
     { id: 'puzzle',  title: '🏗️ 西语筑城盖楼',        sub: '铺地基拼砖块 · 吊车逐层盖起5层马德里高楼',   img: 'assets/cover_tower.jpg',    tier: '🥈 白银+',   fee: '免费筑城' },

@@ -34,7 +34,7 @@ window.ESPAMON_MAPS = [
     bg: 'linear-gradient(135deg,#bbf7d0,#86efac,#34d399)',
     arenaBg: 'linear-gradient(180deg,#bae6fd 0%,#dcfce7 55%,#4ade80 100%)',
     desc: '限时 10 秒/题 · 练手热身、攒矿石与橙子，发现第一把铁剑并挑战草坪守门员！',
-    monsters: ['p01','p02','p03','p04','p05','p06'],
+    monsters: ["p01", "p02", "p03", "p04", "p05", "p37", "p38", "p39", "p40", "p41", "p42", "p06"],
     bossId: 'p06',
     lootPool: ['w_wood','w_iron','a_cloth','a_leather','b_basic','k_sandal']
   },
@@ -44,7 +44,7 @@ window.ESPAMON_MAPS = [
     bg: 'linear-gradient(135deg,#bae6fd,#38bdf8,#0284c7)',
     arenaBg: 'linear-gradient(180deg,#7dd3fc 0%,#e0f2fe 52%,#fde68a 100%)',
     desc: '限时 9 秒/题 · 海风加速！击败海滩精英有概率爆出 🔵 稀有托莱多细剑与超级球！',
-    monsters: ['p07','p08','p09','p10','p11','p12'],
+    monsters: ["p07", "p08", "p09", "p10", "p11", "p43", "p44", "p45", "p46", "p47", "p48", "p12"],
     bossId: 'p12',
     lootPool: ['w_iron','w_toledo','a_leather','a_matador','b_super','k_runner']
   },
@@ -54,7 +54,7 @@ window.ESPAMON_MAPS = [
     bg: 'linear-gradient(135deg,#fde68a,#f59e0b,#b45309)',
     arenaBg: 'linear-gradient(180deg,#fed7aa 0%,#fef3c7 52%,#a8a29e 100%)',
     desc: '限时 8 秒/题 · 古城高甲怪出没！需要 +6 以上兵器与连续答对触发破甲连击！',
-    monsters: ['p13','p14','p15','p16','p17','p18'],
+    monsters: ["p13", "p14", "p15", "p16", "p17", "p49", "p50", "p51", "p52", "p53", "p54", "p18"],
     bossId: 'p18',
     lootPool: ['w_toledo','w_lance','a_matador','a_alhambra','b_super','k_wind']
   },
@@ -64,7 +64,7 @@ window.ESPAMON_MAPS = [
     bg: 'linear-gradient(135deg,#ddd6fe,#8b5cf6,#4c1d95)',
     arenaBg: 'linear-gradient(180deg,#312e81 0%,#6d28d9 52%,#1e1b4b 100%)',
     desc: '限时 7 秒/题 · 月夜秘境！高概率掉落 🟣 史诗紫装（上限+12）与顶级海鲜饭饲料！',
-    monsters: ['p19','p20','p21','p22','p23','p24'],
+    monsters: ["p19", "p20", "p21", "p22", "p23", "p55", "p56", "p57", "p58", "p59", "p60", "p24"],
     bossId: 'p24',
     lootPool: ['w_lance','w_staff','a_alhambra','b_ultra','k_wind']
   },
@@ -74,7 +74,7 @@ window.ESPAMON_MAPS = [
     bg: 'linear-gradient(135deg,#fecaca,#f97316,#b91c1c)',
     arenaBg: 'linear-gradient(180deg,#7f1d1d 0%,#dc2626 52%,#292524 100%)',
     desc: '限时 6 秒/题 · 极速熔岩试炼！可罕见发现 🟡 传说金装（上限+15）迎战终极道馆！',
-    monsters: ['p25','p26','p27','p28','p29','p30'],
+    monsters: ["p25", "p26", "p27", "p28", "p29", "p61", "p62", "p63", "p64", "p65", "p66", "p30"],
     bossId: 'p30',
     lootPool: ['w_staff','w_cervantes','a_alhambra','a_crown','b_ultra','b_master','k_thunder']
   },
@@ -84,61 +84,1966 @@ window.ESPAMON_MAPS = [
     bg: 'linear-gradient(135deg,#fef08a,#f59e0b,#dc2626)',
     arenaBg: 'linear-gradient(180deg,#1e1b4b 0%,#7f1d1d 55%,#f59e0b 100%)',
     desc: '极限 5 秒/题！高护甲 + 5 层语法护盾！装备与西语速度未成型只会刮痧 -1/-2 HP！',
-    monsters: ['p31','p32','p33','p34','p35','p36'],
+    monsters: ["p31", "p32", "p33", "p34", "p35", "p67", "p68", "p69", "p70", "p71", "p72", "p36"],
     bossId: 'p36',
     lootPool: ['w_cervantes','a_crown','b_master','k_thunder']
   }
 ];
 
 // 36 Evolving Spanish-Culture Pets (6 per Map, 3-Stage Evolution, Armor & Shield on Bosses!)
+window.ESPAMON_TRIBES = [{"id": "all", "icon": "🌟", "name": "全部种族"}, {"id": "dragon", "icon": "🔥", "name": "烈焰龙族"}, {"id": "plant", "icon": "🌿", "name": "果蔬草灵"}, {"id": "aquatic", "icon": "🌊", "name": "碧海浪族"}, {"id": "beast", "icon": "🦁", "name": "狂野兽族"}, {"id": "bird", "icon": "🦅", "name": "苍穹羽族"}, {"id": "cat", "icon": "🐱", "name": "幽影灵猫"}, {"id": "knight", "icon": "⚔️", "name": "钢铁骑士"}, {"id": "spirit", "icon": "✨", "name": "星辉秘灵"}];
+
 window.ESPAMON_DEX = [
-  // Map 1: 🌿 太阳门青草坪
-  { id:'p01', map:'m1_sol', rarity:'common',    emoji:'🍅', evos:['🍅 番茄小豆','🍅⚔️ 番茄骑士','🍅👑 番茄节领主'], es:'Tomatín',     hp:75,   atk:10, armor:0,  shield:0, exp:28, catchBase:0.62, skill:'阳阴性词伤害 +15%', bonus:'gender' },
-  { id:'p02', map:'m1_sol', rarity:'common',    emoji:'🍊', evos:['🍊 瓦伦小橙','🍊✨ 金橙法师','🍊☀️ 太阳橙王'],   es:'Naranjito',   hp:85,   atk:12, armor:2,  shield:0, exp:32, catchBase:0.58, skill:'答题回复 +4 HP',     bonus:'heal' },
-  { id:'p03', map:'m1_sol', rarity:'common',    emoji:'🥖', evos:['🥖 法棍小童','🥖🛡️ 脆皮守卫','🥖🏰 面包堡主'],   es:'Baguettón',   hp:95,   atk:11, armor:4,  shield:0, exp:35, catchBase:0.55, skill:'受到伤害 -10%',      bonus:'def' },
-  { id:'p04', map:'m1_sol', rarity:'rare',      emoji:'🦜', evos:['🦜 小辣椒雏','🦜🎩 俏皮鹦鹉','🦜🔥 火焰歌王'],   es:'Loro Picante',hp:110,  atk:15, armor:4,  shield:0, exp:48, catchBase:0.44, skill:'极速暴击率 +12%',    bonus:'crit' },
-  { id:'p05', map:'m1_sol', rarity:'epic',      emoji:'🐻', evos:['🐻 草莓小熊','🐻🍓 太阳门熊','🐻👑 马德里守护熊'],es:'Oso Madroño', hp:145,  atk:18, armor:7,  shield:1, exp:68, catchBase:0.32, skill:'全西语攻击 +15%',    bonus:'atk' },
-  { id:'p06', map:'m1_sol', rarity:'rare',      emoji:'🛡️', evos:['🛡️ 草原卫兵','🛡️⚔️ 青铜馆主','🛡️👑 太阳门元帅'], es:'Guardián Sol',hp:220,  atk:22, armor:12, shield:2, exp:110,catchBase:0.28, skill:'道馆守门BOSS · 破甲+4', bonus:'pen', isBoss:true },
-
-  // Map 2: 🏖️ 巴塞罗那碧海滩
-  { id:'p07', map:'m2_bcn', rarity:'common',    emoji:'🦀', evos:['🦀 沙滩小蟹','🦀✂️ 铁钳蟹将','🦀🌊 碧海蟹王'],   es:'Cangrejín',   hp:155,  atk:20, armor:8,  shield:0, exp:55, catchBase:0.52, skill:'动词变位伤害 +15%',  bonus:'conj' },
-  { id:'p08', map:'m2_bcn', rarity:'common',    emoji:'🍤', evos:['🍤 蒜香小虾','🍤🔥 铁板虾侠','🍤👑 龙虾大厨'],   es:'Gambita',     hp:165,  atk:22, armor:9,  shield:0, exp:60, catchBase:0.50, skill:'美食掉率 +20%',      bonus:'loot' },
-  { id:'p09', map:'m2_bcn', rarity:'common',    emoji:'🐙', evos:['🐙 八爪墨鱼','🐙🔢 数字章鱼','🐙🌌 算术海皇'],   es:'Pulpito',     hp:180,  atk:24, armor:11, shield:0, exp:68, catchBase:0.46, skill:'数字/时间暴击翻倍',  bonus:'crit' },
-  { id:'p10', map:'m2_bcn', rarity:'rare',      emoji:'🦎', evos:['🦎 高迪花蜥','🦎🎨 彩瓷龙蜥','🦎🏛️ 奎尔圣蜥'],   es:'Lagarto Gaudí',hp:215, atk:28, armor:14, shield:1, exp:88, catchBase:0.36, skill:'破甲 +6 · 攻 +12%',  bonus:'pen' },
-  { id:'p11', map:'m2_bcn', rarity:'epic',      emoji:'🐬', evos:['🐬 浪花海豚','🐬⚡ 碧浪先锋','🐬👑 地中海圣豚'], es:'Delfín Mar',  hp:250,  atk:32, armor:16, shield:1, exp:115,catchBase:0.26, skill:'答题倒计时 +1.5秒',  bonus:'time' },
-  { id:'p12', map:'m2_bcn', rarity:'epic',      emoji:'🦈', evos:['🦈 狂浪幼鲨','🦈🌊 银浪馆主','🦈👑 深海霸主'],   es:'Tiburón BCN', hp:420,  atk:38, armor:26, shield:3, exp:190,catchBase:0.22, skill:'海滩道馆BOSS · 强护甲', bonus:'atk', isBoss:true },
-
-  // Map 3: 🏰 托莱多古城迷宫
-  { id:'p13', map:'m3_toledo', rarity:'common', emoji:'🦉', evos:['🦉 书院小鸮','🦉📖 语法猫头鹰','🦉✨ 博学圣鸮'], es:'Búho Sabio',  hp:260,  atk:32, armor:18, shield:0, exp:95, catchBase:0.46, skill:'语法题伤害 +22%',    bonus:'atk' },
-  { id:'p14', map:'m3_toledo', rarity:'common', emoji:'🐈', evos:['🐈 古巷黑猫','🐈🧭 方位灵猫','🐈🌙 影步猫王'],   es:'Gato Toledo', hp:280,  atk:35, armor:20, shield:0, exp:105,catchBase:0.44, skill:'极速答题暴击 +18%',  bonus:'crit' },
-  { id:'p15', map:'m3_toledo', rarity:'common', emoji:'🐴', evos:['🐴 瘦马罗西','🐴🛡️ 骑士战马','🐴⚡ 风车天马'],   es:'Rocinante',   hp:310,  atk:36, armor:23, shield:0, exp:115,catchBase:0.42, skill:'生命上限 +20%',      bonus:'def' },
-  { id:'p16', map:'m3_toledo', rarity:'rare',   emoji:'⚔️', evos:['⚔️ 铁剑灵','⚔️🔥 托莱多剑魂','⚔️👑 铸剑圣灵'],   es:'Espada Viva', hp:355,  atk:44, armor:26, shield:1, exp:145,catchBase:0.32, skill:'无视敌人 15% 护甲',  bonus:'pen' },
-  { id:'p17', map:'m3_toledo', rarity:'epic',   emoji:'🦁', evos:['🦁 纹章幼狮','🦁🛡️ 黄金狮卫','🦁👑 卡斯蒂亚狮王'],es:'León Real',   hp:410,  atk:48, armor:30, shield:2, exp:185,catchBase:0.24, skill:'连击倍率额外 +0.25×',bonus:'atk' },
-  { id:'p18', map:'m3_toledo', rarity:'epic',   emoji:'🗿', evos:['🗿 古堡石像','🗿⚔️ 锻钢馆主','🗿👑 托莱多巨像'], es:'Gólem Acero', hp:680,  atk:56, armor:46, shield:3, exp:290,catchBase:0.18, skill:'古城道馆BOSS · 重甲', bonus:'pen', isBoss:true },
-
-  // Map 4: 🕌 阿尔罕布拉夜花园
-  { id:'p19', map:'m4_alhambra',rarity:'common',emoji:'🦚', evos:['🦚 翠羽孔雀','🦚🌺 宫廷蓝雀','🦚👑 极光凤雀'],   es:'Pavo Real',   hp:420,  atk:48, armor:32, shield:0, exp:150,catchBase:0.42, skill:'比较级/词汇 +20%',   bonus:'atk' },
-  { id:'p20', map:'m4_alhambra',rarity:'common',emoji:'🦊', evos:['🦊 石榴小狐','🦊🌙 夜花园灵狐','🦊✨ 九尾幻狐'], es:'Zorro Granada',hp:450, atk:52, armor:35, shield:0, exp:165,catchBase:0.40, skill:'捕捉成功率 +10%',    bonus:'loot' },
-  { id:'p21', map:'m4_alhambra',rarity:'rare',  emoji:'🧞', evos:['🧞 瓷灯小灵','🧞💨 宫殿灯神','🧞🌌 星辉魔神'],   es:'Genio Alhambra',hp:520,atk:58, armor:40, shield:1, exp:210,catchBase:0.30, skill:'答题倒计时 +2.0秒',  bonus:'time' },
-  { id:'p22', map:'m4_alhambra',rarity:'rare',  emoji:'🦢', evos:['🦢 喷泉白天鹅','🦢💎 水晶天鹅','🦢👑 圣泉神鹅'], es:'Cisne Fuente',hp:540,  atk:55, armor:44, shield:1, exp:220,catchBase:0.30, skill:'每次答对回血 +12HP', bonus:'heal' },
-  { id:'p23', map:'m4_alhambra',rarity:'epic',  emoji:'🦄', evos:['🦄 月光幼角','🦄✨ 星芒独角兽','🦄🌌 银河圣兽'], es:'Unicornio Luz',hp:620, atk:68, armor:48, shield:2, exp:280,catchBase:0.20, skill:'暴击率 +25% · 破甲', bonus:'crit' },
-  { id:'p24', map:'m4_alhambra',rarity:'legendary',emoji:'🌙',evos:['🌙 弯月侍者','🌙🔮 星辉馆主','🌙👑 阿尔罕布拉月神'],es:'Luna Granada',hp:1050,atk:78, armor:72, shield:4, exp:440,catchBase:0.15, skill:'夜花园BOSS · 4层星盾',bonus:'pen', isBoss:true },
-
-  // Map 5: 🌋 塞维利亚烈焰火山
-  { id:'p25', map:'m5_sevilla', rarity:'common',emoji:'🌶️', evos:['🌶️ 魔鬼小椒','🌶️🔥 喷火辣将','🌶️🌋 熔岩椒王'],   es:'Guindilla',   hp:640,  atk:68, armor:50, shield:0, exp:230,catchBase:0.38, skill:'过去时伤害 +25%',    bonus:'conj' },
-  { id:'p26', map:'m5_sevilla', rarity:'common',emoji:'🦂', evos:['🦂 沙丘赤蝎','🦂🔥 烈焰毒蝎','🦂👑 炽沙蝎皇'],   es:'Escorpión',   hp:690,  atk:74, armor:54, shield:0, exp:250,catchBase:0.36, skill:'破甲 +15',           bonus:'pen' },
-  { id:'p27', map:'m5_sevilla', rarity:'rare',  emoji:'💃', evos:['💃 扇舞火灵','💃🌹 弗拉门戈姬','💃🔥 红裙舞神'], es:'Flamenca',    hp:760,  atk:82, armor:60, shield:1, exp:310,catchBase:0.26, skill:'连击伤害额外 +0.35×',bonus:'crit' },
-  { id:'p28', map:'m5_sevilla', rarity:'epic',  emoji:'🐂', evos:['🐂 黑焰小牛','🐂⚡ 烈火斗牛','🐂👑 安达卢西亚牛魔'],es:'Toro Fuego',  hp:880,  atk:92, armor:70, shield:2, exp:390,catchBase:0.20, skill:'攻防双加成 +22%',    bonus:'atk' },
-  { id:'p29', map:'m5_sevilla', rarity:'legendary',emoji:'🦅',evos:['🦅 烈阳雏凤','🦅🔥 不死火凤','🦅☀️ 塞维利亚圣凰'],es:'Fénix Sol',   hp:980,  atk:104,armor:76, shield:2, exp:480,catchBase:0.14, skill:'复活护盾 + 吸血',    bonus:'heal' },
-  { id:'p30', map:'m5_sevilla', rarity:'legendary',emoji:'🌋',evos:['🌋 熔岩守卫','🌋🔥 炽焰馆主','🌋👑 火山泰坦'],   es:'Titán Sevilla',hp:1650,atk:115,armor:108,shield:4, exp:680,catchBase:0.12, skill:'火山BOSS · 熔岩重甲', bonus:'pen', isBoss:true },
-
-  // Map 6: 👑 马德里王者道馆 (ULTRA-ARMORED ENDGAME BOSSES!)
-  { id:'p31', map:'m6_madrid',  rarity:'rare',  emoji:'🤺', evos:['🤺 皇家剑士','🤺⚡ 银霜决斗者','🤺👑 宫廷首席剑圣'],es:'Esgrimista',  hp:1100, atk:105,armor:88, shield:2, exp:420,catchBase:0.22, skill:'极速秒杀伤害 +35%',  bonus:'crit' },
-  { id:'p32', map:'m6_madrid',  rarity:'epic',  emoji:'🐉', evos:['🐉 语法幼龙','🐉🔥 虚拟式飞龙','🐉⚡ 苍穹龙王'], es:'Dragón Subj', hp:1320, atk:122,armor:104,shield:3, exp:540,catchBase:0.16, skill:'高难语法穿甲 +30',   bonus:'pen' },
-  { id:'p33', map:'m6_madrid',  rarity:'epic',  emoji:'🦚', evos:['🦚 金羽使者','🦚👑 皇宫星凰','🦚🌌 太阳门神鸟'], es:'Ave Real',    hp:1400, atk:128,armor:110,shield:3, exp:580,catchBase:0.15, skill:'倒计时 +2.5秒 · 暴击',bonus:'time' },
-  { id:'p34', map:'m6_madrid',  rarity:'legendary',emoji:'🐴',evos:['🐴 圣枪骑士','🐴⚔️ 唐吉诃德魂','🐴🌟 理想主义圣骑'],es:'Don Quijote', hp:1750, atk:145,armor:130,shield:4, exp:760,catchBase:0.12, skill:'全属性 +30% · 破盾', bonus:'atk' },
-  { id:'p35', map:'m6_madrid',  rarity:'legendary',emoji:'📜',evos:['📜 羽毛笔灵','📜✨ 黄金文豪','📜👑 塞万提斯圣灵'], es:'Cervantes',   hp:2050, atk:162,armor:148,shield:4, exp:920,catchBase:0.10, skill:'全西语全能奥义',     bonus:'pen' },
-  { id:'p36', map:'m6_madrid',  rarity:'legendary',emoji:'👑',evos:['👑 王者龙蛋','👑🔥 皇家赤龙','👑🌌 西班牙语言龙神'],es:'Rey de Madrid',hp:3200,atk:195,armor:185,shield:5, exp:1600,catchBase:0.08, skill:'终极王者BOSS · 5层圣盾 · 185护甲', bonus:'atk', isBoss:true }
+  {
+    "id": "p01",
+    "map": "m1_sol",
+    "tribe": "plant",
+    "arch": "plant",
+    "pal": [
+      "#ef4444",
+      "#22c55e",
+      "#111827"
+    ],
+    "rarity": "common",
+    "emoji": "🍅",
+    "evos": [
+      "番茄小豆",
+      "番茄骑士",
+      "番茄节领主"
+    ],
+    "es": "Tomatín",
+    "hp": 75,
+    "atk": 10,
+    "armor": 0,
+    "shield": 0,
+    "exp": 28,
+    "catchBase": 0.62,
+    "skill": "阳阴性词伤害 +15%",
+    "bonus": "gender"
+  },
+  {
+    "id": "p02",
+    "map": "m1_sol",
+    "tribe": "plant",
+    "arch": "plant",
+    "pal": [
+      "#f97316",
+      "#fde047",
+      "#111827"
+    ],
+    "rarity": "common",
+    "emoji": "🍊",
+    "evos": [
+      "瓦伦小橙",
+      "金橙法师",
+      "太阳橙王"
+    ],
+    "es": "Naranjito",
+    "hp": 85,
+    "atk": 12,
+    "armor": 2,
+    "shield": 0,
+    "exp": 32,
+    "catchBase": 0.58,
+    "skill": "答题回复 +4 HP",
+    "bonus": "heal"
+  },
+  {
+    "id": "p03",
+    "map": "m1_sol",
+    "tribe": "knight",
+    "arch": "knight",
+    "pal": [
+      "#d97706",
+      "#fef3c7",
+      "#1e293b"
+    ],
+    "rarity": "common",
+    "emoji": "🥖",
+    "evos": [
+      "法棍小童",
+      "脆皮守卫",
+      "面包堡主"
+    ],
+    "es": "Baguettón",
+    "hp": 95,
+    "atk": 11,
+    "armor": 4,
+    "shield": 0,
+    "exp": 35,
+    "catchBase": 0.55,
+    "skill": "受到伤害 -10%",
+    "bonus": "def"
+  },
+  {
+    "id": "p04",
+    "map": "m1_sol",
+    "tribe": "bird",
+    "arch": "bird",
+    "pal": [
+      "#16a34a",
+      "#ef4444",
+      "#111827"
+    ],
+    "rarity": "rare",
+    "emoji": "🦜",
+    "evos": [
+      "小辣椒雏",
+      "俏皮鹦鹉",
+      "火焰歌王"
+    ],
+    "es": "Loro Picante",
+    "hp": 110,
+    "atk": 15,
+    "armor": 4,
+    "shield": 0,
+    "exp": 48,
+    "catchBase": 0.44,
+    "skill": "极速暴击率 +12%",
+    "bonus": "crit"
+  },
+  {
+    "id": "p05",
+    "map": "m1_sol",
+    "tribe": "beast",
+    "arch": "beast",
+    "pal": [
+      "#92400e",
+      "#ef4444",
+      "#111827"
+    ],
+    "rarity": "epic",
+    "emoji": "🐻",
+    "evos": [
+      "草莓小熊",
+      "太阳门熊",
+      "马德里守护熊"
+    ],
+    "es": "Oso Madroño",
+    "hp": 145,
+    "atk": 18,
+    "armor": 7,
+    "shield": 1,
+    "exp": 68,
+    "catchBase": 0.32,
+    "skill": "全西语攻击 +15%",
+    "bonus": "atk"
+  },
+  {
+    "id": "p37",
+    "map": "m1_sol",
+    "tribe": "plant",
+    "arch": "plant",
+    "pal": [
+      "#65a30d",
+      "#bef264",
+      "#111827"
+    ],
+    "rarity": "common",
+    "emoji": "🫒",
+    "evos": [
+      "橄榄幼苗",
+      "青榄树灵",
+      "安达卢西亚古树"
+    ],
+    "es": "Olivín",
+    "hp": 82,
+    "atk": 11,
+    "armor": 3,
+    "shield": 0,
+    "exp": 30,
+    "catchBase": 0.6,
+    "skill": "防反减伤 +8%",
+    "bonus": "def"
+  },
+  {
+    "id": "p38",
+    "map": "m1_sol",
+    "tribe": "plant",
+    "arch": "plant",
+    "pal": [
+      "#eab308",
+      "#f97316",
+      "#111827"
+    ],
+    "rarity": "common",
+    "emoji": "🌻",
+    "evos": [
+      "向日葵娃",
+      "阳光花舞",
+      "烈阳葵神"
+    ],
+    "es": "Girasolito",
+    "hp": 88,
+    "atk": 13,
+    "armor": 2,
+    "shield": 0,
+    "exp": 34,
+    "catchBase": 0.56,
+    "skill": "答对回血 +5 HP",
+    "bonus": "heal"
+  },
+  {
+    "id": "p39",
+    "map": "m1_sol",
+    "tribe": "cat",
+    "arch": "bug",
+    "pal": [
+      "#84cc16",
+      "#facc15",
+      "#111827"
+    ],
+    "rarity": "common",
+    "emoji": "🪲",
+    "evos": [
+      "金龟小虫",
+      "花园甲士",
+      "翡翠黄金虫"
+    ],
+    "es": "Escarabajo",
+    "hp": 92,
+    "atk": 12,
+    "armor": 5,
+    "shield": 0,
+    "exp": 36,
+    "catchBase": 0.54,
+    "skill": "基础破甲 +3",
+    "bonus": "pen"
+  },
+  {
+    "id": "p40",
+    "map": "m1_sol",
+    "tribe": "bird",
+    "arch": "bird",
+    "pal": [
+      "#ec4899",
+      "#fbcfe8",
+      "#111827"
+    ],
+    "rarity": "rare",
+    "emoji": "🦩",
+    "evos": [
+      "粉羽雏鹤",
+      "弗拉门戈鹤",
+      "红舞火烈鸟"
+    ],
+    "es": "Flamenco",
+    "hp": 118,
+    "atk": 16,
+    "armor": 5,
+    "shield": 0,
+    "exp": 50,
+    "catchBase": 0.42,
+    "skill": "连击暴击 +14%",
+    "bonus": "crit"
+  },
+  {
+    "id": "p41",
+    "map": "m1_sol",
+    "tribe": "spirit",
+    "arch": "spirit",
+    "pal": [
+      "#f59e0b",
+      "#fef08a",
+      "#111827"
+    ],
+    "rarity": "rare",
+    "emoji": "🎸",
+    "evos": [
+      "吉他小灵",
+      "木弦乐师",
+      "弗拉门戈琴神"
+    ],
+    "es": "Guitarrín",
+    "hp": 125,
+    "atk": 17,
+    "armor": 6,
+    "shield": 0,
+    "exp": 56,
+    "catchBase": 0.4,
+    "skill": "答题限时 +1.0s",
+    "bonus": "time"
+  },
+  {
+    "id": "p42",
+    "map": "m1_sol",
+    "tribe": "beast",
+    "arch": "beast",
+    "pal": [
+      "#b45309",
+      "#fde68a",
+      "#111827"
+    ],
+    "rarity": "common",
+    "emoji": "🦌",
+    "evos": [
+      "棕鹿幼崽",
+      "林间奔鹿",
+      "伊比利亚鹿王"
+    ],
+    "es": "Ciervito",
+    "hp": 98,
+    "atk": 14,
+    "armor": 4,
+    "shield": 0,
+    "exp": 40,
+    "catchBase": 0.52,
+    "skill": "极速评分加成",
+    "bonus": "crit"
+  },
+  {
+    "id": "p06",
+    "map": "m1_sol",
+    "tribe": "knight",
+    "arch": "knight",
+    "pal": [
+      "#92400e",
+      "#f59e0b",
+      "#38bdf8"
+    ],
+    "rarity": "rare",
+    "emoji": "🛡️",
+    "evos": [
+      "草原卫兵",
+      "青铜馆主",
+      "太阳门元帅"
+    ],
+    "es": "Guardián Sol",
+    "hp": 220,
+    "atk": 22,
+    "armor": 12,
+    "shield": 2,
+    "exp": 110,
+    "catchBase": 0.28,
+    "skill": "道馆守门BOSS · 破甲+4",
+    "bonus": "pen",
+    "isBoss": true
+  },
+  {
+    "id": "p07",
+    "map": "m2_bcn",
+    "tribe": "aquatic",
+    "arch": "aquatic",
+    "pal": [
+      "#ef4444",
+      "#fca5a5",
+      "#111827"
+    ],
+    "rarity": "common",
+    "emoji": "🦀",
+    "evos": [
+      "沙滩小蟹",
+      "铁钳蟹将",
+      "碧海蟹王"
+    ],
+    "es": "Cangrejín",
+    "hp": 155,
+    "atk": 20,
+    "armor": 8,
+    "shield": 0,
+    "exp": 55,
+    "catchBase": 0.52,
+    "skill": "动词变位伤害 +15%",
+    "bonus": "conj"
+  },
+  {
+    "id": "p08",
+    "map": "m2_bcn",
+    "tribe": "aquatic",
+    "arch": "aquatic",
+    "pal": [
+      "#fb923c",
+      "#fef08a",
+      "#111827"
+    ],
+    "rarity": "common",
+    "emoji": "🍤",
+    "evos": [
+      "蒜香小虾",
+      "铁板虾侠",
+      "龙虾大厨"
+    ],
+    "es": "Gambita",
+    "hp": 165,
+    "atk": 22,
+    "armor": 9,
+    "shield": 0,
+    "exp": 60,
+    "catchBase": 0.5,
+    "skill": "美食掉率 +20%",
+    "bonus": "loot"
+  },
+  {
+    "id": "p09",
+    "map": "m2_bcn",
+    "tribe": "aquatic",
+    "arch": "aquatic",
+    "pal": [
+      "#7c3aed",
+      "#c4b5fd",
+      "#111827"
+    ],
+    "rarity": "common",
+    "emoji": "🐙",
+    "evos": [
+      "八爪墨鱼",
+      "数字章鱼",
+      "算术海皇"
+    ],
+    "es": "Pulpito",
+    "hp": 180,
+    "atk": 24,
+    "armor": 11,
+    "shield": 0,
+    "exp": 68,
+    "catchBase": 0.46,
+    "skill": "数字/时间暴击翻倍",
+    "bonus": "crit"
+  },
+  {
+    "id": "p10",
+    "map": "m2_bcn",
+    "tribe": "cat",
+    "arch": "bug",
+    "pal": [
+      "#06b6d4",
+      "#f59e0b",
+      "#111827"
+    ],
+    "rarity": "rare",
+    "emoji": "🦎",
+    "evos": [
+      "高迪花蜥",
+      "彩瓷龙蜥",
+      "奎尔圣蜥"
+    ],
+    "es": "Lagarto Gaudí",
+    "hp": 215,
+    "atk": 28,
+    "armor": 14,
+    "shield": 1,
+    "exp": 88,
+    "catchBase": 0.36,
+    "skill": "破甲 +6 · 攻 +12%",
+    "bonus": "pen"
+  },
+  {
+    "id": "p11",
+    "map": "m2_bcn",
+    "tribe": "aquatic",
+    "arch": "aquatic",
+    "pal": [
+      "#0ea5e9",
+      "#bae6fd",
+      "#111827"
+    ],
+    "rarity": "epic",
+    "emoji": "🐬",
+    "evos": [
+      "浪花海豚",
+      "碧浪先锋",
+      "地中海圣豚"
+    ],
+    "es": "Delfín Mar",
+    "hp": 250,
+    "atk": 32,
+    "armor": 16,
+    "shield": 1,
+    "exp": 115,
+    "catchBase": 0.26,
+    "skill": "答题倒计时 +1.5秒",
+    "bonus": "time"
+  },
+  {
+    "id": "p43",
+    "map": "m2_bcn",
+    "tribe": "aquatic",
+    "arch": "aquatic",
+    "pal": [
+      "#10b981",
+      "#a7f3d0",
+      "#111827"
+    ],
+    "rarity": "common",
+    "emoji": "🐢",
+    "evos": [
+      "加那利小龟",
+      "珊瑚盾龟",
+      "万年碧海龟"
+    ],
+    "es": "Tortuguita",
+    "hp": 195,
+    "atk": 19,
+    "armor": 14,
+    "shield": 0,
+    "exp": 62,
+    "catchBase": 0.5,
+    "skill": "护甲减伤 +15%",
+    "bonus": "def"
+  },
+  {
+    "id": "p44",
+    "map": "m2_bcn",
+    "tribe": "aquatic",
+    "arch": "aquatic",
+    "pal": [
+      "#a855f7",
+      "#e9d5ff",
+      "#111827"
+    ],
+    "rarity": "common",
+    "emoji": "🪼",
+    "evos": [
+      "微光水母",
+      "电波浮母",
+      "深海极光母"
+    ],
+    "es": "Medusa Luz",
+    "hp": 172,
+    "atk": 25,
+    "armor": 9,
+    "shield": 0,
+    "exp": 64,
+    "catchBase": 0.48,
+    "skill": "语法暴击 +15%",
+    "bonus": "crit"
+  },
+  {
+    "id": "p45",
+    "map": "m2_bcn",
+    "tribe": "aquatic",
+    "arch": "aquatic",
+    "pal": [
+      "#2563eb",
+      "#93c5fd",
+      "#111827"
+    ],
+    "rarity": "rare",
+    "emoji": "🐟",
+    "evos": [
+      "银鳞剑鱼",
+      "破浪枪鱼",
+      "碧海剑鱼骑"
+    ],
+    "es": "Pez Espada",
+    "hp": 220,
+    "atk": 31,
+    "armor": 13,
+    "shield": 0,
+    "exp": 92,
+    "catchBase": 0.36,
+    "skill": "穿甲 +8",
+    "bonus": "pen"
+  },
+  {
+    "id": "p46",
+    "map": "m2_bcn",
+    "tribe": "aquatic",
+    "arch": "aquatic",
+    "pal": [
+      "#f43f5e",
+      "#fda4af",
+      "#111827"
+    ],
+    "rarity": "rare",
+    "emoji": "🪸",
+    "evos": [
+      "珊瑚海马",
+      "赤礁骑兵",
+      "红珊瑚海皇"
+    ],
+    "es": "Caballito",
+    "hp": 210,
+    "atk": 27,
+    "armor": 15,
+    "shield": 0,
+    "exp": 86,
+    "catchBase": 0.38,
+    "skill": "每回合回血 +8 HP",
+    "bonus": "heal"
+  },
+  {
+    "id": "p47",
+    "map": "m2_bcn",
+    "tribe": "bird",
+    "arch": "bird",
+    "pal": [
+      "#e2e8f0",
+      "#38bdf8",
+      "#111827"
+    ],
+    "rarity": "common",
+    "emoji": "🕊️",
+    "evos": [
+      "加泰海鸥",
+      "逐风海燕",
+      "碧空银鸥"
+    ],
+    "es": "Gaviota",
+    "hp": 175,
+    "atk": 23,
+    "armor": 10,
+    "shield": 0,
+    "exp": 66,
+    "catchBase": 0.48,
+    "skill": "极速反应加成",
+    "bonus": "crit"
+  },
+  {
+    "id": "p48",
+    "map": "m2_bcn",
+    "tribe": "plant",
+    "arch": "plant",
+    "pal": [
+      "#dc2626",
+      "#fde047",
+      "#111827"
+    ],
+    "rarity": "rare",
+    "emoji": "🌶️",
+    "evos": [
+      "帕德龙青椒",
+      "微辣椒灵",
+      "海港甜椒王"
+    ],
+    "es": "Pimiento",
+    "hp": 205,
+    "atk": 29,
+    "armor": 12,
+    "shield": 0,
+    "exp": 84,
+    "catchBase": 0.4,
+    "skill": "全攻 +14%",
+    "bonus": "atk"
+  },
+  {
+    "id": "p12",
+    "map": "m2_bcn",
+    "tribe": "aquatic",
+    "arch": "aquatic",
+    "pal": [
+      "#0369a1",
+      "#38bdf8",
+      "#ef4444"
+    ],
+    "rarity": "epic",
+    "emoji": "🦈",
+    "evos": [
+      "狂浪幼鲨",
+      "银浪馆主",
+      "深海霸主鲨"
+    ],
+    "es": "Tiburón BCN",
+    "hp": 420,
+    "atk": 38,
+    "armor": 26,
+    "shield": 3,
+    "exp": 190,
+    "catchBase": 0.22,
+    "skill": "海滩道馆BOSS · 强护甲",
+    "bonus": "atk",
+    "isBoss": true
+  },
+  {
+    "id": "p13",
+    "map": "m3_toledo",
+    "tribe": "bird",
+    "arch": "bird",
+    "pal": [
+      "#78350f",
+      "#fbbf24",
+      "#111827"
+    ],
+    "rarity": "common",
+    "emoji": "🦉",
+    "evos": [
+      "书院小鸮",
+      "语法猫头鹰",
+      "博学圣鸮"
+    ],
+    "es": "Búho Sabio",
+    "hp": 260,
+    "atk": 32,
+    "armor": 18,
+    "shield": 0,
+    "exp": 95,
+    "catchBase": 0.46,
+    "skill": "语法题伤害 +22%",
+    "bonus": "atk"
+  },
+  {
+    "id": "p14",
+    "map": "m3_toledo",
+    "tribe": "cat",
+    "arch": "cat",
+    "pal": [
+      "#312e81",
+      "#a855f7",
+      "#facc15"
+    ],
+    "rarity": "common",
+    "emoji": "🐈",
+    "evos": [
+      "古巷黑猫",
+      "方位灵猫",
+      "影步猫王"
+    ],
+    "es": "Gato Toledo",
+    "hp": 280,
+    "atk": 35,
+    "armor": 20,
+    "shield": 0,
+    "exp": 105,
+    "catchBase": 0.44,
+    "skill": "极速答题暴击 +18%",
+    "bonus": "crit"
+  },
+  {
+    "id": "p15",
+    "map": "m3_toledo",
+    "tribe": "beast",
+    "arch": "beast",
+    "pal": [
+      "#a16207",
+      "#fef08a",
+      "#111827"
+    ],
+    "rarity": "common",
+    "emoji": "🐴",
+    "evos": [
+      "瘦马罗西",
+      "骑士战马",
+      "风车天马"
+    ],
+    "es": "Rocinante",
+    "hp": 310,
+    "atk": 36,
+    "armor": 23,
+    "shield": 0,
+    "exp": 115,
+    "catchBase": 0.42,
+    "skill": "生命上限 +20%",
+    "bonus": "def"
+  },
+  {
+    "id": "p16",
+    "map": "m3_toledo",
+    "tribe": "knight",
+    "arch": "knight",
+    "pal": [
+      "#3b82f6",
+      "#93c5fd",
+      "#fde047"
+    ],
+    "rarity": "rare",
+    "emoji": "⚔️",
+    "evos": [
+      "铁剑灵",
+      "托莱多剑魂",
+      "铸剑圣灵"
+    ],
+    "es": "Espada Viva",
+    "hp": 355,
+    "atk": 44,
+    "armor": 26,
+    "shield": 1,
+    "exp": 145,
+    "catchBase": 0.32,
+    "skill": "无视敌人 15% 护甲",
+    "bonus": "pen"
+  },
+  {
+    "id": "p17",
+    "map": "m3_toledo",
+    "tribe": "beast",
+    "arch": "beast",
+    "pal": [
+      "#d97706",
+      "#fde047",
+      "#111827"
+    ],
+    "rarity": "epic",
+    "emoji": "🦁",
+    "evos": [
+      "纹章幼狮",
+      "黄金狮卫",
+      "卡斯蒂亚狮王"
+    ],
+    "es": "León Real",
+    "hp": 410,
+    "atk": 48,
+    "armor": 30,
+    "shield": 2,
+    "exp": 185,
+    "catchBase": 0.24,
+    "skill": "连击倍率额外 +0.25×",
+    "bonus": "atk"
+  },
+  {
+    "id": "p49",
+    "map": "m3_toledo",
+    "tribe": "plant",
+    "arch": "plant",
+    "pal": [
+      "#f5f5f4",
+      "#a8a29e",
+      "#111827"
+    ],
+    "rarity": "common",
+    "emoji": "🧄",
+    "evos": [
+      "蒜香小卫",
+      "银蒜炼金师",
+      "卡斯蒂亚蒜王"
+    ],
+    "es": "Ajito",
+    "hp": 270,
+    "atk": 33,
+    "armor": 19,
+    "shield": 0,
+    "exp": 98,
+    "catchBase": 0.45,
+    "skill": "异常状态抗性",
+    "bonus": "def"
+  },
+  {
+    "id": "p50",
+    "map": "m3_toledo",
+    "tribe": "plant",
+    "arch": "plant",
+    "pal": [
+      "#7e22ce",
+      "#c084fc",
+      "#111827"
+    ],
+    "rarity": "common",
+    "emoji": "🍇",
+    "evos": [
+      "里奥哈幼葡",
+      "紫藤酒仙",
+      "百年橡木藤王"
+    ],
+    "es": "Uvita Rioja",
+    "hp": 285,
+    "atk": 34,
+    "armor": 21,
+    "shield": 0,
+    "exp": 108,
+    "catchBase": 0.43,
+    "skill": "答对回血 +10 HP",
+    "bonus": "heal"
+  },
+  {
+    "id": "p51",
+    "map": "m3_toledo",
+    "tribe": "knight",
+    "arch": "knight",
+    "pal": [
+      "#64748b",
+      "#f97316",
+      "#38bdf8"
+    ],
+    "rarity": "rare",
+    "emoji": "⚙️",
+    "evos": [
+      "风车齿轮",
+      "拉曼恰傀儡",
+      "风车巨神兵"
+    ],
+    "es": "Molino Bot",
+    "hp": 370,
+    "atk": 42,
+    "armor": 30,
+    "shield": 1,
+    "exp": 152,
+    "catchBase": 0.3,
+    "skill": "重甲减伤 +18%",
+    "bonus": "def"
+  },
+  {
+    "id": "p52",
+    "map": "m3_toledo",
+    "tribe": "cat",
+    "arch": "bug",
+    "pal": [
+      "#475569",
+      "#f43f5e",
+      "#fde047"
+    ],
+    "rarity": "common",
+    "emoji": "🦇",
+    "evos": [
+      "钟楼小蝠",
+      "夜翼声波蝠",
+      "古城血月蝠"
+    ],
+    "es": "Murciélago",
+    "hp": 290,
+    "atk": 37,
+    "armor": 19,
+    "shield": 0,
+    "exp": 112,
+    "catchBase": 0.42,
+    "skill": "盲听暴击 +20%",
+    "bonus": "crit"
+  },
+  {
+    "id": "p53",
+    "map": "m3_toledo",
+    "tribe": "spirit",
+    "arch": "spirit",
+    "pal": [
+      "#0284c7",
+      "#fde047",
+      "#ffffff"
+    ],
+    "rarity": "rare",
+    "emoji": "🪟",
+    "evos": [
+      "彩窗小精",
+      "圣家光影灵",
+      "哥特圣光使"
+    ],
+    "es": "Vitral Luz",
+    "hp": 340,
+    "atk": 43,
+    "armor": 25,
+    "shield": 1,
+    "exp": 148,
+    "catchBase": 0.32,
+    "skill": "倒计时 +1.5秒",
+    "bonus": "time"
+  },
+  {
+    "id": "p54",
+    "map": "m3_toledo",
+    "tribe": "beast",
+    "arch": "beast",
+    "pal": [
+      "#64748b",
+      "#cbd5e1",
+      "#111827"
+    ],
+    "rarity": "rare",
+    "emoji": "🐺",
+    "evos": [
+      "比利牛斯幼狼",
+      "雪原灰狼",
+      "伊比利亚狼王"
+    ],
+    "es": "Lobo Ibérico",
+    "hp": 360,
+    "atk": 46,
+    "armor": 24,
+    "shield": 1,
+    "exp": 155,
+    "catchBase": 0.31,
+    "skill": "攻速与破甲 +10",
+    "bonus": "pen"
+  },
+  {
+    "id": "p18",
+    "map": "m3_toledo",
+    "tribe": "knight",
+    "arch": "knight",
+    "pal": [
+      "#475569",
+      "#f59e0b",
+      "#ef4444"
+    ],
+    "rarity": "epic",
+    "emoji": "🗿",
+    "evos": [
+      "古堡石像",
+      "锻钢馆主",
+      "托莱多巨像"
+    ],
+    "es": "Gólem Acero",
+    "hp": 680,
+    "atk": 56,
+    "armor": 46,
+    "shield": 3,
+    "exp": 290,
+    "catchBase": 0.18,
+    "skill": "古城道馆BOSS · 重甲",
+    "bonus": "pen",
+    "isBoss": true
+  },
+  {
+    "id": "p19",
+    "map": "m4_alhambra",
+    "tribe": "bird",
+    "arch": "bird",
+    "pal": [
+      "#0d9488",
+      "#38bdf8",
+      "#111827"
+    ],
+    "rarity": "common",
+    "emoji": "🦚",
+    "evos": [
+      "翠羽孔雀",
+      "宫廷蓝雀",
+      "极光凤雀"
+    ],
+    "es": "Pavo Real",
+    "hp": 420,
+    "atk": 48,
+    "armor": 32,
+    "shield": 0,
+    "exp": 150,
+    "catchBase": 0.42,
+    "skill": "比较级/词汇 +20%",
+    "bonus": "atk"
+  },
+  {
+    "id": "p20",
+    "map": "m4_alhambra",
+    "tribe": "cat",
+    "arch": "cat",
+    "pal": [
+      "#ea580c",
+      "#fed7aa",
+      "#111827"
+    ],
+    "rarity": "common",
+    "emoji": "🦊",
+    "evos": [
+      "石榴小狐",
+      "夜花园灵狐",
+      "九尾幻狐"
+    ],
+    "es": "Zorro Granada",
+    "hp": 450,
+    "atk": 52,
+    "armor": 35,
+    "shield": 0,
+    "exp": 165,
+    "catchBase": 0.4,
+    "skill": "捕捉成功率 +10%",
+    "bonus": "loot"
+  },
+  {
+    "id": "p21",
+    "map": "m4_alhambra",
+    "tribe": "spirit",
+    "arch": "spirit",
+    "pal": [
+      "#2563eb",
+      "#38bdf8",
+      "#fde047"
+    ],
+    "rarity": "rare",
+    "emoji": "🧞",
+    "evos": [
+      "瓷灯小灵",
+      "宫殿灯神",
+      "星辉魔神"
+    ],
+    "es": "Genio Alhambra",
+    "hp": 520,
+    "atk": 58,
+    "armor": 40,
+    "shield": 1,
+    "exp": 210,
+    "catchBase": 0.3,
+    "skill": "答题倒计时 +2.0秒",
+    "bonus": "time"
+  },
+  {
+    "id": "p22",
+    "map": "m4_alhambra",
+    "tribe": "bird",
+    "arch": "bird",
+    "pal": [
+      "#e2e8f0",
+      "#7dd3fc",
+      "#111827"
+    ],
+    "rarity": "rare",
+    "emoji": "🦢",
+    "evos": [
+      "喷泉白天鹅",
+      "水晶天鹅",
+      "圣泉神鹅"
+    ],
+    "es": "Cisne Fuente",
+    "hp": 540,
+    "atk": 55,
+    "armor": 44,
+    "shield": 1,
+    "exp": 220,
+    "catchBase": 0.3,
+    "skill": "每次答对回血 +12HP",
+    "bonus": "heal"
+  },
+  {
+    "id": "p23",
+    "map": "m4_alhambra",
+    "tribe": "spirit",
+    "arch": "spirit",
+    "pal": [
+      "#a855f7",
+      "#f472b6",
+      "#fde047"
+    ],
+    "rarity": "epic",
+    "emoji": "🦄",
+    "evos": [
+      "月光幼角",
+      "星芒独角兽",
+      "银河圣兽"
+    ],
+    "es": "Unicornio Luz",
+    "hp": 620,
+    "atk": 68,
+    "armor": 48,
+    "shield": 2,
+    "exp": 280,
+    "catchBase": 0.2,
+    "skill": "暴击率 +25% · 破甲",
+    "bonus": "crit"
+  },
+  {
+    "id": "p55",
+    "map": "m4_alhambra",
+    "tribe": "plant",
+    "arch": "plant",
+    "pal": [
+      "#be123c",
+      "#fda4af",
+      "#111827"
+    ],
+    "rarity": "common",
+    "emoji": "🌺",
+    "evos": [
+      "石榴仙芽",
+      "红宝石花灵",
+      "格拉纳达榴神"
+    ],
+    "es": "Granada Flor",
+    "hp": 440,
+    "atk": 50,
+    "armor": 33,
+    "shield": 0,
+    "exp": 160,
+    "catchBase": 0.4,
+    "skill": "答对回血 +11 HP",
+    "bonus": "heal"
+  },
+  {
+    "id": "p56",
+    "map": "m4_alhambra",
+    "tribe": "plant",
+    "arch": "plant",
+    "pal": [
+      "#d97706",
+      "#fef08a",
+      "#111827"
+    ],
+    "rarity": "rare",
+    "emoji": "🌾",
+    "evos": [
+      "藏红花蕾",
+      "金色香料灵",
+      "拉曼恰花皇"
+    ],
+    "es": "Azafrán Oro",
+    "hp": 490,
+    "atk": 56,
+    "armor": 37,
+    "shield": 1,
+    "exp": 195,
+    "catchBase": 0.33,
+    "skill": "全属性 +16%",
+    "bonus": "atk"
+  },
+  {
+    "id": "p57",
+    "map": "m4_alhambra",
+    "tribe": "cat",
+    "arch": "bug",
+    "pal": [
+      "#10b981",
+      "#f472b6",
+      "#111827"
+    ],
+    "rarity": "common",
+    "emoji": "🦎",
+    "evos": [
+      "变色小蜥",
+      "花园隐身客",
+      "幻彩魔术蜥"
+    ],
+    "es": "Camaleón",
+    "hp": 465,
+    "atk": 54,
+    "armor": 34,
+    "shield": 0,
+    "exp": 175,
+    "catchBase": 0.38,
+    "skill": "极速暴击 +18%",
+    "bonus": "crit"
+  },
+  {
+    "id": "p58",
+    "map": "m4_alhambra",
+    "tribe": "cat",
+    "arch": "bug",
+    "pal": [
+      "#eab308",
+      "#fef08a",
+      "#111827"
+    ],
+    "rarity": "common",
+    "emoji": "✨",
+    "evos": [
+      "萤火小灯",
+      "星泉萤灵",
+      "夜穹提灯虫"
+    ],
+    "es": "Luciérnaga",
+    "hp": 435,
+    "atk": 51,
+    "armor": 33,
+    "shield": 0,
+    "exp": 168,
+    "catchBase": 0.4,
+    "skill": "照明破盾 +10%",
+    "bonus": "pen"
+  },
+  {
+    "id": "p59",
+    "map": "m4_alhambra",
+    "tribe": "spirit",
+    "arch": "spirit",
+    "pal": [
+      "#e11d48",
+      "#fda4af",
+      "#fde047"
+    ],
+    "rarity": "rare",
+    "emoji": "🪭",
+    "evos": [
+      "折扇小灵",
+      "丝绸扇舞灵",
+      "安达卢西亚扇神"
+    ],
+    "es": "Abanico",
+    "hp": 510,
+    "atk": 59,
+    "armor": 39,
+    "shield": 1,
+    "exp": 208,
+    "catchBase": 0.31,
+    "skill": "连击伤害 +25%",
+    "bonus": "atk"
+  },
+  {
+    "id": "p60",
+    "map": "m4_alhambra",
+    "tribe": "beast",
+    "arch": "beast",
+    "pal": [
+      "#d97706",
+      "#78350f",
+      "#facc15"
+    ],
+    "rarity": "epic",
+    "emoji": "🐆",
+    "evos": [
+      "伊比利亚幼猞",
+      "林影猞猁",
+      "绝世星纹猞王"
+    ],
+    "es": "Lince Ibérico",
+    "hp": 600,
+    "atk": 66,
+    "armor": 46,
+    "shield": 2,
+    "exp": 265,
+    "catchBase": 0.22,
+    "skill": "暴击破甲双加成",
+    "bonus": "pen"
+  },
+  {
+    "id": "p24",
+    "map": "m4_alhambra",
+    "tribe": "spirit",
+    "arch": "spirit",
+    "pal": [
+      "#4f46e5",
+      "#fde047",
+      "#ffffff"
+    ],
+    "rarity": "legendary",
+    "emoji": "🌙",
+    "evos": [
+      "弯月侍者",
+      "星辉馆主",
+      "阿尔罕布拉月神"
+    ],
+    "es": "Luna Granada",
+    "hp": 1050,
+    "atk": 78,
+    "armor": 72,
+    "shield": 4,
+    "exp": 440,
+    "catchBase": 0.15,
+    "skill": "夜花园BOSS · 4层星盾",
+    "bonus": "pen",
+    "isBoss": true
+  },
+  {
+    "id": "p25",
+    "map": "m5_sevilla",
+    "tribe": "dragon",
+    "arch": "flame",
+    "pal": [
+      "#dc2626",
+      "#facc15",
+      "#111827"
+    ],
+    "rarity": "common",
+    "emoji": "🌶️",
+    "evos": [
+      "魔鬼小椒",
+      "喷火辣将",
+      "熔岩椒王"
+    ],
+    "es": "Guindilla",
+    "hp": 640,
+    "atk": 68,
+    "armor": 50,
+    "shield": 0,
+    "exp": 230,
+    "catchBase": 0.38,
+    "skill": "过去时伤害 +25%",
+    "bonus": "conj"
+  },
+  {
+    "id": "p26",
+    "map": "m5_sevilla",
+    "tribe": "cat",
+    "arch": "bug",
+    "pal": [
+      "#b91c1c",
+      "#f97316",
+      "#fde047"
+    ],
+    "rarity": "common",
+    "emoji": "🦂",
+    "evos": [
+      "沙丘赤蝎",
+      "烈焰毒蝎",
+      "炽沙蝎皇"
+    ],
+    "es": "Escorpión",
+    "hp": 690,
+    "atk": 74,
+    "armor": 54,
+    "shield": 0,
+    "exp": 250,
+    "catchBase": 0.36,
+    "skill": "破甲 +15",
+    "bonus": "pen"
+  },
+  {
+    "id": "p27",
+    "map": "m5_sevilla",
+    "tribe": "spirit",
+    "arch": "spirit",
+    "pal": [
+      "#e11d48",
+      "#facc15",
+      "#ffffff"
+    ],
+    "rarity": "rare",
+    "emoji": "💃",
+    "evos": [
+      "扇舞火灵",
+      "弗拉门戈姬",
+      "红裙舞神"
+    ],
+    "es": "Flamenca",
+    "hp": 760,
+    "atk": 82,
+    "armor": 60,
+    "shield": 1,
+    "exp": 310,
+    "catchBase": 0.26,
+    "skill": "连击伤害额外 +0.35×",
+    "bonus": "crit"
+  },
+  {
+    "id": "p28",
+    "map": "m5_sevilla",
+    "tribe": "beast",
+    "arch": "beast",
+    "pal": [
+      "#1c1917",
+      "#ef4444",
+      "#facc15"
+    ],
+    "rarity": "epic",
+    "emoji": "🐂",
+    "evos": [
+      "黑焰小牛",
+      "烈火斗牛",
+      "安达卢西亚牛魔"
+    ],
+    "es": "Toro Fuego",
+    "hp": 880,
+    "atk": 92,
+    "armor": 70,
+    "shield": 2,
+    "exp": 390,
+    "catchBase": 0.2,
+    "skill": "攻防双加成 +22%",
+    "bonus": "atk"
+  },
+  {
+    "id": "p29",
+    "map": "m5_sevilla",
+    "tribe": "bird",
+    "arch": "bird",
+    "pal": [
+      "#ea580c",
+      "#fde047",
+      "#dc2626"
+    ],
+    "rarity": "legendary",
+    "emoji": "🦅",
+    "evos": [
+      "烈阳雏凤",
+      "不死火凤",
+      "塞维利亚圣凰"
+    ],
+    "es": "Fénix Sol",
+    "hp": 980,
+    "atk": 104,
+    "armor": 76,
+    "shield": 2,
+    "exp": 480,
+    "catchBase": 0.14,
+    "skill": "复活护盾 + 吸血",
+    "bonus": "heal"
+  },
+  {
+    "id": "p61",
+    "map": "m5_sevilla",
+    "tribe": "dragon",
+    "arch": "dragon",
+    "pal": [
+      "#ea580c",
+      "#fde047",
+      "#dc2626"
+    ],
+    "rarity": "rare",
+    "emoji": "🦎",
+    "evos": [
+      "熔岩火蜥",
+      "赤鳞飞龙",
+      "炽热火龙王"
+    ],
+    "es": "Salamandra",
+    "hp": 780,
+    "atk": 86,
+    "armor": 62,
+    "shield": 1,
+    "exp": 330,
+    "catchBase": 0.26,
+    "skill": "火焰穿甲 +20",
+    "bonus": "pen"
+  },
+  {
+    "id": "p62",
+    "map": "m5_sevilla",
+    "tribe": "dragon",
+    "arch": "flame",
+    "pal": [
+      "#9a3412",
+      "#f97316",
+      "#fef08a"
+    ],
+    "rarity": "common",
+    "emoji": "🔥",
+    "evos": [
+      "余烬小魔",
+      "熔炉锻魔",
+      "地心炽焰灵"
+    ],
+    "es": "Brasa Viva",
+    "hp": 670,
+    "atk": 76,
+    "armor": 52,
+    "shield": 0,
+    "exp": 245,
+    "catchBase": 0.35,
+    "skill": "铁匠铺矿石掉率+",
+    "bonus": "loot"
+  },
+  {
+    "id": "p63",
+    "map": "m5_sevilla",
+    "tribe": "dragon",
+    "arch": "dragon",
+    "pal": [
+      "#b91c1c",
+      "#f59e0b",
+      "#fef08a"
+    ],
+    "rarity": "epic",
+    "emoji": "🐲",
+    "evos": [
+      "岩浆幼龙",
+      "裂地赤龙",
+      "安达卢西亚炎龙"
+    ],
+    "es": "Dragón Lava",
+    "hp": 910,
+    "atk": 96,
+    "armor": 72,
+    "shield": 2,
+    "exp": 420,
+    "catchBase": 0.18,
+    "skill": "三连击火焰爆发",
+    "bonus": "atk"
+  },
+  {
+    "id": "p64",
+    "map": "m5_sevilla",
+    "tribe": "beast",
+    "arch": "beast",
+    "pal": [
+      "#78350f",
+      "#d97706",
+      "#fef08a"
+    ],
+    "rarity": "common",
+    "emoji": "🐗",
+    "evos": [
+      "橡果小野猪",
+      "伊比利亚猪将",
+      "黑蹄烈焰猪王"
+    ],
+    "es": "Jabalí Oro",
+    "hp": 705,
+    "atk": 75,
+    "armor": 58,
+    "shield": 0,
+    "exp": 260,
+    "catchBase": 0.34,
+    "skill": "高血重甲防护",
+    "bonus": "def"
+  },
+  {
+    "id": "p65",
+    "map": "m5_sevilla",
+    "tribe": "bird",
+    "arch": "bird",
+    "pal": [
+      "#92400e",
+      "#facc15",
+      "#dc2626"
+    ],
+    "rarity": "rare",
+    "emoji": "🦅",
+    "evos": [
+      "高崖幼雕",
+      "金翼猎鹰",
+      "伊比利亚皇雕"
+    ],
+    "es": "Águila Real",
+    "hp": 810,
+    "atk": 88,
+    "armor": 63,
+    "shield": 1,
+    "exp": 345,
+    "catchBase": 0.25,
+    "skill": "极速秒杀暴击 +30%",
+    "bonus": "crit"
+  },
+  {
+    "id": "p66",
+    "map": "m5_sevilla",
+    "tribe": "knight",
+    "arch": "knight",
+    "pal": [
+      "#b45309",
+      "#fef08a",
+      "#38bdf8"
+    ],
+    "rarity": "epic",
+    "emoji": "🛡️",
+    "evos": [
+      "赤金盾卫",
+      "圣殿铁卫",
+      "太阳神盾巨骑"
+    ],
+    "es": "Escudo Sol",
+    "hp": 895,
+    "atk": 86,
+    "armor": 78,
+    "shield": 2,
+    "exp": 400,
+    "catchBase": 0.2,
+    "skill": "防御提升 +30%",
+    "bonus": "def"
+  },
+  {
+    "id": "p30",
+    "map": "m5_sevilla",
+    "tribe": "dragon",
+    "arch": "flame",
+    "pal": [
+      "#7f1d1d",
+      "#f97316",
+      "#fef08a"
+    ],
+    "rarity": "legendary",
+    "emoji": "🌋",
+    "evos": [
+      "熔岩守卫",
+      "炽焰馆主",
+      "火山泰坦龙魔"
+    ],
+    "es": "Titán Sevilla",
+    "hp": 1650,
+    "atk": 115,
+    "armor": 108,
+    "shield": 4,
+    "exp": 680,
+    "catchBase": 0.12,
+    "skill": "火山BOSS · 熔岩重甲",
+    "bonus": "pen",
+    "isBoss": true
+  },
+  {
+    "id": "p31",
+    "map": "m6_madrid",
+    "tribe": "knight",
+    "arch": "knight",
+    "pal": [
+      "#1e3a8a",
+      "#60a5fa",
+      "#fde047"
+    ],
+    "rarity": "rare",
+    "emoji": "🤺",
+    "evos": [
+      "皇家剑士",
+      "银霜决斗者",
+      "宫廷首席剑圣"
+    ],
+    "es": "Esgrimista",
+    "hp": 1100,
+    "atk": 105,
+    "armor": 88,
+    "shield": 2,
+    "exp": 420,
+    "catchBase": 0.22,
+    "skill": "极速秒杀伤害 +35%",
+    "bonus": "crit"
+  },
+  {
+    "id": "p32",
+    "map": "m6_madrid",
+    "tribe": "dragon",
+    "arch": "dragon",
+    "pal": [
+      "#7c3aed",
+      "#f43f5e",
+      "#fde047"
+    ],
+    "rarity": "epic",
+    "emoji": "🐉",
+    "evos": [
+      "语法幼龙",
+      "虚拟式飞龙",
+      "苍穹龙王"
+    ],
+    "es": "Dragón Subj",
+    "hp": 1320,
+    "atk": 122,
+    "armor": 104,
+    "shield": 3,
+    "exp": 540,
+    "catchBase": 0.16,
+    "skill": "高难语法穿甲 +30",
+    "bonus": "pen"
+  },
+  {
+    "id": "p33",
+    "map": "m6_madrid",
+    "tribe": "bird",
+    "arch": "bird",
+    "pal": [
+      "#eab308",
+      "#38bdf8",
+      "#dc2626"
+    ],
+    "rarity": "epic",
+    "emoji": "🦚",
+    "evos": [
+      "金羽使者",
+      "皇宫星凰",
+      "太阳门神鸟"
+    ],
+    "es": "Ave Real",
+    "hp": 1400,
+    "atk": 128,
+    "armor": 110,
+    "shield": 3,
+    "exp": 580,
+    "catchBase": 0.15,
+    "skill": "倒计时 +2.5秒 · 暴击",
+    "bonus": "time"
+  },
+  {
+    "id": "p34",
+    "map": "m6_madrid",
+    "tribe": "knight",
+    "arch": "knight",
+    "pal": [
+      "#b45309",
+      "#ef4444",
+      "#fef08a"
+    ],
+    "rarity": "legendary",
+    "emoji": "🐴",
+    "evos": [
+      "圣枪骑士",
+      "唐吉诃德魂",
+      "理想主义圣骑"
+    ],
+    "es": "Don Quijote",
+    "hp": 1750,
+    "atk": 145,
+    "armor": 130,
+    "shield": 4,
+    "exp": 760,
+    "catchBase": 0.12,
+    "skill": "全属性 +30% · 破盾",
+    "bonus": "atk"
+  },
+  {
+    "id": "p35",
+    "map": "m6_madrid",
+    "tribe": "knight",
+    "arch": "knight",
+    "pal": [
+      "#7c2d12",
+      "#fde047",
+      "#38bdf8"
+    ],
+    "rarity": "legendary",
+    "emoji": "📜",
+    "evos": [
+      "羽毛笔灵",
+      "黄金文豪",
+      "塞万提斯圣灵"
+    ],
+    "es": "Cervantes",
+    "hp": 2050,
+    "atk": 162,
+    "armor": 148,
+    "shield": 4,
+    "exp": 920,
+    "catchBase": 0.1,
+    "skill": "全西语全能奥义",
+    "bonus": "pen"
+  },
+  {
+    "id": "p67",
+    "map": "m6_madrid",
+    "tribe": "dragon",
+    "arch": "dragon",
+    "pal": [
+      "#1e1b4b",
+      "#38bdf8",
+      "#facc15"
+    ],
+    "rarity": "epic",
+    "emoji": "🐉",
+    "evos": [
+      "星辰龙雏",
+      "银翼雷龙",
+      "马德里苍雷龙"
+    ],
+    "es": "Dragón Rayo",
+    "hp": 1380,
+    "atk": 126,
+    "armor": 108,
+    "shield": 3,
+    "exp": 560,
+    "catchBase": 0.16,
+    "skill": "雷电连击穿甲",
+    "bonus": "pen"
+  },
+  {
+    "id": "p68",
+    "map": "m6_madrid",
+    "tribe": "dragon",
+    "arch": "dragon",
+    "pal": [
+      "#047857",
+      "#fde047",
+      "#ef4444"
+    ],
+    "rarity": "legendary",
+    "emoji": "🐲",
+    "evos": [
+      "翡翠龙幼",
+      "翠玉古龙",
+      "伊比利亚圣龙"
+    ],
+    "es": "Dragón Jade",
+    "hp": 1820,
+    "atk": 150,
+    "armor": 136,
+    "shield": 4,
+    "exp": 800,
+    "catchBase": 0.11,
+    "skill": "超高攻击 + 吸血",
+    "bonus": "heal"
+  },
+  {
+    "id": "p69",
+    "map": "m6_madrid",
+    "tribe": "spirit",
+    "arch": "spirit",
+    "pal": [
+      "#6d28d9",
+      "#38bdf8",
+      "#fde047"
+    ],
+    "rarity": "epic",
+    "emoji": "⏳",
+    "evos": [
+      "沙漏小灵",
+      "时态掌控者",
+      "西语时空之神"
+    ],
+    "es": "Cronos Verbal",
+    "hp": 1460,
+    "atk": 132,
+    "armor": 115,
+    "shield": 3,
+    "exp": 610,
+    "catchBase": 0.15,
+    "skill": "倒计时 +3.0秒！",
+    "bonus": "time"
+  },
+  {
+    "id": "p70",
+    "map": "m6_madrid",
+    "tribe": "spirit",
+    "arch": "spirit",
+    "pal": [
+      "#db2777",
+      "#fde047",
+      "#ffffff"
+    ],
+    "rarity": "legendary",
+    "emoji": "🔤",
+    "evos": [
+      "字母Ñ精灵",
+      "西语韵律灵",
+      "伊比利亚文字神"
+    ],
+    "es": "Espíritu Ñ",
+    "hp": 1900,
+    "atk": 156,
+    "armor": 142,
+    "shield": 4,
+    "exp": 860,
+    "catchBase": 0.11,
+    "skill": "全词库伤害 +35%",
+    "bonus": "atk"
+  },
+  {
+    "id": "p71",
+    "map": "m6_madrid",
+    "tribe": "beast",
+    "arch": "beast",
+    "pal": [
+      "#334155",
+      "#facc15",
+      "#ef4444"
+    ],
+    "rarity": "epic",
+    "emoji": "🐏",
+    "evos": [
+      "雪峰山羊",
+      "金角岩羊",
+      "比利牛斯山神"
+    ],
+    "es": "Íbice Real",
+    "hp": 1350,
+    "atk": 120,
+    "armor": 118,
+    "shield": 3,
+    "exp": 550,
+    "catchBase": 0.16,
+    "skill": "极致护甲 + 减伤",
+    "bonus": "def"
+  },
+  {
+    "id": "p72",
+    "map": "m6_madrid",
+    "tribe": "cat",
+    "arch": "cat",
+    "pal": [
+      "#0f172a",
+      "#f59e0b",
+      "#38bdf8"
+    ],
+    "rarity": "legendary",
+    "emoji": "🐈‍⬛",
+    "evos": [
+      "皇宫暗影猫",
+      "星辰幻猫",
+      "马德里九命灵皇"
+    ],
+    "es": "Gato Imperial",
+    "hp": 1700,
+    "atk": 148,
+    "armor": 128,
+    "shield": 4,
+    "exp": 740,
+    "catchBase": 0.12,
+    "skill": "暴击翻倍 + 捕捉+15%",
+    "bonus": "crit"
+  },
+  {
+    "id": "p36",
+    "map": "m6_madrid",
+    "tribe": "dragon",
+    "arch": "dragon",
+    "pal": [
+      "#991b1b",
+      "#facc15",
+      "#fef08a"
+    ],
+    "rarity": "legendary",
+    "emoji": "👑",
+    "evos": [
+      "王者龙蛋",
+      "皇家赤龙",
+      "西班牙语言龙神"
+    ],
+    "es": "Rey de Madrid",
+    "hp": 3200,
+    "atk": 195,
+    "armor": 185,
+    "shield": 5,
+    "exp": 1600,
+    "catchBase": 0.08,
+    "skill": "终极王者BOSS · 5层圣盾 · 185护甲",
+    "bonus": "atk",
+    "isBoss": true
+  }
 ];
 
 // 20 Bespoke Illustrated SVG Weapons & Gear (Concrete Weapons/Shields/Balls/Boots + Quality Max Enhancement!)

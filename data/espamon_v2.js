@@ -39,6 +39,7 @@
   }
 
   let subTab = 'map'; // 'map' | 'battle' | 'forge' | 'pets' | 'dex'
+  let dexTribeFilter = 'all';
   let battle = null;
   let battleTimerIv = null;
   let forgeFxMsg = '';
@@ -442,7 +443,7 @@
         <button type="button" onclick="window._em2Tab('map')" class="py-2 px-1 rounded-xl border cursor-pointer ${subTab==='map'||subTab==='battle'?'bg-[var(--primary)] text-white border-[var(--primary)]':'bg-[var(--content)] border-[var(--border)]'}">🗺️ 6大地图</button>
         <button type="button" onclick="window._em2Tab('forge')" class="py-2 px-1 rounded-xl border cursor-pointer ${subTab==='forge'?'bg-[var(--primary)] text-white border-[var(--primary)]':'bg-[var(--content)] border-[var(--border)]'}">🔨 铁匠铺(${em.bag.length})</button>
         <button type="button" onclick="window._em2Tab('pets')" class="py-2 px-1 rounded-xl border cursor-pointer ${subTab==='pets'?'bg-[var(--primary)] text-white border-[var(--primary)]':'bg-[var(--content)] border-[var(--border)]'}">🍖 喂养小队</button>
-        <button type="button" onclick="window._em2Tab('dex')" class="py-2 px-1 rounded-xl border cursor-pointer ${subTab==='dex'?'bg-[var(--primary)] text-white border-[var(--primary)]':'bg-[var(--content)] border-[var(--border)]'}">📖 图鉴 ${caughtCnt}/36</button>
+        <button type="button" onclick="window._em2Tab('dex')" class="py-2 px-1 rounded-xl border cursor-pointer ${subTab==='dex'?'bg-[var(--primary)] text-white border-[var(--primary)]':'bg-[var(--content)] border-[var(--border)]'}">📖 图鉴 ${caughtCnt}/${dex.length}</button>
       </div>
     `;
 
@@ -512,34 +513,39 @@
               </div>
             </div>
 
-            <!-- Animated Characters Stage -->
-            <div class="relative h-40 sm:h-44 flex items-center justify-between px-5 sm:px-10 select-none overflow-hidden">
+            <!-- Animated Characters Stage (Real Trainer + Concrete SVG Weapon + Full SVG Pet vs Full SVG Monster/Boss!) -->
+            <div class="relative h-48 sm:h-52 flex items-center justify-between px-3 sm:px-8 select-none overflow-hidden">
               <!-- Ground Shadows -->
-              <div class="absolute bottom-3 left-6 w-24 h-4 rounded-full bg-black/25 blur-sm"></div>
-              <div class="absolute bottom-3 right-6 w-28 h-5 rounded-full bg-black/30 blur-sm"></div>
+              <div class="absolute bottom-3 left-5 w-36 h-4 rounded-full bg-black/25 blur-sm"></div>
+              <div class="absolute bottom-3 right-5 w-32 h-5 rounded-full bg-black/35 blur-sm"></div>
 
-              <!-- Left: Trainer holding Concrete SVG Weapon + Active Pet -->
-              <div id="em2-hero-spr" class="relative flex items-end gap-1.5 z-10">
-                <div class="flex flex-col items-center">
-                  <div class="w-12 h-12 p-1 rounded-2xl bg-white/90 border-2 shadow-md" style="border-color:${st.w.qObj.color};box-shadow:${st.w.qObj.glow}">${st.w.defObj.svg}</div>
-                  <span class="mt-1 px-1.5 py-0.5 rounded bg-black/70 text-white text-[9px] font-black">+${st.w.plus}</span>
+              <!-- Left: Spanish Adventurer Trainer + Equipped SVG Weapon + Active SVG Pet Creature -->
+              <div id="em2-hero-spr" class="relative flex items-end gap-0.5 sm:gap-1 z-10">
+                <div class="relative w-16 h-16 sm:w-20 sm:h-20 shrink-0">
+                  ${window.renderTrainerSpriteSVG ? window.renderTrainerSpriteSVG(st.w.defObj.svg, st.w.plus) : ''}
+                  <div class="absolute -right-2 top-1 w-9 h-9 sm:w-10 sm:h-10 p-1 rounded-xl bg-white/95 border-2 shadow-md" style="border-color:${st.w.qObj.color};box-shadow:${st.w.qObj.glow}">${st.w.defObj.svg}</div>
+                  <span class="absolute -right-2 -top-1.5 px-1.5 py-0.2 rounded-md bg-black/80 text-[#fde047] text-[9px] font-black">+${st.w.plus}</span>
                 </div>
-                <div class="text-4xl sm:text-5xl em2-float">${st.petDef.emoji}</div>
+                <div class="w-20 h-20 sm:w-24 sm:h-24 em2-float shrink-0">
+                  ${window.renderMonsterSpriteSVG ? window.renderMonsterSpriteSVG(st.petDef, getPetStage(st.petRec.lv)) : `<div class="text-5xl">${st.petDef.emoji}</div>`}
+                </div>
               </div>
 
               <!-- Flying Attack Beam FX -->
-              <div id="em2-beam-fx" class="hidden absolute left-24 top-1/2 -translate-y-1/2 text-3xl z-20 pointer-events-none">⚡🔥</div>
+              <div id="em2-beam-fx" class="hidden absolute left-28 top-1/2 -translate-y-1/2 text-3xl z-20 pointer-events-none">⚡🔥</div>
 
               <!-- Throwing Pokeball FX -->
-              <div id="em2-ball-fx" class="hidden absolute right-14 top-1/2 -translate-y-1/2 w-10 h-10 z-20 pointer-events-none">${st.b.defObj.svg}</div>
+              <div id="em2-ball-fx" class="hidden absolute right-14 top-1/2 -translate-y-1/2 w-11 h-11 z-20 pointer-events-none">${st.b.defObj.svg}</div>
 
               <!-- Floating Damage Pop Number -->
-              <div id="em2-dmg-pop" class="hidden absolute right-10 top-6 text-lg sm:text-2xl font-black drop-shadow-[0_2px_4px_rgba(0,0,0,0.85)] z-30 pointer-events-none">-99</div>
+              <div id="em2-dmg-pop" class="hidden absolute right-8 top-4 text-lg sm:text-2xl font-black drop-shadow-[0_2px_4px_rgba(0,0,0,0.85)] z-30 pointer-events-none">-99</div>
 
-              <!-- Right: Wild Monster / Giant Boss -->
+              <!-- Right: Full Animated SVG Wild Monster / Giant Dragon Boss! -->
               <div id="em2-enemy-spr" class="relative z-10 flex flex-col items-center">
-                <div class="${b.mon.isBoss ? 'text-6xl sm:text-7xl' : 'text-5xl sm:text-6xl'} em2-float">${b.mon.emoji}</div>
-                ${b.shield > 0 ? `<span class="mt-1 px-2 py-0.5 rounded-full bg-[#2563eb] text-white text-[10px] font-black shadow">🔷 护盾×${b.shield}</span>` : ''}
+                <div class="${b.mon.isBoss ? 'w-32 h-32 sm:w-36 sm:h-36' : 'w-24 h-24 sm:w-28 sm:h-28'} em2-float relative" style="${b.shield > 0 ? 'filter:drop-shadow(0 0 12px rgba(56,189,248,0.85));' : ''}">
+                  ${window.renderMonsterSpriteSVG ? window.renderMonsterSpriteSVG(b.mon, b.mon.isBoss ? 2 : 0) : `<div class="text-6xl">${b.mon.emoji}</div>`}
+                </div>
+                ${b.shield > 0 ? `<span class="-mt-2 px-2.5 py-0.5 rounded-full bg-[#2563eb] text-white text-[10px] font-black shadow-md border border-white/40">🔷 护盾×${b.shield}</span>` : ''}
               </div>
             </div>
 
@@ -710,7 +716,7 @@
                 <div class="p-3 rounded-2xl bg-[var(--content)] border-2 space-y-2" style="border-color:${qCol}">
                   <div class="flex items-center justify-between gap-2">
                     <div class="flex items-center gap-2">
-                      <span class="text-3xl ${feedFxPetId === rec.id ? 'anim-pop' : ''}">${def.emoji}</span>
+                      <div class="w-14 h-14 shrink-0 ${feedFxPetId === rec.id ? 'anim-pop' : ''}">${window.renderMonsterSpriteSVG ? window.renderMonsterSpriteSVG(def, stg) : `<span class="text-3xl">${def.emoji}</span>`}</div>
                       <div>
                         <div class="font-black text-sm">${escH(getPetDisplayName(rec.id, rec.lv))} <span class="text-[var(--primary)]">Lv.${rec.lv}</span></div>
                         <div class="text-[10px] text-[var(--muted-foreground)]">进化阶 ${stg + 1}/3 · ${def.skill}</div>
@@ -737,21 +743,34 @@
       `;
     } else if (subTab === 'dex') {
       stopBattleTimer(); stopQuenchTimer();
+      const tribes = window.ESPAMON_TRIBES || [{ id: 'all', icon: '🌟', name: '全部种族' }];
+      const filtDex = dexTribeFilter === 'all' ? dex : dex.filter(m => m.tribe === dexTribeFilter);
       body = `
-        <div class="space-y-2.5 text-xs">
-          <div class="font-black text-sm">📖 西班牙全境 36 只精灵图鉴（已收服 ${caughtCnt}/36 · 含三段进化链）</div>
-          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
-            ${dex.map(m => {
+        <div class="space-y-3 text-xs">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="font-black text-sm">📖 西班牙全境 ${dex.length} 只精灵图鉴 · 8 大种族（已收服 ${caughtCnt}/${dex.length} · 216 进化形态）</div>
+          </div>
+          <!-- 8-Tribe Filter Pills -->
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
+            ${tribes.map(tr => {
+              const cnt = tr.id === 'all' ? dex.length : dex.filter(m => m.tribe === tr.id).length;
+              const on = dexTribeFilter === tr.id;
+              return `<button type="button" onclick="window._em2DexTribe('${tr.id}')" class="shrink-0 px-2.5 py-1.5 rounded-xl font-extrabold border cursor-pointer ${on ? 'bg-[var(--primary)] text-white border-[var(--primary)] shadow-sm' : 'bg-[var(--content)] text-[var(--foreground)] border-[var(--border)]'}">${tr.icon} ${tr.name} (${cnt})</button>`;
+            }).join('')}
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2">
+            ${filtDex.map(m => {
               const rec = (em.pets || {})[m.id];
               const has = Boolean(rec);
               const qCol = m.rarity === 'legendary' ? '#d97706' : m.rarity === 'epic' ? '#9333ea' : m.rarity === 'rare' ? '#2563eb' : 'var(--border)';
               const rBadge = m.rarity === 'legendary' ? '🟡 传说' : m.rarity === 'epic' ? '🟣 史诗' : m.rarity === 'rare' ? '🔵 稀有' : '⚪ 普通';
+              const trObj = tribes.find(t => t.id === m.tribe) || { icon: '✨', name: '秘灵' };
               return `
-                <div class="p-2.5 rounded-2xl border-2 ${has ? 'bg-[var(--content)]' : 'bg-[var(--content)]/60 border-dashed opacity-65'} text-center space-y-1" style="border-color:${has ? qCol : 'var(--border)'}">
-                  <div class="text-3xl ${has ? '' : 'grayscale'}">${m.emoji}</div>
-                  <div class="font-black truncate">${has ? escH(getPetDisplayName(m.id, rec.lv)) : '??? (未发现)'}</div>
-                  <div class="text-[10px] font-bold" style="color:${qCol}">${rBadge}${m.isBoss ? ' · 👑BOSS' : ''}</div>
-                  <div class="text-[10px] text-[var(--muted-foreground)] truncate">${has ? `Lv.${rec.lv} · ${m.skill}` : `护甲${m.armor} · 探索地图发现`}</div>
+                <div class="p-2.5 rounded-2xl border-2 ${has ? 'bg-[var(--content)]' : 'bg-[var(--content)]/60 border-dashed'} text-center space-y-1 flex flex-col items-center" style="border-color:${has ? qCol : 'var(--border)'}">
+                  <div class="w-20 h-20">${window.renderMonsterSpriteSVG ? window.renderMonsterSpriteSVG(m, has ? getPetStage(rec.lv) : (m.isBoss ? 2 : 0), { silhouette: !has }) : `<div class="text-3xl">${m.emoji}</div>`}</div>
+                  <div class="font-black truncate w-full">${has ? escH(getPetDisplayName(m.id, rec.lv)) : '??? (未发现)'}</div>
+                  <div class="text-[10px] font-bold" style="color:${qCol}">${trObj.icon} ${rBadge}${m.isBoss ? ' · 👑BOSS' : ''}</div>
+                  <div class="text-[10px] text-[var(--muted-foreground)] truncate w-full">${has ? `Lv.${rec.lv} · ${m.skill}` : `护甲${m.armor} · 探索发现`}</div>
                 </div>
               `;
             }).join('')}
@@ -774,6 +793,7 @@
     subTab = t;
     window.renderEspaMon();
   };
+  window._em2DexTribe = tr => { dexTribeFilter = tr; window.renderEspaMon(); };
 
   window._em2Enter = (mapId, isBossBattle) => {
     const em = ensureEm2();
@@ -892,7 +912,7 @@
         }
         battle.lootLog = grantBattleLoot(em, battle.map, battle.mon, true);
         playSfx('win'); burstConfetti();
-        showDuoReaction(true, `🔴 叮！收服【${battle.monName}】！`, `已加入宠物图鉴 (${Object.keys(em.pets).length}/36)！`, 40);
+        showDuoReaction(true, `🔴 叮！收服【${battle.monName}】！`, `已加入宠物图鉴 (${Object.keys(em.pets).length}/${(window.ESPAMON_DEX||[]).length})！`, 40);
       } else {
         const hit = Math.max(5, Math.round((battle.mon.atk - st.def * 0.65) * 0.65));
         battle.myHp = Math.max(0, battle.myHp - hit);
