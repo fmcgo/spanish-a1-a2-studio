@@ -33,7 +33,7 @@
   function ensureWordImgMap() {
     if (wordImgMapCache || wordImgMapLoading) return;
     wordImgMapLoading = true;
-    fetch('./data/v21_word_img_map.json').then(r => r.ok ? r.json() : {}).then(d => {
+    fetch('./data/v21_word_img_map.json?v=v22-20261214-071141').then(r => r.ok ? r.json() : {}).then(d => {
       wordImgMapCache = d || {};
       if (document.getElementById('v21-memory-unified')) window.renderV21UnifiedMemory();
     }).catch(() => { wordImgMapCache = {}; });
