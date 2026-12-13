@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="800" y2="450" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#191c22"/>
+      <stop offset="55%" stop-color="#2a1d1c"/>
+      <stop offset="100%" stop-color="#13161b"/>
+    </linearGradient>
+    <radialGradient id="rad" cx="0.5" cy="0.45" r="0.5">
+      <stop offset="0%" stop-color="#e05a3a" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#e05a3a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <rect width="800" height="450" fill="url(#rad)"/>
+  <!-- Radar rings -->
+  <g stroke="#f4c794" stroke-opacity="0.16" stroke-width="1.5">
+    <circle cx="400" cy="205" r="68"/><circle cx="400" cy="205" r="126"/><circle cx="400" cy="205" r="184"/>
+  </g>
+  <!-- 3x3 Mistake Minefield Grid matching actual Mine Sweeper game UI -->
+  <g transform="translate(242, 74)">
+    <!-- Row 1 -->
+    <rect x="0" y="0" width="96" height="74" rx="14" fill="#1f4d3a" stroke="#4ade80" stroke-width="2"/>
+    <text x="48" y="34" text-anchor="middle" fill="#bbf7d0" font-family="system-ui,sans-serif" font-size="13" font-weight="800">✓ 已排雷</text>
+    <text x="48" y="54" text-anchor="middle" fill="#ecfdf5" font-family="system-ui,sans-serif" font-size="14" font-weight="700">por / para</text>
+
+    <rect x="110" y="0" width="96" height="74" rx="14" fill="#5b231d" stroke="#f87171" stroke-width="2.5"/>
+    <text x="158" y="34" text-anchor="middle" fill="#fecaca" font-family="system-ui,sans-serif" font-size="13" font-weight="900">● 个人错题雷</text>
+    <text x="158" y="54" text-anchor="middle" fill="#fff1f2" font-family="system-ui,sans-serif" font-size="14" font-weight="700">ser / estar</text>
+
+    <rect x="220" y="0" width="96" height="74" rx="14" fill="#1f4d3a" stroke="#4ade80" stroke-width="2"/>
+    <text x="268" y="34" text-anchor="middle" fill="#bbf7d0" font-family="system-ui,sans-serif" font-size="13" font-weight="800">✓ 已排雷</text>
+    <text x="268" y="54" text-anchor="middle" fill="#ecfdf5" font-family="system-ui,sans-serif" font-size="14" font-weight="700">el idioma</text>
+
+    <!-- Row 2 -->
+    <rect x="0" y="88" width="96" height="74" rx="14" fill="#2a2f3a" stroke="#64748b" stroke-width="1.5"/>
+    <text x="48" y="130" text-anchor="middle" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="15" font-weight="700">待扫雷 #4</text>
+
+    <rect x="110" y="88" width="96" height="74" rx="14" fill="#b44a27" stroke="#fde68a" stroke-width="2.5"/>
+    <text x="158" y="122" text-anchor="middle" fill="#fef3c7" font-family="system-ui,sans-serif" font-size="13" font-weight="900">▸ 拆除中</text>
+    <text x="158" y="142" text-anchor="middle" fill="#ffffff" font-family="system-ui,sans-serif" font-size="14" font-weight="800">me duele(n)</text>
+
+    <rect x="220" y="88" width="96" height="74" rx="14" fill="#2a2f3a" stroke="#64748b" stroke-width="1.5"/>
+    <text x="268" y="130" text-anchor="middle" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="15" font-weight="700">待扫雷 #6</text>
+
+    <!-- Row 3 -->
+    <rect x="0" y="176" width="316" height="44" rx="12" fill="#181b20" stroke="#e05a3a" stroke-opacity="0.5" stroke-width="1.5"/>
+    <text x="158" y="203" text-anchor="middle" fill="#f8d488" font-family="system-ui,sans-serif" font-size="14" font-weight="800" letter-spacing="1.5">连击排雷 · 清空个人错题雷区</text>
+  </g>
+</svg>

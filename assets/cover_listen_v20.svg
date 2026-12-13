@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="800" y2="450" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#102b32"/>
+      <stop offset="55%" stop-color="#19454e"/>
+      <stop offset="100%" stop-color="#0d1e24"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <!-- Sound wave bars -->
+  <g transform="translate(150, 96)">
+    <rect x="0" y="56" width="14" height="58" rx="7" fill="#5eead4" opacity="0.45"/>
+    <rect x="26" y="34" width="14" height="102" rx="7" fill="#5eead4" opacity="0.65"/>
+    <rect x="52" y="16" width="14" height="138" rx="7" fill="#2dd4bf" opacity="0.85"/>
+    <rect x="78" y="42" width="14" height="86" rx="7" fill="#5eead4" opacity="0.6"/>
+    <rect x="408" y="42" width="14" height="86" rx="7" fill="#5eead4" opacity="0.6"/>
+    <rect x="434" y="16" width="14" height="138" rx="7" fill="#2dd4bf" opacity="0.85"/>
+    <rect x="460" y="34" width="14" height="102" rx="7" fill="#5eead4" opacity="0.65"/>
+    <rect x="486" y="56" width="14" height="58" rx="7" fill="#5eead4" opacity="0.45"/>
+    <!-- Central Number Dial Card matching actual Blind-Listening stage -->
+    <rect x="114" y="0" width="272" height="170" rx="22" fill="#fbf5eb" stroke="#99f6e4" stroke-width="2.5"/>
+    <text x="250" y="44" text-anchor="middle" fill="#1d6f72" font-family="system-ui,sans-serif" font-size="13" font-weight="800" letter-spacing="1.5">盲听数字 · 0.5× / 1.0×</text>
+    <text x="250" y="102" text-anchor="middle" fill="#1f1b16" font-family="system-ui,sans-serif" font-size="44" font-weight="900">1984 · 3,5</text>
+    <text x="250" y="140" text-anchor="middle" fill="#c85a32" font-family="system-ui,sans-serif" font-size="16" font-weight="800">基数 · 序数 · 小数 coma · 分数</text>
+  </g>
+</svg>

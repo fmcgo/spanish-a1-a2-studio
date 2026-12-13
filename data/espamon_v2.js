@@ -882,52 +882,56 @@
     const expPct = Math.min(100, Math.round((em.exp / st.expNeed) * 100));
     const learnedSkillsCnt = Object.values(em.skills || {}).filter(v => v > 0).length;
 
+    const stripIcon = t => String(t || '').replace(/^[^\u4e00-\u9fa5A-Za-z0-9¿¡]+/u, '').trim();
+    const ico = (n, sz) => (window.gIcon ? window.gIcon(n, sz || 16) : '');
+    const nt = mast.nextTier;
+    const gateRows = nt ? [
+      { k: '累计答对', v: `${mast.totalOk} / ${nt.minOk}`, ok: mast.totalOk >= nt.minOk },
+      { k: `准确率 ≥ ${nt.minAcc}% · 速度 ≤ ${nt.maxSec}s`, v: `${mast.acc}% · ${mast.avgSec ? mast.avgSec + 's' : '待测'}`, ok: mast.acc >= nt.minAcc && mast.avgSec > 0 && mast.avgSec <= nt.maxSec },
+      { k: '词汇', v: `${mast.vocab} / ${nt.minVocab || 0}`, ok: mast.vocab >= (nt.minVocab || 0) },
+      { k: '关联词', v: `${mast.assoc} / ${nt.minAssoc || 0}`, ok: mast.assoc >= (nt.minAssoc || 0) },
+      { k: '语法', v: `${mast.gram} / ${nt.minGram || 0}`, ok: mast.gram >= (nt.minGram || 0) }
+    ] : [];
+    const gatePass = gateRows.filter(r => r.ok).length;
+    const segBtn = (id, label, on) => `<button type="button" onclick="window._em2Tab('${id}')" class="${on ? 'on' : ''}">${label}</button>`;
+
     const hdr = `
-      <div class="relative rounded-2xl overflow-hidden border border-[var(--border)]">
-        <img src="assets/cover_espamon.jpg" class="w-full h-36 object-cover"/>
-        <div class="absolute inset-0 p-3 flex flex-col justify-end text-white space-y-1.5" style="background:linear-gradient(to top,rgba(0,0,0,0.92),rgba(0,0,0,0.50),transparent)">
-          <div class="flex items-center justify-between gap-2">
-            <div>
-              <div class="text-sm sm:text-base font-black">🐉 口袋西语 · Lv.${em.lv} · 🏅 徽章 ${em.badges.length}/${maps.length}</div>
-              <div class="text-[11px] opacity-90">攻 ${st.atk} · 破甲 ${st.pen} · 防 ${st.def} · 暴击 ${Math.round(st.crit*100)}% · 天启 ${Math.round(st.miracleChance*100)}% · 血 ${st.maxHp}</div>
-            </div>
-            <span class="px-2.5 py-1 rounded-xl bg-[#f59e0b] text-black text-xs font-black shrink-0">境界 T${mast.lv}/12</span>
-          </div>
-          <div class="grid grid-cols-5 gap-1 text-[10px] font-bold bg-black/50 backdrop-blur rounded-xl px-2 py-1.5 text-center">
-            <div>✅ <strong class="text-[#fde047]">${mast.totalOk}</strong>题</div>
-            <div>🎯 <strong class="text-[#86efac]">${mast.acc}%</strong></div>
-            <div>⚡ <strong class="text-[#7dd3fc]">${mast.avgSec ? mast.avgSec + 's' : '待测'}</strong></div>
-            <div>📖 <strong class="text-[#fbcfe8]">${mast.vocab}</strong>词</div>
-            <div>🕸️ <strong class="text-[#c4b5fd]">${mast.assoc}</strong>联</div>
-          </div>
-          <div class="flex items-center gap-2 text-[10px]">
-            <span class="font-mono whitespace-nowrap">EXP ${em.exp}/${st.expNeed}</span>
-            <div class="flex-1 h-1.5 rounded-full bg-white/25 overflow-hidden"><div class="h-full bg-[#facc15]" style="width:${expPct}%"></div></div>
-            <span class="whitespace-nowrap">📐语法 ${mast.gram} · 🪨${em.ore} 🔥${em.iron}</span>
-          </div>
+      <div class="g-cover g-stage"><img src="assets/cover_espamon.jpg" alt=""/></div>
+      <div class="g-head g-over">
+        <div>
+          <div class="g-eyebrow">T${mast.lv} / 12 · ${escH(mast.tier.name)}</div>
+          <h2 class="g-large mt-1">口袋西语</h2>
+          <div class="g-note mt-1">Lv.${em.lv} · 徽章 ${em.badges.length} / ${maps.length} · 伙伴 ${caughtCnt}</div>
         </div>
       </div>
-      <div class="p-2.5 rounded-2xl bg-[var(--content)] border border-[var(--border)] text-[11px] space-y-1.5">
-        <div class="flex flex-wrap items-center justify-between gap-1.5">
-          <span>🇪🇸 <strong>T${mast.lv} ${mast.tier.name}</strong>（五维考核：准度/速度 + 词汇 + 关联词 + 语法全部达标方能升境！）</span>
-          <button type="button" onclick="window._em2ToggleDevLock()" class="px-2 py-0.5 rounded-lg font-black cursor-pointer border ${devUnlockMaps ? 'bg-[#fef3c7] border-[#f59e0b] text-[#92400e]' : 'bg-[var(--card)] border-[var(--border)] text-[var(--muted-foreground)]'}">${devUnlockMaps ? '🧪 测试解锁中 (点此恢复硬核锁区)' : '🔒 正式硬核锁区'}</button>
-        </div>
-        ${mast.nextTier ? `
-          <div class="flex flex-wrap gap-1.5 text-[10px] font-bold">
-            <span class="px-1.5 py-0.5 rounded-md ${mast.totalOk >= mast.nextTier.minOk ? 'bg-[#dcfce7] text-[#15803d]' : 'bg-[#fee2e2] text-[#b91c1c]'}">${mast.totalOk >= mast.nextTier.minOk ? '✅' : '🔒'} 答对 ${mast.totalOk}/${mast.nextTier.minOk}</span>
-            <span class="px-1.5 py-0.5 rounded-md ${mast.acc >= mast.nextTier.minAcc && mast.avgSec > 0 && mast.avgSec <= mast.nextTier.maxSec ? 'bg-[#dcfce7] text-[#15803d]' : 'bg-[#fee2e2] text-[#b91c1c]'}">${mast.acc >= mast.nextTier.minAcc && mast.avgSec > 0 && mast.avgSec <= mast.nextTier.maxSec ? '✅' : '🔒'} 准≥${mast.nextTier.minAcc}% · 速≤${mast.nextTier.maxSec}s</span>
-            <span class="px-1.5 py-0.5 rounded-md ${mast.vocab >= (mast.nextTier.minVocab||0) ? 'bg-[#dcfce7] text-[#15803d]' : 'bg-[#fee2e2] text-[#b91c1c]'}">${mast.vocab >= (mast.nextTier.minVocab||0) ? '✅' : '🔒'} 词汇 ${mast.vocab}/${mast.nextTier.minVocab||0}</span>
-            <span class="px-1.5 py-0.5 rounded-md ${mast.assoc >= (mast.nextTier.minAssoc||0) ? 'bg-[#dcfce7] text-[#15803d]' : 'bg-[#fee2e2] text-[#b91c1c]'}">${mast.assoc >= (mast.nextTier.minAssoc||0) ? '✅' : '🔒'} 关联词 ${mast.assoc}/${mast.nextTier.minAssoc||0}</span>
-            <span class="px-1.5 py-0.5 rounded-md ${mast.gram >= (mast.nextTier.minGram||0) ? 'bg-[#dcfce7] text-[#15803d]' : 'bg-[#fee2e2] text-[#b91c1c]'}">${mast.gram >= (mast.nextTier.minGram||0) ? '✅' : '🔒'} 语法 ${mast.gram}/${mast.nextTier.minGram||0}</span>
-          </div>
-        ` : '<div class="text-[var(--primary)] font-bold">👑 已登顶 T12 C2 西语母语神格！五维全满 · 万神殿全解封！</div>'}
+      <div class="flex items-center gap-3 px-0.5 text-[12.5px] g-num" style="color:var(--muted-foreground)">
+        <span>EXP</span><span class="g-meter flex-1"><i style="width:${Math.max(2, expPct)}%"></i></span><span>${em.exp} / ${st.expNeed}</span>
       </div>
-      <div class="grid grid-cols-5 gap-1 text-[10px] sm:text-xs font-black">
-        <button type="button" onclick="window._em2Tab('map')" class="py-2 px-1 rounded-xl border cursor-pointer ${subTab==='map'||subTab==='battle'?'bg-[var(--primary)] text-white border-[var(--primary)]':'bg-[var(--content)] border-[var(--border)]'}">🗺️ ${maps.length}大地图</button>
-        <button type="button" onclick="window._em2Tab('forge')" class="py-2 px-1 rounded-xl border cursor-pointer ${subTab==='forge'?'bg-[var(--primary)] text-white border-[var(--primary)]':'bg-[var(--content)] border-[var(--border)]'}">🔨 铁匠铺</button>
-        <button type="button" onclick="window._em2Tab('skills')" class="py-2 px-1 rounded-xl border cursor-pointer ${subTab==='skills'?'bg-[var(--primary)] text-white border-[var(--primary)]':'bg-[var(--content)] border-[var(--border)]'}">📚 技能(${learnedSkillsCnt}/6)</button>
-        <button type="button" onclick="window._em2Tab('pets')" class="py-2 px-1 rounded-xl border cursor-pointer ${subTab==='pets'?'bg-[var(--primary)] text-white border-[var(--primary)]':'bg-[var(--content)] border-[var(--border)]'}">${deadCnt > 0 ? `💀复活(${deadCnt})` : '🍖 喂养队'}</button>
-        <button type="button" onclick="window._em2Tab('dex')" class="py-2 px-1 rounded-xl border cursor-pointer ${subTab==='dex'?'bg-[var(--primary)] text-white border-[var(--primary)]':'bg-[var(--content)] border-[var(--border)]'}">📖 千宠(${caughtCnt})</button>
+      <div class="g-stats g-flat" style="--n:4">
+        <div><b>${st.atk}</b><span>攻击</span></div>
+        <div><b>${st.def}</b><span>防御</span></div>
+        <div><b>${Math.round(st.crit * 100)}%</b><span>暴击</span></div>
+        <div><b>${st.maxHp}</b><span>生命</span></div>
+      </div>
+      <details class="g-drawer g-flat">
+        <summary><span>五维考核</span><span class="g-r">${nt ? `${gatePass} / 5 达标` : '已登顶 T12'}${ico('chevron')}</span></summary>
+        <div class="g-body space-y-3">
+          ${nt ? `<div class="g-note">下一境界 T${nt.lv} ${escH(nt.name || '')}：五项全部达标才能升境。</div>
+          <dl class="g-kv">${gateRows.map(r => `<dt>${r.k}</dt><dd class="${r.ok ? 'ok' : 'no'}">${r.v}</dd>`).join('')}</dl>` : '<div class="g-note">五维全满，所有地图已解封。</div>'}
+          <dl class="g-kv pt-3" style="border-top:.5px solid var(--hairline)">
+            <dt>破甲</dt><dd>${st.pen}</dd>
+            <dt>天启概率</dt><dd>${Math.round(st.miracleChance * 100)}%</dd>
+            <dt>矿石 · 精铁</dt><dd>${em.ore} · ${em.iron}</dd>
+          </dl>
+          <button type="button" onclick="window._em2ToggleDevLock()" class="g-quiet">${devUnlockMaps ? '测试解锁中 · 点此恢复锁区' : '正式锁区 · 测试时可临时解锁'}</button>
+        </div>
+      </details>
+      <div class="g-seg">
+        ${segBtn('map', '地图', subTab === 'map' || subTab === 'battle')}
+        ${segBtn('forge', '铁匠铺', subTab === 'forge')}
+        ${segBtn('skills', `技能<span class="g-n">${learnedSkillsCnt}/6</span>`, subTab === 'skills')}
+        ${segBtn('pets', deadCnt > 0 ? `复活<span class="g-n">${deadCnt}</span>` : '喂养', subTab === 'pets')}
+        ${segBtn('dex', `图鉴<span class="g-n">${caughtCnt}</span>`, subTab === 'dex')}
       </div>
     `;
 
@@ -937,89 +941,91 @@
       const allDead = em.party.every(pid => em.pets[pid] && em.pets[pid].dead);
       const db = em.dailyBounty || { fastAns: 0, fevers: 0, wins: 0, claimed: {} };
       const bounties = [
-        { id: 'b_fast',  icon: '⚡', name: '极速出招', cur: db.fastAns || 0, goal: 5, rew: '🪨8 + 🧩绿×3' },
-        { id: 'b_fever', icon: '🔥', name: '词魂狂热', cur: db.fevers || 0,  goal: 1, rew: '🔥3 + 🍊×2' },
-        { id: 'b_hunt',  icon: '⚔️', name: '狩猎精英', cur: db.wins || 0,    goal: 3, rew: '⚡150XP + 🧩蓝×2' }
+        { id: 'b_fast',  name: '极速出招', cur: db.fastAns || 0, goal: 5, rew: '矿石 8 · 绿色碎片 3' },
+        { id: 'b_fever', name: '词魂狂热', cur: db.fevers || 0,  goal: 1, rew: '精铁 3 · 橙子 2' },
+        { id: 'b_hunt',  name: '狩猎精英', cur: db.wins || 0,    goal: 3, rew: '150 XP · 蓝色碎片 2' }
       ];
       const pityM = Math.min(500, em.pityMythic || 0);
       const pityG = Math.min(8, em.pityGear || 0);
       const canMythicEnc = devUnlockMaps || (mast.vocab >= 4500 && mast.assoc >= 2500 && mast.gram >= 210 && mast.acc >= 90);
       const mythicPct = ((0.0015 + ((em.skills && em.skills.sk_luck) || 0) * 0.0004) * 100).toFixed(2);
+      const bountyDone = bounties.filter(bt => bt.cur >= bt.goal).length;
+      const claimable = bounties.some(bt => bt.cur >= bt.goal && !(db.claimed && db.claimed[bt.id]));
       body = `
-        <!-- DELE/CEFR REALISTIC PITY & ENCOUNTER BENCHMARK + DAILY BOUNTY STRIP -->
-        <div class="p-3 rounded-2xl bg-gradient-to-r from-[#fff7ed] via-[#fefce8] to-[#fdf4ff] border-2 border-[#f59e0b]/50 space-y-2.5 text-xs">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="font-black text-[#b45309]">
-              <span>🌌 隐藏神话奇遇：<strong class="text-[#dc2626]">${mythicPct}%</strong> 极罕见概率（约 1/${Math.round(100/Number(mythicPct))} 场 · 500场保底 ${pityM}/500${canMythicEnc ? ' · ✅ B2资格已开' : ' · 🔒 需B2: 4500词/210语法/90%准'}）</span>
-            </div>
-            <div class="font-black text-[#7c3aed]">🎁 神装保底：${pityG}/8 · 🔥 最高连击：${em.bestCombo || 0}</div>
-          </div>
-          <div class="text-[10px] font-bold text-[#6b7280]">📘 DELE/CEFR 官方量级：A1(650词/35语法) · A2(1,500词/75语法) · B1(2,500词/135语法) · B2(5,000词/240语法) · C1(7,000词/300语法) · C2(10,000词/380语法)</div>
-          <div class="h-1.5 rounded-full bg-black/10 overflow-hidden"><div class="h-full bg-gradient-to-r from-[#f59e0b] to-[#dc2626] transition-all" style="width:${Math.round((pityM/500)*100)}%"></div></div>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-1.5 pt-0.5">
-            ${bounties.map(bt => {
-              const done = bt.cur >= bt.goal;
-              const claimed = Boolean(db.claimed && db.claimed[bt.id]);
-              return `
-                <div class="p-2 rounded-xl bg-white/90 border ${claimed ? 'border-[#16a34a]/40 opacity-75' : done ? 'border-[#f59e0b] shadow-sm' : 'border-[var(--border)]'} flex items-center justify-between gap-1.5">
-                  <div class="min-w-0">
-                    <div class="font-black text-[11px] truncate">${bt.icon} ${bt.name} (${Math.min(bt.cur, bt.goal)}/${bt.goal})</div>
-                    <div class="text-[10px] text-[var(--muted-foreground)] font-bold">奖：${bt.rew}</div>
-                  </div>
-                  ${claimed ? `<span class="px-2 py-0.5 rounded-lg bg-[#dcfce7] text-[#15803d] text-[10px] font-black shrink-0">✓已领</span>`
-                    : done ? `<button type="button" onclick="window._em2ClaimBounty('${bt.id}')" class="px-2 py-1 rounded-lg bg-[#f59e0b] text-black text-[10px] font-black cursor-pointer animate-pulse shrink-0">🎁领取</button>`
-                    : `<span class="px-1.5 py-0.5 rounded-lg bg-[var(--content)] text-[10px] font-mono font-bold shrink-0">${Math.round((bt.cur/bt.goal)*100)}%</span>`}
-                </div>
-              `;
-            }).join('')}
-          </div>
-        </div>
-        ${allDead ? `<div class="p-3 rounded-2xl bg-[#fee2e2] border-2 border-[#dc2626] text-xs font-black text-[#b91c1c] flex flex-wrap items-center justify-between gap-2"><span>💀 你的出战小队全员阵亡！请先前往「🍖 喂养复活」花 XP/材料复活或换宠再出战！</span><button type="button" onclick="window._em2Tab('pets')" class="px-3 py-1 rounded-xl bg-[#dc2626] text-white font-black cursor-pointer">去复活宠物 →</button></div>` : ''}
-        ${mapNoticeMsg ? `<div class="p-3 rounded-2xl bg-[#fee2e2] border-2 border-[#ef4444] text-xs font-black text-[#b91c1c] anim-pop">${escH(mapNoticeMsg)}</div>` : ''}
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-          ${maps.map(m => {
+        ${allDead ? `<div class="p-4 rounded-2xl flex flex-wrap items-center justify-between gap-3" style="background:var(--tint-err)"><span class="text-[14px] font-semibold" style="color:var(--error)">出战小队全员阵亡，先复活或换宠再出发。</span><button type="button" onclick="window._em2Tab('pets')" class="g-cta g-accent">去复活</button></div>` : ''}
+        ${mapNoticeMsg ? `<div class="p-4 rounded-2xl text-[14px] font-semibold anim-pop" style="background:var(--tint-err);color:var(--error)">${escH(mapNoticeMsg)}</div>` : ''}
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          ${maps.map((m, mIdx) => {
             const hasBadge = em.badges.includes(m.id);
             const reqB = m.reqBadges || 0, reqM = m.reqMastery || 1;
             const badgeOk = em.badges.length >= reqB, mastOk = mast.lv >= reqM;
             const unlocked = devUnlockMaps || (badgeOk && mastOk);
             const cost = m.bossCost || { xp: 120, ore: 6, iron: 2 };
-            const costStr = `⚡${cost.xp} · 🪨${cost.ore} · 🔥${cost.iron}`;
-            const sqs = (m.shardQuals || ['white','green']).map(q => (window.ESPAMON_QUALITY[q]||{}).short || q).join(' / ');
             const boss = getPetDef(m.bossId);
             const mCnt = (m.monsters || []).length;
+            const status = hasBadge ? '<span class="text-[13px] font-semibold" style="color:var(--success)">已通关</span>'
+              : unlocked ? '' : `<span style="color:var(--muted-foreground)">${ico('candado', 18)}</span>`;
             return `
-              <div class="rounded-2xl p-3.5 border-2 ${unlocked ? 'border-[var(--border)]' : 'border-dashed border-[var(--border)] opacity-90'} space-y-2.5" style="background:${m.bg}">
-                <div class="flex items-center justify-between gap-1">
-                  <span class="px-2.5 py-0.5 rounded-full bg-black/75 text-white font-black">${m.name}</span>
-                  <span class="px-2 py-0.5 rounded-full bg-white/90 text-[var(--foreground)] font-mono font-black text-[10px]">⏱️ ${m.timerSec}s · 需T${reqM}</span>
+              <div class="card-elevated rounded-2xl p-4 space-y-3">
+                <div class="flex items-start justify-between gap-3">
+                  <div class="min-w-0">
+                    <div class="g-eyebrow g-num">${String(mIdx + 1).padStart(2, '0')} · ${escH(m.cefr)}</div>
+                    <div class="g-title mt-1" style="${unlocked ? '' : 'color:var(--muted-foreground)'}">${escH(stripIcon(m.name))}</div>
+                  </div>
+                  ${status}
                 </div>
-                <div class="p-3 rounded-xl shadow-sm space-y-1.5" style="background:rgba(255,255,255,0.96);color:#111827;">
-                  <div class="flex items-center justify-between text-[11px] font-black">
-                    <span class="text-[#b91c1c]">${m.cefr}</span>
-                    <span class="px-2 py-0.5 rounded-full ${hasBadge ? 'bg-[#dcfce7] text-[#15803d]' : unlocked ? 'bg-[#dbeafe] text-[#1d4ed8]' : 'bg-[#f3f4f6] text-[#374151]'}">${hasBadge ? '🏅 已通关' : unlocked ? (devUnlockMaps && !(badgeOk && mastOk) ? '🧪 测试放行' : '🟢 已解锁') : '🔒 锁区封印'}</span>
-                  </div>
-                  <div class="text-[11px] text-[#374151] font-medium leading-snug">${m.desc}</div>
-                  <div class="flex flex-wrap items-center justify-between gap-1 text-[10px] font-extrabold bg-[#fef3c7] border border-[#fcd34d] text-[#78350f] px-2 py-1 rounded-lg">
-                    <span>🎫 BOSS门票：${costStr}</span>
-                    <span>🐉 栖息 ${mCnt} 种 · 🧩 ${sqs}</span>
-                  </div>
-                  <div class="text-[10px] font-extrabold bg-[#fef2f2] border border-[#fecaca] text-[#991b1b] px-2 py-1 rounded-lg leading-snug">👑 道馆BOSS：${boss.evos[2]}（${boss.hp} HP · 甲${boss.armor} · ${boss.shield}盾 · 攻${boss.atk} · 技能:${(boss.monSkills||[]).map(k=>(window.ESPAMON_MON_SKILLS[k]||{}).icon||'').join('')}）</div>
+                <div class="flex flex-wrap gap-x-3 gap-y-1 text-[13px] g-num" style="color:var(--muted-foreground)">
+                  <span>${m.timerSec} 秒 / 题</span><span>${mCnt} 种精灵</span>
                 </div>
                 ${unlocked ? `
-                  <div class="grid grid-cols-2 gap-1.5">
-                    <button type="button" onclick="window._em2Enter('${m.id}', false)" class="py-2 rounded-xl duo-btn font-black cursor-pointer">⚔️ 探索刷怪 (遇隐藏神话)</button>
-                    <button type="button" onclick="window._em2Enter('${m.id}', true)" class="py-2 rounded-xl bg-[#b91c1c] text-white font-black cursor-pointer shadow">👑 付门票打BOSS</button>
+                  <div class="grid grid-cols-2 gap-2">
+                    <button type="button" onclick="window._em2Enter('${m.id}', false)" class="g-quiet w-full">探索</button>
+                    <button type="button" onclick="window._em2Enter('${m.id}', true)" title="道馆 BOSS：${escH(boss.evos[2])}（${boss.hp} HP）· 门票 ${cost.xp} XP、矿石 ${cost.ore}、铁 ${cost.iron}" class="g-cta g-accent w-full" style="padding:9px 13px;font-size:13.5px">挑战 BOSS<span class="g-num" style="opacity:.6;font-weight:500">${cost.xp} XP</span></button>
                   </div>
                 ` : `
-                  <div class="p-2 rounded-xl bg-black/70 text-white text-[11px] font-bold text-center">
-                    <div>🔒 硬核锁区：未达标禁止挑战！</div>
-                    <div class="text-[10px] opacity-90">${!badgeOk ? `🏅 徽章 ${em.badges.length}/${reqB}` : '✅ 徽章达标'} · ${!mastOk ? `🇪🇸 境界 T${mast.lv}/T${reqM}` : '✅ 境界达标'}</div>
-                  </div>
+                  <div class="text-[13px]" style="color:var(--muted-foreground)">需要 ${!badgeOk ? `徽章 ${em.badges.length}/${reqB}` : ''}${!badgeOk && !mastOk ? ' · ' : ''}${!mastOk ? `境界 T${reqM}（当前 T${mast.lv}）` : ''}</div>
                 `}
               </div>
             `;
           }).join('')}
         </div>
+        <details class="g-drawer"${claimable ? ' open' : ''}>
+          <summary><span class="flex items-center gap-2">悬赏与保底${claimable ? '<span class="g-badge-dot"></span>' : ''}</span><span class="g-r">悬赏 ${bountyDone}/3 · 神话 ${pityM}/500${ico('chevron')}</span></summary>
+          <div class="g-body space-y-4">
+            <div class="space-y-2">
+              ${bounties.map(bt => {
+                const done = bt.cur >= bt.goal;
+                const claimed = Boolean(db.claimed && db.claimed[bt.id]);
+                return `
+                  <div class="flex items-center justify-between gap-3">
+                    <div class="min-w-0">
+                      <div class="text-[14px] font-semibold">${bt.name} <span class="g-num" style="color:var(--muted-foreground);font-weight:500">${Math.min(bt.cur, bt.goal)}/${bt.goal}</span></div>
+                      <div class="text-[12.5px]" style="color:var(--muted-foreground)">${bt.rew}</div>
+                    </div>
+                    ${claimed ? `<span class="text-[13px]" style="color:var(--success)">已领取</span>`
+                      : done ? `<button type="button" onclick="window._em2ClaimBounty('${bt.id}')" class="g-cta g-accent" style="padding:8px 14px;font-size:13px">领取</button>`
+                      : `<span class="g-num text-[13px]" style="color:var(--muted-foreground)">${Math.round((bt.cur / bt.goal) * 100)}%</span>`}
+                  </div>
+                `;
+              }).join('')}
+            </div>
+            <dl class="g-kv pt-3" style="border-top:.5px solid var(--hairline)">
+              <dt>隐藏神话遭遇率</dt><dd>${mythicPct}% · 约 1/${Math.round(100 / Number(mythicPct))}</dd>
+              <dt>神话保底</dt><dd>${pityM} / 500 场</dd>
+              <dt>神话资格（B2）</dt><dd class="${canMythicEnc ? 'ok' : 'no'}">${canMythicEnc ? '已开启' : '需 4500 词 · 210 语法 · 90% 准确'}</dd>
+              <dt>神装保底</dt><dd>${pityG} / 8</dd>
+              <dt>最高连击</dt><dd>${em.bestCombo || 0}</dd>
+            </dl>
+            <div class="space-y-1.5 pt-3" style="border-top:.5px solid var(--hairline)">
+              <div class="g-eyebrow">DELE / CEFR 官方量级</div>
+              <dl class="g-kv">
+                <dt>A1</dt><dd>650 词 · 35 语法</dd><dt>A2</dt><dd>1,500 词 · 75 语法</dd>
+                <dt>B1</dt><dd>2,500 词 · 135 语法</dd><dt>B2</dt><dd>5,000 词 · 240 语法</dd>
+                <dt>C1</dt><dd>7,000 词 · 300 语法</dd><dt>C2</dt><dd>10,000 词 · 380 语法</dd>
+              </dl>
+            </div>
+          </div>
+        </details>
       `;
     } else if (subTab === 'battle' && battle) {
       const b = battle;

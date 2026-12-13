@@ -4,29 +4,39 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="西语工作站" />
-  <meta name="theme-color" content="#c84b2c" />
+  <meta name="theme-color" content="#0b0b0c" />
   <link rel="manifest" href="manifest.json" />
   <link rel="apple-touch-icon" href="assets/app_icon.png" />
-  <title>西语闯关工作站 · A1 / A2 趣味图文与云同步</title>
-  <script src="assets/tailwindcss.min.js"></script>
-  <script src="data/a1_curriculum.js?v=17.4"></script>
-  <script src="data/a2_textbook_full.js?v=17.4"></script>
-  <script src="data/obsidian_vault_sync.js?v=17.4"></script>
-  <script src="data/daily_vocab.js?v=17.4"></script>
-  <script src="data/visual_encyclopedia.js?v=17.4"></script>
-  <script src="data/grammar_theater.js?v=17.4"></script>
-  <script src="data/games_pack.js?v=17.4"></script>
-  <script src="data/arcade_worlds.js?v=17.4"></script>
-  <script src="data/espamon_gear_108.js?v=17.4"></script>
-  <script src="data/espamon_world.js?v=17.4"></script>
-  <script src="data/espamon_dex_1000.js?v=17.4"></script>
-  <script src="data/v9_engines.js?v=17.4"></script>
-  <script src="data/v10_rank_and_loop.js?v=17.4"></script>
-  <script src="data/espamon_sprites.js?v=17.4"></script>
-  <script src="data/espamon_v2.js?v=17.4"></script>
-  <script src="data/v14_antiai_timer.js?v=17.4"></script>
+  <title>西语工作站 · A1–C2 五板块课程与闯关</title>
+  <script src="data/v18_ui_theme.js?v=18.0"></script>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <link rel="stylesheet" href="assets/ui_v18.css?v=18.0" />
+  <script src="data/a1_curriculum.js?v=18.0"></script>
+  <script src="data/a2_textbook_full.js?v=18.0"></script>
+  <script src="data/obsidian_vault_sync.js?v=18.0"></script>
+  <script src="data/daily_vocab.js?v=18.0"></script>
+  <script src="data/visual_encyclopedia.js?v=18.0"></script>
+  <script src="data/grammar_theater.js?v=18.0"></script>
+  <script src="data/games_pack.js?v=18.0"></script>
+  <script src="data/arcade_worlds.js?v=18.0"></script>
+  <script src="data/espamon_gear_108.js?v=18.0"></script>
+  <script src="data/espamon_world.js?v=18.0"></script>
+  <script src="data/espamon_dex_1000.js?v=18.0"></script>
+  <script src="data/v9_engines.js?v=18.0"></script>
+  <script src="data/v10_rank_and_loop.js?v=18.0"></script>
+  <script src="data/espamon_sprites.js?v=18.0"></script>
+  <script src="data/espamon_v2.js?v=18.0"></script>
+  <script src="data/v14_antiai_timer.js?v=18.0"></script>
+  <script src="data/v19_aula_curriculum.js?v=19.0"></script>
+  <script src="data/v19_path_engine.js?v=19.0"></script>
+  <script src="data/v19_xijing_portal.js?v=20.0"></script>
+  <script src="data/v20_oral_studio.js?v=20.0"></script>
+  <script src="data/v20_unified_system.js?v=20.0"></script>
+  <script src="data/v20_game_hall.js?v=21.0"></script>
+  <script src="data/v21_unified_atlas.js?v=21.0"></script>
+  <script src="data/v21_unified_memory.js?v=21.0"></script>
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
@@ -141,28 +151,34 @@
 </head>
 <body class="min-h-screen antialiased">
 
-  <!-- ==================== SLIM SINGLE-ROW TOP APP BAR ==================== -->
-  <header class="sticky top-0 z-30 border-b border-[var(--border)] bg-[var(--card)]/95 backdrop-blur">
-    <div class="max-w-4xl mx-auto px-2.5 sm:px-5 h-14 flex items-center justify-between gap-1.5 sm:gap-2">
-      <!-- Course CEFR Level Pills (Shown on 🗺️ 闯关 & 🎬 语法剧场) -->
-      <div id="top-cefr-pills" class="flex items-center bg-[var(--content)] p-0.5 sm:p-1 rounded-2xl border border-[var(--border)] text-[11px] sm:text-xs font-extrabold shrink-0">
+  <!-- ==================== TOP BAR (v18 Galería) ==================== -->
+  <header class="sticky top-0 z-30">
+    <div class="max-w-4xl mx-auto px-3 sm:px-5 h-14 flex items-center justify-between gap-2 relative">
+      <!-- Course CEFR level switch (only on 闯关) -->
+      <div id="top-cefr-pills" class="flex items-center text-[13px] shrink-0">
         <button type="button" data-lvl="A1" class="lvl-pill whitespace-nowrap px-2.5 sm:px-3.5 py-1.5 rounded-xl cursor-pointer transition">A1</button>
         <button type="button" data-lvl="A2" class="lvl-pill whitespace-nowrap px-2.5 sm:px-3.5 py-1.5 rounded-xl cursor-pointer transition">A2</button>
         <button type="button" data-lvl="B1" class="lvl-pill whitespace-nowrap px-2.5 sm:px-3.5 py-1.5 rounded-xl cursor-pointer transition">B1</button>
         <button type="button" data-lvl="B2" class="lvl-pill whitespace-nowrap px-2.5 sm:px-3.5 py-1.5 rounded-xl cursor-pointer transition">B2</button>
+        <button type="button" data-lvl="C1" class="lvl-pill whitespace-nowrap px-2.5 sm:px-3.5 py-1.5 rounded-xl cursor-pointer transition">C1</button>
+        <button type="button" data-lvl="C2" class="lvl-pill whitespace-nowrap px-2.5 sm:px-3.5 py-1.5 rounded-xl cursor-pointer transition">C2</button>
       </div>
-      <!-- Global Full-KB Rank Chip (Shown on 🧠 每日记忆 / 🖼️ 百科图鉴 / 🎮 游戏大厅!) -->
-      <button type="button" id="top-rank-chip" onclick="window.openRankLadderModal && window.openRankLadderModal()" class="hidden items-center gap-1.5 px-2.5 py-1.5 rounded-2xl text-white text-[11px] sm:text-xs font-black shadow-sm cursor-pointer max-w-[195px] shrink-0" style="background:linear-gradient(135deg,#92400e,#d97706)">
-        <span>🥉</span><span>倔强青铜</span>
+      <!-- Global rank chip (每日记忆 / 语法特训 / 百科图鉴 / 游戏大厅) -->
+      <button type="button" id="top-rank-chip" onclick="window.openRankLadderModal && window.openRankLadderModal()" class="hidden items-center gap-1.5 px-2.5 py-1.5 text-[13px] cursor-pointer max-w-[190px] shrink-0">
+        <span>倔强青铜</span>
       </button>
 
-      <!-- Minimal Right Status Pills -->
-      <div class="flex items-center gap-1 sm:gap-1.5 text-[11px] sm:text-xs font-extrabold shrink-0">
-        <span class="whitespace-nowrap px-2 sm:px-2.5 py-1.5 rounded-xl bg-[var(--content)] border border-[var(--border)] font-mono text-[var(--primary)]">⚡<span id="hdr-xp">0</span></span>
-        <button id="tts-rate-btn" type="button" class="whitespace-nowrap px-2 sm:px-2.5 py-1.5 rounded-xl bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer">🔊 0.5×</button>
-        <button id="btn-open-mobile-sync" type="button" title="云端同步与手机端" class="whitespace-nowrap px-2 sm:px-2.5 py-1.5 rounded-xl bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer">
-          <span id="sync-dot">🟢</span><span class="hidden sm:inline ml-1">同步</span>
-        </button>
+      <div class="flex items-center gap-0.5 shrink-0">
+        <span class="g-hbtn hidden sm:inline-flex" title="积分"><span data-gi="rayo" data-gs="15"></span><span id="hdr-xp">0</span></span>
+        <button id="theme-switch-btn" type="button" title="设置" class="g-hbtn relative"><span data-gi="ajustes" data-gs="19"></span><span id="sync-dot">🟢</span></button>
+      </div>
+      <div id="theme-menu" class="hidden">
+        <div class="g-menu-sec">
+          <button id="tts-rate-btn" type="button" class="g-menu-row" title="朗读语速">0.5×</button>
+          <button id="btn-open-mobile-sync" type="button" class="g-menu-row"><span data-gi="nube" data-gs="18"></span><span>云端同步与手机端</span></button>
+        </div>
+        <div class="g-eyebrow px-2.5 pt-2 pb-1">主题</div>
+        <div id="theme-menu-list"></div>
       </div>
     </div>
   </header>
@@ -172,50 +188,43 @@
 
     <!-- ==================== TAB 1: 🗺️ 闯关路径 (A1 15课 / A2 15课 S型地图 + 聚焦单课 3步100%) ==================== -->
     <section id="tab-path" class="app-tab space-y-5">
-      <!-- Clear Unambiguous Level Progress Header -->
-      <div class="card-elevated rounded-3xl p-4 sm:p-5 space-y-3">
-        <div class="flex items-center justify-between gap-3">
-          <div class="flex items-center gap-3.5">
-            <div class="relative w-16 h-16 shrink-0">
-              <svg viewBox="0 0 80 80" class="w-full h-full -rotate-90">
-                <circle cx="40" cy="40" r="32" fill="none" stroke="var(--content)" stroke-width="8" />
-                <circle id="lvl-ring-arc" cx="40" cy="40" r="32" fill="none" stroke="var(--primary)" stroke-width="8"
-                  stroke-linecap="round" stroke-dasharray="201.06" stroke-dashoffset="201.06" style="transition: stroke-dashoffset 0.55s ease" />
-              </svg>
-              <div class="absolute inset-0 flex items-center justify-center font-mono font-black text-sm text-[var(--primary)]" id="lvl-ring-pct">0%</div>
-            </div>
-            <div>
-              <div class="flex items-center gap-1.5">
-                <span id="lvl-title-badge" class="px-2 py-0.5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-extrabold">A2 进阶全册</span>
-                <span id="lvl-units-done" class="text-xs font-mono font-bold text-[var(--muted-foreground)]">0/15 课满分</span>
-              </div>
-              <h1 id="lvl-hero-title" class="text-base sm:text-lg font-black mt-0.5">每课「读·听·说·写」4 步闭环 = 100% 通关</h1>
-              <p class="text-xs text-[var(--muted-foreground)]">① 📖读(语法笔记) → ② 🎧听(盲听与教材听写) → ③ 🗣️说(本课实景对话) → ④ ✍️写(真题通关)</p>
-            </div>
-          </div>
-          <button id="btn-continue-next-unit" type="button" class="hidden sm:inline-flex px-4 py-2.5 rounded-2xl duo-btn text-xs font-extrabold cursor-pointer shrink-0">🚀 继续下一课 →</button>
+      <div class="g-head">
+        <div>
+          <div class="g-eyebrow"><span id="lvl-title-badge">A2 进阶</span> · <span id="lvl-units-done" class="g-num">0/15 课</span></div>
+          <h1 id="lvl-hero-title" class="g-large mt-1">闯关</h1>
         </div>
-        <button id="btn-continue-next-unit-mob" type="button" class="sm:hidden w-full py-2.5 rounded-2xl duo-btn text-xs font-extrabold cursor-pointer">🚀 继续当前推荐课 →</button>
-        <!-- Lively Mascot Loro + Limited-Time 2x XP Shortcut Strip -->
-        <div class="pt-2.5 border-t border-[var(--border)] flex items-center justify-between gap-2 text-xs">
-          <div class="flex items-center gap-2 min-w-0">
-            <span class="w-8 h-8 rounded-2xl bg-[var(--content)] border border-[var(--border)] flex items-center justify-center text-lg anim-float shrink-0">🦜</span>
-            <div class="min-w-0">
-              <div id="loro-cheer-msg" class="font-extrabold text-[var(--foreground)] truncate">¡Hola! 小辣椒 Loro 陪你轻松打卡西语！</div>
-              <div class="text-[11px] text-[var(--muted-foreground)] truncate">答对有欢呼动画与清脆音效 · 点右侧直达限时 2× 奇遇</div>
-            </div>
-          </div>
-          <div class="flex items-center gap-1 shrink-0">
-            <button type="button" id="btn-hero-checkin" onclick="doDailyCheckin()" class="px-2 py-1.5 rounded-xl duo-btn text-[11px] font-black cursor-pointer whitespace-nowrap">📅 签到</button>
-            <button type="button" id="hero-srs-badge" onclick="setBottomTab('memory')" class="px-2 py-1.5 rounded-xl duo-btn-green text-[11px] font-black cursor-pointer whitespace-nowrap">🧠 艾宾浩斯</button>
-          </div>
+        <div class="flex items-center gap-3 shrink-0">
+        <button type="button" id="btn-hero-checkin" onclick="doDailyCheckin()" class="g-quiet">签到</button>
+        <div class="hidden relative w-11 h-11 shrink-0" title="本级平均进度">
+          <svg viewBox="0 0 80 80" class="w-full h-full -rotate-90">
+            <circle cx="40" cy="40" r="32" fill="none" stroke="var(--content)" stroke-width="8" />
+            <circle id="lvl-ring-arc" cx="40" cy="40" r="32" fill="none" stroke="var(--primary)" stroke-width="8"
+              stroke-linecap="round" stroke-dasharray="201.06" stroke-dashoffset="201.06" style="transition: stroke-dashoffset 0.55s ease" />
+          </svg>
+          <div id="lvl-ring-pct" class="absolute inset-0 flex items-center justify-center g-num text-[11px] font-semibold">0%</div>
+        </div>
         </div>
       </div>
 
-      <!-- S-CURVE VERTICAL STEPPING-STONE MAP (ALL 15 UNITS!) -->
-      <div id="path-map-view" class="card-elevated rounded-3xl py-6 px-3 sm:px-6">
-        <div class="text-center text-xs text-[var(--muted-foreground)] mb-5">👇 点击任意一课圆环，进入该课「教材 + Obsidian 笔记 + 练习册 + 盲听」一站通关</div>
-        <div id="scurve-path-nodes" class="flex flex-col items-center gap-5"></div>
+      <div id="path-feature" class="g-hero">
+        <div id="path-feature-num" class="hidden" aria-hidden="true">01</div>
+        <div class="relative">
+          <div id="path-feature-k" class="g-eyebrow">第 1 课</div>
+          <div id="path-feature-title" class="g-hero-title g-es">Un nuevo curso</div>
+          <div id="path-feature-zh" class="g-hero-zh"></div>
+          <div id="path-feature-steps" class="g-steps2"></div>
+          <div class="flex items-center gap-2 mt-6 flex-wrap">
+            <button id="btn-continue-next-unit" type="button" class="g-cta g-accent">继续</button>
+            <button id="btn-continue-next-unit-mob" type="button" class="hidden">继续</button>
+            <button type="button" id="hero-srs-badge" onclick="setBottomTab('memory')" class="g-textlink">复习</button>
+          </div>
+        </div>
+      </div>
+      <div id="loro-cheer-msg" class="hidden"></div>
+
+      <div id="path-map-view" class="space-y-1.5">
+        <div class="g-sec pt-3"><h3>全部课程</h3></div>
+        <div id="scurve-path-nodes" class="g-list"></div>
       </div>
 
       <!-- FOCUSED SINGLE-LESSON 3-STEP WORKSPACE (OPENS WHEN A UNIT NODE IS TAPPED) -->
@@ -296,32 +305,25 @@
       <div id="memory-studio-root" class="space-y-4"></div>
     </section>
 
-    <!-- ==================== TAB 2: 🎬 全西语综合语法剧场 + 独立专项查漏补缺特训营 ==================== -->
+    <!-- ==================== TAB 2: 语法特训 (v18 Galería) ==================== -->
     <section id="tab-grammar" class="app-tab hidden space-y-4">
-      <div class="card-elevated rounded-3xl p-4 sm:p-5 space-y-3">
-        <div>
-          <span id="gt-level-pill" class="px-2.5 py-0.5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-extrabold">🌐 全西语综合语法语料库 · 独立专项特训</span>
-          <h2 id="gt-level-title" class="text-base sm:text-lg font-black mt-1">🎬 语法剧场 & 专项查漏补缺特训营</h2>
-          <p id="gt-level-sub" class="text-xs text-[var(--muted-foreground)] mt-0.5">独立于课程等级之外的全西语语法语料库：随时查 20 个动态机关、1,165 张笔记卡，或进入独立专项特训高效刷题！</p>
+      <div class="space-y-3">
+        <div class="g-head">
+          <div>
+            <div id="gt-level-pill" class="g-eyebrow">动画机关 · 笔记卡 · 专项特训</div>
+            <h2 id="gt-level-title" class="g-large mt-1">语法特训</h2>
+            <p id="gt-level-sub" class="hidden"></p>
+          </div>
         </div>
-        <!-- 3 Independent Sub-Spaces inside Grammar & Drills Tab -->
-        <div class="grid grid-cols-3 gap-1.5 pt-1 text-[11px] sm:text-xs font-black">
-          <button type="button" data-gtsub="toys" onclick="window._setGtSubMode('toys')" class="gtsub-btn py-2 px-2 rounded-xl border cursor-pointer bg-[var(--primary)] text-white border-[var(--primary)]">🎬 动画机关(20)</button>
-          <button type="button" data-gtsub="vault" onclick="window._setGtSubMode('vault')" class="gtsub-btn py-2 px-2 rounded-xl border cursor-pointer bg-[var(--content)] border-[var(--border)]">📚 语料卡库(1165)</button>
-          <button type="button" data-gtsub="drills" onclick="window._setGtSubMode('drills')" class="gtsub-btn py-2 px-2 rounded-xl border cursor-pointer bg-[var(--content)] border-[var(--border)]">🎯 专项特训营</button>
+        <div class="g-seg">
+          <button type="button" data-gtsub="toys" onclick="window._setGtSubMode('toys')" class="gtsub-btn">动画机关</button>
+          <button type="button" data-gtsub="vault" onclick="window._setGtSubMode('vault')" class="gtsub-btn">笔记卡库</button>
+          <button type="button" data-gtsub="drills" onclick="window._setGtSubMode('drills')" class="gtsub-btn">专项特训</button>
         </div>
         <div id="grammar-toy-pills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1"></div>
       </div>
 
-      <!-- Independent Sub-Space 3: 🎯 专项查漏补缺特训营 (Moved cleanly out of Game Lobby!) -->
-      <div id="gt-drills-section" class="hidden card-elevated rounded-3xl p-4 sm:p-5 space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <span class="px-2.5 py-0.5 rounded-full bg-[var(--primary)] text-white text-xs font-black">🎯 独立高效刷题空间</span>
-            <h3 class="text-sm sm:text-base font-black mt-1">通用基本功专项查漏补缺训练营（不占游戏大厅空间）</h3>
-            <p class="text-xs text-[var(--muted-foreground)]">涵盖超级数字(基数/序数/小数点/分数)盲听、全库阴阳性、高频语法快闪与个人错题本排雷，答错自动收录至「🧠 每日记忆」易错本！</p>
-          </div>
-        </div>
+      <div id="gt-drills-section" class="hidden space-y-3">
         <div id="grammar-drills-portal"></div>
       </div>
 
@@ -331,8 +333,8 @@
       <!-- Bonus Visual Widgets: Certainty Thermometer, Comparative Scale (A2 only) -->
       <details id="gt-a2-bonus-widgets" class="card-elevated rounded-2xl p-4">
         <summary class="flex items-center justify-between cursor-pointer list-none text-sm font-extrabold">
-          <span>🌡️ L1 把握度滑块温度计 × ⚖️ L3 比较级跷跷板</span>
-          <span class="text-xs text-[var(--primary)]">展开玩机关 ▾</span>
+          <span>把握度温度计 · 比较级跷跷板</span>
+          <span class="text-[var(--muted-foreground)]" data-gi="chevron" data-gs="16"></span>
         </summary>
         <div class="mt-4 pt-4 border-t border-[var(--border)] space-y-5">
           <div class="p-3.5 rounded-2xl bg-[var(--content)] border border-[var(--border)] space-y-3">
@@ -381,11 +383,11 @@
 
       <details class="card-elevated rounded-2xl p-4" open>
         <summary class="flex items-center justify-between cursor-pointer list-none text-sm font-extrabold">
-          <span id="gt-vault-title">📚 本等级 Obsidian 专题笔记卡库（点击直刷）</span>
-          <span class="text-xs text-[var(--primary)]">展开 / 收起 ▾</span>
+          <span id="gt-vault-title">笔记卡库</span>
+          <span class="text-[var(--muted-foreground)]" data-gi="chevron" data-gs="16"></span>
         </summary>
         <div class="mt-3 pt-3 border-t border-[var(--border)] space-y-3 text-xs">
-          <input id="gt-vault-q" type="text" placeholder="🔍 在当前等级笔记卡中秒搜关键词（如 基数词、自复、虚拟式、por、命令式…）" class="w-full px-3 py-2 rounded-xl bg-[var(--content)] border border-[var(--border)] font-medium"/>
+          <input id="gt-vault-q" type="text" placeholder="搜笔记卡：基数词、自复、虚拟式、por…" class="w-full px-3 py-2 rounded-xl bg-[var(--content)] border border-[var(--border)] font-medium"/>
           <div id="gt-vault-decks" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1"></div>
           <div id="gt-vault-cards" class="space-y-2 max-h-[420px] overflow-y-auto pr-1"></div>
         </div>
@@ -393,33 +395,31 @@
 
       <details class="card-elevated rounded-2xl p-4">
         <summary class="flex items-center justify-between cursor-pointer list-none text-sm font-extrabold">
-          <span>🏃 高频动作 SVG 动图馆（8 组会动的动词画面）</span>
-          <span class="text-xs text-[var(--primary)]">展开 / 收起 ▾</span>
+          <span>动作动图 · 8 组</span>
+          <span class="text-[var(--muted-foreground)]" data-gi="chevron" data-gs="16"></span>
         </summary>
         <div id="action-gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4 pt-3 border-t border-[var(--border)]"></div>
       </details>
     </section>
 
-    <!-- ==================== TAB 3: 🖼️ 百科图鉴 (67 PHOTOS + ASSOCIATIVE MEMORY + BODY + ILLNESS) ==================== -->
+    <!-- ==================== TAB 3: 百科图鉴 (v18 Galería) ==================== -->
     <section id="tab-atlas" class="app-tab hidden space-y-4">
-      <div class="card-elevated rounded-3xl p-4 sm:p-5 space-y-3">
-        <div class="flex items-center justify-between gap-2">
+      <div class="space-y-3">
+        <div class="g-head">
           <div>
-            <span id="atlas-level-badge" class="px-2.5 py-0.5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-extrabold">当前等级实拍百科 + 联想记忆</span>
-            <h2 id="atlas-level-title" class="text-base sm:text-lg font-black mt-1">🖼️ 分类视觉百科图鉴</h2>
+            <div id="atlas-level-badge" class="g-eyebrow">实拍图鉴</div>
+            <h2 id="atlas-level-title" class="g-large mt-1">百科图鉴</h2>
           </div>
-          <span id="atlas-learned-pill" class="px-2.5 py-1 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs font-mono font-bold shrink-0">0/66</span>
+          <span id="atlas-learned-pill" class="g-meta">0/137</span>
         </div>
-        <!-- Global Spanish Corpus Instant Lookup Box -->
-        <input id="atlas-global-q" type="text" oninput="window.renderAtlasGlobalSearch && window.renderAtlasGlobalSearch(this.value)" placeholder="🔍 随时秒查全西语综合语料（词图、数字、星期、人体、语法如 ser/过去时…）" class="w-full px-3.5 py-2 rounded-2xl bg-[var(--content)] border border-[var(--border)] focus:border-[var(--primary)] focus:outline-none text-xs font-bold"/>
-        <!-- Clean Horizontal Category Pills -->
-        <div id="enc-cat-pills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 text-xs"></div>
+        <label class="g-search"><span data-gi="buscar" data-gs="17"></span><input id="atlas-global-q" type="text" oninput="window.renderAtlasGlobalSearch && window.renderAtlasGlobalSearch(this.value)" placeholder="查词、数字、星期、人体、语法" class="w-full" /></label>
+        <div id="enc-cat-pills" class="g-chips"></div>
       </div>
       <div id="atlas-search-results" class="hidden"></div>
 
       <!-- Photo Grid Panel (67 compact thumbnails) -->
       <div id="enc-photo-panel" class="space-y-3">
-        <div id="enc-photo-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5"></div>
+        <div id="enc-photo-grid" class="g-tiles g-4"></div>
       </div>
 
       <!-- Realistic Front/Back Body + Face Closeup + 6 Cartoon Illnesses Panel -->
@@ -517,87 +517,66 @@
 
     <!-- ==================== TAB 4: 🎮 游戏大厅 & 智能查漏补缺雷达 ==================== -->
     <section id="tab-games" class="app-tab hidden space-y-4">
-      <!-- Smart Leak-Plugging Radar Card -->
-      <div class="card-elevated rounded-3xl p-4 sm:p-5 space-y-3">
-        <div class="flex items-center justify-between gap-2">
+      <div id="games-hub-head" class="space-y-3">
+        <div class="g-head">
           <div>
-            <span id="games-level-badge" class="px-2.5 py-0.5 rounded-full text-white text-xs font-extrabold" style="background:var(--chart-2)">当前等级专属游戏补漏</span>
-            <h2 id="games-level-title" class="text-base sm:text-lg font-black mt-1">🎮 玩游戏涨经验 · 一键清零薄弱项</h2>
+            <div id="games-level-badge" class="g-eyebrow">全库排位</div>
+            <h2 id="games-level-title" class="g-large mt-1">游戏大厅</h2>
           </div>
-          <span id="radar-stars-pill" class="px-2.5 py-1 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs font-bold text-[var(--warning)]">⭐ 0/14</span>
+          <span id="radar-stars-pill" class="hidden">0 / 15 星</span>
         </div>
-        <!-- 🏆 KING-OF-GLORY 10-TIER RANKED ADAPTIVE BANNER -->
         <div id="rank-lobby-banner"></div>
-        <!-- 💰 DAILY CHECK-IN + 100万 TEST BANKROLL + 5-TIER XP LADDER -->
-        <div id="economy-mode-bar" class="p-3 rounded-2xl bg-[var(--content)] border border-[var(--border)] space-y-2.5 text-xs">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="flex items-center gap-1.5 flex-wrap">
-              <span id="econ-badge" class="px-2.5 py-0.5 rounded-full bg-[#c84b2c] text-white font-black">🪙 真实5级门槛扣分中</span>
-              <span class="px-2 py-0.5 rounded-xl bg-[var(--card)] border border-[var(--border)] font-mono font-bold">💰 余额 <strong id="econ-xp-full" class="text-[var(--primary)]">1,000,000</strong></span>
-              <span class="px-2 py-0.5 rounded-xl bg-[var(--card)] border border-[var(--border)] font-mono font-bold">🏆 胜局 <strong id="hdr-arcade-wins" class="text-[var(--success)]">0</strong></span>
-            </div>
-            <div class="flex items-center gap-1.5 flex-wrap">
-              <button id="btn-games-checkin" type="button" onclick="doDailyCheckin()" class="px-2.5 py-1 rounded-xl duo-btn-green font-black cursor-pointer">📅 每日签到 +50</button>
-              <button id="btn-toggle-test-grant" type="button" class="px-2.5 py-1 rounded-xl duo-btn-ghost font-extrabold cursor-pointer">🔄 恢复真实积分</button>
-              <button id="btn-toggle-economy" type="button" class="px-2.5 py-1 rounded-xl duo-btn-ghost font-bold cursor-pointer">🧪 免扣开关</button>
-            </div>
-          </div>
-          <div id="econ-desc" class="text-[11px] text-[var(--muted-foreground)]"></div>
-          <details class="p-2.5 rounded-xl bg-[var(--card)] border border-[var(--border)]">
-            <summary class="font-extrabold cursor-pointer text-[var(--primary)] flex justify-between list-none">
-              <span>📊 查看 5 级游戏积分阶梯与门票回报规则</span><span>展开 ▾</span>
-            </summary>
-            <div class="mt-2 pt-2 border-t border-[var(--border)] grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-[11px]">
-              <div class="p-2 rounded-lg bg-[var(--content)]"><strong>🆓 Tier 0 · 免费基础局</strong>（0门槛/免费）：翻牌、快闪、积木、秒认、分拣、闪卡、排雷（稳赚积分！）</div>
-              <div class="p-2 rounded-lg bg-[var(--content)]"><strong>🥉 Tier 1 · 青铜荷塘</strong>（100门槛 · 门票 -20 → 赢局 <strong class="text-[var(--success)]">+100</strong>）：🐸 青蛙过河</div>
-              <div class="p-2 rounded-lg bg-[var(--content)]"><strong>🥈 Tier 2 · 白银街区</strong>（300门槛 · 门票 -40 → 赢局 <strong class="text-[var(--success)]">+180</strong>）：🚓 警察抓小偷 · 🏡 模拟人生</div>
-              <div class="p-2 rounded-lg bg-[var(--content)]"><strong>🥇 Tier 3 · 黄金拆弹</strong>（600门槛 · 门票 -60 → 赢局 <strong class="text-[var(--success)]">+260</strong>）：💣 连贯 5 步拆弹</div>
-              <div class="p-2 rounded-lg bg-[var(--content)]"><strong>💎 Tier 4 · 钻石擂台</strong>（1000门槛 · 门票 -80 → 赢局 <strong class="text-[var(--success)]">+360</strong>）：🤖 自适应 AI 擂台赛</div>
-              <div class="p-2 rounded-lg bg-[var(--content)]"><strong>👑 Tier 5 · 限时 2× 奇遇</strong>（500门槛 · 门票 -100 → 赢局 <strong class="text-[var(--success)]">2× 最高 +720!</strong>）</div>
-            </div>
-          </details>
-        </div>
 
-        <!-- 📅 WEEKLY LIVE-OPS ROTATING SCHEDULE BANNER (MON/WED/FRI · TUE/THU · WEEKEND!) -->
-        <div id="limited-event-banner" class="p-3.5 rounded-2xl text-white space-y-2.5 shadow-sm" style="background:linear-gradient(135deg,#15803d,#ea580c)">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="flex items-center gap-2.5 min-w-0">
-              <span id="lim-ev-icon" class="text-2xl anim-float shrink-0">🐸</span>
-              <div class="min-w-0">
-                <div class="flex items-center gap-1.5 flex-wrap">
-                  <span class="px-2 py-0.5 rounded-full bg-white/25 text-[10px] font-black">📅 每周限时狂欢轮换</span>
-                  <span id="lim-ev-timer" class="font-mono text-[11px] font-bold bg-black/25 px-2 py-0.5 rounded-full">今日剩余 08:00:00</span>
-                </div>
-                <div id="lim-ev-title" class="text-xs sm:text-sm font-black mt-0.5">周一三五狂欢：荷塘青蛙 & 黄金拆弹 (2× XP!)</div>
-                <div id="lim-ev-sub" class="text-[11px] opacity-90">按周一三五 / 周二四 / 周末自动切换双倍副本，也可点下方切换预览！</div>
-              </div>
+        <div id="limited-event-banner" class="g-feature g-event2">
+          <img id="lim-ev-img" src="assets/cover_chase.jpg" alt="" />
+          <div class="g-in">
+            <div class="g-k"><span id="lim-ev-icon" class="hidden"></span><span id="lim-ev-mult" class="hidden"></span><span id="lim-ev-label">今日 2× 经验</span> · <span id="lim-ev-timer" class="g-num">剩余 00:00:00</span></div>
+            <div id="lim-ev-title" class="g-h" style="font-size:27px"></div>
+            <div id="lim-ev-sub" class="g-z"></div>
+            <div class="flex items-center gap-4 mt-4 flex-wrap">
+              <button type="button" id="btn-play-event" class="g-cta">开始</button>
+              <div id="weekly-sched-pills" class="flex items-center gap-3 flex-wrap"></div>
+              <button type="button" id="btn-spin-event" class="hidden">切</button>
             </div>
-            <button type="button" id="btn-play-event" class="px-3 py-1.5 rounded-xl bg-white text-[var(--primary)] text-xs font-black cursor-pointer shadow shrink-0">立刻开玩 →</button>
-          </div>
-          <div class="flex items-center gap-1.5 flex-wrap pt-1.5 border-t border-white/20">
-            <div id="weekly-sched-pills" class="flex items-center gap-1.5 flex-wrap"></div>
-            <button type="button" id="btn-spin-event" class="hidden">切</button>
           </div>
         </div>
 
-        <!-- Leak-Plugging Quick Action Strip -->
-        <div id="leak-radar-strip" class="grid grid-cols-3 gap-2 text-xs"></div>
+        <div class="g-linkrow">
+        <div id="leak-radar-strip" class="g-links"></div>
+        <details id="economy-mode-bar" class="g-drawer g-inline">
+          <summary><span class="g-r"><span>积分与门票 · 胜局 <span id="hdr-arcade-wins">0</span></span><span data-gi="chevron" data-gs="14"></span></span></summary>
+          <div class="g-body space-y-3">
+            <dl class="g-kv"><dt>积分余额</dt><dd id="econ-xp-full">0</dd><dt>模式</dt><dd id="econ-badge"></dd></dl>
+            <div id="econ-desc" class="g-note"></div>
+            <div class="flex gap-2 flex-wrap">
+              <button id="btn-games-checkin" type="button" onclick="doDailyCheckin()" class="g-quiet">签到</button>
+              <button id="btn-toggle-test-grant" type="button" class="g-quiet">恢复真实积分</button>
+              <button id="btn-toggle-economy" type="button" class="g-quiet">临时免扣</button>
+            </div>
+            <dl class="g-kv pt-2" style="border-top:.5px solid var(--hairline)">
+              <dt>基础局（翻牌、快闪、积木、闪卡…）</dt><dd>免费</dd>
+              <dt>青铜 · 青蛙过河</dt><dd>门票 20 → 赢 +100</dd>
+              <dt>白银 · 抓小偷 · 模拟人生</dt><dd>门票 40 → 赢 +180</dd>
+              <dt>黄金 · 连贯拆弹</dt><dd>门票 60 → 赢 +260</dd>
+              <dt>钻石 · AI 擂台</dt><dd>门票 80 → 赢 +360</dd>
+              <dt>限时双倍场</dt><dd>门票 100 → 赢 最高 +720</dd>
+            </dl>
+          </div>
+        </details>
+        </div>
       </div>
 
       <!-- ACTIVE GAME TOP BACK BAR (SHOWN WHEN INSIDE A GAME/DRILL) -->
       <div id="game-active-backbar" class="hidden card-elevated rounded-2xl px-4 py-2.5 flex items-center justify-between gap-2 text-xs">
         <button type="button" onclick="window.backToGameLobby()" class="px-3 py-1.5 rounded-xl duo-btn-ghost font-black cursor-pointer">← 返回游戏大厅</button>
         <span id="game-active-title" class="font-black text-sm text-[var(--primary)] truncate"></span>
-        <span class="text-[11px] text-[var(--muted-foreground)] shrink-0">🏆 全西语库 · 排位自适应</span>
+        <span class="hidden"></span>
       </div>
 
       <!-- 🎨 ILLUSTRATED GAME LOBBY (REPLACES LONG TEXT PILL ROW!) -->
       <div id="games-lobby-view" class="space-y-5">
         <div class="space-y-2.5">
-          <div class="flex items-center justify-between px-1">
-            <h3 class="text-sm sm:text-base font-black">🕹️ 全西语排位游戏大厅（10 款大图游戏 · 全自动自适应难度！）</h3>
-            <span class="text-[11px] font-bold text-[var(--primary)]">🔥 带火标 = 今日双倍</span>
-          </div>
+          <div class="g-sec"><h3>全部游戏</h3><span>排位自适应难度</span></div>
           <div id="lobby-featured-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
           <div id="lobby-classic-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2 pt-1"></div>
         </div>
@@ -1061,25 +1040,25 @@
   <!-- ==================== FIXED NATIVE BOTTOM NAVIGATION DOCK (4 THUMB TABS!) ==================== -->
   <nav id="bottom-nav-dock" class="bottom-dock">
     <div class="max-w-4xl mx-auto grid grid-cols-5 h-16 px-1">
-      <button type="button" data-btab="path" class="btab-btn flex flex-col items-center justify-center gap-0.5 cursor-pointer transition">
-        <span class="text-lg leading-none">🗺️</span>
-        <span class="text-[11px] font-extrabold">闯关</span>
+      <button type="button" data-btab="path" class="btab-btn flex flex-col items-center justify-center cursor-pointer transition">
+        <span data-gi="ruta" data-gs="24"></span>
+        <span>闯关</span>
       </button>
-      <button type="button" data-btab="memory" class="btab-btn flex flex-col items-center justify-center gap-0.5 cursor-pointer transition">
-        <span class="text-lg leading-none">🧠</span>
-        <span class="text-[11px] font-extrabold">每日记忆</span>
+      <button type="button" data-btab="memory" class="btab-btn flex flex-col items-center justify-center cursor-pointer transition">
+        <span data-gi="memoria" data-gs="24"></span>
+        <span>每日记忆</span>
       </button>
-      <button type="button" data-btab="grammar" class="btab-btn flex flex-col items-center justify-center gap-0.5 cursor-pointer transition">
-        <span class="text-lg leading-none">🎬</span>
-        <span class="text-[11px] font-extrabold">语法特训</span>
+      <button type="button" data-btab="grammar" class="btab-btn flex flex-col items-center justify-center cursor-pointer transition">
+        <span data-gi="gramatica" data-gs="24"></span>
+        <span>语法特训</span>
       </button>
-      <button type="button" data-btab="atlas" class="btab-btn flex flex-col items-center justify-center gap-0.5 cursor-pointer transition">
-        <span class="text-lg leading-none">🖼️</span>
-        <span class="text-[11px] font-extrabold">百科图鉴</span>
+      <button type="button" data-btab="atlas" class="btab-btn flex flex-col items-center justify-center cursor-pointer transition">
+        <span data-gi="atlas" data-gs="24"></span>
+        <span>百科图鉴</span>
       </button>
-      <button type="button" data-btab="games" class="btab-btn flex flex-col items-center justify-center gap-0.5 cursor-pointer transition">
-        <span class="text-lg leading-none">🎮</span>
-        <span class="text-[11px] font-extrabold">游戏大厅</span>
+      <button type="button" data-btab="games" class="btab-btn flex flex-col items-center justify-center cursor-pointer transition">
+        <span data-gi="juegos" data-gs="24"></span>
+        <span>游戏大厅</span>
       </button>
     </div>
   </nav>
@@ -1164,7 +1143,7 @@
     // Warm sunlit Mediterranean theme (applied ONLY when host theme tokens are absent)
     (function ensureStandaloneTheme() {
       const cs = getComputedStyle(document.documentElement);
-      if (cs.getPropertyValue('--primary').trim()) return;
+      if (document.documentElement.getAttribute('data-theme') || cs.getPropertyValue('--primary').trim()) return;
       const dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
       const tokens = dark ? {
         '--background': '#141210', '--content': '#1f1c18', '--card': '#27231e',
@@ -1190,15 +1169,16 @@
     const CLOUD_TOKEN_KEY = 'es_cloud_gist_token_v1';
 
     const defaultState = {
-      xp: 0, doneDays: [], masteredCards: [], weakCards: [], quizCorrect: [], quizWrong: [],
+      xp: 100, doneDays: [], masteredCards: [], weakCards: [], quizCorrect: [], quizWrong: [],
       doneWorkbookEx: [], clearedVocabLessons: [], courseScope: 'all', ttsRate: 0.5,
       s1Done: [], learnedPhotos: [], gameStars: [], audioDone: [], doneA1Units: [],
       customDailyVocab: [],
       unitSteps: {}, // e.g. { 'A2-L1': [1,2], 'A1-L1': [1,2,3] } -> exact transparent progress!
-      testMode: false, // 🪙 启用真实5级积分门槛与门票消耗（测试阶段先送100万测试积分畅玩！）
+      testMode: false, // 🪙 正式积分模式：初始 100 经验起跑，每一分都靠学习与闯关真实赚取！
       testGrantActive: false,
-      testGrantInitDone: false,
-      realXpBackup: null,
+      testGrantInitDone: true,
+      realXpBackup: 100,
+      xpEpoch: 'START_100_V1',
       checkinDates: [],
       checkinStreak: 0,
       aiLevel: 1,      // 🤖 自适应人机初始 Lv.1 萌新波比 (55% 正确率)
@@ -1228,13 +1208,16 @@
       if (!state.unitSteps || typeof state.unitSteps !== 'object') state.unitSteps = {};
       if (![0.5, 0.7, 1.0].includes(state.ttsRate)) state.ttsRate = 0.5;
       if (!Array.isArray(state.checkinDates)) state.checkinDates = [];
-      // 🧪 测试阶段首次自动赠送 100 万测试积分（保留你的真实积分备份，随时可一键切回真实积分！）
-      if (!state.testGrantInitDone) {
-        state.realXpBackup = Number(state.xp) || 0;
-        state.xp = (Number(state.xp) || 0) + 1000000; state.xpUpdatedAt = Date.now();
-        state.testGrantActive = true;
+      // 🎯 正式起跑基线：取消历史 100 万测试分，一次性干净重置为 100 经验开局！
+      if (state.xpEpoch !== 'START_100_V1') {
+        state.xp = 100;
+        state.xpUpdatedAt = Date.now();
+        state.realXpBackup = 100;
+        state.testGrantActive = false;
         state.testGrantInitDone = true;
         state.testMode = false;
+        state.xpEpoch = 'START_100_V1';
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e3) {}
       }
     } catch (e) {}
 
@@ -1340,7 +1323,7 @@
     const TTS_RATES = [0.5, 0.7, 1.0];
     function updateTtsRateBtn() {
       const btn = document.getElementById('tts-rate-btn');
-      if (btn) btn.textContent = `🔊 ${(state.ttsRate || 0.5).toFixed(1)}×`;
+      if (btn) btn.innerHTML = `${window.gIcon ? window.gIcon('voz', 18) : ''}<span>朗读语速</span><span class="g-num" style="margin-left:auto;color:var(--muted-foreground)">${(state.ttsRate || 0.5).toFixed(1)}×</span>`;
     }
     window._esVoicesCache = [];
     if ('speechSynthesis' in window) {
@@ -1360,8 +1343,8 @@
     function _pulseSpeakerBtn(on) {
       const btn = document.getElementById('tts-rate-btn');
       if (!btn) return;
-      btn.style.borderColor = on ? 'var(--primary)' : '';
-      btn.style.background = on ? 'rgba(200,75,44,0.14)' : '';
+      btn.style.color = on ? 'var(--primary)' : '';
+      btn.style.background = on ? 'var(--content)' : '';
     }
 
     function _speakViaWebSpeech(cleanText, rate) {
@@ -2115,8 +2098,7 @@
       document.querySelectorAll('.app-tab').forEach(el => el.classList.toggle('hidden', el.id !== 'tab-' + tab));
       document.querySelectorAll('.btab-btn').forEach(b => {
         const on = b.dataset.btab === tab;
-        b.style.color = on ? 'var(--primary)' : 'var(--muted-foreground)';
-        b.style.transform = on ? 'translateY(-1px)' : 'none';
+        b.classList.toggle('on', on);
       });
       if (tab === 'path') { renderPathMap(); if (window.updateMemoryBadges) window.updateMemoryBadges(); }
       if (tab === 'memory' && window.renderMemoryStudio) window.renderMemoryStudio();
@@ -2172,28 +2154,45 @@
       const arcEl = document.getElementById('lvl-ring-arc');
       if (arcEl) arcEl.style.strokeDashoffset = (201.06 * (1 - avgPct / 100)).toFixed(2);
       const badgeEl = document.getElementById('lvl-title-badge');
-      if (badgeEl) badgeEl.textContent = lvl === 'A1' ? '🟢 A1 入门全册 (15课)' : '🟠 A2 进阶全册 (15课)';
+      if (badgeEl) badgeEl.textContent = lvl === 'A1' ? 'A1 入门' : 'A2 进阶';
       const cntEl = document.getElementById('lvl-units-done');
-      if (cntEl) cntEl.textContent = `${fullCnt}/${units.length} 课满分`;
+      if (cntEl) cntEl.textContent = `${fullCnt}/${units.length} 课`;
 
       const nextUnit = units.find(u => getUnitPct(u.id) < 100) || units[0];
       ['btn-continue-next-unit', 'btn-continue-next-unit-mob'].forEach(id => {
         const b = document.getElementById(id);
         if (b && nextUnit) {
-          const shortZh = (nextUnit.zh || '').split(/[：:]/)[0].slice(0, 10);
-          b.textContent = `🚀 冲刺 ${nextUnit.lesson || nextUnit.num.split(' ')[0] + ' ' + nextUnit.num.split(' ')[1]} · ${shortZh} →`;
+          const nIdx = units.indexOf(nextUnit) + 1;
+          b.innerHTML = `继续第 ${nIdx} 课 ${window.gIcon ? window.gIcon('flecha', 16) : ''}`;
           b.onclick = () => openLessonDetail(nextUnit.id);
         }
       });
+      if (nextUnit) {
+        const nIdx = units.indexOf(nextUnit) + 1;
+        const fNum = document.getElementById('path-feature-num');
+        if (fNum) fNum.textContent = String(nIdx).padStart(2, '0');
+        const fK = document.getElementById('path-feature-k');
+        if (fK) fK.textContent = `${lvl} · 第 ${nIdx} 课${getUnitPct(nextUnit.id) > 0 ? ' · ' + getUnitPct(nextUnit.id) + '%' : ''}`;
+        const fT = document.getElementById('path-feature-title');
+        if (fT) fT.textContent = nextUnit.title;
+        const fZ = document.getElementById('path-feature-zh');
+        if (fZ) fZ.textContent = nextUnit.zh || '';
+        const fS = document.getElementById('path-feature-steps');
+        if (fS) {
+          const ds = getUnitDoneSteps(nextUnit.id);
+          const firstOpen = [1, 2, 3, 4].find(s => !ds.includes(s));
+          fS.innerHTML = ['读', '听', '说', '写'].map((l, k) => `<div class="${ds.includes(k + 1) ? 'done' : k + 1 === firstOpen ? 'next' : ''}"><i></i><span>${l}</span></div>`).join('');
+        }
+      }
 
       const allPhotos = (window.ENCYCLOPEDIA_ITEMS || []);
       const allLearned = allPhotos.filter(x => state.learnedPhotos.includes(x.id)).length;
       const atlPill = document.getElementById('atlas-learned-pill');
-      if (atlPill) atlPill.textContent = `全库已认 ${allLearned}/${allPhotos.length}`;
+      if (atlPill) atlPill.textContent = `已认 ${allLearned} / ${allPhotos.length}`;
       const wc = document.getElementById('wrong-count');
       if (wc) wc.textContent = state.quizWrong.length;
       const stPill = document.getElementById('radar-stars-pill');
-      if (stPill) stPill.textContent = `⭐ ${state.gameStars.length}/15`;
+      if (stPill) stPill.textContent = `${state.gameStars.length} / 15 星`;
       const aw = document.getElementById('hdr-arcade-wins');
       if (aw) aw.textContent = state.arcadeWins || 0;
       renderEconomyBar();
@@ -2251,27 +2250,14 @@
         const labelShort = lvl === 'A1' ? (i < 14 ? `L${i + 1}` : '可选') : `L${i + 1}`;
         const isHot = (u.status === 'full');
 
-        const row = document.createElement('div');
-        row.className = `flex flex-col items-center ${offsetCls} transition`;
+        const row = document.createElement('button');
+        row.type = 'button';
+        row.className = 'g-row' + (isNext ? ' g-next' : '');
+        row.addEventListener('click', () => openLessonDetail(u.id));
         row.innerHTML = `
-          <button type="button" onclick="openLessonDetail('${u.id}')" class="tap-card group relative flex flex-col items-center cursor-pointer">
-            ${isNext ? '<span class="mb-1 px-2.5 py-0.5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-extrabold anim-float shadow-sm">👇 当前推荐</span>' : ''}
-            <div class="relative w-20 h-20 flex items-center justify-center">
-              <svg viewBox="0 0 68 68" class="w-full h-full -rotate-90">
-                <circle cx="34" cy="34" r="28" fill="var(--card)" stroke="var(--content)" stroke-width="6"/>
-                <circle cx="34" cy="34" r="28" fill="none" stroke="${ringColor}" stroke-width="6" stroke-linecap="round" stroke-dasharray="175.93" stroke-dashoffset="${dashOffset}"/>
-              </svg>
-              <div class="absolute inset-0 flex flex-col items-center justify-center">
-                <span class="text-sm font-black ${isFull ? 'text-[var(--success)]' : 'text-[var(--primary)]'}">${isFull ? '🏆' : labelShort}</span>
-                <span class="text-xs font-mono font-bold text-[var(--muted-foreground)]">${pct}%</span>
-              </div>
-              ${isFull ? '<span class="absolute -top-1 -right-1 px-1.5 py-0.5 rounded-full bg-[var(--success)] text-white text-[10px] font-black shadow">通关</span>' : isHot ? '<span class="absolute -top-1 -right-1 px-1.5 py-0.5 rounded-full bg-[var(--primary)] text-white text-[10px] font-black shadow">全套</span>' : ''}
-            </div>
-            <div class="mt-1.5 text-center max-w-[180px]">
-              <div class="text-xs font-extrabold text-[var(--foreground)] leading-tight">${u.title}</div>
-              <div class="text-xs text-[var(--muted-foreground)] truncate">${u.zh}</div>
-            </div>
-          </button>
+          <span class="g-thumb g-idx">${labelShort === '可选' ? '+' : String(i + 1).padStart(2, '0')}</span>
+          <div class="min-w-0"><b class="g-es">${u.title}</b><em>${u.zh}</em></div>
+          <span class="g-p ${isFull ? 'ok' : isNext ? 'acc' : ''}">${isFull ? '已通关' : isNext ? '进行中' : pct > 0 ? pct + '%' : ''}</span>
         `;
         wrap.appendChild(row);
       });
@@ -2584,23 +2570,29 @@
       const pill = document.getElementById('gt-level-pill');
       const ttl = document.getElementById('gt-level-title');
       const vttl = document.getElementById('gt-vault-title');
-      if (pill) pill.textContent = `🌐 全西语综合语法语料库 · ${toys.length} 动画机关 + 独立特训营`;
-      if (ttl) ttl.textContent = `🎬 语法剧场 & 专项特训（全库 ${toys.length} 机关 · ${allDecks.length} 组笔记 · ${obCardsCnt} 张卡）`;
-      if (vttl) vttl.textContent = `📚 全西语 Obsidian 语法语料库（${allDecks.length} 组 · ${obCardsCnt} 张 · 随时秒查）`;
+      if (pill) pill.textContent = `${toys.length} 个动画机关 · ${obCardsCnt.toLocaleString()} 张笔记卡`;
+      if (ttl) ttl.textContent = '语法特训';
+      if (vttl) vttl.textContent = `笔记卡库 · ${allDecks.length} 组 · ${obCardsCnt.toLocaleString()} 张`;
       const a2Bonus = document.getElementById('gt-a2-bonus-widgets');
       if (a2Bonus) a2Bonus.classList.remove('hidden');
       const pills = document.getElementById('grammar-toy-pills');
-      pills.innerHTML = '';
-      toys.forEach(t => {
-        const on = t.id === activeToyId;
-        const b = document.createElement('button');
-        b.type = 'button';
-        b.className = 'shrink-0 px-3 py-1.5 rounded-xl text-xs font-extrabold border cursor-pointer transition ' +
-          (on ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)] shadow-sm' : 'bg-[var(--content)] text-[var(--muted-foreground)] border-[var(--border)]');
-        b.textContent = `${t.icon} ${t.title.split('（')[0].split('：')[0].slice(0, 11)}`;
-        b.addEventListener('click', () => { activeToyId = t.id; toySubIdx = 0; toySubIdx2 = 0; toyFlipped = false; renderGrammarTheater(); });
-        pills.appendChild(b);
-      });
+      const tIdx = Math.max(0, toys.findIndex(t => t.id === activeToyId));
+      const goToy = k => { const t = toys[(k + toys.length) % toys.length]; if (!t) return; activeToyId = t.id; toySubIdx = 0; toySubIdx2 = 0; toyFlipped = false; renderGrammarTheater(); };
+      window._gtGoToy = goToy;
+      pills.innerHTML = `
+        <div class="g-picker">
+          <button type="button" class="g-picker-btn" aria-label="上一个" onclick="window._gtGoToy(${tIdx - 1})">${window.gIcon ? window.gIcon('atras', 18) : '‹'}</button>
+          <label class="g-picker-sel">
+            <span class="g-num">${String(tIdx + 1).padStart(2, '0')} / ${toys.length}</span>
+            <select onchange="window._gtGoToy(Number(this.value))" aria-label="选择机关">
+              ${toys.map((t, k) => `<option value="${k}"${k === tIdx ? ' selected' : ''}>${String(k + 1).padStart(2, '0')} · ${t.title.split('（')[0].split('：')[0]}</option>`).join('')}
+            </select>
+            <b class="g-es">${(toys[tIdx] || {}).title ? toys[tIdx].title.split('（')[0].split('：')[0] : ''}</b>
+            ${window.gIcon ? window.gIcon('chevron', 16, 'g-picker-chev') : ''}
+          </label>
+          <button type="button" class="g-picker-btn" aria-label="下一个" onclick="window._gtGoToy(${tIdx + 1})">${window.gIcon ? window.gIcon('chevron', 18) : '›'}</button>
+        </div>
+      `;
 
       const toy = toys.find(t => t.id === activeToyId) || toys[0];
       const stage = document.getElementById('grammar-toy-stage');
@@ -2907,17 +2899,9 @@
       }
 
       stage.innerHTML = `
-        <div class="flex items-center justify-between gap-2">
-          <div>
-            <span class="px-2 py-0.5 rounded-full bg-[var(--content)] border border-[var(--border)] text-xs font-bold text-[var(--primary)]">${toy.level}</span>
-            <h3 class="text-base sm:text-lg font-black mt-1">${toy.icon} ${toy.title}</h3>
-            <p class="text-xs text-[var(--muted-foreground)]">${toy.tagline}</p>
-          </div>
-        </div>
+        <div class="g-eyebrow">${toy.level} · ${String(toy.tagline || '').replace(/[！!]/g, '。').replace(/。$/, '')}</div>
         ${bodyHtml}
-        <div class="p-3 rounded-2xl bg-[var(--content)] border-l-4 border-[var(--primary)] text-xs font-bold leading-relaxed">
-          🧠 一句话形象口诀：${toy.mantra}
-        </div>
+        <div class="g-mantra"><div class="g-eyebrow">口诀</div>${String(toy.mantra || '').replace(/【|】/g, '').split(/\s*[｜|]\s*/).map(l => `<div>${l.replace(/^([^=＝]+[=＝])/, '<span class="g-mk">$1</span>')}</div>`).join('')}</div>
       `;
       renderGtVaultBrowser();
       if (window.renderGrammarDrillsPortal) window.renderGrammarDrillsPortal();
@@ -2994,8 +2978,8 @@
 
       const bdg = document.getElementById('atlas-level-badge');
       const ttl = document.getElementById('atlas-level-title');
-      if (bdg) bdg.textContent = `🌐 全西语视觉百科总库 · ${allItems.length} 张实拍 + 人体点穴 + 数字色卡`;
-      if (ttl) ttl.textContent = `🖼️ 西语全库视觉百科图鉴（${baseCats.length} 大生活美食分类 · 独立全库随时查）`;
+      if (bdg) bdg.textContent = `${allItems.length} 张实拍 · ${baseCats.length} 类`;
+      if (ttl) ttl.textContent = '百科图鉴';
 
       const bar = document.getElementById('enc-cat-pills');
       bar.innerHTML = '';
@@ -3004,9 +2988,8 @@
         const cnt = (c.id !== 'body' && c.id !== 'steak' && c.id !== 'refchart') ? allItems.filter(x => x.cat === c.id).length : null;
         const b = document.createElement('button');
         b.type = 'button';
-        b.className = 'shrink-0 px-3 py-1.5 rounded-xl font-extrabold border cursor-pointer transition ' +
-          (on ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)] shadow-sm' : 'bg-[var(--content)] text-[var(--muted-foreground)] border-[var(--border)]');
-        b.textContent = `${c.icon} ${c.label}${cnt !== null ? ' (' + cnt + ')' : ''}`;
+        b.className = 'g-chip' + (on ? ' on' : '');
+        b.innerHTML = `${c.label}${cnt !== null ? '<span class="g-n">' + cnt + '</span>' : ''}`;
         b.addEventListener('click', () => { activeEncCat = c.id; renderEncyclopedia(); });
         bar.appendChild(b);
       });
@@ -3029,20 +3012,12 @@
         const ok = state.learnedPhotos.includes(it.id);
         const safeEs = it.es.split(' (')[0].split(' / ')[0].replace(/'/g, "\'");
         const card = document.createElement('div');
-        card.className = 'tap-card rounded-2xl bg-[var(--card)] border overflow-hidden cursor-pointer flex flex-col ' + (ok ? 'border-[var(--success)]' : 'border-[var(--border)]');
+        card.className = 'g-tile';
         card.innerHTML = `
-          <div class="relative h-24 sm:h-28 bg-[var(--content)] overflow-hidden">
-            <img src="${it.img}" alt="${it.es}" loading="lazy" class="w-full h-full object-cover"/>
-            <span class="absolute bottom-1 left-1 px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-black/70 text-white truncate max-w-[85%]">${it.badge}</span>
-            ${ok ? '<span class="absolute top-1.5 right-1.5 w-5 h-5 rounded-full bg-[var(--success)] text-white text-xs flex items-center justify-center font-bold">✓</span>' : ''}
-          </div>
-          <div class="p-2.5 flex items-center justify-between gap-1">
-            <div class="min-w-0">
-              <div class="text-xs font-extrabold text-[var(--primary)] truncate">${it.es}</div>
-              <div class="text-xs font-semibold truncate">${it.zh}</div>
-            </div>
-            <button type="button" onclick="event.stopPropagation(); speakES('${safeEs}')" class="w-7 h-7 rounded-lg bg-[var(--content)] border border-[var(--border)] flex items-center justify-center text-xs cursor-pointer shrink-0">🔊</button>
-          </div>
+          <img src="${it.img}" alt="${it.es}" loading="lazy"/>
+          ${ok ? `<span class="g-ok">${window.gIcon ? window.gIcon('check', 14) : '✓'}</span>` : ''}
+          <div class="g-cap"><b>${it.es}</b><span>${it.zh}</span></div>
+          <button type="button" onclick="event.stopPropagation(); speakES('${safeEs}')" class="g-spk" aria-label="朗读">${window.gIcon ? window.gIcon('voz', 16) : '🔊'}</button>
         `;
         card.addEventListener('click', () => openPhotoModal(idx));
         grid.appendChild(card);
@@ -3256,18 +3231,9 @@
       const wQ = state.quizWrong.length;
       const wC = state.weakCards.length;
       el.innerHTML = `
-        <button type="button" onclick="window.openLobbyGame('quiz'); quizFilter='wrong'; renderQuiz()" class="tap-card p-2.5 rounded-2xl bg-[var(--content)] border ${wQ ? 'border-[var(--error)]' : 'border-[var(--border)]'} text-left cursor-pointer">
-          <div class="font-extrabold ${wQ ? 'text-[var(--error)]' : 'text-[var(--success)]'}">🚨 错题清零 (${wQ})</div>
-          <div class="text-[11px] text-[var(--muted-foreground)] mt-0.5">${wQ ? '点我立即消灭' : '目前零错题！'}</div>
-        </button>
-        <button type="button" onclick="window.openLobbyGame('cards'); cardFilter='weak'; fcIdx=0; renderFlashcard()" class="tap-card p-2.5 rounded-2xl bg-[var(--content)] border ${wC ? 'border-[var(--warning)]' : 'border-[var(--border)]'} text-left cursor-pointer">
-          <div class="font-extrabold text-[var(--warning)]">🔁 薄弱卡 (${wC})</div>
-          <div class="text-[11px] text-[var(--muted-foreground)] mt-0.5">已掌握 ${state.masteredCards.length}/42</div>
-        </button>
-        <button type="button" onclick="window.openLobbyGame('listen')" class="tap-card p-2.5 rounded-2xl bg-[var(--content)] border border-[var(--border)] text-left cursor-pointer">
-          <div class="font-extrabold text-[var(--primary)]">🔢 超级数字盲听</div>
-          <div class="text-[11px] text-[var(--muted-foreground)] mt-0.5">基数·序数·小数·分数</div>
-        </button>
+        <button type="button" onclick="window.openLobbyGame('quiz'); quizFilter='wrong'; renderQuiz()">错题 <span class="g-num">${wQ}</span></button>
+        <button type="button" onclick="window.openLobbyGame('cards'); cardFilter='weak'; fcIdx=0; renderFlashcard()">薄弱卡 <span class="g-num">${wC}</span></button>
+        <button type="button" onclick="window.openLobbyGame('listen')">数字盲听</button>
       `;
     }
 
@@ -3306,8 +3272,8 @@
     function renderGamesHub() {
       const gb = document.getElementById('games-level-badge');
       const gt = document.getElementById('games-level-title');
-      if (gb) gb.textContent = '🌐 全西语知识库 · 王者 10 段位自适应排位';
-      if (gt) gt.textContent = '🎮 西语排位游乐场 · 赢局升星冲最强王者 ★';
+      if (gb) gb.textContent = '全库排位';
+      if (gt) gt.textContent = '游戏大厅';
       // Rebuild Memory theme dropdown using ENTIRE Spanish Encyclopedia (137 photos!)
       const memSel = document.getElementById('mem-theme-sel');
       if (memSel) {
@@ -3809,16 +3775,14 @@
       const fullXp = document.getElementById('econ-xp-full');
       if (fullXp) fullXp.textContent = (Number(state.xp) || 0).toLocaleString();
       if (b) {
-        b.textContent = isFreeMode ? '🧪 免扣试玩模式' : (state.testGrantActive ? '🪙 5级真实扣分 (含100万测试金)' : '🪙 5级正式积分模式');
-        b.style.background = isFreeMode ? '#16a34a' : '#c84b2c';
+        b.textContent = isFreeMode ? '免扣试玩中' : '正式积分';
+        b.style.color = isFreeMode ? 'var(--success)' : '';
       }
       if (d) {
-        d.textContent = state.testGrantActive
-          ? '🎁 当前账户已赠送 100 万测试积分（体验真实 5 级门槛与门票扣费，用不完！）；随时可点「恢复真实积分」切回纯手打积分。'
-          : '🔥 当前为纯手打真实积分模式：每日签到 + 免费基础局赚积分，逐级解锁青铜/白银/黄金/钻石与限时 2× 场！';
+        d.textContent = '初始 100 经验起跑，通过闯关、每日记忆与口语陪练真实赚取经验与点卡时长。';
       }
-      if (btn) btn.textContent = isFreeMode ? '🪙 开启真实扣分' : '🧪 临时免扣';
-      if (gBtn) gBtn.textContent = state.testGrantActive ? '🔄 恢复真实积分' : '🎁 领100万测试分';
+      if (btn) btn.textContent = isFreeMode ? '开启真实扣分' : '临时免扣';
+      if (gBtn) gBtn.classList.add('hidden');
 
       // Update Daily Check-In buttons in Hero & Games bar
       const doneToday = hasCheckedInToday();
@@ -3826,7 +3790,7 @@
       ['btn-hero-checkin', 'btn-games-checkin'].forEach(id => {
         const el = document.getElementById(id);
         if (!el) return;
-        el.textContent = doneToday ? `✅ 已签(${state.checkinStreak||1}天)` : (id === 'btn-hero-checkin' ? `📅 签到+${nextR}` : `📅 每日签到 +${nextR}`);
+        el.textContent = doneToday ? `已签到 · ${state.checkinStreak||1} 天` : `签到 +${nextR}`;
       });
     }
     document.getElementById('btn-toggle-test-grant').addEventListener('click', () => {
@@ -7009,8 +6973,30 @@
       Object.entries(b.unitSteps || {}).forEach(([k, v]) => { steps[k] = u(steps[k], v).sort(); });
       const dvMap = {}, dvOrd = [];
       [...(b.customDailyVocab || []), ...(a.customDailyVocab || [])].forEach(it => { if (it && it.id && !dvMap[it.id]) { dvMap[it.id] = it; dvOrd.push(it.id); } });
+      const vpMerged = Object.assign({}, (a.v21MemoryPool && typeof a.v21MemoryPool === 'object') ? a.v21MemoryPool : {});
+      Object.entries((b.v21MemoryPool && typeof b.v21MemoryPool === 'object') ? b.v21MemoryPool : {}).forEach(([k, v]) => {
+        if (!v || typeof v !== 'object') return;
+        const oldV = vpMerged[k];
+        const taV = Number((oldV && (oldV.updatedAt || oldV.addedAt)) || 0);
+        const tbV = Number(v.updatedAt || v.addedAt || 0);
+        if (!oldV || tbV >= taV) vpMerged[k] = v;
+      });
+      const XP_EPOCH = 'START_100_V1';
+      const ea = a.xpEpoch === XP_EPOCH, eb = b.xpEpoch === XP_EPOCH;
+      let mergedXp = 100, mergedXpTs = Math.max(Number(a.xpUpdatedAt)||0, Number(b.xpUpdatedAt)||0);
+      if (ea && !eb) { mergedXp = Number(a.xp)||0; mergedXpTs = Number(a.xpUpdatedAt)||Date.now(); }
+      else if (eb && !ea) { mergedXp = Number(b.xp)||0; mergedXpTs = Number(b.xpUpdatedAt)||Date.now(); }
+      else {
+        mergedXp = ((Number(b.xpUpdatedAt)||0) > (Number(a.xpUpdatedAt)||0)) ? (Number(b.xp)||0) : ((Number(a.xpUpdatedAt)||0) > (Number(b.xpUpdatedAt)||0)) ? (Number(a.xp)||0) : Math.max(Number(a.xp)||0, Number(b.xp)||0);
+      }
       return Object.assign({}, defaultState, a, b, {
-        xp: ((Number(b.xpUpdatedAt)||0) > (Number(a.xpUpdatedAt)||0)) ? (Number(b.xp)||0) : ((Number(a.xpUpdatedAt)||0) > (Number(b.xpUpdatedAt)||0)) ? (Number(a.xp)||0) : Math.max(Number(a.xp)||0, Number(b.xp)||0), xpUpdatedAt: Math.max(Number(a.xpUpdatedAt)||0, Number(b.xpUpdatedAt)||0),
+        xp: mergedXp, xpUpdatedAt: mergedXpTs, xpEpoch: (ea || eb) ? XP_EPOCH : (b.xpEpoch || a.xpEpoch || XP_EPOCH),
+        testGrantActive: false, testGrantInitDone: true,
+        v21MemoryPool: vpMerged,
+        oralTurns: Math.max(Number(a.oralTurns) || 0, Number(b.oralTurns) || 0),
+        xijingWonCount: Math.max(Number(a.xijingWonCount) || 0, Number(b.xijingWonCount) || 0),
+        xijingPointSeconds: ((Number(b.xijingPointUpdatedAt) || 0) >= (Number(a.xijingPointUpdatedAt) || 0) && b.xijingPointSeconds != null) ? Number(b.xijingPointSeconds) : (a.xijingPointSeconds != null ? Number(a.xijingPointSeconds) : 0),
+        xijingPointUpdatedAt: Math.max(Number(a.xijingPointUpdatedAt) || 0, Number(b.xijingPointUpdatedAt) || 0),
         seasonResetId: (a.seasonResetId === 'S1_DELE_2026' || b.seasonResetId === 'S1_DELE_2026') ? 'S1_DELE_2026' : (b.seasonResetId || a.seasonResetId || null),
         rank: (a.seasonResetId === 'S1_DELE_2026' && b.seasonResetId !== 'S1_DELE_2026') ? a.rank
           : (b.seasonResetId === 'S1_DELE_2026' && a.seasonResetId !== 'S1_DELE_2026') ? b.rank
@@ -7031,7 +7017,7 @@
     }
     function applyMergedState(m) {
       if (!m || typeof m !== 'object') return;
-      state = Object.assign({}, defaultState, state, m);
+      state = mergeStateClient(state, m);
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
       updateTtsRateBtn(); updateAllUI();
       if (activeBTab === 'path') renderPathMap();
@@ -7153,5 +7139,12 @@
     updateAllUI();
     syncProgressWithServer(true);
   </script>
+<script>
+if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js?v=v22-20261214-070434').catch(() => {});
+  });
+}
+</script>
 </body>
 </html>

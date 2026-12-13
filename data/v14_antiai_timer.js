@@ -55,8 +55,11 @@
     stop();
     const host = document.getElementById(hostElId);
     if (!host) return;
-    // Strict hard cap: NEVER more than 10.0 seconds!
-    const cap = Math.min(10.0, Math.max(4.0, Number(limitSec) || 10.0));
+    // Comfortable human-paced countdown for non-Pocket-Spanish games:
+    // Minimum 15.0s (never 5s!), 20-25s for sentence building/matching/listening!
+    const raw = Number(limitSec) || 15.0;
+    const isComplex = /puzzle|pz|memory|match|listen|quiz|tower|mine|num/i.test(hostElId || '');
+    const cap = Math.max(isComplex ? 20.0 : 15.0, Math.min(45.0, raw < 12 ? raw * 2.2 : raw));
     activeHostId = hostElId;
     activeLimitSec = cap;
     activeStartTs = performance.now();
@@ -73,7 +76,7 @@
     wrap.className = 'mb-2.5 p-2 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1 text-[11px]';
     wrap.innerHTML = `
       <div class="flex items-center justify-between gap-2 font-black">
-        <span class="text-[var(--muted-foreground)]">🛡️ 防AI限时 · ${labelText || `≤${cap}秒作答（超时揭晓答案）`}</span>
+        <span class="text-[var(--muted-foreground)]">⏱️ 专注限时 · ${Math.round(cap)}秒作答</span>
         <span id="antiai-txt-${hostElId}" class="font-mono text-xs text-[#16a34a]">⏱️ ${cap.toFixed(1)}s</span>
       </div>
       <div class="h-1.5 rounded-full bg-[var(--content)] overflow-hidden">

@@ -199,8 +199,8 @@
     // 1. Update Top Header Global Rank Chip (visible on Memory / Atlas / Games tabs)
     const chip = document.getElementById('top-rank-chip');
     if (chip) {
-      chip.style.background = ef.grad;
-      chip.innerHTML = `<span class="text-sm leading-none">${ef.icon}</span><span class="truncate">${ef.name}</span><span class="px-1.5 py-0.5 rounded-md bg-black/25 font-mono text-[10px]">${info.isPreview ? '试玩T' + ef.tier : info.isKing ? info.displayStars + '★' : info.displayStars + '/' + info.actual.span + '★'}</span>`;
+      chip.style.background = '';
+      chip.innerHTML = `<span class="inline-block w-2 h-2 rounded-full shrink-0" style="background:${ef.color};box-shadow:0 0 0 2px var(--card)"></span><span class="truncate">${ef.name}</span><span class="g-num" style="color:var(--muted-foreground)">${info.isPreview ? '试玩 T' + ef.tier : info.isKing ? info.displayStars : info.displayStars + '/' + info.actual.span}</span>${window.gIcon ? window.gIcon('estrella', 12) : '★'}`;
     }
 
     // 2. Update Game Lobby Ranked Banner
@@ -209,29 +209,14 @@
       const pct = info.isKing
         ? Math.min(100, Math.round((info.displayStars / Math.max(info.needStars, 1)) * 100))
         : Math.min(100, Math.round((info.displayStars / Math.max(info.actual.span, 1)) * 100));
+      const extra = info.isPreview ? ' · 试玩中' : info.streak >= 2 ? ` · ${info.streak} 连胜` : '';
       banner.innerHTML = `
-        <div class="rounded-2xl p-3.5 text-white shadow-sm space-y-2.5" style="background:${ef.grad}">
-          <div class="flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2.5 min-w-0">
-              <div class="w-11 h-11 rounded-2xl bg-white/20 backdrop-blur flex items-center justify-center text-2xl shrink-0 shadow-inner">${ef.icon}</div>
-              <div class="min-w-0">
-                <div class="flex items-center gap-1.5 flex-wrap">
-                  <span class="text-sm sm:text-base font-black">${ef.name}</span>
-                  <span class="px-2 py-0.5 rounded-full bg-black/25 text-[10px] font-black">T${ef.tier}/10 · ${ef.cefr}</span>
-                  ${info.isPreview ? '<span class="px-1.5 py-0.5 rounded-full bg-white text-[var(--primary)] text-[10px] font-black">手动试玩中</span>' : ''}
-                  ${info.streak >= 2 ? `<span class="px-1.5 py-0.5 rounded-full bg-[#facc15] text-black text-[10px] font-black">🔥 ${info.streak}连胜</span>` : ''}
-                </div>
-                <div class="text-[11px] opacity-90 truncate mt-0.5">${ef.desc}</div>
-              </div>
-            </div>
-            <button type="button" onclick="window.openRankLadderModal()" class="px-2.5 py-1.5 rounded-xl bg-white text-[var(--foreground)] text-[11px] font-black cursor-pointer shadow shrink-0">🏆 10段天梯</button>
-          </div>
-          <div class="flex items-center gap-2 text-[11px]">
-            <span class="font-mono font-black whitespace-nowrap">${info.isKing ? `👑 王者 ${info.displayStars}★ · ${info.lp}LP` : `⭐ ${info.displayStars}/${info.actual.span}★ · ${info.lp}/100 LP`}</span>
-            <div class="flex-1 h-2 rounded-full bg-black/25 overflow-hidden"><div class="h-full bg-white rounded-full transition-all" style="width:${info.lp}%"></div></div>
-            <span class="text-[10px] opacity-90 whitespace-nowrap">满100LP升1★ · 黄金+输扣分</span>
-          </div>
-        </div>
+        <button type="button" onclick="window.openRankLadderModal()" class="w-full flex items-center gap-3 px-1 py-1 text-left cursor-pointer" style="color:var(--muted-foreground)">
+          <span class="text-[13px] shrink-0">${ef.cefr}${extra}</span>
+          <span class="g-meter flex-1"><i style="width:${Math.max(2, info.lp)}%"></i></span>
+          <span class="g-num text-[13px] shrink-0">${info.lp} / 100 LP</span>
+          ${window.gIcon ? window.gIcon('chevron', 16) : ''}
+        </button>
       `;
     }
   };
@@ -288,112 +273,264 @@
     `;
   };
 
-  // ==================== 2. 🔢 超级全能数字与句子盲听引擎（基数/序数/小数/分数/实景句） ====================
-  function numToSpanish(n) {
-    n = Math.floor(Math.abs(n));
+  // ==================== 2. 🔢 超级全能数字盲听引擎（纯数字：基数 1~100万+ · 序数 · 随机小数 · 分数） ====================
+  function numToSpanish(n, apocope) {
+    n = Math.floor(Math.abs(Number(n) || 0));
     const units = ['cero','uno','dos','tres','cuatro','cinco','seis','siete','ocho','nueve','diez','once','doce','trece','catorce','quince','dieciséis','diecisiete','dieciocho','diecinueve','veinte','veintiuno','veintidós','veintitrés','veinticuatro','veinticinco','veintiséis','veintisiete','veintiocho','veintinueve'];
+    const unitsApo = ['cero','un','dos','tres','cuatro','cinco','seis','siete','ocho','nueve','diez','once','doce','trece','catorce','quince','dieciséis','diecisiete','dieciocho','diecinueve','veinte','veintiún','veintidós','veintitrés','veinticuatro','veinticinco','veintiséis','veintisiete','veintiocho','veintinueve'];
     const tens = ['','','veinte','treinta','cuarenta','cincuenta','sesenta','setenta','ochenta','noventa'];
     const hundreds = ['','ciento','doscientos','trescientos','cuatrocientos','quinientos','seiscientos','setecientos','ochocientos','novecientos'];
-    if (n < 30) return units[n];
+    if (n < 30) return (apocope ? unitsApo : units)[n];
     if (n < 100) {
       const t = Math.floor(n / 10), u = n % 10;
-      return u === 0 ? tens[t] : `${tens[t]} y ${units[u]}`;
+      if (u === 0) return tens[t];
+      return `${tens[t]} y ${(apocope ? unitsApo : units)[u]}`;
     }
     if (n === 100) return 'cien';
     if (n < 1000) {
       const h = Math.floor(n / 100), rem = n % 100;
-      return rem === 0 ? hundreds[h] : `${hundreds[h]} ${numToSpanish(rem)}`;
+      return rem === 0 ? hundreds[h] : `${hundreds[h]} ${numToSpanish(rem, apocope)}`;
     }
-    if (n < 10000) {
+    if (n < 1000000) {
       const th = Math.floor(n / 1000), rem = n % 1000;
-      const thStr = th === 1 ? 'mil' : `${units[th]} mil`;
-      return rem === 0 ? thStr : `${thStr} ${numToSpanish(rem)}`;
+      const thStr = th === 1 ? 'mil' : `${numToSpanish(th, true)} mil`;
+      return rem === 0 ? thStr : `${thStr} ${numToSpanish(rem, apocope)}`;
+    }
+    if (n < 1000000000) {
+      const m = Math.floor(n / 1000000), rem = n % 1000000;
+      const mStr = m === 1 ? 'un millón' : `${numToSpanish(m, true)} millones`;
+      return rem === 0 ? mStr : `${mStr} ${numToSpanish(rem, apocope)}`;
     }
     return String(n);
   }
   window.numToSpanish = numToSpanish;
 
-  const ORDINAL_BANK = [
-    { es: 'primero (el primer piso)', ans: '第 1（一楼）', zh: 'primero 在阳性单数名词前短尾为 primer！', opts: ['第 1（一楼）', '第 2（二楼）', '第 3（三楼）', '第 4（四楼）'] },
-    { es: 'segunda (la segunda calle a la derecha)', ans: '第 2（右边第二条街）', zh: '阴性单数名词 calle 配合 segunda！', opts: ['第 2（右边第二条街）', '第 1（右边第一条街）', '第 6（右边第六条街）', '第 7（右边第七条街）'] },
-    { es: 'tercero (el tercer día del viaje)', ans: '第 3（旅行第三天）', zh: 'tercero 在阳性单数名词前短尾为 tercer！', opts: ['第 3（旅行第三天）', '第 4（旅行第四天）', '第 5（旅行第五天）', '第 13（旅行第十三天）'] },
-    { es: 'cuarto (el cuarto capítulo)', ans: '第 4（第四章）', zh: 'cuarto = 第4（注意不是 cuatro 基数词4！）', opts: ['第 4（第四章）', '第 5（第五章）', '第 14（第十四章）', '第 40（第四十章）'] },
-    { es: 'quinta (la quinta planta)', ans: '第 5（五楼）', zh: 'quinto/quinta = 第5（联想音乐五重奏 quinteto）', opts: ['第 5（五楼）', '第 4（四楼）', '第 15（十五楼）', '第 50（五十楼）'] },
-    { es: 'sexto (el sexto mes es junio)', ans: '第 6（六月是第六个月）', zh: 'sexto = 第6，septimo = 第7，不要混淆！', opts: ['第 6（六月是第六个月）', '第 7（七月是第七个月）', '第 8（八月是第八个月）', '第 16（第十六）'] },
-    { es: 'séptimo (el séptimo arte es el cine)', ans: '第 7（第七艺术是电影）', zh: 'séptimo = 第7（重音在 é 上）', opts: ['第 7（第七艺术是电影）', '第 6（第六艺术）', '第 9（第九艺术）', '第 10（第十艺术）'] },
-    { es: 'octavo (el octavo lugar)', ans: '第 8（第八名）', zh: 'octavo = 第8（联想章鱼 octopus 8条腿！）', opts: ['第 8（第八名）', '第 9（第九名）', '第 10（第十名）', '第 4（第四名）'] },
-    { es: 'noveno (el noveno piso)', ans: '第 9（九楼）', zh: 'noveno = 第9（源自 nueve）', opts: ['第 9（九楼）', '第 8（八楼）', '第 10（十楼）', '第 19（十九楼）'] },
-    { es: 'décimo (el décimo aniversario)', ans: '第 10（十周年）', zh: 'décimo = 第10（源自 diez）', opts: ['第 10（十周年）', '第 2（二周年）', '第 12（十二周年）', '第 20（二十周年）'] }
-  ];
+  function fmtNum(n) {
+    return Number(n).toLocaleString('en-US');
+  }
 
-  const DECIMAL_BANK = [
-    { es: 'tres coma catorce', ans: '3,14（圆周率小数）', zh: '西班牙语小数点读作 coma（逗号），如 3,14 = tres coma catorce！', opts: ['3,14（圆周率小数）', '3,40', '31,4', '13,4'] },
-    { es: 'diecinueve coma noventa y cinco euros', ans: '19,95 €', zh: '超市标价高频读法：diecinueve coma noventa y cinco（也可说 con noventa y cinco）', opts: ['19,95 €', '19,59 €', '90,95 €', '19,05 €'] },
-    { es: 'treinta y siete coma ocho grados', ans: '37,8 °C（发烧体温）', zh: '看医生报体温必考：treinta y siete coma ocho grados！', opts: ['37,8 °C（发烧体温）', '38,7 °C', '37,08 °C', '36,8 °C'] },
-    { es: 'dos coma cinco kilos de naranjas', ans: '2,5 kg 橙子', zh: '买水果重量：dos coma cinco（也可说 dos kilos y medio）', opts: ['2,5 kg 橙子', '2,05 kg 橙子', '12,5 kg 橙子', '5,2 kg 橙子'] },
-    { es: 'cero coma setenta y cinco litros', ans: '0,75 L', zh: '0点几读 cero coma ...：cero coma setenta y cinco', opts: ['0,75 L', '0,65 L', '7,5 L', '0,57 L'] },
-    { es: 'cuarenta y dos coma tres kilómetros', ans: '42,3 km', zh: '距离小数：cuarenta y dos coma tres', opts: ['42,3 km', '43,2 km', '24,3 km', '42,13 km'] },
-    { es: 'nueve coma ocho metros por segundo', ans: '9,8 m/s', zh: 'nueve coma ocho = 9,8', opts: ['9,8 m/s', '8,9 m/s', '19,8 m/s', '9,18 m/s'] }
-  ];
+  function randInt(min, max) {
+    return min + Math.floor(Math.random() * (max - min + 1));
+  }
 
-  const FRACTION_BANK = [
-    { es: 'un medio (o la mitad)', ans: '1/2（二分之一 / 一半）', zh: '1/2 是 un medio，接名词时常用 medio/media（如 media hora 半小时）', opts: ['1/2（二分之一 / 一半）', '1/3（三分之一）', '1/4（四分之一）', '2/3（三分之二）'] },
-    { es: 'un tercio', ans: '1/3（三分之一）', zh: '分母 3 用 tercio（注意不是 tercero！）；2/3 是 dos tercios', opts: ['1/3（三分之一）', '1/4（四分之一）', '3/4（四分之三）', '1/2（二分之一）'] },
-    { es: 'tres cuartos de hora', ans: '3/4 小时（45分钟）', zh: '分母 4 用 cuarto：un cuarto = 1/4，tres cuartos = 3/4', opts: ['3/4 小时（45分钟）', '1/4 小时（15分钟）', '2/3 小时（40分钟）', '4/3 小时'] },
-    { es: 'dos quintos del pastel', ans: '2/5（五分之二）', zh: '分子用基数词 dos，分母 5–10 用序数词复数 quintos！', opts: ['2/5（五分之二）', '5/2（二分之五）', '2/15（十五分之二）', '4/5（五分之四）'] },
-    { es: 'un cuarto de kilo de jamón', ans: '1/4 公斤火腿（250克）', zh: '菜市场买火腿超高频句：un cuarto de kilo！', opts: ['1/4 公斤火腿（250克）', '1/2 公斤火腿（500克）', '3/4 公斤火腿（750克）', '4 公斤火腿'] },
-    { es: 'cinco octavos', ans: '5/8（八分之五）', zh: '分子 cinco (5)，分母 octavos (8 复数)', opts: ['5/8（八分之五）', '8/5（五分之八）', '5/6（六分之五）', '5/9（九分之五）'] },
-    { es: 'dos tercios de la clase', ans: '2/3（全班的三分之二）', zh: 'dos tercios = 2/3', opts: ['2/3（全班的三分之二）', '1/3（全班的三分之一）', '3/2（二分之三）', '2/4（四分之二）'] },
-    { es: 'un décimo de lotería', ans: '1/10（西班牙圣诞彩票十分之一注）', zh: '西班牙圣诞大彩票最经典词：un décimo（1/10 份）！', opts: ['1/10（十分之一注）', '1/12（十二分之一）', '1/20（二十分之一）', '1/5（五分之一）'] }
-  ];
+  // Exact RAE Spanish Ordinal generator: 1.º ~ 99.º + 100.º ~ 1,000,000.º (millonésimo)
+  const ORD_U = ['','primero','segundo','tercero','cuarto','quinto','sexto','séptimo','octavo','noveno'];
+  const ORD_T = ['','décimo','vigésimo','trigésimo','cuadragésimo','quincuagésimo','sexagésimo','septuagésimo','octogésimo','nonagésimo'];
+  const ORD_H = ['','centésimo','ducentésimo','tricentésimo','cuadringentésimo','quingentésimo','sexcentésimo','septingentésimo','octingentésimo','noningentésimo'];
+  const ORD_SPECIAL = {
+    11: 'undécimo', 12: 'duodécimo',
+    1000: 'milésimo', 2000: 'dosmilésimo', 5000: 'cincomilésimo',
+    10000: 'diezmilésimo', 50000: 'cincuentamilésimo',
+    100000: 'cienmilésimo', 500000: 'quinientosmilésimo',
+    1000000: 'millonésimo'
+  };
 
-  let superLisCat = 'mix'; // 'mix' | 'cardinal' | 'ordinal' | 'decimal' | 'fraction' | 'sentence'
-  let superLisScore = 0;
-  let superLisLocked = false;
-  let superLisCur = null;
+  function ordinalToSpanish(n) {
+    if (ORD_SPECIAL[n]) return ORD_SPECIAL[n];
+    if (n < 10) return ORD_U[n];
+    if (n < 100) {
+      const t = Math.floor(n / 10), u = n % 10;
+      return u === 0 ? ORD_T[t] : `${ORD_T[t]} ${ORD_U[u]}`;
+    }
+    if (n < 1000) {
+      const h = Math.floor(n / 100), rem = n % 100;
+      return rem === 0 ? ORD_H[h] : `${ORD_H[h]} ${ordinalToSpanish(rem)}`;
+    }
+    return `${numToSpanish(Math.floor(n / 1000), true)}milésimo`;
+  }
 
   function genCardinalQuestion() {
-    const t = window.getRankInfo().effective.tier;
-    const maxVal = t <= 2 ? 99 : t <= 4 ? 999 : 9999;
-    const n = t <= 2 ? (10 + Math.floor(Math.random() * 89)) : Math.floor(Math.random() * (maxVal - 15)) + 15;
+    // Balanced random bands spanning 1 all the way up to 1,000,000+ (millón / millones)!
+    const bands = [
+      () => randInt(1, 99),
+      () => randInt(100, 999),
+      () => randInt(1000, 9999),
+      () => randInt(10000, 99999),
+      () => randInt(100000, 999999),
+      () => Math.random() < 0.35 ? 1000000 : randInt(1000000, 9999999)
+    ];
+    const n = bands[Math.floor(Math.random() * bands.length)]();
     const es = numToSpanish(n);
-    const distractors = new Set([String(n)]);
-    while (distractors.size < 4) {
-      const delta = [1, -1, 10, -10, 100, -100, 11, -9, 20, -20][Math.floor(Math.random() * 10)];
-      const cand = Math.max(1, n + delta * (1 + Math.floor(Math.random() * 2)));
-      if (cand !== n) distractors.add(String(cand));
+    const ans = fmtNum(n);
+    const distractors = new Set([ans]);
+    let tries = 0;
+    while (distractors.size < 4 && tries < 60) {
+      tries++;
+      const mag = n >= 1000000 ? 100000 : n >= 100000 ? 10000 : n >= 10000 ? 1000 : n >= 1000 ? 100 : n >= 100 ? 10 : 1;
+      const steps = [1, -1, 10, -10, mag, -mag, mag * 2, -mag * 2, Math.max(1, Math.floor(mag / 10))];
+      const cand = Math.max(1, n + steps[Math.floor(Math.random() * steps.length)]);
+      if (cand !== n) distractors.add(fmtNum(cand));
     }
     return {
-      catLabel: `1️⃣ 基数词 (0–${maxVal})`,
+      catLabel: `1️⃣ 基数词 (1 ～ 百万 millón)`,
       es,
-      ans: String(n),
-      zh: `基数词 ${n} 读作：${es}`,
+      ans,
+      zh: `基数词 ${ans} 读作：${es}${n >= 1000000 ? '（注意：100 万读 un millón，200 万及以上读 millones！）' : n >= 1000 ? '（注意：1000 直接读 mil，绝不加 un！）' : ''}`,
       opts: Array.from(distractors).sort(() => Math.random() - 0.5)
     };
   }
 
+  function genOrdinalQuestion() {
+    const pickPool = [
+      () => randInt(1, 12),
+      () => randInt(13, 30),
+      () => randInt(31, 99),
+      () => [100, 200, 300, 400, 500, 600, 700, 800, 900][randInt(0, 8)] + (Math.random() < 0.5 ? 0 : randInt(1, 29)),
+      () => [1000, 2000, 5000, 10000, 50000, 100000, 500000, 1000000][randInt(0, 7)]
+    ];
+    const n = pickPool[Math.floor(Math.random() * pickPool.length)]();
+    const es = ordinalToSpanish(n);
+    const ans = `第 ${fmtNum(n)} (${fmtNum(n)}.º)`;
+    const distractors = new Set([ans]);
+    let tries = 0;
+    while (distractors.size < 4 && tries < 60) {
+      tries++;
+      let cand;
+      if (n >= 1000) {
+        const bigs = [100, 500, 1000, 2000, 5000, 10000, 50000, 100000, 500000, 1000000];
+        cand = bigs[randInt(0, bigs.length - 1)];
+      } else {
+        const delta = [1, -1, 2, -2, 10, -10, 100, -100][randInt(0, 7)];
+        cand = Math.max(1, n + delta);
+      }
+      if (cand !== n) distractors.add(`第 ${fmtNum(cand)} (${fmtNum(cand)}.º)`);
+    }
+    const tip = n === 1 ? '（阳性单数名词前短尾为 primer）' : n === 3 ? '（阳性单数名词前短尾为 tercer）' : n === 1000000 ? '（millonésimo = 第一百万）' : '';
+    return {
+      catLabel: '🏅 序数词 (1.º ～ 1,000,000.º)',
+      es,
+      ans,
+      zh: `序数词 第 ${fmtNum(n)} 读作：${es}${tip}`,
+      opts: Array.from(distractors).sort(() => Math.random() - 0.5)
+    };
+  }
+
+  function genDecimalQuestion() {
+    // Integer part random across 0 ~ 1,000,000; decimal part 1~3 random digits!
+    const intBands = [
+      () => randInt(0, 99),
+      () => randInt(100, 999),
+      () => randInt(1000, 99999),
+      () => randInt(100000, 1000000)
+    ];
+    const intPart = intBands[Math.floor(Math.random() * intBands.length)]();
+    const decLen = randInt(1, 3);
+    const leadZero = (decLen >= 2 && Math.random() < 0.3);
+    let decStr = '';
+    let decEs = '';
+    if (decLen === 1) {
+      const d = randInt(1, 9);
+      decStr = String(d);
+      decEs = numToSpanish(d);
+    } else if (decLen === 2) {
+      if (leadZero) {
+        const d = randInt(1, 9);
+        decStr = '0' + d;
+        decEs = `cero ${numToSpanish(d)}`;
+      } else {
+        const d = randInt(10, 99);
+        decStr = String(d);
+        decEs = numToSpanish(d);
+      }
+    } else {
+      if (leadZero) {
+        const d = randInt(10, 99);
+        decStr = '0' + d;
+        decEs = `cero ${numToSpanish(d)}`;
+      } else {
+        const d = randInt(101, 999);
+        decStr = String(d);
+        decEs = numToSpanish(d);
+      }
+    }
+    const es = `${numToSpanish(intPart)} coma ${decEs}`;
+    const ans = `${fmtNum(intPart)},${decStr}`;
+    const distractors = new Set([ans]);
+    let tries = 0;
+    while (distractors.size < 4 && tries < 60) {
+      tries++;
+      const mode = randInt(0, 2);
+      if (mode === 0) {
+        const rev = decStr.split('').reverse().join('');
+        const altDec = rev !== decStr ? rev : String(Math.max(1, (parseInt(decStr, 10) + randInt(1, 15)) % (10 ** decLen))).padStart(decLen, '0');
+        distractors.add(`${fmtNum(intPart)},${altDec}`);
+      } else if (mode === 1) {
+        const step = intPart >= 10000 ? 1000 : intPart >= 100 ? 10 : 1;
+        const altInt = Math.max(0, intPart + [step, -step, step * 2][randInt(0, 2)]);
+        distractors.add(`${fmtNum(altInt)},${decStr}`);
+      } else {
+        const altDec = String(randInt(1, (10 ** decLen) - 1)).padStart(decLen, '0');
+        distractors.add(`${fmtNum(intPart)},${altDec}`);
+      }
+    }
+    return {
+      catLabel: '🔸 小数点 (1~100万 随机小数 coma)',
+      es,
+      ans,
+      zh: `西语小数点读 coma：${ans} = ${es}`,
+      opts: Array.from(distractors).sort(() => Math.random() - 0.5)
+    };
+  }
+
+  function fracDenomEs(den, plural) {
+    const base = {
+      2: 'medio', 3: 'tercio', 4: 'cuarto', 5: 'quinto', 6: 'sexto',
+      7: 'séptimo', 8: 'octavo', 9: 'noveno', 10: 'décimo',
+      11: 'onceavo', 12: 'doceavo', 13: 'treceavo', 14: 'catorceavo', 15: 'quinceavo',
+      16: 'dieciseisavo', 18: 'dieciochoavo', 20: 'veinteavo', 25: 'veinticincoavo',
+      30: 'treintavo', 40: 'cuarentavo', 50: 'cincuentavo', 60: 'sesentavo',
+      100: 'centésimo', 1000: 'milésimo', 10000: 'diezmilésimo', 100000: 'cienmilésimo', 1000000: 'millonésimo'
+    }[den];
+    if (!base) return `${numToSpanish(den)}avo${plural ? 's' : ''}`;
+    return plural ? base + 's' : base;
+  }
+
+  function genFractionQuestion() {
+    const denoms = [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 18, 20, 25, 30, 40, 50, 60, 100, 1000, 10000, 100000, 1000000];
+    const den = denoms[Math.floor(Math.random() * denoms.length)];
+    const maxNum = den <= 10 ? den - 1 : den <= 60 ? Math.min(19, den - 1) : Math.min(999, den - 1);
+    const num = randInt(1, Math.max(1, maxNum));
+    const numEs = num === 1 ? 'un' : numToSpanish(num, true);
+    const es = `${numEs} ${fracDenomEs(den, num > 1)}`;
+    const ans = `${fmtNum(num)} / ${fmtNum(den)}`;
+    const distractors = new Set([ans]);
+    let tries = 0;
+    while (distractors.size < 4 && tries < 60) {
+      tries++;
+      if (Math.random() < 0.5) {
+        const altDen = denoms[randInt(0, denoms.length - 1)];
+        const altNum = Math.min(num, Math.max(1, altDen - 1));
+        distractors.add(`${fmtNum(altNum)} / ${fmtNum(altDen)}`);
+      } else {
+        const altNum = Math.max(1, Math.min(den - 1, num + [1, -1, 2, -2, 10][randInt(0, 4)]));
+        distractors.add(`${fmtNum(altNum)} / ${fmtNum(den)}`);
+      }
+    }
+    const rule = den === 2 ? '分母 2 用 medio' : den === 3 ? '分母 3 用 tercio' : den <= 10 ? '分母 4–10 用序数词' : den < 100 ? '分母 11–99 加后缀 -avo(s)' : '整百/千/万/百万用 centésimo / milésimo / millonésimo';
+    return {
+      catLabel: '🍕 分数 (随机分数 · 含百万分位)',
+      es,
+      ans,
+      zh: `分数 ${ans} 读作：${es}（规则：${rule}）`,
+      opts: Array.from(distractors).sort(() => Math.random() - 0.5)
+    };
+  }
+
+  let superLisCat = 'mix'; // 'mix' | 'cardinal' | 'ordinal' | 'decimal' | 'fraction'
+  let superLisScore = 0;
+  let superLisLocked = false;
+  let superLisCur = null;
+
   function pickSuperListenQ() {
     let cat = superLisCat;
-    if (cat === 'mix') {
-      const cats = ['cardinal', 'ordinal', 'decimal', 'fraction', 'sentence'];
+    if (cat === 'mix' || cat === 'sentence') {
+      const cats = ['cardinal', 'ordinal', 'decimal', 'fraction'];
       cat = cats[Math.floor(Math.random() * cats.length)];
     }
     if (cat === 'cardinal') return genCardinalQuestion();
-    if (cat === 'ordinal') {
-      const x = ORDINAL_BANK[Math.floor(Math.random() * ORDINAL_BANK.length)];
-      return { catLabel: '🏅 序数词 (1º–10º)', es: x.es.split(' (')[0], fullEs: x.es, ans: x.ans, zh: x.zh, opts: [...x.opts].sort(() => Math.random() - 0.5) };
-    }
-    if (cat === 'decimal') {
-      const x = DECIMAL_BANK[Math.floor(Math.random() * DECIMAL_BANK.length)];
-      return { catLabel: '🔸 小数点 (coma)', es: x.es, ans: x.ans, zh: x.zh, opts: [...x.opts].sort(() => Math.random() - 0.5) };
-    }
-    if (cat === 'fraction') {
-      const x = FRACTION_BANK[Math.floor(Math.random() * FRACTION_BANK.length)];
-      return { catLabel: '🍕 分数 (fracciones)', es: x.es, ans: x.ans, zh: x.zh, opts: [...x.opts].sort(() => Math.random() - 0.5) };
-    }
-    const allSent = window.LISTEN_CHALLENGES || [];
-    const x = allSent[Math.floor(Math.random() * allSent.length)] || { es: 'Son las tres y cuarto.', ans: '现在三点一刻', zh: '报时：y cuarto = 15分', opts: ['现在三点一刻','现在三点半','现在四点一刻','现在两点四十五'] };
-    return { catLabel: `💬 实景句子 (${x.cat || '全库'})`, es: x.es, ans: x.ans, zh: x.zh, opts: [...x.opts].sort(() => Math.random() - 0.5) };
+    if (cat === 'ordinal') return genOrdinalQuestion();
+    if (cat === 'decimal') return genDecimalQuestion();
+    return genFractionQuestion();
   }
 
   window.renderSuperListenTrainer = function () {
@@ -405,15 +542,14 @@
     const scEl = document.getElementById('lis-score');
     if (scEl) scEl.textContent = superLisScore;
     const tagEl = document.getElementById('lis-lvl-tag');
-    if (tagEl) tagEl.textContent = '🌐 全西语数字与句子库';
+    if (tagEl) tagEl.textContent = '🔢 全范围纯数字盲听（1 ～ 百万级随机）';
 
     const cats = [
       { id: 'mix', label: '🎯 全能混考' },
-      { id: 'cardinal', label: '1️⃣ 基数词' },
+      { id: 'cardinal', label: '1️⃣ 基数词 (1~百万)' },
       { id: 'ordinal', label: '🏅 序数词' },
       { id: 'decimal', label: '🔸 小数点' },
-      { id: 'fraction', label: '🍕 分数' },
-      { id: 'sentence', label: '💬 实景句子' }
+      { id: 'fraction', label: '🍕 分数' }
     ];
     stage.innerHTML = `
       <div class="flex flex-wrap justify-center gap-1.5 pb-2 border-b border-[var(--border)] text-[11px] font-extrabold">
@@ -421,8 +557,8 @@
       </div>
       <span class="inline-block px-2.5 py-0.5 rounded-full bg-[var(--card)] border border-[var(--border)] text-xs font-extrabold text-[var(--primary)]">${it.catLabel}</span>
       <div class="py-2 flex flex-col items-center gap-2">
-        <button type="button" onclick="speakES('${escJs(it.es)}')" class="tap-card px-6 py-3.5 rounded-2xl duo-btn text-sm font-black shadow cursor-pointer">🔊 点我盲听（0.5× 慢速西语）</button>
-        <span class="text-[11px] text-[var(--muted-foreground)]">涵盖基数词 0–9999 · 序数词 · 小数点 coma · 分数 · 日常价格时间句！</span>
+        <button type="button" onclick="speakES('${escJs(it.es)}')" class="tap-card px-6 py-3.5 rounded-2xl duo-btn text-sm font-black shadow cursor-pointer">🔊 点我盲听西语数字</button>
+        <span class="text-[11px] text-[var(--muted-foreground)]">纯数字动态随机：基数词 1～百万(millón) · 全范围序数词 · 1~100万随机小数点 · 全分母随机分数！</span>
       </div>
       <div id="super-lis-opts" class="grid grid-cols-2 gap-2">
         ${it.opts.map(o => `<button type="button" onclick="window._pickSuperLis(this, '${escJs(o)}')" class="tap-card p-3 rounded-2xl bg-[var(--card)] border-2 border-[var(--border)] hover:border-[var(--primary)] text-xs sm:text-sm font-extrabold cursor-pointer">${escHtml(o)}</button>`).join('')}
@@ -430,7 +566,7 @@
       <div id="super-lis-fb" class="hidden p-3 rounded-xl bg-[var(--card)] border text-xs text-left leading-relaxed"></div>
     `;
     if (window.AntiAiTimer) {
-      window.AntiAiTimer.start('listen-stage', 10, (reason) => {
+      window.AntiAiTimer.start('listen-stage', 22, (reason) => {
         if (superLisLocked || !superLisCur) return;
         superLisLocked = true;
         const curIt = superLisCur;
@@ -438,12 +574,14 @@
         if (fb) {
           fb.classList.remove('hidden');
           fb.style.borderColor = 'var(--error)';
-          fb.innerHTML = `${reason === 'tab' ? '🚨 检测到切屏！' : '⏰ 10秒超时！'}防AI自动揭晓：<strong>${escHtml(curIt.fullEs || curIt.es)}</strong>（正解：<strong>${escHtml(curIt.ans)}</strong>）<br>🇨🇳 ${escHtml(curIt.zh)}`;
+          fb.innerHTML = `${reason === 'tab' ? '🚨 检测到切屏！' : '⏰ 时间到！'}西语原文：<strong>${escHtml(curIt.es)}</strong>（正解：<strong>${escHtml(curIt.ans)}</strong>）<br>🇨🇳 ${escHtml(curIt.zh)}`;
         }
         playSfx('err');
-        if (window.recordWeakMistake) window.recordWeakMistake('lis_' + curIt.es, curIt.fullEs || curIt.es, curIt.ans, curIt.zh, 'listen');
-        setTimeout(() => { window.renderSuperListenTrainer(); }, 1850);
-      }, '10秒盲听防AI查词');
+        if (window.recordWeakMistake) window.recordWeakMistake('lis_' + curIt.es, curIt.es, curIt.ans, curIt.zh, 'listen');
+        if (window.AntiAiTimer && window.AntiAiTimer.showWrongReview) {
+          window.AntiAiTimer.showWrongReview({ q: curIt.catLabel, chosen: '超时未选', ans: `${curIt.ans}（${curIt.es}）`, exp: curIt.zh, tts: curIt.es }, () => window.renderSuperListenTrainer());
+        }
+      }, '数字盲听限时');
     }
   };
   window._setSuperLisCat = c => { superLisCat = c; window.renderSuperListenTrainer(); };
@@ -457,17 +595,24 @@
     if (picked === it.ans) {
       superLisScore++; addXP(8); playSfx('ok');
       btn.style.background = 'var(--success)'; btn.style.color = '#fff'; btn.style.borderColor = 'var(--success)';
-      if (fb) { fb.style.borderColor = 'var(--success)'; fb.innerHTML = `✅ 盲听命中！西语原文：<strong>${escHtml(it.fullEs || it.es)}</strong><br>🇨🇳 ${escHtml(it.zh)}`; }
+      if (fb) { fb.style.borderColor = 'var(--success)'; fb.innerHTML = `✅ 盲听命中！西语原文：<strong>${escHtml(it.es)}</strong><br>🇨🇳 ${escHtml(it.zh)}`; }
       if (superLisScore >= 5) markGameStar('listen');
+      const scEl = document.getElementById('lis-score');
+      if (scEl) scEl.textContent = superLisScore;
+      setTimeout(() => { window.renderSuperListenTrainer(); }, 1600);
     } else {
       playSfx('err');
       btn.style.borderColor = 'var(--error)'; btn.classList.add('anim-shake');
-      if (window.recordWeakMistake) window.recordWeakMistake('lis_' + it.es, it.fullEs || it.es, it.ans, it.zh, 'listen');
-      if (fb) { fb.style.borderColor = 'var(--error)'; fb.innerHTML = `❌ 原文是 <strong>${escHtml(it.fullEs || it.es)}</strong>（正解：<strong>${escHtml(it.ans)}</strong>）<br>🇨🇳 ${escHtml(it.zh)}`; }
+      if (window.recordWeakMistake) window.recordWeakMistake('lis_' + it.es, it.es, it.ans, it.zh, 'listen');
+      if (fb) { fb.style.borderColor = 'var(--error)'; fb.innerHTML = `❌ 原文是 <strong>${escHtml(it.es)}</strong>（正解：<strong>${escHtml(it.ans)}</strong>）<br>🇨🇳 ${escHtml(it.zh)}`; }
+      const scEl = document.getElementById('lis-score');
+      if (scEl) scEl.textContent = superLisScore;
+      if (window.AntiAiTimer && window.AntiAiTimer.showWrongReview) {
+        window.AntiAiTimer.showWrongReview({ q: it.catLabel, chosen: picked, ans: `${it.ans}（${it.es}）`, exp: it.zh, tts: it.es }, () => window.renderSuperListenTrainer());
+      } else {
+        setTimeout(() => { window.renderSuperListenTrainer(); }, 1900);
+      }
     }
-    const scEl = document.getElementById('lis-score');
-    if (scEl) scEl.textContent = superLisScore;
-    setTimeout(() => { window.renderSuperListenTrainer(); }, 1900);
   };
 
   // ==================== 3. 🎯 百科图鉴内嵌「人体实图听音点穴测试」 ====================

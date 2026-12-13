@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="800" y2="450" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2a2018"/>
+      <stop offset="55%" stop-color="#3f2d20"/>
+      <stop offset="100%" stop-color="#1e1712"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <!-- Matching 3D Flip + Link Cards matching actual Memory/Match UI -->
+  <g transform="translate(154, 72)">
+    <rect x="0" y="14" width="146" height="176" rx="18" fill="#fbf5eb" stroke="#e5d5be" stroke-width="2.5" transform="rotate(-4 73 102)"/>
+    <g transform="rotate(-4 73 102)">
+      <circle cx="73" cy="76" r="26" fill="#d94832"/>
+      <ellipse cx="64" cy="67" rx="7" ry="4" fill="#ff9d8a" opacity="0.55" transform="rotate(-25 64 67)"/>
+      <path d="M63 51 Q73 42 83 51 Q76 54 73 57 Q70 54 63 51 Z" fill="#2e7d32"/>
+      <path d="M73 50 L73 43" stroke="#1b5e20" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    <text x="73" y="138" text-anchor="middle" fill="#1f1b16" font-family="system-ui,sans-serif" font-size="18" font-weight="900" transform="rotate(-4 73 102)">el tomate</text>
+    <text x="73" y="162" text-anchor="middle" fill="#c85a32" font-family="system-ui,sans-serif" font-size="13" font-weight="700" transform="rotate(-4 73 102)">番茄 · 图文翻牌</text>
+
+    <path d="M162 104 C205 104, 210 104, 244 104" stroke="#f6c870" stroke-width="3.5" stroke-dasharray="8 6" stroke-linecap="round"/>
+    <circle cx="203" cy="104" r="14" fill="#c85a32"/>
+    <text x="203" y="109" text-anchor="middle" fill="#fff" font-family="system-ui,sans-serif" font-size="13" font-weight="900">✓</text>
+
+    <rect x="256" y="14" width="146" height="176" rx="18" fill="#1d6f72" stroke="#99f6e4" stroke-width="2.5" transform="rotate(3 329 102)"/>
+    <text x="329" y="86" text-anchor="middle" fill="#fff7ed" font-family="system-ui,sans-serif" font-size="22" font-weight="900" transform="rotate(3 329 102)">番茄</text>
+    <text x="329" y="118" text-anchor="middle" fill="#ccfbf1" font-family="system-ui,sans-serif" font-size="14" font-weight="700" transform="rotate(3 329 102)">西汉连线配对</text>
+    <rect x="286" y="140" width="86" height="24" rx="12" fill="#0f3d40" transform="rotate(3 329 102)"/>
+    <text x="329" y="156" text-anchor="middle" fill="#f6c870" font-family="system-ui,sans-serif" font-size="11" font-weight="800" transform="rotate(3 329 102)">双模式切换</text>
+
+    <rect x="424" y="34" width="82" height="136" rx="16" fill="#3a2c22" stroke="#d96b43" stroke-opacity="0.55" stroke-width="2"/>
+    <text x="465" y="112" text-anchor="middle" fill="#f6c870" font-family="system-ui,sans-serif" font-size="28" font-weight="900">?</text>
+  </g>
+</svg>

@@ -1,0 +1,373 @@
+/* ==========================================================================
+   v22 《口袋西语 · 西境漫游》 Point-Card Portal & Shared-Level / Isolated-XP Bridge
+   - Economy Model:
+     1) Shared CEFR Capability Level: Workstation A1-C2 / T1-T12 syncs into game.
+     2) Isolated XP: Inside Pocket Spanish uses its own independent RPG S.xp!
+     3) Point-Card Entry: Workstation XP buys Point-Card playtime
+        (100 外部经验 = 1 小时 / 60 分钟，试行，按秒实时计时，退出即暂停).
+   ========================================================================== */
+(function () {
+  'use strict';
+
+  const GAME_URL = './games/xijing_a1.html?embed=1';
+  const XP_PER_HOUR = 100; // 试行费率：100 外部经验 = 1 小时点卡（3600秒）
+  const PACKS = [
+    { hours: 0.5, sec: 1800,  xp: 50,  label: '30 分钟体验卡' },
+    { hours: 1,   sec: 3600,  xp: 100, label: '1 小时标准点卡（推荐）' },
+    { hours: 3,   sec: 10800, xp: 300, label: '3 小时畅玩点卡' }
+  ];
+
+  let portalEl = null;
+  let iframeEl = null;
+  let isOpen = false;
+  let readyTimer = null;
+  let tickTimer = null;
+  let tickCounter = 0;
+
+  function getPointSeconds() {
+    if (typeof state === 'undefined') return 0;
+    return Math.max(0, Math.floor(Number(state.xijingPointSeconds) || 0));
+  }
+  function setPointSeconds(sec, persist) {
+    if (typeof state === 'undefined') return;
+    state.xijingPointSeconds = Math.max(0, Math.floor(sec));
+    state.xijingPointUpdatedAt = Date.now();
+    if (persist && typeof saveState === 'function') saveState();
+  }
+  function formatTime(sec) {
+    sec = Math.max(0, Math.floor(sec));
+    const h = Math.floor(sec / 3600);
+    const m = Math.floor((sec % 3600) / 60);
+    const s = sec % 60;
+    const pad = n => String(n).padStart(2, '0');
+    return h > 0 ? `${h}:${pad(m)}:${pad(s)}` : `${pad(m)}:${pad(s)}`;
+  }
+  function formatXp(v) {
+    const n = Math.max(0, Math.round(Number(v) || 0));
+    return n >= 100000 ? (n / 10000).toFixed(1) + '万' : n.toLocaleString();
+  }
+  window.getXijingPointCardInfo = () => ({
+    seconds: getPointSeconds(),
+    formatted: formatTime(getPointSeconds()),
+    xpPerHour: XP_PER_HOUR
+  });
+
+  function injectPortalStyles() {
+    if (document.getElementById('v19-xijing-portal-css')) return;
+    const st = document.createElement('style');
+    st.id = 'v19-xijing-portal-css';
+    st.textContent = `
+      #v19-xijing-portal {
+        position: fixed; inset: 0; z-index: 120;
+        background: radial-gradient(circle at 50% 42%, #13364b 0%, #091c28 58%, #050f16 100%);
+        opacity: 0; transform: scale(1.03); pointer-events: none;
+        transition: opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1), transform 0.56s cubic-bezier(0.22, 1, 0.36, 1);
+        overflow: hidden;
+      }
+      #v19-xijing-portal.open { opacity: 1; transform: scale(1); pointer-events: auto; }
+      #v19-xijing-portal.closing { opacity: 0; transform: scale(0.975); pointer-events: none; transition: opacity 0.36s ease, transform 0.36s ease; }
+      #v19-xijing-frame {
+        position: absolute; inset: 0; width: 100%; height: 100%; border: 0;
+        opacity: 0; transform: scale(0.965); filter: blur(8px);
+        transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.72s cubic-bezier(0.22, 1, 0.36, 1), filter 0.65s ease;
+      }
+      #v19-xijing-portal.ready #v19-xijing-frame { opacity: 1; transform: scale(1); filter: blur(0); }
+      #v19-xijing-veil {
+        position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+        gap: 14px; color: #f8f3e8; text-align: center; padding: 24px;
+        background: radial-gradient(circle at 50% 45%, rgba(28, 86, 114, 0.42), rgba(7, 23, 33, 0.92));
+        transition: opacity 0.55s ease, transform 0.55s ease; z-index: 3;
+      }
+      #v19-xijing-portal.ready #v19-xijing-veil { opacity: 0; transform: scale(1.06); pointer-events: none; }
+      .v19-compass-emblem {
+        width: 78px; height: 78px; border-radius: 50%; display: grid; place-items: center;
+        background: radial-gradient(circle, rgba(246, 200, 112, 0.25), rgba(246, 200, 112, 0.04));
+        border: 1.5px solid rgba(246, 200, 112, 0.55); box-shadow: 0 0 36px rgba(246, 200, 112, 0.26);
+        animation: v19CompassFloat 2.4s ease-in-out infinite; font-size: 34px;
+      }
+      @keyframes v19CompassFloat { 0%,100%{transform:translateY(0) rotate(-6deg)} 50%{transform:translateY(-7px) rotate(6deg)} }
+      .v19-shimmer-bar { width: 190px; height: 4px; border-radius: 999px; background: rgba(255,255,255,0.14); overflow: hidden; }
+      .v19-shimmer-bar i { display: block; height: 100%; width: 48%; border-radius: 999px; background: linear-gradient(90deg, transparent, #f6c870, #fff4d2, transparent); animation: v19Shimmer 1.15s ease-in-out infinite; }
+      @keyframes v19Shimmer { 0%{transform:translateX(-120%)} 100%{transform:translateX(260%)} }
+      #v19-xijing-hud {
+        position: absolute; left: 14px; top: 12px; z-index: 8; display: flex; align-items: center; gap: 7px; flex-wrap: wrap;
+        opacity: 0; transform: translateY(-8px); transition: opacity 0.45s ease 0.22s, transform 0.45s ease 0.22s;
+      }
+      #v19-xijing-portal.ready #v19-xijing-hud { opacity: 1; transform: translateY(0); }
+      .v19-portal-btn {
+        display: inline-flex; align-items: center; gap: 5px; padding: 7px 12px; border-radius: 999px;
+        background: rgba(16, 28, 38, 0.8); color: #faf5eb; border: 1px solid rgba(255, 240, 210, 0.28);
+        backdrop-filter: blur(10px); font-size: 12px; font-weight: 800; cursor: pointer;
+        box-shadow: 0 6px 18px rgba(0,0,0,0.28); transition: transform 0.15s ease, background 0.15s ease;
+      }
+      .v19-portal-btn:hover { background: rgba(28, 48, 64, 0.94); transform: translateY(-1px); }
+      .v19-portal-pill {
+        display: inline-flex; align-items: center; gap: 5px; padding: 7px 11px; border-radius: 999px;
+        background: rgba(16, 28, 38, 0.74); color: #f8d488; border: 1px solid rgba(248, 212, 136, 0.34);
+        backdrop-filter: blur(10px); font-size: 12px; font-weight: 800; font-variant-numeric: tabular-nums;
+      }
+      .v19-portal-pill.low { color: #fca5a5; border-color: rgba(248,113,113,0.6); }
+      #v22-pointcard-modal {
+        position: fixed; inset: 0; z-index: 140; background: rgba(10, 12, 16, 0.72); backdrop-filter: blur(8px);
+        display: flex; align-items: center; justify-content: center; padding: 16px;
+      }
+    `;
+    document.head.appendChild(st);
+  }
+
+  function pushLevelToGame() {
+    if (!iframeEl || !iframeEl.contentWindow) return;
+    const prof = window.getUnifiedSpanishProfile
+      ? window.getUnifiedSpanishProfile()
+      : { cefrLevel: 'A1', tier: 1, label: 'A1 入门' };
+    try {
+      // ONLY sync shared CEFR capability level — NEVER touch Pocket Spanish's independent RPG XP!
+      iframeEl.contentWindow.postMessage({
+        type: 'WS_LEVEL_SYNC',
+        cefrLevel: prof.cefrLevel,
+        tier: prof.tier,
+        label: prof.label
+      }, '*');
+    } catch (_) {}
+    const lvlEl = document.getElementById('v19-portal-lvl-val');
+    if (lvlEl) lvlEl.textContent = `${prof.cefrLevel} · T${prof.tier}`;
+  }
+
+  function updateHudTimer() {
+    const sec = getPointSeconds();
+    const el = document.getElementById('v19-portal-time-val');
+    const pill = document.getElementById('v19-portal-time-pill');
+    if (el) el.textContent = formatTime(sec);
+    if (pill) pill.classList.toggle('low', sec > 0 && sec < 300);
+  }
+
+  function stopPointTimer() {
+    if (tickTimer) { clearInterval(tickTimer); tickTimer = null; }
+  }
+
+  function startPointTimer() {
+    stopPointTimer();
+    tickCounter = 0;
+    tickTimer = setInterval(() => {
+      if (!isOpen) { stopPointTimer(); return; }
+      const rem = getPointSeconds();
+      if (rem <= 1) {
+        setPointSeconds(0, true);
+        updateHudTimer();
+        stopPointTimer();
+        window.openPointCardModal(true);
+        return;
+      }
+      tickCounter++;
+      setPointSeconds(rem - 1, tickCounter % 15 === 0);
+      updateHudTimer();
+    }, 1000);
+  }
+
+  // ==================== POINT-CARD EXCHANGE MODAL ====================
+  window.openPointCardModal = function (resumeAfter) {
+    injectPortalStyles();
+    const old = document.getElementById('v22-pointcard-modal');
+    if (old) old.remove();
+    const xpBal = (typeof state !== 'undefined' ? Number(state.xp) : 0) || 0;
+    const remSec = getPointSeconds();
+    const prof = window.getUnifiedSpanishProfile ? window.getUnifiedSpanishProfile() : { cefrLevel: 'A1', tier: 1 };
+
+    const wrap = document.createElement('div');
+    wrap.id = 'v22-pointcard-modal';
+    wrap.innerHTML = `
+      <div class="card-elevated rounded-3xl p-5 sm:p-6 max-w-md w-full space-y-4 text-xs" style="box-shadow:0 24px 64px rgba(0,0,0,0.45)">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <div class="text-base font-black">🎟️ 口袋西语 · 点卡兑换台</div>
+            <div class="text-[var(--muted-foreground)] mt-0.5">等级全站共通（当前 <strong>${prof.cefrLevel} · T${prof.tier}</strong>）· 局内 RPG 经验独立结算</div>
+          </div>
+          <button type="button" onclick="window._v22ClosePointModal(${!!resumeAfter})" class="px-2.5 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)] font-bold cursor-pointer">✕</button>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <div class="p-3 rounded-2xl bg-[var(--content)] border border-[var(--border)]">
+            <div class="text-[var(--muted-foreground)]">⚡ 外部学习经验余额</div>
+            <div id="v22-pc-xp" class="text-lg font-black text-[var(--primary)] mt-0.5 g-num">${formatXp(xpBal)}</div>
+          </div>
+          <div class="p-3 rounded-2xl bg-[var(--content)] border border-[var(--border)]">
+            <div class="text-[var(--muted-foreground)]">⏱️ 当前点卡剩余时长</div>
+            <div id="v22-pc-time" class="text-lg font-black text-green-600 mt-0.5 g-num">${formatTime(remSec)}</div>
+          </div>
+        </div>
+
+        <div class="p-3 rounded-2xl bg-[var(--content)]/70 border border-[var(--border)] leading-relaxed text-[11px] text-[var(--muted-foreground)]">
+          规则（试行）：每 <strong>${XP_PER_HOUR} 外部经验 = 1 小时</strong>口袋西语点卡时长，仅在游戏内按秒扣除，退出立即暂停；口袋西语内部升级、买球、买风羽均使用<strong>独立局内经验</strong>，不与外部互通。
+        </div>
+
+        <div class="space-y-2">
+          ${PACKS.map((pk, idx) => {
+            const canBuy = xpBal >= pk.xp;
+            return `
+              <button type="button" ${canBuy ? '' : 'disabled'} onclick="window._v22BuyPointPack(${idx}, ${!!resumeAfter})"
+                class="w-full p-3.5 rounded-2xl border flex items-center justify-between gap-2 text-left transition ${canBuy ? 'bg-[var(--content)] border-[var(--border)] hover:border-[var(--primary)] cursor-pointer' : 'bg-[var(--content)]/40 border-[var(--border)] opacity-50 cursor-not-allowed'}">
+                <div>
+                  <div class="font-black text-sm">${pk.label}</div>
+                  <div class="text-[11px] text-[var(--muted-foreground)]">增加 ${pk.hours >= 1 ? pk.hours + ' 小时' : '30 分钟'} 点卡时长</div>
+                </div>
+                <span class="px-3 py-1.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] font-black shrink-0">-${pk.xp} 经验</span>
+              </button>
+            `;
+          }).join('')}
+        </div>
+
+        ${remSec > 0 ? `
+          <button type="button" onclick="window._v22EnterNow()" class="w-full py-3 rounded-2xl bg-[var(--foreground)] text-[var(--background)] font-black text-sm cursor-pointer">
+            ▶ 使用剩余点卡（${formatTime(remSec)}）进入口袋西语
+          </button>
+        ` : (xpBal < 50 ? `<div class="text-center text-amber-600 font-bold">外部学习经验不足 50，去「闯关 / 每日记忆 / 口语陪练」赚取经验即可兑换点卡！</div>` : '')}
+      </div>
+    `;
+    document.body.appendChild(wrap);
+  };
+
+  window._v22ClosePointModal = function (wasForcedOut) {
+    const m = document.getElementById('v22-pointcard-modal');
+    if (m) m.remove();
+    if (wasForcedOut && isOpen && getPointSeconds() <= 0) {
+      window.closeXijingPortal();
+    }
+  };
+
+  window._v22BuyPointPack = function (idx, resumeAfter) {
+    const pk = PACKS[idx];
+    if (!pk || typeof state === 'undefined') return;
+    const curXp = Number(state.xp) || 0;
+    if (curXp < pk.xp) return;
+    state.xp = curXp - pk.xp;
+    state.xpUpdatedAt = Date.now();
+    setPointSeconds(getPointSeconds() + pk.sec, true);
+    if (typeof updateAllUI === 'function') updateAllUI();
+    if (typeof renderIllustratedLobby === 'function') renderIllustratedLobby();
+    if (typeof showXpFloat === 'function') showXpFloat(`🎟️ 已兑换 ${pk.label}`);
+    const m = document.getElementById('v22-pointcard-modal');
+    if (m) m.remove();
+    if (isOpen) {
+      updateHudTimer();
+      startPointTimer();
+    } else if (resumeAfter) {
+      launchPortalNow();
+    }
+  };
+
+  window._v22EnterNow = function () {
+    const m = document.getElementById('v22-pointcard-modal');
+    if (m) m.remove();
+    if (isOpen) {
+      updateHudTimer();
+      startPointTimer();
+    } else {
+      launchPortalNow();
+    }
+  };
+
+  function launchPortalNow() {
+    injectPortalStyles();
+    if (isOpen) return;
+    isOpen = true;
+    if (typeof playSfx === 'function') playSfx('jump');
+
+    const prof = window.getUnifiedSpanishProfile ? window.getUnifiedSpanishProfile() : { cefrLevel: 'A1', tier: 1 };
+    if (portalEl) portalEl.remove();
+    portalEl = document.createElement('div');
+    portalEl.id = 'v19-xijing-portal';
+    portalEl.innerHTML = `
+      <div id="v19-xijing-veil">
+        <div class="v19-compass-emblem">🧭</div>
+        <div style="font-size:22px;font-weight:900;letter-spacing:0.06em;">口袋西语 · 西境漫游</div>
+        <div style="font-size:12px;opacity:0.84;max-width:340px;line-height:1.6;">
+          共通能力等级 <strong>${prof.cefrLevel} · T${prof.tier}</strong> 已同步 · 局内 RPG 经验独立结算<br/>
+          当前点卡剩余 <strong>${formatTime(getPointSeconds())}</strong>（退出即暂停计时）
+        </div>
+        <div class="v19-shimmer-bar"><i></i></div>
+      </div>
+      <div id="v19-xijing-hud">
+        <button type="button" class="v19-portal-btn" onclick="window.closeXijingPortal()">← 返回西语工作站</button>
+        <div class="v19-portal-pill" title="与西语工作站共通的 CEFR 能力等级">
+          <span>🏅 等级</span>
+          <span id="v19-portal-lvl-val">${prof.cefrLevel} · T${prof.tier}</span>
+        </div>
+        <button type="button" id="v19-portal-time-pill" class="v19-portal-pill" style="cursor:pointer" onclick="window.openPointCardModal(false)" title="点击用外部学习经验续费点卡（100经验/小时 试行）">
+          <span>⏱️ 点卡</span>
+          <span id="v19-portal-time-val">${formatTime(getPointSeconds())}</span>
+          <span style="opacity:0.8;font-size:10px">+续费</span>
+        </button>
+      </div>
+      <iframe id="v19-xijing-frame" src="${GAME_URL}" allow="autoplay; microphone" title="口袋西语 · 西境漫游"></iframe>
+    `;
+    document.body.appendChild(portalEl);
+    iframeEl = document.getElementById('v19-xijing-frame');
+
+    requestAnimationFrame(() => { if (portalEl) portalEl.classList.add('open'); });
+
+    const reveal = () => {
+      if (!portalEl || !isOpen) return;
+      pushLevelToGame();
+      portalEl.classList.add('ready');
+      startPointTimer();
+    };
+    if (iframeEl) {
+      iframeEl.addEventListener('load', () => {
+        pushLevelToGame();
+        clearTimeout(readyTimer);
+        readyTimer = setTimeout(reveal, 300);
+      });
+    }
+    clearTimeout(readyTimer);
+    readyTimer = setTimeout(reveal, 1500);
+  }
+
+  window.openXijingPortal = function () {
+    if (getPointSeconds() <= 0) {
+      window.openPointCardModal(true);
+      return;
+    }
+    launchPortalNow();
+  };
+
+  window.closeXijingPortal = function () {
+    if (!isOpen || !portalEl) return;
+    isOpen = false;
+    stopPointTimer();
+    clearTimeout(readyTimer);
+    setPointSeconds(getPointSeconds(), true);
+    portalEl.classList.add('closing');
+    portalEl.classList.remove('open');
+    if (typeof updateAllUI === 'function') updateAllUI();
+    if (typeof renderIllustratedLobby === 'function') renderIllustratedLobby();
+    setTimeout(() => {
+      if (portalEl) { portalEl.remove(); portalEl = null; }
+      iframeEl = null;
+    }, 380);
+  };
+
+  window.addEventListener('message', ev => {
+    const d = ev && ev.data;
+    if (!d || typeof d !== 'object') return;
+    if (d.type === 'GAME_READY') {
+      pushLevelToGame();
+      if (portalEl && isOpen) {
+        clearTimeout(readyTimer);
+        setTimeout(() => {
+          if (portalEl && isOpen) {
+            portalEl.classList.add('ready');
+            startPointTimer();
+          }
+        }, 160);
+      }
+    } else if (d.type === 'GAME_REQUEST_CLOSE') {
+      window.closeXijingPortal();
+    }
+  });
+
+  document.addEventListener('keydown', ev => {
+    if (ev.key === 'Escape' && isOpen && !['INPUT', 'TEXTAREA'].includes((document.activeElement && document.activeElement.tagName) || '')) {
+      window.closeXijingPortal();
+    }
+  });
+})();

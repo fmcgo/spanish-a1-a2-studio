@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="800" y2="450" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2c211b"/>
+      <stop offset="55%" stop-color="#452b20"/>
+      <stop offset="100%" stop-color="#1f1814"/>
+    </linearGradient>
+    <linearGradient id="brick" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d96b43"/>
+      <stop offset="100%" stop-color="#b44a27"/>
+    </linearGradient>
+    <linearGradient id="cream" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fbf5eb"/>
+      <stop offset="100%" stop-color="#eadbc5"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <circle cx="640" cy="95" r="140" fill="#d96b43" opacity="0.14"/>
+  <circle cx="150" cy="360" r="160" fill="#2d7a78" opacity="0.12"/>
+  <!-- Architectural grid lines -->
+  <g stroke="#f5e6d3" stroke-opacity="0.06" stroke-width="1">
+    <line x1="0" y1="90" x2="800" y2="90"/><line x1="0" y1="180" x2="800" y2="180"/>
+    <line x1="0" y1="270" x2="800" y2="270"/><line x1="0" y1="360" x2="800" y2="360"/>
+    <line x1="160" y1="0" x2="160" y2="450"/><line x1="320" y1="0" x2="320" y2="450"/>
+    <line x1="480" y1="0" x2="480" y2="450"/><line x1="640" y1="0" x2="640" y2="450"/>
+  </g>
+  <!-- 5-floor Madrid Architectural Tower matching actual puzzle stage -->
+  <g transform="translate(230, 58)">
+    <!-- Floor 5 (top crane block descending) -->
+    <line x1="170" y1="-58" x2="170" y2="26" stroke="#f2c97d" stroke-width="3" stroke-dasharray="6 4"/>
+    <rect x="64" y="26" width="212" height="46" rx="12" fill="url(#brick)" stroke="#f6d5a3" stroke-width="2"/>
+    <text x="170" y="55" text-anchor="middle" fill="#fff7ed" font-family="system-ui,sans-serif" font-size="18" font-weight="800">en Madrid</text>
+    <!-- Floor 4 -->
+    <rect x="44" y="88" width="252" height="48" rx="12" fill="url(#cream)" stroke="#d8c3a5" stroke-width="2"/>
+    <text x="170" y="118" text-anchor="middle" fill="#2c211b" font-family="system-ui,sans-serif" font-size="18" font-weight="800">Quiero aprender español</text>
+    <!-- Floor 3 -->
+    <rect x="30" y="148" width="280" height="48" rx="12" fill="url(#cream)" stroke="#d8c3a5" stroke-width="2"/>
+    <text x="170" y="178" text-anchor="middle" fill="#2c211b" font-family="system-ui,sans-serif" font-size="18" font-weight="800">Me gusta viajar en tren</text>
+    <!-- Floor 2 -->
+    <rect x="18" y="208" width="304" height="48" rx="12" fill="url(#cream)" stroke="#d8c3a5" stroke-width="2"/>
+    <text x="170" y="238" text-anchor="middle" fill="#2c211b" font-family="system-ui,sans-serif" font-size="18" font-weight="800">Hoy hace muy buen tiempo</text>
+    <!-- Ground foundation -->
+    <rect x="0" y="268" width="340" height="28" rx="8" fill="#1d6f72"/>
+    <text x="170" y="287" text-anchor="middle" fill="#e6f7f6" font-family="system-ui,sans-serif" font-size="12" font-weight="700" letter-spacing="2">5 / 5 PISOS · CONSTRUCCIÓN</text>
+  </g>
+</svg>

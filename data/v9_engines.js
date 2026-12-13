@@ -171,7 +171,7 @@
     const mistakes = getMistakeList();
     const heroBtn = document.getElementById('hero-srs-badge');
     if (heroBtn) {
-      heroBtn.textContent = mistakes.length > 0 ? `🧠 易错攻坚 ${mistakes.length} 项` : due.length > 0 ? `🧠 待复习 ${due.length} 项` : `🧠 每日记忆 (${fresh.length})`;
+      heroBtn.textContent = mistakes.length > 0 ? `易错 ${mistakes.length}` : due.length > 0 ? `复习 ${due.length}` : `新词 ${fresh.length}`;
     }
   };
 
@@ -194,32 +194,27 @@
       memQueue = freshFilt.slice(0, 15);
     }
 
+    const segOn = m => (memSubMode === m ? ' on' : '');
+    const chipOn = t => (memTypeFilter === t ? ' on' : '');
     const headerHtml = `
-      <div class="card-elevated rounded-3xl p-4 sm:p-5 space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-2">
+      <div class="space-y-3">
+        <div class="g-head">
           <div>
-            <span class="px-2.5 py-0.5 rounded-full bg-[var(--primary)] text-white text-xs font-extrabold">${scopeLabel}</span>
-            <h2 class="text-base sm:text-lg font-black mt-1">🧠 每日记忆 · 错词易错攻坚 × 百词斩生词艾宾浩斯</h2>
-            <p class="text-xs text-[var(--muted-foreground)]">自动收录全站答错的易错词/易错语法，与全库生词一起按 1→2→4→7→15→30 天遗忘曲线智能排期！</p>
+            <div class="g-eyebrow">错词 · 生词 · 语法</div>
+            <h2 class="g-large mt-1">每日记忆</h2>
           </div>
-          <div class="flex items-center gap-1.5 text-xs font-mono font-bold">
-            <span class="px-2.5 py-1 rounded-xl bg-[var(--content)] border border-[var(--border)]">🚨 易错 <strong class="text-[var(--error)]">${mistakes.length}</strong></span>
-            <span class="px-2.5 py-1 rounded-xl bg-[var(--content)] border border-[var(--border)]">🔥 待复习 <strong class="text-[var(--primary)]">${due.length}</strong></span>
-            <span class="px-2.5 py-1 rounded-xl bg-[var(--content)] border border-[var(--border)]">🏆 掌握 <strong class="text-[var(--success)]">${mastered}</strong></span>
-          </div>
+          <span class="g-meta">已掌握 ${mastered} / ${pool.length.toLocaleString()}</span>
         </div>
-        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--border)] text-xs">
-          <div class="flex gap-1.5 font-extrabold flex-wrap">
-            <button type="button" onclick="window._setMemMode('mistakes')" class="px-2.5 py-1.5 rounded-xl border cursor-pointer ${memSubMode === 'mistakes' ? 'bg-[#dc2626] text-white border-[#dc2626]' : 'bg-[var(--content)] border-[var(--border)]'}">🚨 错词/易错 (${mistakes.length})</button>
-            <button type="button" onclick="window._setMemMode('review')" class="px-2.5 py-1.5 rounded-xl border cursor-pointer ${memSubMode === 'review' ? 'bg-[var(--primary)] text-white border-[var(--primary)]' : 'bg-[var(--content)] border-[var(--border)]'}">🔥 今日复习 (${dueFilt.length})</button>
-            <button type="button" onclick="window._setMemMode('preview')" class="px-2.5 py-1.5 rounded-xl border cursor-pointer ${memSubMode === 'preview' ? 'bg-[var(--primary)] text-white border-[var(--primary)]' : 'bg-[var(--content)] border-[var(--border)]'}">🌱 生词斩词 (${Math.min(freshFilt.length, 15)})</button>
-            <button type="button" onclick="window._setMemMode('curve')" class="px-2.5 py-1.5 rounded-xl border cursor-pointer ${memSubMode === 'curve' ? 'bg-[var(--primary)] text-white border-[var(--primary)]' : 'bg-[var(--content)] border-[var(--border)]'}">📈 曲线</button>
-          </div>
-          <div class="flex gap-1 font-bold">
-            <button type="button" onclick="window._setMemType('all')" class="px-2 py-1 rounded-lg border cursor-pointer ${memTypeFilter === 'all' ? 'bg-[var(--foreground)] text-[var(--card)]' : 'bg-[var(--content)] border-[var(--border)]'}">全部</button>
-            <button type="button" onclick="window._setMemType('photo')" class="px-2 py-1 rounded-lg border cursor-pointer ${memTypeFilter === 'photo' ? 'bg-[var(--foreground)] text-[var(--card)]' : 'bg-[var(--content)] border-[var(--border)]'}">📷 图词</button>
-            <button type="button" onclick="window._setMemType('grammar')" class="px-2 py-1 rounded-lg border cursor-pointer ${memTypeFilter === 'grammar' ? 'bg-[var(--foreground)] text-[var(--card)]' : 'bg-[var(--content)] border-[var(--border)]'}">📘 语法</button>
-          </div>
+        <div class="g-seg">
+          <button type="button" onclick="window._setMemMode('mistakes')" class="${segOn('mistakes')}">易错<span class="g-n">${mistakes.length}</span></button>
+          <button type="button" onclick="window._setMemMode('review')" class="${segOn('review')}">复习<span class="g-n">${dueFilt.length}</span></button>
+          <button type="button" onclick="window._setMemMode('preview')" class="${segOn('preview')}">新词<span class="g-n">${Math.min(freshFilt.length, 15)}</span></button>
+          <button type="button" onclick="window._setMemMode('curve')" class="${segOn('curve')}">曲线</button>
+        </div>
+        <div class="g-chips${(memSubMode === 'review' || memSubMode === 'preview') && memQueue.length ? '' : ' hidden'}">
+          <button type="button" onclick="window._setMemType('all')" class="g-chip${chipOn('all')}">全部</button>
+          <button type="button" onclick="window._setMemType('photo')" class="g-chip${chipOn('photo')}">图词</button>
+          <button type="button" onclick="window._setMemType('grammar')" class="g-chip${chipOn('grammar')}">语法</button>
         </div>
       </div>
     `;
@@ -247,12 +242,27 @@
         </div>
       `;
     } else if (!memQueue.length) {
+      const nextWords = fresh.filter(x => x.kind === 'photo').slice(0, 3);
       bodyHtml = `
-        <div class="card-elevated rounded-3xl p-6 text-center space-y-3 text-xs">
-          <div class="text-4xl anim-float">🎉</div>
-          <div class="text-base font-black text-[var(--success)]">${memSubMode === 'mistakes' ? '🎉 易错本已彻底清零！全站暂无未攻克的错词！' : memSubMode === 'review' ? '今日到期复习任务已全部清零！' : '当前筛选的生词已全部预习完毕！'}</div>
-          <div class="text-[var(--muted-foreground)]">${memSubMode === 'mistakes' ? '在任意闯关拼写、盲听或游戏中答错的词会自动收录到这里！先去背一批生词吧~' : '点击下方按钮去预习下一批新图词/语法，自动加入全西语艾宾浩斯遗忘曲线！'}</div>
-          <button type="button" onclick="window._setMemMode('${memSubMode === 'preview' ? 'curve' : 'preview'}')" class="px-5 py-2.5 rounded-2xl duo-btn font-black cursor-pointer">${memSubMode === 'preview' ? '📈 查看我的记忆曲线 →' : '🌱 开始百词斩生词预习 (15 词) →'}</button>
+        <div class="px-1 pt-2 space-y-5">
+          <div>
+            <div class="g-title">${memSubMode === 'mistakes' ? '易错本是空的' : memSubMode === 'review' ? '今天没有到期的复习' : '新词已全部预习'}</div>
+            <div class="g-note mt-1">${memSubMode === 'mistakes' ? '全站答错的词会自动收进这里。' : '先预习一批新词，它们会进入遗忘曲线。'}</div>
+          </div>
+          ${memSubMode !== 'preview' && nextWords.length ? `
+            <div class="g-list">
+              ${nextWords.map(w => `
+                <button type="button" onclick="speakES('${escJs(w.tts)}')" class="g-row">
+                  <img src="${w.img}" alt="" loading="lazy"/>
+                  <div class="min-w-0"><b class="g-es">${escHtml(w.es)}</b><em>${escHtml(w.zh)}</em></div>
+                  <span class="g-p">${window.gIcon ? window.gIcon('voz', 18) : ''}</span>
+                </button>
+              `).join('')}
+            </div>` : ''}
+          ${stageCounts.slice(1).some(c => c > 0) ? `<button type="button" onclick="window._setMemMode('curve')" class="g-curve" aria-label="查看记忆曲线">
+            ${stageCounts.map((c, k) => `<span><i style="height:${Math.max(6, Math.round(c / Math.max(1, ...stageCounts) * 100))}%"></i><em>${SRS_STAGE_LABELS[k]}</em></span>`).join('')}
+          </button>` : ''}
+          <button type="button" onclick="window._setMemMode('${memSubMode === 'preview' ? 'curve' : 'preview'}')" class="g-cta g-accent g-block">${memSubMode === 'preview' ? '查看记忆曲线' : '预习 15 个新词'}</button>
         </div>
       `;
     } else {
@@ -352,7 +362,7 @@
     }
   };
 
-  window._setMemMode = m => { memSubMode = m; memCurIdx = 0; memRevealed = false; memLastPickOk = null; window.renderMemoryStudio(); };
+  window._setMemMode = m => { window._memModeChosen = true; memSubMode = m; memCurIdx = 0; memRevealed = false; memLastPickOk = null; window.renderMemoryStudio(); };
   window._setMemType = t => { memTypeFilter = t; memCurIdx = 0; memRevealed = false; window.renderMemoryStudio(); };
   window._setMemScope = sc => { memScopeFilter = sc; memCurIdx = 0; memRevealed = false; window.renderMemoryStudio(); };
   window._revealMemCard = ok => { memRevealed = true; memLastPickOk = ok; window.renderMemoryStudio(); };
@@ -400,17 +410,22 @@
     const sc = window.getTodayWeeklySchedule();
     const list = window.WEEKLY_SCHEDULE || [];
     if (!sc) return;
-    const b = document.getElementById('limited-event-banner');
-    if (b) b.style.background = `linear-gradient(135deg, ${sc.color}, #ea580c)`;
+    const gameName = id => {
+      const g = LOBBY_GAMES.find(x => x.id === id);
+      return g ? g.title.replace(/^[^\u4e00-\u9fa5A-Za-z0-9]+/u, '').trim() : id;
+    };
+    const img = document.getElementById('lim-ev-img');
+    if (img && window.getGameCover) img.src = window.getGameCover((sc.games || [])[0]) || img.src;
+    const mEl = document.getElementById('lim-ev-mult'); if (mEl) mEl.textContent = sc.mult + '×';
+    const lbl = document.getElementById('lim-ev-label'); if (lbl) lbl.textContent = `${previewScheduleOverride !== null ? sc.label : '今日'} ${sc.mult}× 经验`;
     const ic = document.getElementById('lim-ev-icon'); if (ic) ic.textContent = sc.icon;
-    const tt = document.getElementById('lim-ev-title'); if (tt) tt.textContent = sc.title;
-    const sb = document.getElementById('lim-ev-sub'); if (sb) sb.textContent = sc.sub;
+    const tt = document.getElementById('lim-ev-title'); if (tt) tt.textContent = gameName((sc.games || [])[0]);
+    const sb = document.getElementById('lim-ev-sub'); if (sb) sb.textContent = (sc.games || []).length > 1 ? `同场双倍：${(sc.games || []).slice(1).map(gameName).join('、')}` : '';
     const pills = document.getElementById('weekly-sched-pills');
     if (pills) {
-      pills.innerHTML = list.map((item, i) => {
-        const active = item.id === sc.id;
-        return `<button type="button" onclick="window._previewSched(${i})" class="px-2.5 py-1 rounded-xl text-[11px] font-black cursor-pointer transition ${active ? 'bg-white text-[var(--primary)] shadow' : 'bg-black/25 text-white hover:bg-black/35'}">${item.icon} ${item.label} (${item.mult}×)</button>`;
-      }).join('');
+      const curIdx = Math.max(0, list.findIndex(x => x.id === sc.id));
+      const nxt = list[(curIdx + 1) % Math.max(list.length, 1)];
+      pills.innerHTML = nxt ? `<button type="button" onclick="window._previewSched(${(curIdx + 1) % list.length})" class="text-[13px] cursor-pointer inline-flex items-center gap-1" style="color:rgba(246,245,241,.78)">看${nxt.label}场次${window.gIcon ? window.gIcon('chevron', 14) : ''}</button>` : '';
     }
   };
   window._previewSched = idx => {
@@ -465,41 +480,50 @@
 
     const featuredGrid = document.getElementById('lobby-featured-grid');
     if (featuredGrid) {
-      featuredGrid.innerHTML = LOBBY_GAMES.map(g => {
+      featuredGrid.className = 'space-y-6';
+      const card = (g, idx, cls) => {
         const mult = window.getWeeklyMultiplier(g.id);
+        const name = g.title.replace(/^[^\u4e00-\u9fa5A-Za-z0-9]+/u, '').trim();
+        const tier = g.tier.replace(/^[^\u4e00-\u9fa5A-Za-z0-9]+/u, '').trim();
         return `
-          <button type="button" onclick="window.openLobbyGame('${g.id}')" class="tap-card rounded-2xl overflow-hidden bg-[var(--card)] border-2 ${mult > 1 ? 'border-[var(--primary)] shadow-md' : 'border-[var(--border)]'} text-left cursor-pointer flex flex-col">
-            <div class="relative h-28 sm:h-32 overflow-hidden bg-[var(--content)]">
-              <img src="${g.img}" alt="${g.title}" class="w-full h-full object-cover"/>
-              <span class="absolute top-1.5 left-1.5 px-2 py-0.5 rounded-full bg-black/70 text-white text-[10px] font-black">${g.tier}</span>
-              ${mult > 1 ? `<span class="absolute top-1.5 right-1.5 px-2 py-0.5 rounded-full bg-[#dc2626] text-white text-[10px] font-black shadow animate-pulse">🔥 限时 ${mult}×</span>` : `<span class="absolute bottom-1.5 right-1.5 px-1.5 py-0.5 rounded-md bg-black/65 text-white text-[10px] font-bold">${g.fee}</span>`}
-            </div>
-            <div class="p-2.5 space-y-0.5">
-              <div class="text-xs sm:text-sm font-black text-[var(--foreground)] truncate">${g.title}</div>
-              <div class="text-[11px] text-[var(--muted-foreground)] leading-snug line-clamp-2">${g.sub}</div>
-            </div>
+          <button type="button" onclick="window.openLobbyGame('${g.id}')" class="g-game tap-card ${cls}">
+            <img src="${g.img}" alt="${name}" loading="lazy"/>
+            ${mult > 1 ? `<span class="g-tag hot">今日 ${mult}×</span>` : ''}
+            <div class="g-cap"><b>${name}</b><span>${idx === 0 ? 'A1 到 C2 八张地图 · 实时对战' : tier + ' · ' + g.fee.replace(' -', ' ')}</span></div>
           </button>
         `;
-      }).join('');
+      };
+      const featuredId = ((window.getTodayWeeklySchedule && window.getTodayWeeklySchedule()) || { games: [] }).games[0];
+      const arcade = LOBBY_GAMES.filter(g => /\.jpg$/.test(g.img) && g.id !== featuredId);
+      const quick = LOBBY_GAMES.filter(g => !/\.jpg$/.test(g.img));
+      const others = arcade.length - 1;
+      const spanD = (4 - (others % 4)) % 4 || 4;
+      featuredGrid.innerHTML = `<div class="g-games g-games4">${arcade.map((g, idx) => card(g, idx, idx === 0 ? 'g-span2 g-spd' + spanD : (others % 2 === 1 && idx === arcade.length - 1 ? 'g-wide-m' : ''))).join('')}</div>`;
+      window._lobbyQuick = quick;
     }
     const classicGrid = document.getElementById('lobby-classic-grid');
     if (classicGrid) {
-      classicGrid.className = 'pt-2';
+      classicGrid.className = 'space-y-3 pt-2';
       classicGrid.classList.remove('hidden');
       const d = STANDALONE_DIALOGUE;
+      const QUICK = { memory: ['memoria', '实拍图翻牌配对'], conj: ['repetir', '多时态变位'], match: ['enlace', '西汉词卡连线'] };
+      const wQ = (typeof state !== 'undefined' && state.quizWrong) ? state.quizWrong.length : 0;
+      const wC = (typeof state !== 'undefined' && state.weakCards) ? state.weakCards.length : 0;
+      const rows = [{ id: d.id, ico: 'bocadillo', name: '马德里自由实景对话馆', sub: '8 个生活场景' }]
+        .concat((window._lobbyQuick || []).map(g => ({ id: g.id, ico: (QUICK[g.id] || ['rayo'])[0], name: g.title.replace(/^[^\u4e00-\u9fa5A-Za-z0-9]+/u, '').trim(), sub: (QUICK[g.id] || ['', g.sub])[1] })));
+      rows.push(
+        { id: 'quiz', name: '错题排雷', sub: `${wQ} 道待清`, on: "quizFilter='wrong'; renderQuiz()" },
+        { id: 'cards', name: '薄弱卡复习', sub: `${wC} 张`, on: "cardFilter='weak'; fcIdx=0; renderFlashcard()" },
+        { id: 'listen', name: '超级数字盲听', sub: '基数 · 序数 · 小数 · 分数' }
+      );
       classicGrid.innerHTML = `
-        <button type="button" onclick="window.openLobbyGame('${d.id}')" class="w-full tap-card rounded-3xl overflow-hidden bg-[var(--card)] border-2 border-[var(--primary)]/45 hover:border-[var(--primary)] text-left cursor-pointer grid grid-cols-1 sm:grid-cols-12 shadow-sm">
-          <div class="sm:col-span-5 relative h-36 sm:h-full min-h-[132px] overflow-hidden bg-[var(--content)]">
-            <img src="${d.img}" alt="${d.title}" class="w-full h-full object-cover"/>
-            <span class="absolute top-2 left-2 px-2.5 py-0.5 rounded-full bg-black/75 text-white text-[10px] font-black">${d.tier}</span>
-            <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded-md bg-[#16a34a] text-white text-[10px] font-black">${d.fee}</span>
-          </div>
-          <div class="sm:col-span-7 p-3.5 sm:p-4 flex flex-col justify-center space-y-1.5">
-            <div class="text-sm sm:text-base font-black text-[var(--primary)]">${d.title}</div>
-            <div class="text-xs text-[var(--muted-foreground)] leading-relaxed">${d.sub}</div>
-            <div class="pt-1"><span class="inline-block px-3 py-1 rounded-xl duo-btn text-[11px] font-black">🎤 进入独立实景对话馆 →</span></div>
-          </div>
-        </button>
+        <div class="g-sec"><h3>对话与快练</h3></div>
+        <div class="g-list g-cols2">${rows.map((r, k) => `
+          <button type="button" onclick="window.openLobbyGame('${r.id}')${r.on ? '; ' + r.on : ''}" class="g-row">
+            <span class="g-thumb g-idx">${String(k + 1).padStart(2, '0')}</span>
+            <div class="min-w-0"><b>${r.name}</b><em>${r.on || r.id === 'listen' ? '' : '免费 · '}${r.sub}</em></div>
+            <span class="g-p">${window.gIcon ? window.gIcon('chevron', 16) : ''}</span>
+          </button>`).join('')}</div>
       `;
     }
     const drillsGrid = document.getElementById('lobby-drills-grid');
@@ -515,16 +539,14 @@
   window.renderGrammarDrillsPortal = function () {
     const portal = document.getElementById('grammar-drills-portal');
     if (!portal) return;
+    const DRILL_ICON = { listen: 'voz', gender: 'repetir', blitz: 'rayo', quiz: 'info' };
     portal.innerHTML = `
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+      <div class="card-elevated rounded-3xl p-2 g-list">
         ${TRAINING_DRILLS.map(g => `
-          <button type="button" onclick="window.openDrillFromGrammar('${g.id}')" class="tap-card p-3.5 rounded-2xl bg-[var(--content)] border-2 border-[var(--border)] hover:border-[var(--primary)] text-left cursor-pointer flex items-center gap-3">
-            <span class="w-11 h-11 rounded-2xl bg-[var(--card)] border border-[var(--border)] flex items-center justify-center text-2xl shrink-0">${g.icon}</span>
-            <div class="min-w-0 flex-1">
-              <div class="text-sm font-black text-[var(--foreground)]">${g.title}</div>
-              <div class="text-[11px] text-[var(--muted-foreground)] leading-snug mt-0.5">${g.sub}</div>
-            </div>
-            <span class="text-[var(--primary)] font-black shrink-0">开刷 →</span>
+          <button type="button" onclick="window.openDrillFromGrammar('${g.id}')" class="g-row">
+            <span class="g-thumb flex items-center justify-center" style="color:var(--primary)">${window.gIcon ? window.gIcon(DRILL_ICON[g.id] || 'rayo', 24) : g.icon}</span>
+            <div class="min-w-0"><b>${g.title}</b><em>${g.sub}</em></div>
+            <span class="g-p">${window.gIcon ? window.gIcon('chevron', 16) : '→'}</span>
           </button>
         `).join('')}
       </div>

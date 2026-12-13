@@ -1,0 +1,473 @@
+/* ==========================================================================
+   v21 Rebuilt Unified 「每日记忆 · 错题与新词艾宾浩斯中心」
+   - Completely replaces the old fragmented memory/vocab/vault UI.
+   - Single Ebbinghaus SRS pool combining:
+     1) Mistakes (🔥 最高优先): Auto-ingested from 闯关巩固题, 错题排雷战, 口袋西语, and legacy mistakeBank.
+     2) New Words / Expressions (✨ 按课次筛选导入): Filter by CEFR & Aula/DELE unit (e.g. A1 第1课..C2 第4课),
+        plus one-click additions from 口语陪练 & 百科图鉴 (人名库 strictly excluded!).
+   - Clean 6-stage Ebbinghaus schedule: 1d -> 2d -> 4d -> 7d -> 15d -> 30d.
+   ========================================================================== */
+(function () {
+  'use strict';
+
+  const INTERVALS_DAYS = [0, 1, 2, 4, 7, 15, 30];
+  const DAY_MS = 86400000;
+  const esc = s => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  const escJs = s => String(s || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/\n/g, ' ');
+
+  let queueFilter = 'all';   // 'all' | 'mistake' | 'new' | 'due'
+  let kindFilter = 'all';    // 'all' | '单词' | '搭配' | '句式' | '语法'
+  let importLvl = 'A1';
+  let importUnitId = 'A1-U01';
+  let revealed = false;
+  let activeCardId = null;   // Locked card ID so clicking "查看释义" or background sync NEVER jumps to another word!
+  let sourcesSyncedOnce = false;
+  let wordImgMapCache = null;
+  let wordImgMapLoading = false;
+
+  function normWordKey(s) {
+    return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .replace(/^(el|la|los|las|un|una|unos|unas)\s+/, '').replace(/\s*\([^)]*\)/g, '')
+      .replace(/[^a-z0-9\s\-]/g, '').replace(/\s+/g, ' ').trim();
+  }
+  function ensureWordImgMap() {
+    if (wordImgMapCache || wordImgMapLoading) return;
+    wordImgMapLoading = true;
+    fetch('./data/v21_word_img_map.json').then(r => r.ok ? r.json() : {}).then(d => {
+      wordImgMapCache = d || {};
+      if (document.getElementById('v21-memory-unified')) window.renderV21UnifiedMemory();
+    }).catch(() => { wordImgMapCache = {}; });
+  }
+  function resolveCardImg(cur) {
+    if (cur && cur.img) return cur.img;
+    if (!wordImgMapCache || !cur || !cur.es) return '';
+    return wordImgMapCache[normWordKey(cur.es)] || '';
+  }
+
+  function ensurePool() {
+    if (typeof state === 'undefined') return {};
+    if (!state.v21MemoryPool || typeof state.v21MemoryPool !== 'object') {
+      state.v21MemoryPool = {};
+    }
+    if (!state.v21DailyQuota) state.v21DailyQuota = 20;
+    return state.v21MemoryPool;
+  }
+
+  // Strictly enforce Spanish-only front cards (NO Chinese prompts like "……怎么说？" on card front!)
+  function isValidSpanishFront(es) {
+    const s = String(es || '').trim();
+    if (s.length < 2) return false;
+    const latin = (s.match(/[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]/g) || []).length;
+    const cjk = (s.match(/[\u4e00-\u9fff]/g) || []).length;
+    return latin >= 2 && latin >= cjk;
+  }
+
+  // Global floating toast (fixes missing showXpFloat across Atlas / Memory / Oral / Portal!)
+  if (typeof window.showXpFloat !== 'function') {
+    window.showXpFloat = function (msg) {
+      let host = document.getElementById('v21-toast-host');
+      if (!host) {
+        host = document.createElement('div');
+        host.id = 'v21-toast-host';
+        host.style.cssText = 'position:fixed;top:68px;left:50%;transform:translateX(-50%);z-index:200;display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none;';
+        document.body.appendChild(host);
+      }
+      const el = document.createElement('div');
+      el.style.cssText = 'padding:8px 16px;border-radius:999px;background:rgba(24,22,20,0.92);color:#fde68a;border:1px solid rgba(253,230,138,0.4);font-size:12px;font-weight:800;box-shadow:0 8px 24px rgba(0,0,0,0.35);transition:opacity .35s ease,transform .35s ease;';
+      el.textContent = String(msg || '');
+      host.appendChild(el);
+      setTimeout(() => { el.style.opacity = '0'; el.style.transform = 'translateY(-10px)'; }, 1500);
+      setTimeout(() => { el.remove(); }, 1900);
+    };
+  }
+
+  function makeId(es) {
+    return 'm_' + String(es || '').toLowerCase().trim().replace(/\s+/g, '_').slice(0, 48);
+  }
+
+  window.isInUnifiedMemory = function (es) {
+    const pool = ensurePool();
+    return !!pool[makeId(es)];
+  };
+
+  window.getScientificVocabCount = function () {
+    const pool = ensurePool();
+    return Object.values(pool).filter(it => it && isValidSpanishFront(it.es) && ((it.stage >= 3 && !it.isMistake) || it.instantMastered)).length;
+  };
+
+  // Global entry point: ANY module (口语陪练 / 百科图鉴 / 闯关 / 错题排雷战) pushes Spanish items straight here!
+  window.addWordToUnifiedMemory = function (item, silent) {
+    if (!item || !isValidSpanishFront(item.es)) return;
+    const pool = ensurePool();
+    const id = makeId(item.es);
+    const now = Date.now();
+    const prev = pool[id];
+    pool[id] = {
+      id,
+      es: String(item.es).trim(),
+      zh: String(item.zh || (prev && prev.zh) || '').trim(),
+      kind: item.kind || (prev && prev.kind) || '单词',
+      level: item.level || (prev && prev.level) || 'A1',
+      unitId: item.unitId || (prev && prev.unitId) || '',
+      source: item.source || (prev && prev.source) || '五板块语料',
+      ex: item.ex || (prev && prev.ex) || '',
+      exZh: item.exZh || (prev && prev.exZh) || '',
+      img: item.img || (prev && prev.img) || '',
+      isMistake: !!(item.isMistake || (prev && prev.isMistake)),
+      mistakeCount: (prev ? (prev.mistakeCount || 0) : 0) + (item.isMistake ? 1 : 0),
+      instantMastered: !!(prev && prev.instantMastered && !item.isMistake),
+      stage: item.isMistake ? 0 : (prev ? (prev.stage || 0) : 0),
+      streak: item.isMistake ? 0 : (prev ? (prev.streak || 0) : 0),
+      dueAt: item.isMistake ? now : (prev ? (prev.dueAt || now) : now),
+      lastGradedAt: prev ? (prev.lastGradedAt || 0) : 0,
+      addedAt: prev ? (prev.addedAt || now) : now,
+      updatedAt: now
+    };
+    if (typeof saveState === 'function') saveState();
+    if (!silent && typeof window.showXpFloat === 'function') {
+      window.showXpFloat(item.isMistake ? `🔥 错题已归入每日记忆：${item.es}` : `✅ 已加入每日记忆：${item.es}`);
+    }
+  };
+
+  window.enqueueMemoryMistake = function (es, zh, meta) {
+    if (!es) return;
+    window.addWordToUnifiedMemory(Object.assign({ es, zh: zh || '', isMistake: true }, meta || {}), true);
+  };
+
+  // Sync legacy mistakeBank & customDailyVocab into unified pool ONCE (strictly Spanish-only front cards; prune any old Chinese-front items!)
+  function syncSourcesIntoPool() {
+    if (sourcesSyncedOnce || typeof state === 'undefined') return;
+    sourcesSyncedOnce = true;
+    const pool = ensurePool();
+    let changed = false;
+    // Purge any old Chinese-only front prompts from pool so 每日记忆 stays 100% pure Spanish front!
+    Object.keys(pool).forEach(k => {
+      if (!pool[k] || !isValidSpanishFront(pool[k].es)) {
+        delete pool[k];
+        changed = true;
+      }
+    });
+    if (state.mistakeBank && typeof state.mistakeBank === 'object') {
+      Object.values(state.mistakeBank).forEach(m => {
+        if (m && isValidSpanishFront(m.es) && !pool[makeId(m.es)]) {
+          window.addWordToUnifiedMemory({ es: m.es, zh: m.zh || '', isMistake: true, source: '历史错题本', level: m.level || 'A1' }, true);
+          changed = true;
+        }
+      });
+    }
+    if (Array.isArray(state.customDailyVocab)) {
+      state.customDailyVocab.forEach(c => {
+        if (c && isValidSpanishFront(c.es) && !pool[makeId(c.es)]) {
+          window.addWordToUnifiedMemory({ es: c.es, zh: c.zh || '', kind: c.cat || '口语生词', level: c.level || 'A1', source: '口语/收藏' }, true);
+          changed = true;
+        }
+      });
+    }
+    if (Object.keys(pool).length === 0) {
+      importFromAulaUnit('A1', 'A1-U01', 12, true);
+      changed = true;
+    }
+    if (changed && typeof saveState === 'function') saveState();
+  }
+
+  function importFromAulaUnit(lvl, uid, count, silent) {
+    const units = (window.V19_AULA_UNITS && window.V19_AULA_UNITS[lvl]) || [];
+    const u = units.find(x => x.id === uid) || units[0];
+    if (!u || !u.pillars) return 0;
+    const candidates = [];
+    (u.pillars.words || []).forEach(w => { if (w.es && w.zh) candidates.push({ es: w.es, zh: w.zh, kind: '单词', ex: w.example, exZh: w.exampleZh, level: lvl, unitId: u.id, source: `${u.book} · 第${u.unitNum}课` }); });
+    (u.pillars.collocs || []).forEach(c => { if (c.es && c.zh) candidates.push({ es: c.es, zh: c.zh, kind: '搭配', ex: c.example, exZh: c.exampleZh, level: lvl, unitId: u.id, source: `${u.book} · 第${u.unitNum}课` }); });
+    (u.pillars.patterns || []).forEach(p => { if (p.es) candidates.push({ es: p.es, zh: p.zh || '核心句式', kind: '句式', ex: p.example, exZh: p.exampleZh, level: lvl, unitId: u.id, source: `${u.book} · 第${u.unitNum}课` }); });
+    (u.pillars.grammar || []).forEach(g => { if (g.es) candidates.push({ es: g.es, zh: g.zh || '核心语法', kind: '语法', ex: g.example, exZh: g.exampleZh, level: lvl, unitId: u.id, source: `${u.book} · 第${u.unitNum}课` }); });
+
+    const pool = ensurePool();
+    let added = 0;
+    for (const c of candidates) {
+      if (added >= count) break;
+      if (!pool[makeId(c.es)]) {
+        window.addWordToUnifiedMemory(c, true);
+        added++;
+      }
+    }
+    if (!silent && typeof showXpFloat === 'function') {
+      showXpFloat(added > 0 ? `✨ 已从 ${lvl} 第 ${u.unitNum} 课导入 ${added} 条新词/考点` : `该课核心词均已在记忆池中`);
+    }
+    return added;
+  }
+
+  function getActiveQueue() {
+    const pool = ensurePool();
+    const now = Date.now();
+    // Purge any legacy Chinese-only front items strictly before building queue
+    Object.keys(pool).forEach(k => {
+      if (!pool[k] || !isValidSpanishFront(pool[k].es)) delete pool[k];
+    });
+    const all = Object.values(pool);
+    const filtered = all.filter(it => {
+      if (kindFilter !== 'all' && it.kind !== kindFilter) return false;
+      const isDue = (it.dueAt || 0) <= now;
+      if (!isDue) return false; // Once reviewed today (dueAt in future), strictly leave today's queue!
+      if (queueFilter === 'mistake') return !!it.isMistake;
+      if (queueFilter === 'new') return (it.stage || 0) === 0 && !it.isMistake;
+      return true; // 'all' & 'due'
+    });
+    // Stable deterministic priority:
+    // 1) Never-graded items before "忘了" retried items (so "忘了" moves cleanly to the back instead of looping!)
+    // 2) Mistakes first, then overdue reviews, then new words
+    // 3) Stable tie-breaker by id so sort order NEVER jitters!
+    filtered.sort((a, b) => {
+      const ra = a.lastGradedAt || 0;
+      const rb = b.lastGradedAt || 0;
+      if (ra !== rb) return ra - rb;
+      const pa = a.isMistake ? 0 : (a.stage > 0 ? 1 : 2);
+      const pb = b.isMistake ? 0 : (b.stage > 0 ? 1 : 2);
+      if (pa !== pb) return pa - pb;
+      return String(a.id).localeCompare(String(b.id));
+    });
+    return filtered;
+  }
+
+  window.renderV21UnifiedMemory = function () {
+    syncSourcesIntoPool();
+    const memSec = document.getElementById('tab-memory');
+    if (!memSec) return;
+
+    // Completely replace old fragmented memory bars & studio roots!
+    Array.from(memSec.children).forEach(el => {
+      if (el.id !== 'v21-memory-unified') el.classList.add('hidden');
+    });
+    let root = document.getElementById('v21-memory-unified');
+    if (!root) {
+      root = document.createElement('div');
+      root.id = 'v21-memory-unified';
+      root.className = 'space-y-4';
+      memSec.insertBefore(root, memSec.firstChild);
+    }
+
+    const pool = ensurePool();
+    const all = Object.values(pool).filter(x => x && isValidSpanishFront(x.es));
+    const now = Date.now();
+    const mistakeDueCnt = all.filter(x => x.isMistake && (x.dueAt || 0) <= now).length;
+    const dueCnt = all.filter(x => (x.dueAt || 0) <= now).length;
+    const sciVocabCnt = window.getScientificVocabCount();
+    const queue = getActiveQueue();
+    // LOCK activeCardId: keep showing the exact same card while user reads/reveals it!
+    let cur = activeCardId ? queue.find(x => x.id === activeCardId) : null;
+    if (!cur) {
+      cur = queue[0] || null;
+      activeCardId = cur ? cur.id : null;
+      revealed = false;
+    }
+
+    const unitsForLvl = (window.V19_AULA_UNITS && window.V19_AULA_UNITS[importLvl]) || [];
+    if (unitsForLvl.length && !unitsForLvl.some(u => u.id === importUnitId)) {
+      importUnitId = unitsForLvl[0].id;
+    }
+
+    root.innerHTML = `
+      <div class="g-head">
+        <div>
+          <div class="g-eyebrow">错题自动归集 · 按课导入新词 · 艾宾浩斯遗忘曲线统一调度</div>
+          <h2 class="g-large mt-1">每日记忆</h2>
+        </div>
+      </div>
+
+      <!-- 3-METRIC CLEAN DASHBOARD -->
+      <div class="grid grid-cols-3 gap-2.5 text-xs">
+        <div class="card-elevated rounded-2xl p-3.5">
+          <div class="text-[var(--muted-foreground)]">🔥 今日待清错题</div>
+          <div class="text-2xl font-black mt-1 text-red-500 g-num">${mistakeDueCnt}</div>
+        </div>
+        <div class="card-elevated rounded-2xl p-3.5">
+          <div class="text-[var(--muted-foreground)]">⏰ 今日待复习</div>
+          <div class="text-2xl font-black mt-1 text-[var(--primary)] g-num">${dueCnt}</div>
+        </div>
+        <div class="card-elevated rounded-2xl p-3.5" title="严格按艾宾浩斯第3阶(4天+)或直接标记熟透计入真实掌握词汇量">
+          <div class="text-[var(--muted-foreground)]">🧠 科学掌握词汇量</div>
+          <div class="text-2xl font-black mt-1 text-green-600 g-num">${sciVocabCnt} <span class="text-xs font-normal text-[var(--muted-foreground)]">/ ${all.length}</span></div>
+        </div>
+      </div>
+
+      <!-- LESSON NEW-WORD IMPORTER (BY CEFR + AULA/DELE UNIT) -->
+      <div class="card-elevated rounded-2xl p-3.5 flex flex-wrap items-center gap-2 text-xs">
+        <span class="font-extrabold text-[var(--primary)]">📥 按课导入新词：</span>
+        <select onchange="window._v21MemPickLvl(this.value)" class="px-2.5 py-1.5 rounded-xl bg-[var(--content)] border border-[var(--border)] font-bold">
+          ${['A1','A2','B1','B2','C1','C2'].map(l => `<option value="${l}" ${l === importLvl ? 'selected' : ''}>${l}</option>`).join('')}
+        </select>
+        <select onchange="window._v21MemPickUnit(this.value)" class="flex-1 min-w-[160px] px-2.5 py-1.5 rounded-xl bg-[var(--content)] border border-[var(--border)] font-bold">
+          ${unitsForLvl.map(u => `<option value="${u.id}" ${u.id === importUnitId ? 'selected' : ''}>第 ${u.unitNum} 课 · ${esc(u.title)} (${esc(u.zh)})</option>`).join('')}
+        </select>
+        <button type="button" onclick="window._v21MemImportBatch()" class="px-3.5 py-1.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] font-extrabold cursor-pointer shrink-0">+ 导入本课 15 词</button>
+      </div>
+
+      <!-- FILTER BAR -->
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div class="flex flex-wrap gap-1.5">
+          ${[['all', `全部队列 (${queue.length})`], ['mistake', `🔥 仅清错题 (${mistakeDueCnt})`], ['due', `⏰ 今日待复习 (${dueCnt})`], ['new', '✨ 今日新词']].map(([k, lb]) =>
+            `<button type="button" onclick="window._v21MemFilter('${k}')" class="px-3 py-1.5 rounded-xl font-bold border cursor-pointer ${queueFilter === k ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--card)] border-[var(--border)]'}">${lb}</button>`
+          ).join('')}
+        </div>
+        <div class="flex flex-wrap gap-1">
+          ${[['all','全部'],['单词','词'],['搭配','搭'],['句式','句'],['语法','语']].map(([k, lb]) =>
+            `<button type="button" onclick="window._v21MemKind('${k}')" class="px-2.5 py-1 rounded-lg font-bold border cursor-pointer ${kindFilter === k ? 'bg-[var(--foreground)] text-[var(--background)] border-[var(--foreground)]' : 'bg-[var(--content)] border-[var(--border)]'}">${lb}</button>`
+          ).join('')}
+        </div>
+      </div>
+
+      <!-- SINGLE-FOCUS EBBINGHAUS REVIEW CARD -->
+      ${cur ? `
+        <div class="card-elevated rounded-3xl p-5 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div class="flex items-center gap-1.5">
+              ${cur.isMistake ? `<span class="px-2.5 py-0.5 rounded-full bg-red-500/15 text-red-600 font-black">🔥 错题高优（错 ${cur.mistakeCount || 1} 次）</span>` : `<span class="px-2.5 py-0.5 rounded-full bg-[var(--primary)]/15 text-[var(--primary)] font-extrabold">✨ 艾宾浩斯 第 ${cur.stage || 0}/6 阶</span>`}
+              <span class="px-2 py-0.5 rounded-full bg-[var(--content)] border border-[var(--border)] font-bold">${esc(cur.level)} · ${esc(cur.kind)}</span>
+            </div>
+            <button type="button" onclick="speakES('${escJs(cur.es)}')" class="px-3 py-1 rounded-xl bg-[var(--content)] border border-[var(--border)] font-bold cursor-pointer">🔊 朗读</button>
+          </div>
+
+          ${(() => { const _img = resolveCardImg(cur); return _img ? `<div class="h-36 rounded-2xl bg-white border border-[var(--border)] flex items-center justify-center overflow-hidden p-2"><img src="${esc(_img)}" alt="${esc(cur.es)}" class="max-h-full max-w-full object-contain"/></div>` : ''; })()}
+
+          <div class="text-center py-2 space-y-1">
+            <div class="text-2xl sm:text-3xl font-black g-es">${esc(cur.es)}</div>
+            <div class="text-[11px] text-[var(--muted-foreground)]">来源：${esc(cur.source)} · 队列剩余 ${queue.length} 项</div>
+          </div>
+
+          ${revealed ? `
+            <div class="p-4 rounded-2xl bg-[var(--content)] border border-[var(--border)] space-y-2 text-xs">
+              <div class="text-base font-black text-[var(--primary)]">${esc(cur.zh || '（待补充中文释义）')}</div>
+              ${cur.ex ? `<div class="flex items-center justify-between gap-2 pt-1 border-t border-[var(--border)]/60">
+                <div><div class="italic text-sm g-es">${esc(cur.ex)}</div>${cur.exZh ? `<div class="text-[var(--muted-foreground)] mt-0.5">${esc(cur.exZh)}</div>` : ''}</div>
+                <button type="button" onclick="speakES('${escJs(cur.ex)}')" class="px-2 py-1 rounded-lg bg-[var(--card)] border border-[var(--border)] cursor-pointer shrink-0">🔊</button>
+              </div>` : ''}
+            </div>
+            <div class="grid grid-cols-3 gap-2.5 text-xs">
+              <button type="button" onclick="window._v21MemGrade('${cur.id}', 0)" class="py-3 rounded-2xl bg-red-500/12 border border-red-500/35 text-red-600 font-black cursor-pointer">
+                <div>😵 忘了</div><div class="text-[10px] opacity-80 mt-0.5">标错题 · 排至队尾</div>
+              </button>
+              <button type="button" onclick="window._v21MemGrade('${cur.id}', 1)" class="py-3 rounded-2xl bg-amber-500/12 border border-amber-500/35 text-amber-700 font-black cursor-pointer">
+                <div>🤔 模糊</div><div class="text-[10px] opacity-80 mt-0.5">停留本阶 · 1天后</div>
+              </button>
+              <button type="button" onclick="window._v21MemGrade('${cur.id}', 2)" class="py-3 rounded-2xl bg-green-500/15 border border-green-600/40 text-green-700 font-black cursor-pointer">
+                <div>✅ 记住了</div><div class="text-[10px] opacity-80 mt-0.5">${INTERVALS_DAYS[Math.min(6, (cur.stage || 0) + 1)]} 天后复习 (+10)</div>
+              </button>
+            </div>
+            <button type="button" onclick="window._v21MemGrade('${cur.id}', 3)" class="w-full py-2 rounded-xl bg-[var(--content)] border border-[var(--border)] hover:border-green-600 text-[11px] font-bold text-[var(--muted-foreground)] hover:text-green-700 cursor-pointer">
+              ⚡ 这个词本来就滚瓜烂熟 → 直接计入「科学掌握词汇量 +1」（30天后复检）
+            </button>
+          ` : `
+            <button type="button" onclick="window._v21MemReveal()" class="w-full py-3.5 rounded-2xl bg-[var(--primary)] text-[var(--primary-foreground)] font-black text-sm cursor-pointer">👀 查看中文释义与例句</button>
+          `}
+        </div>
+      ` : `
+        <div class="card-elevated rounded-3xl p-8 text-center space-y-3 text-xs">
+          <div class="text-3xl">🎉</div>
+          <div class="text-base font-black">当前队列的错题与到期复习已全部清空！</div>
+          <div class="text-[var(--muted-foreground)]">你可以从上方按课次导入下一批新词，或者去「闯关 / 口语陪练 / 错题排雷战」继续推进。</div>
+          <button type="button" onclick="window._v21MemImportBatch()" class="px-5 py-2.5 rounded-2xl bg-[var(--primary)] text-[var(--primary-foreground)] font-extrabold cursor-pointer">+ 再导入本课 15 词</button>
+        </div>
+      `}
+    `;
+  };
+
+  window._v21MemPickLvl = l => { importLvl = l; window.renderV21UnifiedMemory(); };
+  window._v21MemPickUnit = u => { importUnitId = u; };
+  window._v21MemImportBatch = () => { importFromAulaUnit(importLvl, importUnitId, 15, false); window.renderV21UnifiedMemory(); };
+  window._v21MemFilter = f => { queueFilter = f; activeCardId = null; revealed = false; window.renderV21UnifiedMemory(); };
+  window._v21MemKind = k => { kindFilter = k; activeCardId = null; revealed = false; window.renderV21UnifiedMemory(); };
+  window._v21MemReveal = () => { revealed = true; window.renderV21UnifiedMemory(); };
+
+  window._v21MemGrade = (id, quality) => {
+    const pool = ensurePool();
+    const it = pool[id];
+    if (!it) return;
+    const now = Date.now();
+    it.lastGradedAt = now;
+    it.updatedAt = now;
+    if (quality === 0) {
+      it.stage = 0;
+      it.streak = 0;
+      it.isMistake = true;
+      it.mistakeCount = (it.mistakeCount || 0) + 1;
+      it.dueAt = now; // Stays in today's due count, moves cleanly to back of queue via lastGradedAt (NO delayed count jump!)
+      if (typeof playSfx === 'function') playSfx('err');
+    } else if (quality === 1) {
+      it.stage = Math.max(1, it.stage || 1);
+      it.dueAt = now + DAY_MS;
+      if (typeof playSfx === 'function') playSfx('jump');
+    } else if (quality === 3) {
+      it.stage = 6;
+      it.streak = Math.max(3, (it.streak || 0) + 1);
+      it.isMistake = false;
+      it.instantMastered = true;
+      it.dueAt = now + 30 * DAY_MS;
+      if (typeof state !== 'undefined') {
+        state.xp = (Number(state.xp) || 0) + 10;
+        state.xpUpdatedAt = now;
+        if (!state.srs) state.srs = {};
+        state.srs[id] = { stage: 6, lastSeen: now };
+      }
+      if (typeof playSfx === 'function') playSfx('ok');
+      if (typeof window.showXpFloat === 'function') window.showXpFloat('⚡ 已直接计入科学掌握词汇量 +1！');
+    } else {
+      it.stage = Math.min(6, (it.stage || 0) + 1);
+      it.streak = (it.streak || 0) + 1;
+      if (it.isMistake && it.streak >= 2) it.isMistake = false;
+      it.dueAt = now + (INTERVALS_DAYS[it.stage] || 1) * DAY_MS;
+      if (typeof state !== 'undefined') {
+        state.xp = (Number(state.xp) || 0) + 10;
+        state.xpUpdatedAt = now;
+        if (!state.srs) state.srs = {};
+        state.srs[id] = { stage: it.stage, lastSeen: now };
+      }
+      if (typeof playSfx === 'function') playSfx('ok');
+      if (typeof showXpFloat === 'function') showXpFloat(`+10 经验 · ${INTERVALS_DAYS[it.stage]}天后复习`);
+    }
+    // Advance strictly to next card and unlock so next card is freshly locked!
+    const nextQueue = getActiveQueue().filter(x => x.id !== id);
+    activeCardId = nextQueue.length ? nextQueue[0].id : null;
+    revealed = false;
+    if (typeof saveState === 'function') saveState();
+    if (typeof updateAllUI === 'function') updateAllUI();
+    window.renderV21UnifiedMemory();
+  };
+
+  // Auto-hook wrong answers from 闯关基础题 & 错题排雷战 & 口语陪练 directly into unified Memory pool!
+  function hookMistakeSources() {
+    if (typeof window.checkV19DrillMc === 'function' && !window._v21DrillHooked) {
+      window._v21DrillHooked = true;
+      const orig = window.checkV19DrillMc;
+      window.checkV19DrillMc = function (picked, ans, es, zh) {
+        if (picked !== ans && es) {
+          window.enqueueMemoryMistake(es, zh, { source: '闯关巩固错题', level: window.activeLevel || 'A1' });
+        }
+        return orig.apply(this, arguments);
+      };
+    }
+    if (typeof window._oralAddToMemory === 'function' && !window._v21OralMemHooked) {
+      window._v21OralMemHooked = true;
+      window._oralAddToMemory = (es, zh) => {
+        window.addWordToUnifiedMemory({ es, zh, kind: '口语表达', source: '口语陪练', level: (window.getUnifiedSpanishProfile && window.getUnifiedSpanishProfile().cefrLevel) || 'A1' }, false);
+      };
+    }
+  }
+
+  function bootstrapV21Memory() {
+    ensureWordImgMap();
+    hookMistakeSources();
+    window.renderMemoryStudio = () => window.renderV21UnifiedMemory();
+    const prevSetTab = window.setBottomTab;
+    if (typeof prevSetTab === 'function' && !window._v21MemTabHooked) {
+      window._v21MemTabHooked = true;
+      window.setBottomTab = function (tab) {
+        prevSetTab.apply(this, arguments);
+        if (tab === 'memory') window.renderV21UnifiedMemory();
+      };
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => setTimeout(bootstrapV21Memory, 120));
+  } else {
+    setTimeout(bootstrapV21Memory, 120);
+  }
+})();
