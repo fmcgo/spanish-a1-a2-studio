@@ -270,6 +270,18 @@ body.ws-embed #pop:has(>.battle){padding-top:52px}
 .console23 .feedback{padding:8px 11px;line-height:1.35;font-size:14px}
 .console23 #feedback p{margin:4px 0 0}
 .console23 .full{margin-top:6px;padding:9px 14px;font-size:15px}
+
+.invSec26{margin:12px 0 6px;padding:6px 11px;border-radius:10px;font-size:12.5px;font-weight:900;display:flex;align-items:center;justify-content:space-between;gap:6px;letter-spacing:.02em}
+.invSec26.q-worn{background:linear-gradient(90deg,#124557,#1d5d6e);color:#ffdb83;border-left:4px solid #f59e0b}
+.invSec26.q-white{background:#f1f5f9;color:#334155;border-left:4px solid #94a3b8}
+.invSec26.q-green{background:#dcfce7;color:#14532d;border-left:4px solid #16a34a}
+.invSec26.q-blue{background:#dbeafe;color:#1e3a8a;border-left:4px solid #2563eb}
+.invSec26.q-purple{background:#f3e8ff;color:#581c87;border-left:4px solid #9333ea}
+.invSec26.q-gold{background:#fef3c7;color:#78350f;border-left:4px solid #d97706}
+.invSec26.q-red1{background:linear-gradient(90deg,#fee2e2,#ffedd5);color:#991b1b;border-left:4px solid #dc2626}
+.invSec26.q-red2{background:linear-gradient(90deg,#7f1d1d,#9a3412);color:#fef08a;border-left:4px solid #facc15;box-shadow:0 2px 8px #7f1d1d33}
+.invSec26 small{font-weight:700;opacity:.88;font-size:11px}
+
 @media(max-width:650px){
  .paper.battle .duel{padding:8px 34px 0 8px}
  .battle .duel>.row{padding:5px 8px}
@@ -606,7 +618,7 @@ function music(n){zone=n;beat=0;clearInterval(seq);if(!ac||!enabled)return;;next
 }
 addEventListener('pointerdown',()=>{try{if(!ac){ac=new AudioContext;music(zone)}if(ac.state==='suspended')ac.resume()}catch{}},{once:true})
 function musicSwitch(){enabled=!enabled;music(zone);help()}
-function drops(n){let a=gear.filter(x=>x.quality==='white'),b=gear.filter(x=>x.quality==='green'),pool=[a[n-1],b[(n+4)%18]];if(n<=3)pool.push(a[n+14]);if(n>=4&&n<=6)pool.push(b[n-2]);return pool}
+function drops(n){const w=gear.filter(x=>x.quality==='white'),g=gear.filter(x=>x.quality==='green'),b=gear.filter(x=>x.quality==='blue'),p=gear.filter(x=>x.quality==='purple'),gd=gear.filter(x=>x.quality==='gold');if([3,9].includes(n))return [g[(n+4)%18],b[(n*3)%18],b[(n*3+1)%18]];if([4,7].includes(n))return [b[(n*2)%18],p[(n*2)%18],p[(n*2+1)%18]];if([5,6,8].includes(n))return [p[(n*2+3)%18],gd[(n*2)%18],gd[(n*2+1)%18]];return [w[(n-1)%18],w[(n+6)%18],g[(n+2)%18]]}
 
 const VSH=`#version 300 es
 precision highp float;precision highp int;
@@ -959,7 +971,7 @@ addEventListener('keyup',e=>moveKeys.delete(e.key.toLowerCase()));addEventListen
 const attrNames=['力量','体质','耐力','敏捷','智力'],attrTips=['攻击 +2','生命 +14','减伤 +3','闪避 +0.6%','技能效果 +1.5%']
 const qualityNames=['white','green','blue','purple','gold','red']
 const caps=[5,7,9,11,13,15]
-const equipReq=[[1,0,0,0],[1,0,0,0],[8,35,6,70],[14,90,15,75],[21,180,35,80],[30,350,80,85]]
+const equipReq=[[1,0,0,0],[3,50,0,0],[8,300,6,70],[15,800,15,75],[22,1800,35,80],[30,3000,80,85]]
 const ratingCaps=[1400,600,600,600,400,400]
 const ratingNames=['装备与强化','技能','等级与加点','词汇','句式与搭配','语法与准确率']
 const zones=[null,[1,5,600],[7,13,960],[13,20,1520],[17,24,1860],[23,31,2380],[26,34,2620],[20,27,2090],[30,38,2850],[11,17,1360],[5,10,850],[2,7,710],[8,14,1110],[1,10,660],[3,13,750],[4,16,820],[1,99,560],[1,99,640],[3,99,900]]
@@ -1019,10 +1031,10 @@ function evidence(){
  return {words:words.size,phrases:phrases.size,patterns:patterns.size,grammar:grammar.size,due,acc:S.recent.length?100*S.recent.filter(Boolean).length/S.recent.length:0}
 }
 function gearGate(g,e){
- const [level,w]=equipReq[qualityNames.indexOf(g.quality)]
+ const [level,w]=(g.quality==='red'&&g.variant===2)?[38,4000]:equipReq[qualityNames.indexOf(g.quality)]
  const ev=Math.max(e.words,window.WS_UNIFIED_VOCAB||0)
  return {ok:xpLevel()>=level&&ev>=w,
- text:w?'穿戴需 Lv.'+level+' · 有效掌握词汇 ≥ '+w+' 词':''}
+ text:w?'穿戴需 Lv.'+level+' · 有效掌握词汇 ≥ '+w+' 词':level>1?'穿戴需 Lv.'+level:''}
 }
 function worn(){return gear.filter(g=>S.gear[g.slot]===g.id)}
 function enhancement(g){return S.plus[g.id]||0}
@@ -1327,14 +1339,17 @@ function monsterHabitat(id){
  for(let n=1;n<=24;n++){if(Array.isArray(stock[n])&&stock[n].includes(id))maps.push(n<=15?num(n):labels[n])}
  return maps.length?('📍 '+maps.join(' / ')):'📍 初始同行伙伴';
 }
-function gearSourceHint(g){if(['blue','purple','gold'].includes(g.quality))return '⛵ 北岛远征 · 专属碎片'
- if(g.quality==='red'&&g.variant===2)return '👑 巅峰限定合成（世界 Boss 100% 档 / 失落秘境 / 通天塔 10 层起）';
- if(g.quality==='red')return '🔴 精英怪 / 5 常驻首领 / 失落秘境 / 世界 Boss';
+function gearSourceHint(g){
+ if(g.quality==='red'&&g.variant===2)return '👑 巅峰限定合成（5–6星首领极微概率 / 失落秘境 0.5% / 世界 Boss 100% 档 / 通天塔 ≥15 层 · 不可用万能片）';
+ if(g.quality==='red')return '🔴 极稀有产出（B2 精英 1.5% / 4–6星首领 / 失落秘境 3% / 世界 Boss 75% 档 · 不可用万能片）';
  const found=[];
  for(let n=1;n<=15;n++){if(drops(n).some(x=>x&&x.id===g.id))found.push(shortNames[n])}
- if(found.length)return '📍 地图掉落：'+found.slice(0,4).join('、')+(found.length>4?' 等':'');
+ if(g.quality==='blue')return (found.length?'📍 '+found.join('、')+' / ':'')+'⛵ A2 北岛远征';
+ if(g.quality==='purple')return (found.length?'📍 '+found.join('、')+' / ':'')+'⛵ 北岛高阶 / 2–4星首领';
+ if(g.quality==='gold')return (found.length?'📍 B2 '+found.join('、')+' / ':'')+'👑 4–6星首领 / 北岛高阶';
+ if(found.length)return '📍 新手图掉落：'+found.slice(0,4).join('、')+(found.length>4?' 等':'');
  for(let n=16;n<=18;n++){if(eventDrops(n).some(x=>x&&x.id===g.id))found.push(labels[n])}
- return found.length?('⛵ 活动岛：'+found.join('、')):'⚒️ 20 碎片合成（支持万能碎片抵扣）';
+ return found.length?('⛵ 活动岛：'+found.join('、')):'📍 A1 野外常规掉落 / 活动岛';
 }
 function slotIcon(sl){return ({weapon:'⚔️',armor:'🛡️',helm:'🧢',boots:'🥾',ring:'💍',amulet:'🔮',relic:'🔮'})[sl]||'🛡️'}
 
@@ -1405,7 +1420,7 @@ function codex(tab,sub,filt){
  });
  const qEmoji={white:'⚪',green:'🟢',blue:'🔵',purple:'🟣',gold:'🟡',red:'🔴'};
  const bar='<div class="dxBar"><b>🛡️ 西境神兵装备图鉴 · 已打造 '+madeCnt+' / 108 件（已发现碎片 '+seenCnt+' 种）</b>'
-  +'<small>白/绿/蓝/紫/金/普通红/巅峰红 7 大品阶全收录，标明出处与当前碎片进度（20片可合，支持万能碎片）。</small>'
+  +'<small>白/绿/蓝/紫/金/普通红/巅峰红 7 大品阶全收录。白–金支持同级或高阶万能碎片抵扣；红装与巅峰红仅限 20 片专属合成。</small>'
   +'<div class="dxProg"><i style="width:'+Math.round(madeCnt*100/108)+'%"></i></div></div>';
  const gCards=gList.map(g=>{
   const own=!!S.made[g.id],wornNow=S.gear[g.slot]===g.id,sh=S.shards[g.id]||0,enh=enhancement(g);
@@ -1454,21 +1469,63 @@ function learn(i){
  const awkMsg=(l+1===5?' · 解锁 +5 进阶觉醒！':l+1===10?' · 🏆 解锁 +10 大师觉醒！':'');
  say('已掌握 '+sk.name+' Lv.'+(l+1)+awkMsg);
 }
-function inventory(scope){
+let invQual='all';
+const INV_TIERS26=[
+ ['white','⚪ 普通白装','新手即穿 · 🟢及以上万能可抵'],
+ ['green','🟢 精良绿装','A1 入门 · 🟢及以上万能可抵'],
+ ['blue','🔵 稀有蓝装','A1 进阶 · 🔵及以上万能可抵'],
+ ['purple','🟣 史诗紫装','A2 达标 · 🟣及以上万能可抵'],
+ ['gold','🟡 传说金装','B1 达标 · 仅🟡金万能可抵'],
+ ['red1','🔴 神话红装','B2 核心 · 仅专属红碎片合成'],
+ ['red2','👑 巅峰红装（限定）','B2 精通 · 终极专属限定合成']
+];
+function gearTierKey26(g){return g.quality==='red'?(g.variant===2?'red2':'red1'):g.quality}
+function allowedWildKeys26(g){
+ if(g.quality==='red')return [];
+ if(g.quality==='gold')return ['wildGold'];
+ if(g.quality==='purple')return ['wildPurple','wildGold'];
+ if(g.quality==='blue')return ['wildBlue','wildPurple','wildGold'];
+ return ['wild','wildBlue','wildPurple','wildGold'];
+}
+function universalFor26(g){return allowedWildKeys26(g).reduce((t,k)=>t+(S[k]||0),0)}
+function consumeUniversalFor26(g,need){
+ for(const k of allowedWildKeys26(g)){const take=Math.min(need,S[k]||0);S[k]=(S[k]||0)-take;need-=take;if(!need)break}
+}
+function invCardHtml26(g,e){
+ let k=S.shards[g.id]||0,need=Math.max(0,20-k),own=S.made[g.id],sel=S.gear[g.slot]===g.id,req=gearGate(g,e),isRed=g.quality==='red';
+ let btnLabel=sel?(enhancement(g)>=caps[qualityNames.indexOf(g.quality)]?'已满级':'强化 +1'):(!req.ok?'条件':own?'装备':!need?'合成':isRed?('专属 '+k+'/20'):('补 '+need+' 万能'));
+ let actBtn=sel?(enhancement(g)>=caps[qualityNames.indexOf(g.quality)]?'已满级':btn('boost('+gear.indexOf(g)+')','强化 +1','blue')):btn('forge('+gear.indexOf(g)+')',btnLabel,'blue');
+ return '<div class="row card forge22">'+miniatureIcon(g)+'<div><b>'+({green:'🟢',white:'⚪',red:g.variant===2?'👑':'🔴',blue:'🔵',purple:'🟣',gold:'🟡'})[g.quality]+' '+g.name+(enhancement(g)?' +'+enhancement(g):'')+'</b><small>专属 '+k+' / 20 · '+equipmentInfo(g)+(isRed?(g.variant===2?' · 巅峰限定':' · 禁万能抵扣'):'')+'</small>'+(req.text?'<small>'+req.text+(sel?' · 已穿戴':req.ok?' · 满足':' · 未满足')+'</small>':'')+(!own?'<small style="color:#6d5830">'+gearSourceHint(g)+'</small>':'')+(own?rune23(g):'')+'</div>'+actBtn+'</div>';
+}
+function inventory(scope,qual){
  if(scope)invScope=scope;
+ if(qual)invQual=qual;
  let e=evidence();
  let mine=gear.filter(g=>gearPriority(g)>0);
- let display=(invScope==='mine'&&mine.length)?mine.slice():gear.slice();
+ let base=(invScope==='mine'&&mine.length)?mine.slice():gear.slice();
  let subBar='<div class="subTabs">'
   +'<button type="button" class="'+(invScope==='mine'?'on':'')+'" onclick="inventory(\'mine\')">🎒 我的装备与碎片 ('+mine.length+')</button>'
   +'<button type="button" class="'+(invScope==='all'?'on':'')+'" onclick="inventory(\'all\')">⚒️ 全部打造列表 (108)</button>'
   +'<button type="button" onclick="codex(\'gear\')">📖 看 108 装备图鉴 ›</button>'
   +'</div>';
- let list=display.sort((a,b)=>gearPriority(b)-gearPriority(a)).map(g=>{
- let k=S.shards[g.id]||0,need=Math.max(0,20-k),own=S.made[g.id],sel=S.gear[g.slot]===g.id,req=gearGate(g,e)
- return '<div class="row card forge22">'+miniatureIcon(g)+'<div><b>'+({green:'🟢',white:'⚪',red:'🔴',blue:'🔵',purple:'🟣',gold:'🟡'})[g.quality]+' '+g.name+(enhancement(g)?' +'+enhancement(g):'')+'</b><small>专属 '+k+' / 20 · '+equipmentInfo(g)+(g.quality==='red'&&g.variant===2?' · 巅峰限定合成':'')+'</small>'+(req.text?'<small>'+req.text+(sel?' · 已穿戴':req.ok?' · 满足':' · 未满足')+'</small>':'')+(own?rune23(g):'')+'</div>'+(sel?(enhancement(g)>=caps[qualityNames.indexOf(g.quality)]?'已满级':btn('boost('+gear.indexOf(g)+')','强化 +1','blue')):btn('forge('+gear.indexOf(g)+')',!req.ok?'条件':own?'装备':need?'补 '+need+' 万能':'合成','blue'))+'</div>'
- }).join('')
- popPage('装备与强化',subBar+'<p>万能碎片 🟢'+S.wild+' 🔵'+(S.wildBlue||0)+' 🟣'+(S.wildPurple||0)+' 🟡'+(S.wildGold||0)+'　·　总战力 '+strength(e).total+' · 攻击 '+power()+'</p><small>强化耗 4 矿石 + 2 精铁（持有 '+S.ore+' 矿石、'+S.iron+' 精铁）。每件 20 片合成，优先消耗专属碎片，缺额用万能碎片抵扣。</small>'+list,2)
+ const qCounts={all:base.length};
+ for(const [tk] of INV_TIERS26)qCounts[tk]=base.filter(g=>gearTierKey26(g)===tk).length;
+ let qualBar='<div class="subTabs">'
+  +[['all','全部'],['white','⚪白'],['green','🟢绿'],['blue','🔵蓝'],['purple','🟣紫'],['gold','🟡金'],['red1','🔴红'],['red2','👑巅峰']].map(([k,lb])=>'<button type="button" class="'+(invQual===k?'on':'')+'" onclick="inventory(null,\''+k+'\')">'+lb+(qCounts[k]?' ('+qCounts[k]+')':'')+'</button>').join('')
+  +'</div>';
+ let filtered=invQual==='all'?base:base.filter(g=>gearTierKey26(g)===invQual);
+ let wornItems=filtered.filter(g=>S.gear[g.slot]===g.id);
+ let htmlList='';
+ if(wornItems.length){
+  htmlList+='<div class="invSec26 q-worn"><span>⭐ 当前已穿戴 ('+wornItems.length+')</span><small>生效中</small></div>'+wornItems.map(g=>invCardHtml26(g,e)).join('');
+ }
+ for(const [tk,title,note] of INV_TIERS26){
+  const grp=filtered.filter(g=>S.gear[g.slot]!==g.id&&gearTierKey26(g)===tk).sort((a,b)=>(S.made[b.id]?1:0)-(S.made[a.id]?1:0)||(S.shards[b.id]||0)-(S.shards[a.id]||0));
+  if(!grp.length)continue;
+  htmlList+='<div class="invSec26 q-'+tk+'"><span>'+title+' ('+grp.length+')</span><small>'+note+'</small></div>'+grp.map(g=>invCardHtml26(g,e)).join('');
+ }
+ if(!htmlList)htmlList='<p class="mut" style="padding:14px 4px">当前品质筛选下暂无装备或碎片，可切换「全部打造列表」或前往高阶区域探索获取。</p>';
+ popPage('装备与强化',subBar+qualBar+'<p>万能碎片 🟢'+S.wild+' 🔵'+(S.wildBlue||0)+' 🟣'+(S.wildPurple||0)+' 🟡'+(S.wildGold||0)+'　·　总战力 '+strength(e).total+' · 攻击 '+power()+'</p><small>强化耗 4 矿石 + 2 精铁（持有 '+S.ore+' 矿石、'+S.iron+' 精铁）。万能碎片按阶抵扣（🟢抵白绿、🔵抵蓝及以下、🟣抵紫及以下、🟡抵金及以下）；🔴红装与👑巅峰红不可用万能抵扣，须集齐 20 专属碎片。</small>'+htmlList,2)
 }
 function gearPriority(g){return S.gear[g.slot]===g.id?3:S.made[g.id]?2:S.shards[g.id]?1:0}
 function forge(i){
@@ -1477,9 +1534,11 @@ function forge(i){
  if(!check.ok)return say(check.text)
  let g=gear[i],k=S.shards[g.id]||0,need=Math.max(0,20-k)
  if(!S.made[g.id]){
- const uni=universalTotal()
- if(uni<need)return say('还缺 '+(need-uni)+' 片')
- S.shards[g.id]=Math.max(0,k-20);consumeUniversal(need);S.made[g.id]=true}
+  if(g.quality==='red'&&need>0)return say('红装不可用万能碎片抵扣，还缺 '+need+' 片专属红碎片')
+  const uni=universalFor26(g)
+  if(uni<need)return say('符合品阶的万能碎片不足，还缺 '+(need-uni)+' 片')
+  S.shards[g.id]=Math.max(0,k-20);consumeUniversalFor26(g,need);S.made[g.id]=true
+ }
  S.gear[g.slot]=g.id;save();dockUI();inventory()
 }
 function equipmentInfo(g){return Object.entries({baseAtk:'攻击',baseHp:'生命',baseDef:'防御',basePen:'穿透',baseCatch:'捕捉',baseCrit:'暴击'}).filter(([k])=>gearValue(g,k)).map(([k,name])=>{let v=gearValue(g,k);return name+' +'+(k==='baseCrit'||k==='baseCatch'?Math.round(100*v)+'%':v)}).join(' · ')}
@@ -1646,16 +1705,37 @@ function endFight(win){
  S.wins[n]=(S.wins[n]||0)+1;if(n<=12)S.mixedWins=(S.mixedWins||0)+1
  gain(15)
  if(bossMode==='world')worldBossSettle()
- else if(bossMode){S.ore+=4;S.iron+=2;const r=choose(gear.filter(g=>g.quality==='red'));S.shards[r.id]=(S.shards[r.id]||0)+3;logReward='首领奖励 · 矿石 +4 · 精铁 +2<br>'+r.name+'专属碎片 +3';if(Math.random()<.3){S.wild++;logReward+='<br>🟢 绿色万能碎片 +1'}if(Math.random()<.28){logReward+='<br>'+grantSkillShard(Math.random()<.5?'chrono':'quixote',1)}}
+ else if(bossMode){
+  const st=bossStars();const oreG=st>=6?6:st>=5?5:4,ironG=st>=6?3:2;S.ore+=oreG;S.iron+=ironG;
+  const basePool=st<=2?gear.filter(g=>['blue','purple'].includes(g.quality)):st===3?gear.filter(g=>g.quality==='purple'):st===4?gear.filter(g=>['purple','gold'].includes(g.quality)):gear.filter(g=>g.quality==='gold');
+  const bg=choose(basePool);S.shards[bg.id]=(S.shards[bg.id]||0)+1;
+  logReward='首领奖励（'+st+'★）· 矿石 +'+oreG+' · 精铁 +'+ironG+'<br>'+bg.name+'专属碎片 +1';
+  const redP=st>=6?.25:st===5?.18:st===4?.10:st===3?.06:0;
+  if(redP&&Math.random()<redP){const r=choose(gear.filter(g=>g.quality==='red'&&g.variant!==2));S.shards[r.id]=(S.shards[r.id]||0)+1;logReward+='<br>🔴 稀有掉落 · '+r.name+'碎片 +1'}
+  const peakP=st>=6?.04:st===5?.02:0;
+  if(peakP&&Math.random()<peakP){const pk=choose(gear.filter(g=>g.quality==='red'&&g.variant===2));S.shards[pk.id]=(S.shards[pk.id]||0)+1;logReward+='<br>👑 极罕奇迹 · '+pk.name+'碎片 +1'}
+  if(Math.random()<.28){if(st>=5){S.wildGold=(S.wildGold||0)+1;logReward+='<br>🟡 金色万能碎片 +1'}else if(st>=3){S.wildPurple=(S.wildPurple||0)+1;logReward+='<br>🟣 紫色万能碎片 +1'}else{S.wildBlue=(S.wildBlue||0)+1;logReward+='<br>🔵 蓝色万能碎片 +1'}}
+  if(Math.random()<.28){logReward+='<br>'+grantSkillShard(Math.random()<.5?'chrono':'quixote',1)}
+ }
  else if(n>=19)northLoot23(n);else if(n>15)eventReward(n)
  if(!bossMode&&n<16&&(combat.loot===1||combat.loot>0&&Math.random()<combat.loot)){
   S.ore+=2;S.iron++
   let g=choose(drops(n));S.shards[g.id]=(S.shards[g.id]||0)+1
   logReward='矿石 +2 · 精铁 +1<br>'+g.name+'专属碎片 +1'
-  if(first||Math.random()<(elite?.02:.008)){S.wild++;logReward+='<br>🟢 绿色万能碎片 +1'}
-  if(Math.random()<(elite?.25:.10)){
-   let r=choose(gear.filter(g=>g.quality==='red'));S.shards[r.id]=(S.shards[r.id]||0)+(elite?2:1);logReward+='<br>'+r.name+'专属碎片 +'+(elite?2:1)}
-  if(elite&&Math.random()<.01){let item=choose(gear.filter(g=>g.quality==='red'&&g.variant!==2));S.made[item.id]=1;logReward+='<br>普通红装 · '+item.name}
+  const isB2=[5,6,8].includes(n),isB1=[4,7].includes(n),isA2=[3,9].includes(n);
+  if(first||Math.random()<(elite?.03:.01)){
+   if(isB2){S.wildGold=(S.wildGold||0)+1;logReward+='<br>🟡 金色万能碎片 +1'}
+   else if(isB1){S.wildPurple=(S.wildPurple||0)+1;logReward+='<br>🟣 紫色万能碎片 +1'}
+   else if(isA2){S.wildBlue=(S.wildBlue||0)+1;logReward+='<br>🔵 蓝色万能碎片 +1'}
+   else{S.wild++;logReward+='<br>🟢 绿色万能碎片 +1'}
+  }
+  if(elite){
+   if(!isB2&&!isB1&&!isA2&&Math.random()<.08){const bg=choose(gear.filter(x=>x.quality==='blue'));S.shards[bg.id]=(S.shards[bg.id]||0)+1;logReward+='<br>🔵 精英额外 · '+bg.name+'碎片 +1'}
+   else if(isA2&&Math.random()<.08){const pg=choose(gear.filter(x=>x.quality==='purple'));S.shards[pg.id]=(S.shards[pg.id]||0)+1;logReward+='<br>🟣 精英额外 · '+pg.name+'碎片 +1'}
+   else if(isB1&&Math.random()<.06){const gg=choose(gear.filter(x=>x.quality==='gold'));S.shards[gg.id]=(S.shards[gg.id]||0)+1;logReward+='<br>🟡 精英额外 · '+gg.name+'碎片 +1'}
+   else if(isB2&&Math.random()<.015){const r=choose(gear.filter(x=>x.quality==='red'&&x.variant!==2));S.shards[r.id]=(S.shards[r.id]||0)+1;logReward+='<br>🔴 极罕掉落 · '+r.name+'碎片 +1'}
+   if(isB2&&Math.random()<.0008){const item=choose(gear.filter(x=>x.quality==='red'&&x.variant!==2));S.made[item.id]=1;logReward+='<br>🔴 神话成品奇迹 · '+item.name}
+  }
  }else if(!bossMode&&n<16)logReward=combat.loot?'本场未掉落装备或材料':'本场仅复习 · 不掉落装备或材料'
  }
  if(win&&trial23!=='hunt'&&combat.loot&&temper23(3)&&Math.random()<.1)logReward+='<br>'+grantSkillShard(choose(['chrono','quixote']),1);if(xpLevel()>levelAtStart)tone23('rise');logReward='本场经验 +'+earnedFight+' · 收益 '+combat.rate+'%'+(xpLevel()>levelAtStart?'<br>升至 Lv.'+xpLevel()+' · 新增 '+5*(xpLevel()-levelAtStart)+' 个属性点':'')+(logReward?'<br>'+logReward:'')
@@ -1718,7 +1798,7 @@ function eventRouteCard(n){
  return '<div class="tripNote"><strong>离岛 · 直飞或乘船回航图</strong><div>'+labels[from]+' → '+labels[n]+'</div></div>'+btn('flightShop('+n+')',wing+'飞行服直飞 · '+(S.suit?'风羽 '+S.feathers+' / '+fare.trip:'尚未制作'),'blue full air')+(from>=19?btn('returnPort23()','乘船回港','full plain'):btn('world()','先乘船回大地图','full plain'))
 }
 const stoneCompassSvg='<svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="53" rx="46" ry="43" fill="#b9b4ab"/><ellipse cx="50" cy="48" rx="46" ry="43" fill="#e6e2da"/><ellipse cx="50" cy="48" rx="33" ry="30" fill="#d3cec4"/><g fill="#8d8779"><path d="M50 18L55 48L50 78L45 48Z"/><path d="M20 48L50 43L80 48L50 53Z"/></g><path d="M50 18L55 48L50 48Z" fill="#b0483a"/><text x="50" y="13" text-anchor="middle" font-size="11" fill="#8d8779">N</text></svg>'
-const bossTiers=[[1,'🟢 绿色万能碎片 ×2','wild',2],[10,'🔵 蓝色万能碎片 ×2','wildBlue',2],[25,'🟣 紫色万能碎片 ×2','wildPurple',2],[50,'🟡 金色万能碎片 ×2','wildGold',2],[75,'🔴 红装专属碎片 ×5','red',5],[100,'🔴 巅峰红装碎片 ×5','peak',5]]
+const bossTiers=[[1,'🟢 绿色万能碎片 ×2','wild',2],[10,'🔵 蓝色万能碎片 ×2','wildBlue',2],[25,'🟣 紫色万能碎片 ×2','wildPurple',2],[50,'🟡 金色万能碎片 ×2','wildGold',2],[75,'🔴 红装专属碎片 ×2','red',2],[100,'👑 巅峰红装碎片 ×2','peak',2]]
 function worldBossCard(){
  const e=S.event
  let s='<div class="bossCard"><b>世界 Boss · 星环守卫</b><small>100,000 HP · 每日 3 次挑战 · 今日剩 '+bossLeft()+' 次<br>今日最高 '+e.dayBest.toFixed(1)+'% · 本周最高 '+e.weekBest.toFixed(1)+'% · 历史最高 '+e.allBest.toFixed(1)+'%</small><div class="tierList">'
@@ -1780,7 +1860,7 @@ function eventDrops(n){const a=gear.filter(x=>x.quality==='white'),b=gear.filter
 function eventReward(n){
  if(n===16){S.ore+=6;S.iron+=3;const g=choose(eventDrops(n));S.shards[g.id]=(S.shards[g.id]||0)+1;logReward='矿石 +6 · 精铁 +3<br>'+g.name+'专属碎片 +1';if(Math.random()<.3){const g2=choose(eventDrops(n));S.shards[g2.id]=(S.shards[g2.id]||0)+1;logReward+='<br>'+g2.name+'专属碎片 +1'}if(Math.random()<.08){S.wild++;logReward+='<br>🟢 绿色万能碎片 +1'}if(Math.random()<.35){logReward+='<br>'+grantSkillShard('chrono',1)}}
  else if(n===17){S.balls++;S.feathers++;S.ore++;logReward='召唤球 +1 · 风羽 +1 · 矿石 +1<br>经验收益 200%';if(Math.random()<.35){logReward+='<br>'+grantSkillShard(Math.random()<.5?'chrono':'quixote',1)}}
- else{S.wild++;logReward='🟢 绿色万能碎片 +1';if(Math.random()<.25){S.wildBlue++;logReward+='<br>🔵 蓝色万能碎片 +1'}if(Math.random()<.15){const r=choose(gear.filter(g=>g.quality==='red'));S.shards[r.id]=(S.shards[r.id]||0)+2;logReward+='<br>'+r.name+'专属碎片 +2'}if(Math.random()<.05){const r=choose(gear.filter(g=>g.quality==='red'&&g.variant===2));S.shards[r.id]=(S.shards[r.id]||0)+1;logReward+='<br>巅峰红装碎片 +1'}if(Math.random()<.55){logReward+='<br>'+grantSkillShard(Math.random()<.45?'chrono':'quixote',Math.random()<.35?2:1)}}
+ else{S.wild++;logReward='🟢 绿色万能碎片 +1';if(Math.random()<.25){S.wildBlue++;logReward+='<br>🔵 蓝色万能碎片 +1'}if(Math.random()<.10){S.wildPurple=(S.wildPurple||0)+1;logReward+='<br>🟣 紫色万能碎片 +1'}if(Math.random()<.03){const r=choose(gear.filter(g=>g.quality==='red'&&g.variant!==2));S.shards[r.id]=(S.shards[r.id]||0)+1;logReward+='<br>🔴 极罕掉落 · '+r.name+'专属碎片 +1'}if(Math.random()<.005){const r=choose(gear.filter(g=>g.quality==='red'&&g.variant===2));S.shards[r.id]=(S.shards[r.id]||0)+1;logReward+='<br>👑 巅峰奇迹 · '+r.name+'碎片 +1'}if(Math.random()<.55){logReward+='<br>'+grantSkillShard(Math.random()<.45?'chrono':'quixote',Math.random()<.35?2:1)}}
  save()
 }
 function eventStatsText(){const e=S.event;return '<p>限时活动（今日）：矿谷 '+(e.runs[16]||0)+'/5 · 牧场 '+(e.runs[17]||0)+'/5 · 秘境 '+(e.runs[18]||0)+'/3 · 世界 Boss '+(e.bossUsed||0)+'/3<br>世界 Boss 伤害 今日 '+e.dayBest.toFixed(1)+'% · 本周 '+e.weekBest.toFixed(1)+'% · 历史 '+e.allBest.toFixed(1)+'%</p>'}
@@ -2042,7 +2122,7 @@ function drawQuestion23(n,t){
  const live=bank23(),a=live.length?live:reserve23
  return item23(a[(t+Math.floor(a.length*(n-19)/6))%a.length],a,t,live.length?'工作站 A2':'本地 A2 预置')
 }
-function northLoot23(n){const g=choose(gear.filter(g=>['blue','purple','gold'].includes(g.quality)));S.shards[g.id]=(S.shards[g.id]||0)+1;logReward=g.name+' · 专属碎片 +1'}
+function northLoot23(n){const r=Math.random(),q=n<=21?(r<.75?'blue':'purple'):(r<.45?'blue':r<.85?'purple':'gold');const g=choose(gear.filter(x=>x.quality===q));S.shards[g.id]=(S.shards[g.id]||0)+1;logReward=g.name+' · 专属碎片 +1'}
 function routes23(){
  return '<div class="subTabs">'+btn('northMenu23()','⛵ 北岛','blue')+btn('wanted23()','🎯 通缉','blue')+btn('tower23()','🗼 通天塔','blue')+'</div>'
 }
@@ -2078,17 +2158,20 @@ function huntWin23(){
 function milestone23(n){
  migrate23();const t=S.tower
  if(![3,6,10,15,20].includes(n)||t.best<n||t.claimed.includes(n))return
- t.claimed.push(n);S.wild+=2
- let text='绿色万能碎片 +2'
+ t.claimed.push(n)
+ let text=''
+ if(n===3){S.wild+=2;text='🟢 绿色万能碎片 +2'}
+ else if(n===6){S.wildBlue=(S.wildBlue||0)+2;text='🔵 蓝色万能碎片 +2'}
+ else if(n===10){S.wildPurple=(S.wildPurple||0)+2;const gd=choose(gear.filter(g=>g.quality==='gold'));S.shards[gd.id]=(S.shards[gd.id]||0)+2;text='🟣 紫色万能碎片 +2 · 🟡 '+gd.name+' +2'}
+ else{S.wildGold=(S.wildGold||0)+2;const pk=choose(gear.filter(g=>g.quality==='red'&&g.variant===2));const amt=n>=20?2:1;S.shards[pk.id]=(S.shards[pk.id]||0)+amt;text='🟡 金色万能碎片 +2 · 👑 '+pk.name+' +'+amt}
  if(n>=6)text+=' · '+grantSkillShard(choose(['chrono','quixote']),1)
- if(n>=10){const g=choose(gear.filter(g=>g.quality==='red'&&g.variant===2));S.shards[g.id]=(S.shards[g.id]||0)+2;text+=' · '+g.name+' +2'}
  save();tower23();say(text)
 }
 function tower23(){
  migrate23();const t=S.tower
  popPage('塞万提斯通天塔',routes23()+'<p>本周最高 '+t.best+' 层 · 历史最高 '+t.ever+' 层 · 周一重置</p><p>当前 '+(t.floor+1)+' 层 · 生命 '+(t.hp||healthValue())+'</p>'+
  (t.pick.length?'<b>选择一项本轮祝福</b>'+t.pick.map(i=>btn('bless23('+i+')',grace23[i]+(i!==4&&t.boons.includes(i)?' · 已有，改回 25% 血':''),'full blue')).join(''):btn('climb23()','挑战第 '+(t.floor+1)+' 层','full blue'))+
- '<p>'+t.boons.map(i=>grace23[i]).join(' / ')+'</p>'+[3,6,10,15,20].map(n=>'<div class="row card"><b>'+n+' 层</b><small>万能碎片'+(n>=6?' · 神技':'')+(n>=10?' · 巅峰红装':'')+'</small>'+(t.claimed.includes(n)?'已领':t.best>=n?btn('milestone23('+n+')','领取','blue'):'未达成')+'</div>').join(''),4)
+ '<p>'+t.boons.map(i=>grace23[i]).join(' / ')+'</p>'+[3,6,10,15,20].map(n=>'<div class="row card"><b>'+n+' 层</b><small>'+(n===3?'🟢绿万能':n===6?'🔵蓝万能 · 神技':n===10?'🟣紫万能 · 🟡金装 · 神技':'🟡金万能 · 👑巅峰红装 · 神技')+'</small>'+(t.claimed.includes(n)?'已领':t.best>=n?btn('milestone23('+n+')','领取','blue'):'未达成')+'</div>').join(''),4)
 }
 function bless23(i){
  const t=S.tower
