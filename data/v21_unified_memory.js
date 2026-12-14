@@ -40,14 +40,14 @@
   function ensureWordImgMap() {
     if (!wordImgMapCache && !wordImgMapLoading) {
       wordImgMapLoading = true;
-      fetch('./data/v21_word_img_map.json?v=v22-20261214-092044').then(r => r.ok ? r.json() : {}).then(d => {
+      fetch('./data/v21_word_img_map.json?v=v22-20261214-093040').then(r => r.ok ? r.json() : {}).then(d => {
         wordImgMapCache = d || {};
         if (document.getElementById('v21-memory-unified')) window.renderV21UnifiedMemory();
       }).catch(() => { wordImgMapCache = {}; });
     }
     if (!atlasPoolCache && !atlasPoolLoading) {
       atlasPoolLoading = true;
-      fetch('./data/v20_atlas_20domains.json?v=v22-20261214-092044').then(r => r.ok ? r.json() : { items: [] }).then(d => {
+      fetch('./data/v20_atlas_20domains.json?v=v22-20261214-093040').then(r => r.ok ? r.json() : { items: [] }).then(d => {
         atlasPoolCache = (d && Array.isArray(d.items)) ? d.items.filter(x => x && x.es && x.zh && x.img) : [];
         if (document.getElementById('v21-memory-unified')) window.renderV21UnifiedMemory();
       }).catch(() => { atlasPoolCache = []; });
@@ -190,7 +190,8 @@
 
   window.getScientificVocabCount = function () {
     const pool = ensurePool();
-    return Object.values(pool).filter(it => it && !it._deleted && isValidSpanishFront(it.es) && ((it.stage >= 3 && !it.isMistake) || it.instantMastered)).length;
+    // Strictly count ONLY standalone words (kind === '单词') so custom phrases/sentences NEVER inflate CEFR vocab!
+    return Object.values(pool).filter(it => it && !it._deleted && it.kind === '单词' && isVocabWordOrPhrase(it) && isValidSpanishFront(it.es) && ((it.stage >= 3 && !it.isMistake) || it.instantMastered)).length;
   };
 
   window.removeWordFromUnifiedMemory = function (es, silent) {
@@ -328,7 +329,8 @@
     });
     const all = Object.values(pool).filter(it => it && !it._deleted);
     const filtered = all.filter(it => {
-      if (kindFilter !== 'all' && it.kind !== kindFilter) return false;
+      if (kindFilter === '单词' && it.kind !== '单词') return false;
+      if (kindFilter === '自定义' && it.kind === '单词') return false;
       const isDue = (it.dueAt || 0) <= now;
       if (!isDue) return false; // Once reviewed today (dueAt in future), strictly leave today's queue!
       if (queueFilter === 'mistake') return !!it.isMistake;
@@ -387,6 +389,8 @@
     const now = Date.now();
     const mistakeDueCnt = all.filter(x => x.isMistake && (x.dueAt || 0) <= now).length;
     const dueCnt = all.filter(x => (x.dueAt || 0) <= now).length;
+    const wordOnlyTotal = all.filter(x => x.kind === '单词' && isVocabWordOrPhrase(x)).length;
+    const customMasteredCnt = all.filter(x => x.kind !== '单词' && ((x.stage >= 3 && !x.isMistake) || x.instantMastered)).length;
     const sciVocabCnt = window.getScientificVocabCount();
     const queue = getActiveQueue();
     // LOCK activeCardId: keep showing the exact same card while user reads/reveals it!
@@ -439,9 +443,10 @@
           <div class="text-[var(--muted-foreground)]">⏰ 今日待复习</div>
           <div class="text-2xl font-black mt-1 text-[var(--primary)] g-num">${dueCnt}</div>
         </div>
-        <div class="card-elevated rounded-2xl p-3.5" title="严格按艾宾浩斯第3阶(4天+)或直接标记熟透计入真实掌握词汇量">
-          <div class="text-[var(--muted-foreground)]">🧠 科学掌握词汇量</div>
-          <div class="text-2xl font-black mt-1 text-green-600 g-num">${sciVocabCnt} <span class="text-xs font-normal text-[var(--muted-foreground)]">/ ${all.length}</span></div>
+        <div class="card-elevated rounded-2xl p-3.5" title="严格仅统计独立单词（艾宾浩斯第3阶4天+或标记本来就很熟）；自定义表达不计入词汇量">
+          <div class="text-[var(--muted-foreground)]">🧠 科学掌握词汇量（仅单词）</div>
+          <div class="text-2xl font-black mt-1 text-green-600 g-num">${sciVocabCnt} <span class="text-xs font-normal text-[var(--muted-foreground)]">/ ${wordOnlyTotal} 词</span></div>
+          ${customMasteredCnt > 0 ? `<div class="text-[10px] text-[var(--muted-foreground)] mt-0.5">✨ 自定义表达已熟 ${customMasteredCnt} 条</div>` : ''}
         </div>
       </div>
 
@@ -533,8 +538,8 @@
           ).join('')}
         </div>
         <div class="flex flex-wrap gap-1">
-          ${[['all','全部'],['单词','词'],['搭配','搭'],['自定义','自定义'],['句式','句'],['语法','语']].map(([k, lb]) =>
-            `<button type="button" onclick="window._v21MemKind('${k}')" class="px-2.5 py-1 rounded-lg font-bold border cursor-pointer ${kindFilter === k ? 'bg-[var(--foreground)] text-[var(--background)] border-[var(--foreground)]' : 'bg-[var(--content)] border-[var(--border)]'}">${lb}</button>`
+          ${[['all','全部'],['单词','词'],['自定义','自定义']].map(([k, lb]) =>
+            `<button type="button" onclick="window._v21MemKind('${k}')" class="px-3 py-1 rounded-lg font-bold border cursor-pointer ${kindFilter === k ? 'bg-[var(--foreground)] text-[var(--background)] border-[var(--foreground)]' : 'bg-[var(--content)] border-[var(--border)]'}">${lb}</button>`
           ).join('')}
         </div>
       </div>
@@ -628,7 +633,7 @@
                 <div>✅ 记住了</div><div class="text-[10px] opacity-80 mt-0.5">${INTERVALS_DAYS[Math.min(6, (cur.stage || 0) + 1)]}天后复习 (+10)</div>
               </button>
               <button type="button" onclick="window._v21MemGrade('${cur.id}', 3)" class="py-3 px-2 rounded-2xl bg-sky-500/12 border border-sky-500/40 text-sky-700 dark:text-sky-300 font-black cursor-pointer">
-                <div>⚡ 本来就很熟</div><div class="text-[10px] opacity-80 mt-0.5">掌握词+1 · 30天后</div>
+                <div>⚡ 本来就很熟</div><div class="text-[10px] opacity-80 mt-0.5">${cur.kind === '单词' ? '掌握词+1 · 30天后' : '标熟 · 30天后复检'}</div>
               </button>
             </div>
           ` : `
@@ -637,7 +642,7 @@
                 ${qz.mode === 'flash' ? '👀 查看中文释义与例句' : '👀 不确定？直接看答案'}
               </button>
               <button type="button" onclick="window._v21MemGrade('${cur.id}', 3)" class="py-3 rounded-2xl bg-sky-500/12 border border-sky-500/40 text-sky-700 dark:text-sky-300 font-black cursor-pointer">
-                ⚡ 本来就很熟 (+1)
+                ${cur.kind === '单词' ? '⚡ 本来就很熟 (+1词)' : '⚡ 本来就很熟'}
               </button>
             </div>
           `}
@@ -764,7 +769,9 @@
         state.srs[id] = { stage: 6, lastSeen: now };
       }
       if (typeof playSfx === 'function') playSfx('ok');
-      if (typeof window.showXpFloat === 'function') window.showXpFloat('⚡ 已直接计入科学掌握词汇量 +1！');
+      if (typeof window.showXpFloat === 'function') {
+        window.showXpFloat(it.kind === '单词' ? '⚡ 已直接计入科学掌握词汇量 +1！' : '⚡ 已标为熟透（自定义表达不计入词汇量，30天后复检）');
+      }
     } else {
       it.stage = Math.min(6, (it.stage || 0) + 1);
       it.streak = (it.streak || 0) + 1;
