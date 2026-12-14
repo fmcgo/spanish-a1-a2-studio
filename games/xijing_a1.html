@@ -567,6 +567,50 @@ header{
 }
 .dungPortal36:hover{transform:translate(-50%,-106%) scale(1.04);filter:brightness(1.1)}
 
+/* ===== a38: Live 3D AI Teammate Overhead Bubbles, Big Floating Combat Numbers, Captain Tactics Toggle & Ambush Flash ===== */
+.tacticBtn38{
+  margin-left:auto;padding:2px 8px;border-radius:999px;font-size:10.5px;font-weight:800;
+  cursor:pointer;border:1px solid rgba(253,224,71,.75);white-space:nowrap;flex:none;
+  background:linear-gradient(135deg,#b45309,#d97706);color:#fef9c3;
+  box-shadow:0 2px 6px rgba(0,0,0,.28);transition:transform .12s,filter .12s;
+}
+.tacticBtn38.guard{background:linear-gradient(135deg,#1d4ed8,#0284c7);border-color:#93c5fd;color:#eff6ff}
+.tacticBtn38:hover{transform:scale(1.04);filter:brightness(1.1)}
+
+.mateBubble38{
+  position:absolute;z-index:9;pointer-events:none;
+  padding:4px 9px;border-radius:11px;font-size:11.5px;font-weight:800;white-space:nowrap;
+  box-shadow:0 4px 14px rgba(0,0,0,.34);transform:translate(-50%,-100%);
+  animation:bubblePop38 1.45s cubic-bezier(.2,.85,.3,1) forwards;
+}
+.mateBubble38.atk{background:linear-gradient(135deg,#ea580c,#dc2626);color:#fff7ed;border:1.5px solid #fde047}
+.mateBubble38.shield{background:linear-gradient(135deg,#1d4ed8,#0284c7);color:#eff6ff;border:1.5px solid #93c5fd}
+.mateBubble38.heal{background:linear-gradient(135deg,#15803d,#16a34a);color:#f0fdf4;border:1.5px solid #86efac}
+.mateBubble38.miss{background:linear-gradient(135deg,#991b1b,#b91c1c);color:#fef2f2;border:1.5px solid #fca5a5}
+.mateBubble38.combo{background:linear-gradient(135deg,#ca8a04,#ea580c);color:#fffbeb;border:2px solid #fef08a;font-size:13px}
+
+.floatNum38{
+  position:absolute;z-index:10;pointer-events:none;font:900 22px/1 Georgia,system-ui,sans-serif;
+  text-shadow:0 2px 8px rgba(0,0,0,.65),0 0 2px #000;transform:translate(-50%,-50%);
+  animation:floatDmg38 1.05s cubic-bezier(.16,.85,.3,1) forwards;
+}
+.floatNum38.dmg{color:#fb923c}
+.floatNum38.aoe{color:#fde047;font-size:24px}
+.floatNum38.heal{color:#4ade80}
+.floatNum38.block{color:#38bdf8;font-size:16px}
+
+@keyframes bubblePop38{
+  0%{opacity:0;transform:translate(-50%,-70%) scale(.75)}
+  16%{opacity:1;transform:translate(-50%,-108%) scale(1.04)}
+  78%{opacity:1;transform:translate(-50%,-114%) scale(1)}
+  100%{opacity:0;transform:translate(-50%,-135%) scale(.92)}
+}
+@keyframes floatDmg38{
+  0%{opacity:0;transform:translate(-50%,-30%) scale(.65)}
+  22%{opacity:1;transform:translate(-50%,-75%) scale(1.15)}
+  100%{opacity:0;transform:translate(-50%,-145%) scale(.95)}
+}
+
 @media(max-width:650px){
  .paper.battle .duel{padding:8px 34px 0 8px}
  .battle .duel>.row{padding:5px 8px}
@@ -1973,7 +2017,7 @@ function fight(){
   else maxhp=enemyHP=Math.round(maxhp*(0.95+S.dungeon33.active.floor*0.14));
  }
  if(!hall37&&S.npc27&&S.npc27.buff>0){S.npc27.buff--;maxLife=life=Math.round(maxLife*1.15);sp=Math.min(MAX_SP,sp+2);save()}
- if(hall37&&['keeper','eliteA','eliteB'].includes(hall37.run.fightId)){elite=true;shield=2;enemyHP=maxhp=Math.round(maxhp*1.28)}
+ if(hall37&&isDungeonGateElite38(hall37.run)){const fl38=hall37.run.floor||1;const em38=[1,2.2,2.4,2.6,2.9,1][fl38]||2.2;elite=true;shield=fl38>=3?3:2;enemyHP=maxhp=Math.round(maxhp*em38)}
  if(typeof initBattleSquad34==='function')initBattleSquad34(n);
  quick37=0;startStats23();rankGap=1+Math.abs(xpLevel()-((elite?combat.high:combat.low)));nextQ()
 }
@@ -2077,6 +2121,9 @@ function answer(k){
  if(rare33?.kind==='goblin')damage=5
  if(combat.tier===0)damage=Math.max(damage,maxLife+5)
  if(combat.tier===1)damage=Math.max(damage,Math.ceil(maxLife*(ok?.22:.52)))
+ if(hall37&&isDungeonGateElite38(hall37.run))damage=Math.round(damage*1.28);
+ if(partyRun34&&rage>0&&rage%3===0){damage=Math.round(damage*1.45);msg+=' · ⚡ 首领蓄力全屏震爆！';spawnArenaFx38('miss','⚡ 首领暗影震爆！',68,26,false)}
+ if(partyRun34&&typeof coopShieldIntercept38==='function'){const ic38=coopShieldIntercept38(damage);damage=ic38.dmg;msg+=ic38.note}
  damage=Math.round(damage*(1-bond23(5,.06,.12)));if(frozen>performance.now()){msg+=' · 时停打断';frozen=0}
  else if(Math.random()<Math.min(.32,S.attrs[3]*.006)){msg+=' · 闪避'}
  else if(guard){guard--;const br=learned(2),stb=learned(9);const pct=(br>=10?1.0:.40+br*.06)+(stb?(.10+stb*.04):0);let back=Math.round(Math.min(damage,520)*skillFactor()*pct);enemyHP=Math.max(0,enemyHP-back);if(stb>=5)rage=Math.max(0,rage-1);msg+=' · 格挡反伤 '+back}
@@ -2612,15 +2659,13 @@ function openDungeonHub33(mapId) {
   ensureDungeonGuardState36();
   const hasRelay = !!S.dungeon33.relay[mapId];
   const beatGuard = !!S.dungeon33.guardDefeated[mapId];if(!beatGuard)return guardGate37(mapId)
-  dialog('<div class="tag">禁飞结界 · 5层立体迷宫通道</div><h2>' + def.name + '</h2>'
-    + '<div class="card33 dark"><b>' + (beatGuard ? '🌀 守卫已击败 · 直通第 5 层深层通道已敞开！' : '⛔ 进入深层后飞行服失效 · 击败守卫可直通 5F') + '</b><p>' + def.desc + '</p>'
-    + '<p style="margin-top:6px">• <b>1F–2F</b>　击败守门精英，依照石碑提示选择光门<br>• <b>3F–4F</b>：营地回血、中继水晶与黑市，4F 闪光率为 1F 的 3 倍<br>• <b>5F</b>：击败【' + def.bossName + '】开终极通关宝箱！</p></div>'
+  dialog('<div class="tag">禁飞结界 · 5层地下室逐层探险</div><h2>' + def.name + '</h2>'
+    + '<div class="card33 dark"><b>🌀 地下室 B1F 入口已敞开（必须从 1F 一层层打到 5F！）</b><p>' + def.desc + '</p>'
+    + '<p style="margin-top:6px">• <b>暗雷遇怪</b>：1F–5F 每层均存在不可见暗雷，步步惊心无法绕路<br>• <b>强力守门精英</b>：击败 B1F/B3F/B4F 显形守门精英方可解锁下层石阶<br>• <b>英雄 3 人组队</b>：AI 队友真 3D 轮流冲锋/援护/群奶，通关双倍掉落 + 协力宝箱！</p></div>'
     + '<div class="pouchBar33"><span>✨ 变异诱饵 ×' + (S.items33.lure || 0) + '</span><span>📜 保底卷轴 ×' + (S.items33.scroll || 0) + '</span></div>'
     + '<div class="actions">'
-    + (beatGuard ? btn('begin37(' + mapId + ',5)', '👑 经深层通道直闯 5F 终极首领殿堂！', 'full') : '')
-    + btn('begin37(' + mapId + ',1)', '🏰 单人 3 宠从 1F 逐层深入', beatGuard ? 'blue full' : 'full')
-    + btn('openPartyLobby34(' + mapId + ')', '🤝 开启 3 人 AI 组队多怪副本', 'blue full')
-    + (hasRelay ? btn('begin37(' + mapId + ',3)', '🔑 从 3F 中继层切入', 'blue full') : '')
+    + btn('begin37(' + mapId + ',1)', '🏰 单人 3 宠从 B1F 逐层深入', 'full')
+    + btn('openPartyLobby34(' + mapId + ')', '🤝 3 人 AI 组队英雄地宫（双倍掉落 + 协力宝箱）', 'blue full')
     + btn('shut()', '返回场景走动', 'plain full') + '</div>');
 }
 
@@ -3468,7 +3513,7 @@ function initBattleSquad34(n) {
   deathReport34 = null;
   enemies34 = null;
   // Spawn Multi-Enemy Tactical Squad (1 Main Boss + 2 Minions) in Co-op OR Dungeon 3F-5F!
-  const isDungMulti = !!(S.dungeon33?.active && S.dungeon33.active.mapId === n && S.dungeon33.active.floor >= 3);
+  const isDungMulti = !!(S.dungeon33?.active && S.dungeon33.active.mapId === n && (S.dungeon33.active.floor >= 5 || (S.dungeon33.active.floor >= 3 && isDungeonGateElite38(S.dungeon33.active))));
   if (partyRun34 || isDungMulti) {
     const mHp = Math.round(maxhp * 0.38);
     enemies34 = {
@@ -3478,7 +3523,7 @@ function initBattleSquad34(n) {
         { id: 1, name: '🛡️ 岩甲盾灵', role: 'guard', desc: '首领单体减伤35%', hp: Math.round(mHp * 1.15), maxHp: Math.round(mHp * 1.15) }
       ]
     };
-    if (partyRun34) maxhp = enemyHP = Math.round(maxhp * 1.25);
+    if (partyRun34) maxhp = enemyHP = Math.round(maxhp * 1.45);
   }
 }
 
@@ -3494,7 +3539,7 @@ function partyStripHtml34() {
   if (!partyRun34) return '';
   const me = '<div class="mateBox34"><img src="' + pic23(S.ally) + '"><div style="flex:1;min-width:0"><b>⭐ '+escape23(S.career37.title||'你')+'</b><div class="mateHp34"><i style="width:' + Math.round(100 * life / maxLife) + '%"></i></div></div></div>';
   const mates = partyRun34.mates.map(m => '<div class="mateBox34 ' + (m.alive ? '' : 'down') + '"><img src="' + pic23(m.petId) + '"><div style="flex:1;min-width:0"><b>' + m.roleLbl.slice(0, 2) + ' ' + m.name.split(' ')[0] + '</b><div class="mateHp34"><i style="width:' + Math.round(100 * m.hp / m.maxHp) + '%"></i></div></div></div>').join('');
-  return '<div class="partyStrip34" id="partyStrip34">' + me + mates + '</div>';
+  return '<div class="partyStrip34" id="partyStrip34">' + me + mates + (typeof tacticBtnHtml38==='function'?tacticBtnHtml38():'') + '</div>';
 }
 
 function minionsHtml34() {
@@ -3561,47 +3606,58 @@ function stepPartyAndMinionsTurn34() {
     enemyHP = Math.min(maxhp, enemyHP + healB);
     logs.push('🌿 护卫【治愈圣灵】为首领回复 +' + healB + ' HP');
   }
-  // 2. AI Teammates real turn-by-turn Spanish answering!
+  // 2. AI Teammates staggered 3D turn-by-turn actions + overhead Spanish bubbles + Captain Tactics!
   if (partyRun34 && enemyHP > 0) {
     partyRun34.boost = 1;
-    for (const m of partyRun34.mates) {
-      if (!m.alive) continue;
+    const isFocus = partyTactic38 === 'focus';
+    const dmgMult = isFocus ? 1.30 : 0.92;
+    const supMult = isFocus ? 1.0 : 1.35;
+    partyRun34.mates.forEach((m, slotIdx) => {
+      if (!m.alive || enemyHP <= 0) return;
+      const delay = 160 + slotIdx * 390;
+      const nm = m.name.split(' ')[0];
       const aiOk = Math.random() < m.acc;
-      if (aiOk) {assistPulse35=performance.now()+650;
+      if (aiOk) {
+        assistPulse35 = performance.now() + 850 + slotIdx * 300;
         if (m.role === 'tank') {
-          partyRun34.shields = Math.min(2, (partyRun34.shields || 0) + 1);
-          guard = Math.min(2, guard + 1);
-          const d = Math.round(power() * 0.42);
-          enemyHP = Math.max(0, enemyHP - d);
-          logs.push('🛡️ <b>' + m.name.split(' ')[0] + '答对</b> ' + m.okQuote + '（全队套盾 & 击中 −' + d + '）');
+          partyRun34.shields = Math.min(3, (partyRun34.shields || 0) + (isFocus ? 1 : 2));
+          guard = Math.min(3, guard + 1);
+          const d = Math.round(power() * 0.58 * dmgMult);
+          const rt = isFocus && enemies34 && enemies34.target >= 0 ? routeHit34(d) : { hitBoss: d, note: '' };
+          enemyHP = Math.max(0, enemyHP - rt.hitBoss);
+          scheduleMateAnim38(slotIdx, 'shield', delay, '🛡️ ' + nm + '：¡Escudo! 援护套盾', '−' + d, 'dmg');
+          logs.push('🛡️ <b>' + nm + '答对</b> ' + m.okQuote + '（全队援护盾 & 盾击 −' + d + rt.note + '）');
         } else if (m.role === 'heal') {
-          const hpP = Math.round(maxLife * 0.14);
+          const hpP = Math.round(maxLife * 0.16 * supMult);
           life = Math.min(maxLife, life + hpP);
-          for (const o of partyRun34.mates) if (o.alive) o.hp = Math.min(o.maxHp, o.hp + Math.round(o.maxHp * 0.14));
-          partyRun34.boost = 1.15;
-          logs.push('🌿 <b>' + m.name.split(' ')[0] + '答对</b> ' + m.okQuote + '（全队回血 +' + hpP + ' & 下击+15%）');
+          for (const o of partyRun34.mates) if (o.alive) o.hp = Math.min(o.maxHp, o.hp + Math.round(o.maxHp * 0.16 * supMult));
+          partyRun34.boost = isFocus ? 1.22 : 1.15;
+          scheduleMateAnim38(slotIdx, 'heal', delay, '🌿 ' + nm + '：¡Cura! 全队回血', '+' + hpP + ' HP', 'heal');
+          logs.push('🌿 <b>' + nm + '答对</b> ' + m.okQuote + '（全队回血 +' + hpP + ' & 下击增伤）');
         } else {
-          const d = Math.round(power() * 0.62);
+          const d = Math.round(power() * 0.88 * dmgMult);
           enemyHP = Math.max(0, enemyHP - d);
-          const aoeNote = applyAoeToMinions34(d, 0.9, '迪亚哥');
-          logs.push('🔥 <b>' + m.name.split(' ')[0] + '答对</b> ' + m.okQuote + '（群攻首领 −' + d + aoeNote + '）');
+          const aoeNote = applyAoeToMinions34(d, 0.95, nm);
+          scheduleMateAnim38(slotIdx, 'atk', delay, '🔥 ' + nm + '：¡Fuego! 烈焰群攻', '−' + d + ' AOE', 'aoe');
+          logs.push('🔥 <b>' + nm + '答对</b> ' + m.okQuote + '（群攻首领 −' + d + aoeNote + '）');
         }
       } else {
-        const chip = Math.round(m.maxHp * 0.18);
+        const chip = Math.round(m.maxHp * 0.16);
         m.hp = Math.max(0, m.hp - chip);
         if (m.hp <= 0) m.alive = false;
-        logs.push('⚠️ <b>' + m.name.split(' ')[0] + '答错了！</b>' + m.failQuote + '（受创 −' + chip + '）');
+        scheduleMateAnim38(slotIdx, 'miss', delay, '❌ ' + nm + '：¡Ayuda! 救我！', '−' + chip, 'dmg');
+        logs.push('⚠️ <b>' + nm + '答错了！</b>' + m.failQuote + '（受创 −' + chip + '）');
         if (!pendingRescue34 && m.alive) {
           pendingRescue34 = {
             mateKey: m.key,
-            mateName: m.name.split(' ')[0],
+            mateName: nm,
             quote: m.failQuote,
             q: drawQuestion23(S.here <= 15 ? S.here : 1, S.turns[S.here] || 0),
             done: false
           };
         }
       }
-    }
+    });
     refreshPartyUI34();
   }
   return logs.length ? '<br>' + logs.join('<br>') : '';
@@ -3634,6 +3690,7 @@ function answerRescueQuiz34(idx) {
     if(partyRun34?.mates.length===2)S.career37.rescue++;const comboD = adjustedHit(Math.round(power() * 1.35*(theme37()===3?1.3:1)));save();
     enemyHP = Math.max(0, enemyHP - comboD);
     const aoeNote = applyAoeToMinions34(comboD, 1.0, '默契合击');
+    if (typeof triggerCoopCombo38 === 'function') triggerCoopCombo38(comboD);
     bars(); refreshPartyUI34();
     if (box) box.innerHTML = '<b>🤝 救场纠错大成功！</b>替 ' + r.mateName + ' 改对【' + r.q.answer + '】，队友回血 +25% 并发动全队<b>默契群攻合击 −' + comboD + '</b>' + aoeNote + '！';
     if (!enemyHP) endFight(true);
@@ -3646,11 +3703,13 @@ function settleCoopReward34(win) {
   if (!partyRun34) return;
   const run = partyRun34;
   if (win) {
-    if(run.mates.length===2)daily37().counts[4]=1;S.ore += 7; S.iron += 3;
-    S.wildPurple = (S.wildPurple || 0) + 1;
-    const skMsg = Math.random() < 0.55 ? '<br>' + grantSkillShard(Math.random() < 0.5 ? 'chrono' : 'quixote', 1) : '';
+    if(run.mates.length===2)daily37().counts[4]=1;S.ore += 12; S.iron += 6;
+    S.wildPurple = (S.wildPurple || 0) + 1; S.wildGold = (S.wildGold || 0) + 1;
+    const skMsg = Math.random() < 0.65 ? '<br>' + grantSkillShard(Math.random() < 0.5 ? 'chrono' : 'quixote', 1) : '';
+    let redMsg = '';
+    if (Math.random() < 0.35) { const rg = choose(gear.filter(g => g.quality === 'red' && g.variant !== 2)); if (rg) { S.shards[rg.id] = (S.shards[rg.id] || 0) + 1; redMsg = '<br>🔴 协力宝箱稀世掉落 · ' + rg.name + '碎片 +1'; } }
     const tm = grantTreasureMap33(0, true);
-    logReward = '🤝 <b>【3人组队副本通关奖励】</b><br>⛏️ 矿石 +7 · 🔩 精铁 +3 · 🟣 紫色万能碎片 +1' + (tm ? ' · ' + tm : '') + skMsg;
+    logReward = '🤝 <b>【3人英雄组队 · 双倍与协力宝箱】</b><br>⛏️ 矿石 +12 · 🔩 精铁 +6 · 🟣紫+🟡金万能碎片各 +1' + (tm ? ' · ' + tm : '') + skMsg + redMsg;
   }
   partyRun34 = null;
   enemies34 = null;
@@ -3821,6 +3880,100 @@ function syncMobileMapDensity36() {
     const sp = document.querySelector('#pin' + n + ' .mapName');
     if (sp) sp.textContent = compact ? shortNames[n] : labels[n];
   }
+}
+
+// ===== a38: Strict 1F->5F Dungeon Ambush + Tougher Gatekeeper Elites + True 3D Staggered AI Co-op Combat, Overhead Bubbles & Captain Tactics =====
+var mateAnim38 = [null, null];
+var comboRush38 = 0;
+var partyTactic38 = 'focus'; // 'focus' (⚔️ 全力集火 +30% AI伤) | 'guard' (🛡️ 稳健保命 +35% 护盾/群奶)
+
+function togglePartyTactic38() {
+  partyTactic38 = partyTactic38 === 'focus' ? 'guard' : 'focus';
+  const btnEl = document.getElementById('tacticBtn38');
+  if (btnEl) {
+    btnEl.className = 'tacticBtn38' + (partyTactic38 === 'guard' ? ' guard' : '');
+    btnEl.textContent = partyTactic38 === 'focus' ? '⚔️ 集火' : '🛡️ 保命';
+  }
+  say(partyTactic38 === 'focus' ? '⚔️ 队长指令：全力集火！（队友伤害 +30%，优先打击锁定目标）' : '🛡️ 队长指令：稳健保命！（队友护盾援护与群奶 +35%）');
+}
+
+function tacticBtnHtml38() {
+  if (!partyRun34) return '';
+  return '<button type="button" id="tacticBtn38" class="tacticBtn38' + (partyTactic38 === 'guard' ? ' guard' : '') + '" onclick="togglePartyTactic38()" title="一键切换队长战术指令">' + (partyTactic38 === 'focus' ? '⚔️ 集火' : '🛡️ 保命') + '</button>';
+}
+
+function spawnArenaFx38(cls, text, leftPct, topPct, isNum = false) {
+  const box = pop?.querySelector('.duel');
+  if (!box) return;
+  const el = document.createElement('div');
+  el.className = (isNum ? 'floatNum38 ' : 'mateBubble38 ') + cls;
+  el.style.left = leftPct + '%';
+  el.style.top = topPct + '%';
+  el.textContent = text;
+  box.append(el);
+  setTimeout(() => el.remove(), isNum ? 1100 : 1520);
+}
+
+function scheduleMateAnim38(slot, kind, delayMs, bubbleTxt, numTxt, numCls) {
+  const trigger = () => {
+    const now = performance.now();
+    mateAnim38[slot] = { kind, start: now, until: now + 780 };
+    const leftX = slot === 0 ? 22 : 16;
+    const topY = slot === 0 ? 50 : 62;
+    if (bubbleTxt) spawnArenaFx38(kind, bubbleTxt, leftX, topY, false);
+    if (numTxt) {
+      const onAlly = (numCls === 'heal' || numCls === 'block');
+      const fxX = onAlly ? 24 + slot * 4 : 68 + slot * 4;
+      const fxY = onAlly ? 58 - slot * 6 : 42 + slot * 8;
+      spawnArenaFx38(numCls || 'dmg', numTxt, fxX, fxY, true);
+    }
+  };
+  if (delayMs <= 0) trigger();
+  else setTimeout(() => { if (!doneFight || kind === 'combo') trigger(); }, delayMs);
+}
+
+function triggerCoopCombo38(dmg) {
+  const now = performance.now();
+  comboRush38 = now + 850;
+  mateAnim38[0] = { kind: 'combo', start: now, until: now + 850 };
+  mateAnim38[1] = { kind: 'combo', start: now, until: now + 850 };
+  spawnArenaFx38('combo', '🤝 三宠默契合体大招！', 46, 38, false);
+  spawnArenaFx38('aoe', '−' + dmg + ' ALL!', 70, 44, true);
+}
+
+function isDungeonGateElite38(run) {
+  if (!run) return false;
+  return ['keeper', 'keeper3', 'eliteA', 'trap'].includes(run.fightId);
+}
+
+function dungeonAmbushDist38(floor) {
+  // Natural step pace matching outside maps — tighter on deeper floors!
+  return Math.max(3.6, 5.4 - floor * 0.28) + Math.random() * 2.8;
+}
+
+function triggerDungeonAmbush38(h) {
+  const r = h.run;
+  h.path = []; h.goal = null; h.walk = false;
+  h.stepLeft38 = dungeonAmbushDist38(r.floor);
+  r.fightId = 'ambush38';
+  r.enemy = choose(stock[r.mapId]);
+  r.loc = { x: h.x, y: h.y };
+  say('⚡ 暗雷遇怪！地下室 B' + r.floor + 'F 魔物突袭！');
+  combat37(r, false, false);
+}
+
+// Intercept incoming Boss damage with Carlos's active Party Shield!
+function coopShieldIntercept38(damage) {
+  if (!partyRun34 || !partyRun34.shields || partyRun34.shields <= 0) return { dmg: damage, note: '' };
+  const carlos = partyRun34.mates.find(m => m.role === 'tank' && m.alive);
+  if (!carlos) return { dmg: damage, note: '' };
+  partyRun34.shields--;
+  const cut = partyTactic38 === 'guard' ? 0.78 : 0.70;
+  const blocked = Math.round(damage * cut);
+  const rem = Math.max(12, damage - blocked);
+  const slot = partyRun34.mates.indexOf(carlos);
+  scheduleMateAnim38(Math.max(0, slot), 'shield', 0, '🛡️ 卡洛斯援护挡伤！', '🛡️格挡−' + blocked, 'block');
+  return { dmg: rem, note: ' · 🛡️ 卡洛斯援护格挡 ' + Math.round(cut * 100) + '%（仅受 ' + rem + ' 伤）' };
 }
 
 function migrate23(){
@@ -4361,22 +4514,35 @@ function paint23(a,now){
  function extraModel35(uObj,isFoe){
   const m=GLcache[uObj.key];if(!m)return;
   const bx=(isFoe?sep:-sep)+uObj.dx,by=ty+(isFoe?.29:-.31)+uObj.dy;
-  const pulse=!isFoe&&assistPulse35>now?Math.max(0,Math.sin(((assistPulse35-now)/650*1.24-uObj.slot*.2)*PI))*.9:0;
+  const ma=!isFoe&&Array.isArray(mateAnim38)?mateAnim38[uObj.slot]:null;
+  const maP=ma&&ma.until>now?Math.sin(((now-ma.start)/(ma.until-ma.start))*PI):0;
+  const isRush=ma&&(ma.kind==='atk'||ma.kind==='combo');
+  const isSup=ma&&(ma.kind==='shield'||ma.kind==='heal');
+  const isMiss=ma&&ma.kind==='miss';
+  const pulse=!isFoe&&!maP&&assistPulse35>now?Math.max(0,Math.sin(((assistPulse35-now)/650*1.24-uObj.slot*.2)*PI))*.9:0;
   if(isFoe&&a.point37&&!uObj.ko)a.point37(uObj.slot,bx,by,ground+.8*uObj.scale)
   const knocked37=(isFoe?age(attack):age(counter))<.45&&(isFoe?(a.focus37===uObj.slot||time<.55):true)?hit:0;
   const idle=uObj.ko?0:sin(clock*3.0+uObj.phase)*motion;
   const base=(1.55*uObj.scale)/Math.max(m.height,m.width*.81);
-  const z=ground-m.foot*base+intro*.42+pulse*.34;
+  const dashX=isRush?maP*2.55:isSup?maP*.65:isMiss?-maP*.32:pulse*.82;
+  const leapZ=isRush?maP*.58:isSup?maP*.44:pulse*.34;
+  const z=ground-m.foot*base+intro*.42+leapZ;
   const breathe=idle*.028;
   const angle=(isFoe?-.68:.74)+.065*idle;
-  const tilt=uObj.ko?(isFoe?-1.28:1.28):pulse*(isFoe?-.32:.32);
+  const tilt=uObj.ko?(isFoe?-1.28:1.28):isMiss?-.45*maP:(isRush?maP*.46:pulse*.32)*(isFoe?-1:1);
   const blink=motion*Math.max(0,1-Math.abs((clock+uObj.phase)%3.9-.14)*18)*.46;
   const shutEye=uObj.ko?.94:blink;
-  g.uniform1f(u.flash,pulse*.4+knocked37*.6);
+  g.uniform1f(u.flash,(isRush||isSup?maP*.65:pulse*.4)+knocked37*.6);
   if(u.aura33)g.uniform1f(u.aura33,uObj.shiny?1:0);
   g.uniform4f(u.pose,clock*3.2+uObj.phase,m.eyeZ||m.height*.63,shutEye,1);
-  draw(uObj.key,bx+(isFoe?1:-1)*knocked37*.21+pulse*.82,by,z+(uObj.ko?.24:0),base*(1-breathe*.6),base,base*(1+breathe),angle,0,tilt);
+  const px=bx+(isFoe?1:-1)*knocked37*.21+dashX;
+  draw(uObj.key,px,by,z+(uObj.ko?.24:0),base*(1-breathe*.6),base,base*(1+breathe),angle,0,tilt);
   g.uniform4f(u.pose,0,0,0,0);g.uniform1f(u.flash,0);if(u.aura33)g.uniform1f(u.aura33,0);
+  if(maP>.12&&!uObj.ko){
+   if(isRush){for(let k=0;k<4;k++){const ca=clock*6+k*1.57;fx(enemyX+cos(ca)*.65,ty+.2+sin(ca)*.35,ground+.7+maP*.4,.085,ma.kind==='combo'?gold:hot)}}
+   else if(ma.kind==='shield'){ring(heroX,ground+.38,.95+maP*.35,mint,.28,ty-.25,clock*3,'halo')}
+   else if(ma.kind==='heal'){ring(px,ground+.3+maP*.5,.72+maP*.25,mint,0,by,clock*4,'halo');ring(heroX,ground+.35+maP*.45,.88,mint,0,ty-.28,-clock*3,'halo')}
+  }
  }
  if(a.evolve)model(!still&&elapsed<1.29?a.hero:a.enemy,false)
  else{
@@ -4858,8 +5024,7 @@ function decor37(h){
  }
  const gate={gate:true}
  if(f===1){
- enemy('roamA',-4.63,-.82,'巡逻',0,.69);enemy('roamB',4.68,.41,'巡逻',1,.63)
- enemy('keeper',0,1.67,'守门精英',2)
+ enemy('keeper',0,1.72,'1F 守门精英',2)
  if(!a.cache)add('cache',-4.21,2.95,'铭文宝箱','relic37',1.13)
  add('stairs',0,3.75,a.passed?'下潜 2F':'2F · 封印',null,1,{gate:true,lock:!a.passed})
  }else if(f===2){
@@ -4871,12 +5036,13 @@ function decor37(h){
  if(a.shortcut&&!a.cache)add('bonus',-3.86,-2.91,'捷径宝箱','relic37',1.1)
  add('fire',-2.68,.19,'篝火 · 45%','camp37',1.41)
  add('trader',2.95,.24,'黑市游商','merchant37',2.1)
- add('relay',-3.28,3.04,S.dungeon33.relay[r.mapId]?'中继已亮':'中继水晶','beacon37',1.74)
- add('stairs',0,3.73,'前往 4F',null,1,gate)
+ add('relay',-3.28,2.95,a.blessed?'圣泉已祈福':'圣泉祝福晶','beacon37',1.74)
+ enemy('keeper3',0,1.88,'3F 守门精英',1)
+ add('stairs',0,3.75,a.passed?'前往 4F':'4F · 封印',null,1,{gate:true,lock:!a.passed})
  }else if(f===4){
- enemy('eliteA',-3.42,-1.52,'游荡精英',2,1.13);enemy('eliteB',3.42,-1.52,'游荡精英',1,1.13)
+ enemy('eliteA',0,1.78,'4F 重甲精英',2)
  add('evac',-4.28,-4.26,'安全撤离','beacon37',1.2,gate)
- add('stairs',0,3.74,'下潜 5F',null,1,gate)
+ add('stairs',0,3.75,a.passed?'下潜 5F':'5F · 封印',null,1,{gate:true,lock:!a.passed})
  }else if(!a.victory){
  enemy('boss',0,1.04,DUNGEON_DEFS33[r.mapId].bossName,0)
  for(const [i,key] of ['jade37','basalt37'].entries())add('wing'+i,i?2.25:-2.25,-.42,i?'岩甲盾灵':'翡翠图腾',key,1.58,{mob:true})
@@ -4899,7 +5065,7 @@ function floor37(r,resume=false){
  if(!resume)r.loc=null
  r.step='walk'
  const f=r.floor,loc=r.loc&&free37(f,r.loc.x,r.loc.y)?r.loc:{x:0,y:-4.75}
- const h=hall37={run:r,...loc,fx:loc.x-.52,fy:loc.y-.22,step:0,yaw:Math.PI,path:[],objects:[],loaded:false}
+ const h=hall37={run:r,...loc,fx:loc.x-.52,fy:loc.y-.22,step:0,stepLeft38:dungeonAmbushDist38(f),yaw:Math.PI,path:[],objects:[],loaded:false}
  $('vault37')?.remove()
  document.body.classList.add('below37')
  main.insertAdjacentHTML('beforeend','<section id="vault37"><div id="vaultScene37"></div><div id="status37"></div><button class="take37" onclick="bag37()">战利品 · 撤离</button><div class="ribbon37">'+sites37[r.mapId][0]+' · B'+f+'F<b>'+floorLabel37(r)+'</b>禁止飞行</div><div class="clueEs33" id="hint37"></div><span id="hero37">▼</span></section>')
@@ -4947,6 +5113,7 @@ function tick37(dt,t){
  if(delta>.78){h.fx+=(h.x-h.fx)*(1-.78/delta);h.fy+=(h.y-h.fy)*(1-.78/delta)}
  if(!free37(f,h.fx,h.fy)){h.fx=prev.x;h.fy=prev.y}
  h.run.loc={x:h.x,y:h.y}
+ if(!(f===5&&h.run.room.victory)&&!h.noAmbush38){h.stepLeft38=(h.stepLeft38??dungeonAmbushDist38(f))-moved;if(h.stepLeft38<=0){triggerDungeonAmbush38(h);return}}
  }else if(h.wasMoving)save()
  h.wasMoving=h.walk
  render37(h,t)
@@ -5012,7 +5179,7 @@ function interact37(h,v){
  if(id==='bonus'){a.cache=true;r.bag.ore+=5;r.bag.iron+=2;save();decor37(h);return say('捷径宝箱 · 矿石 +5，精铁 +2')}
  if(id==='fire')return dialog('<h2>幽光篝火</h2><p>消耗 1 矿石恢复 45% 生命。</p>'+btn('dungeonCampfire33()','点燃篝火','blue full'))
  if(id==='trader')return openBlackMarket33()
- if(id==='relay'){S.dungeon33.relay[r.mapId]=true;save();v.btn.textContent='中继已亮';return say('3F 快捷入口已永久解锁')}
+ if(id==='relay'){if(a.blessed)return say('本趟已汲取圣泉祝福');a.blessed=true;const hh=Math.round(r.maxHp*.30);r.hp=Math.min(r.maxHp,r.hp+hh);save();hud37();v.btn.textContent='圣泉已祈福';return say('✨ 圣泉祝福：恢复 +'+hh+' HP，准备迎战 3F 守门精英！')}
  if(id==='evac')return bag37()
  if(id==='prize')return claimFinal37(r)
  if(id==='home')return a.banked?leave37():say('先开启祭坛中央的黄金宝箱')
@@ -5051,7 +5218,7 @@ function settleWalk37(win){
  r.hp=Math.min(r.maxHp,Math.max(1,life));r.step='walk'
  const f=r.floor,b=r.bag
  a.beaten.push(r.fightId)
- if(r.fightId==='keeper')a.passed=true
+ if(['keeper','keeper3','eliteA'].includes(r.fightId))a.passed=true
  const ore=Math.round((2+f)*[0,1,1.3,1.6,2,2.5][f])
  b.ore+=ore;b.iron+=Math.max(1,Math.round(f*.8))
  const pool=gear.filter(g=>(f>=4?['purple','gold']:['blue','purple']).includes(g.quality))
@@ -5079,7 +5246,7 @@ function finishWalk37(){
 }
 function guardGate37(mapId){
  const def=DUNGEON_DEFS33[mapId]
- dialog('<div class="tag">地表入口 · 禁飞结界</div><h2>'+sites37[mapId][0]+'</h2><p>击败广场的'+names[def.bossId]+'，紫金传送门就会开启。三层的水晶可以点亮中继。</p>'+btn('shut();bossWalk('+def.bossId+')','前往挑战守卫','blue full')+btn('openPartyLobby34('+mapId+')','组队挑战','plain full')+(S.dungeon33.relay[mapId]?btn('startDungeonRun33('+mapId+',3)','使用已解锁的 3F 中继','blue full'):''))
+ dialog('<div class="tag">地表入口 · 禁飞结界</div><h2>'+sites37[mapId][0]+'</h2><p>击败广场守卫【'+names[def.bossId]+'】后，紫金通道即刻开启。必须从地下室 B1F 逐层打到 B5F，每层含随机暗雷遇怪！</p>'+btn('shut();bossWalk('+def.bossId+')','前往挑战守卫','blue full')+btn('openPartyLobby34('+mapId+')','🤝 3 人组队英雄模式','plain full'))
 }
 function begin37(mapId,f,coop=false){
  if(S.dungeon33.active)return resumeDungeon33()
@@ -5087,7 +5254,7 @@ function begin37(mapId,f,coop=false){
  if(!S.dungeon33.guardDefeated?.[mapId])return guardGate37(mapId)
  if(coop&&S.partyPick34.length!==2)return say('请先选择两位 AI 学伴')
  if(!ready)return say('请稍等，场景正在加载')
- coopEntry37=coop;portalIntent37=f
+ coopEntry37=coop;portalIntent37=1
  walkDungeonPortal36()
 }
 
