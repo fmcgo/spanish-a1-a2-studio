@@ -221,7 +221,7 @@ body.ws-embed #pop:has(>.battle){padding-top:52px}
 .number23{font:900 clamp(27px,5vw,54px)/1 Georgia;left:70%;top:40%;color:#ffe476;text-shadow:0 3px #ab4823,0 5px #5d271b,0 8px 10px #541b1e66;animation:jump23 1s both}
 .number23.crit{color:#ff7438;font-size:clamp(32px,6vw,70px)}.number23.weak{color:#80ffed}.number23.ult{color:#fff6a9;text-shadow:0 4px #9d48c7,0 0 22px #ffafef}
 @keyframes jump23{0%{opacity:0;transform:translate(-50%,50%) scale(.25)}22%{opacity:1;transform:translate(-50%,-12%) scale(1.25) rotate(-6deg)}70%{opacity:1}100%{opacity:0;transform:translate(-50%,-114%)}}
-.chain23,.chains23{display:grid;gap:8px}.chains23{grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr))}.chain23{border:1px solid #dec584;border-radius:14px;padding:10px;background:#fff9e9}.chain23 img{width:33%;opacity:.7}.chain23 .lit{opacity:1;filter:drop-shadow(0 1px 5px #e4ae4c)}
+.console23 .spHud{position:sticky;top:0;z-index:6;box-shadow:0 3px 10px #1e160824}.chains23{display:grid;grid-template-columns:1fr;gap:10px;margin-top:8px}.chain23{border:1.5px solid #dec584;border-radius:14px;padding:12px;background:#fffbf0;display:flex;flex-direction:column;gap:8px}.evoRow24{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:6px;padding:8px 6px;border-radius:12px;background:#f7efd8;border:1px solid #e6d5ab}.evoStage24{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0;text-align:center}.evoStage24 img{width:64px;height:64px;max-width:100%;object-fit:contain;opacity:.62;transition:transform .2s,opacity .2s}.evoStage24.lit img{opacity:1;transform:scale(1.06);filter:drop-shadow(0 2px 6px #d99b38)}.evoStage24 span{font-size:10.5px;font-weight:800;padding:1px 6px;border-radius:99px;background:#e6d9b6;color:#5c451d;white-space:nowrap}.evoStage24.lit span{background:#124557;color:#ffdb83}.evoArr24{font-size:16px;font-weight:900;color:#b88a3a}.evoFoot24{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.evoFoot24 .btn{flex:none;padding:6px 14px;font-size:12.5px;min-height:32px}.allyNote24{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:13px;background:#f4ebd2;border:1px solid #d9c38d;margin:6px 0 8px}.allyNote24 img{width:46px;height:46px;object-fit:contain;flex:none}@media(max-width:460px){.evoStage24 img{width:50px;height:50px}.evoArr24{font-size:13px}}
 .huntMark23:before{content:'!';position:absolute;left:15%;top:-6%;color:white;font:bold 15px/22px system-ui;background:#bb193e;border:2px solid #fff197;border-radius:50%;width:22px;height:22px;box-shadow:0 0 13px #f24334}
 .paper select{font-size:15px;max-width:100%;border:1px solid #e7ba73;padding:7px;background:#fff9e6;color:#164550;border-radius:7px}
 @media(max-width:650px){
@@ -1264,10 +1264,10 @@ function stats(){
 function pets(){
  let list=S.pets.map((id,j)=>'<button class="pet '+(S.ally===id?'equip':'')+'" onclick="ally('+id+')"><img src="'+pic23(id)+'"><b>'+names[id]+'</b><small>'+(id===S.ally?'⭐ 正在同行':j<S.slots?'点击换上场':'后备 · 换入队伍')+'</small></button>').join('')
  popPage('我的队伍 · '+S.pets.length+' / 69',
-  team23()+'<p>Lv.'+xpLevel()+'　总战力 '+strength().total+'　待加点 '+spare()+'　可用 '+S.xp+' XP　·　球 '+S.balls+'　·　槽位 '+S.slots+' / 5</p>'
+  team23('pets')+'<p>Lv.'+xpLevel()+'　总战力 '+strength().total+'　待加点 '+spare()+'　可用 '+S.xp+' XP　·　球 '+S.balls+'　·　槽位 '+S.slots+' / 5</p>'
   +'<div class="actions">'+btn('buy()','10 XP 换 1 球')+(S.slots<5?btn('slotBuy()','试行 · 40 XP 开一槽','blue'):'')+btn("codex('mon')",'📖 打开怪物图鉴 ›','blue')+'</div>'
-  +'<p class="mut">每次一只同行。槽位满时新伙伴自动入库，点击下方卡片可切换出战。</p>'
-  +'<div class="grid">'+list+'</div><div class="chains23">'+cores23.filter(i=>S.pets.includes(i)).map(evoCard23).join('')+'</div>',0)
+  +'<p class="mut">每次一只同行。槽位满时新伙伴自动入库，点击下方卡片可切换出战；查看进化请点上方「✨ 伙伴进化」。</p>'
+  +'<div class="grid">'+list+'</div>',0)
 }
 function buy(){if(S.xp<10)return say('需要 10 XP');S.xp-=10;S.balls++;save();dockUI();pets()}
 function slotBuy(){if(S.xp<40)return say('需要 40 XP');if(S.slots>=5)return;S.xp-=40;S.slots++;save();pets();dockUI()}
@@ -1316,7 +1316,8 @@ function codex(tab,sub,filt){
  if(dxTab==='mon'){
   const scopeTabs='<div class="subTabs">'
    +'<button type="button" class="'+(dxMonScope==='a1'?'on':'')+'" onclick="codex(\'mon\',\'a1\')">🌟 西境与北岛 · 75 只</button>'
-   +'<button type="button" class="'+(dxMonScope==='all1008'?'on':'')+'" onclick="codex(\'mon\',\'all1008\')">🗺️ 全大陆 1,008 怪兽谱系 (A1–C2)</button>'
+   +'<button type="button" class="'+(dxMonScope==='all1008'?'on':'')+'" onclick="codex(\'mon\',\'all1008\')">🗺️ 全大陆 1,008 谱系</button>'
+   +'<button type="button" onclick="lineage23()">✨ 进化链与羁绊 (6位)</button>'
    +'</div>';
 
   if(dxMonScope==='all1008'){
@@ -1354,7 +1355,7 @@ function codex(tab,sub,filt){
     +'<div class="dxName">'+(got||isBoss?names[id]:'???')+'</div>'
     +'<div class="dxHab">'+monsterHabitat(id)+'</div></div>';
   }).join('');
-  popPage('西境图鉴 · 怪物收集',topSub+scopeTabs+bar+btn('lineage23()','✦ 进化链与羁绊','blue')+'<div class="subTabs">'+filtPills+'</div><div class="dxGrid">'+(cards||'<p class="mut">该筛选下暂无怪物</p>')+'</div>',3);
+  popPage('西境图鉴 · 怪物收集',topSub+scopeTabs+bar+'<div class="subTabs">'+filtPills+'</div><div class="dxGrid">'+(cards||'<p class="mut">该筛选下暂无怪物</p>')+'</div>',3);
   return;
  }
 
@@ -1577,7 +1578,7 @@ function answer(k){
  $('feedback').innerHTML='<div class="feedback '+(ok?'good':'bad')+'">'+msg+'<br>'+(q.explain||q.answer)+(q.sound!=null&&!q.blind?'<br>'+clips[q.sound][4]:'')+'</div><p><small>'+q.ref+'</small></p><div id="more">'+btn('nextQ()','下一题','full blue')+'</div>'
  if(!enemyHP||!life)endFight(!enemyHP)
  else $('actions').innerHTML=actions()
- if($('weak23')&&!shield)$('weak23').textContent=(trial23==='hunt'?'通缉 '+fightStreak+'/3 · ':'')+'◇ '+weak23;const pane=pop.querySelector('.console23');if(pane)pane.scrollTop=pane.scrollHeight
+ if($('weak23'))$('weak23').textContent=(trial23==='hunt'?'通缉 '+fightStreak+'/3 · ':'')+(shield?'🛡️ 护盾×'+shield+' · ':'◇ 已破盾 · ')+weak23;const pane=pop.querySelector('.console23');if(pane)pane.scrollTop=pane.scrollHeight
 }
 function gain(k){
  const tenths=Math.round(k*combat.rate*(1+bond23(1,.08,.15))/10)+S.xpFraction
@@ -1863,9 +1864,17 @@ function migrate23(){
  }
 }
 function evoCard23(i){
- const r=S.evo[i]||1,n=S.loyal[i]||0,owned=S.pets.includes(i),ok=evoReady23(i)
- return '<div class="chain23"><div>'+[1,2,3].map(j=>'<img class="'+(j===r?'lit':'')+'" src="'+pic23(i,j)+'">').join('')+'</div><b>'+names[i]+' · '+r+' 阶</b><small>羁绊 · '+bonds23[cores23.indexOf(i)]+'</small>'+
- (!owned?'<small>捕获后可进化</small>':r===3?'<b>已达三阶</b>':'<small>同行答对 '+n+' / '+(r===1?'40 · 掌握 250 词 · 10 矿石':'120 · 650 词或 A2 · 20 矿石和 10 精铁')+'</small><button class="btn blue" '+(ok?'':'disabled')+' onclick="evolve23('+i+')">进化至'+(r===1?'二':'三')+'阶</button>')+'</div>'
+ const r=S.evo[i]||1,n=S.loyal[i]||0,owned=S.pets.includes(i),ok=evoReady23(i),isAlly=S.ally===i
+ const stages=[1,2,3].map(j=>'<div class="evoStage24'+(owned&&j===r?' lit':'')+'"><img src="'+pic23(i,j)+'" alt="'+names[i]+' '+j+'阶"><span>'+(owned&&j===r?'★ ':'')+j+' 阶</span></div>').join('<span class="evoArr24">→</span>')
+ const reqHtml=!owned?'<small style="color:#6d5b37">尚未捕获（捕获后可解锁进化）</small>'
+  :r===3?'<b style="color:#15803d">🏆 已达三阶终极形态</b>'
+  :'<small>同行答对 <b>'+n+' / '+(r===1?'40</b> · 掌握 250 词 · 10 矿石':'120</b> · 650 词或 A2 · 20 矿石 + 10 精铁')+'</small>'
+ const actHtml=(owned&&r<3)?'<button class="btn blue" '+(ok?'':'disabled')+' onclick="evolve23('+i+')">进化至'+(r===1?'二':'三')+'阶</button>':''
+ return '<div class="chain23">'
+  +'<div class="evoFoot24"><b>'+names[i]+' · '+r+' 阶'+(isAlly?' <span class="skTag">⭐ 当前同行</span>':'')+'</b><small style="color:#0f5156;font-weight:700">羁绊：'+bonds23[cores23.indexOf(i)]+'</small></div>'
+  +'<div class="evoRow24">'+stages+'</div>'
+  +'<div class="evoFoot24"><div>'+reqHtml+'</div>'+actHtml+'</div>'
+  +'</div>'
 }
 function evoReady23(i){
  if(!S.pets.includes(i)||!cores23.includes(i))return false
@@ -1888,16 +1897,25 @@ function stopEvo23(){
  if(field&&visible3)gpu(evoKey23(S.ally));else if($('pal'))$('pal').src=pic23(S.ally)
  pets();sync23()
 }
-function team23(){
- return '<div class="subTabs">'+btn('farm23()','🏡 伙伴庄园','blue')+btn('lineage23()','✦ 伙伴进化','blue')+'</div>'
+function team23(cur='pets'){
+ return '<div class="subTabs">'
+  +'<button type="button" class="'+(cur==='pets'?'on':'')+'" onclick="pets()">🐾 出战队伍 ('+S.pets.length+')</button>'
+  +'<button type="button" class="'+(cur==='evo'?'on':'')+'" onclick="lineage23()">✨ 伙伴进化 (6位)</button>'
+  +'<button type="button" class="'+(cur==='farm'?'on':'')+'" onclick="farm23()">🏡 伙伴庄园</button>'
+  +'</div>'
 }
 function lineage23(){
- popPage('伙伴进化',team23()+'<p>有效词汇 '+effVocab()+' · '+effCefr()+'　矿石 '+S.ore+' · 精铁 '+S.iron+'</p><div class="chains23">'+cores23.map(evoCard23).join('')+'</div>',0)
+ const allyId=S.ally,canAllyEvo=cores23.includes(allyId)
+ const allyBanner=!canAllyEvo
+  ?('<div class="allyNote24"><img src="'+pic23(allyId)+'" alt="'+names[allyId]+'"><div><b>当前同行：'+names[allyId]+'（暂为单一形态）</b><small style="display:block;color:#5c4b2c">该伙伴的二/三阶模型正在后续版本制作中；下方为你可培养的 6 位首批三阶进化伙伴（已捕获优先排列）。</small></div></div>')
+  :''
+ const sorted=cores23.slice().sort((a,b)=>(b===allyId?10:S.pets.includes(b)?5:0)-(a===allyId?10:S.pets.includes(a)?5:0))
+ popPage('伙伴进化',team23('evo')+allyBanner+'<p>有效词汇 <b>'+effVocab()+'</b> · '+effCefr()+'　⛏️ 矿石 <b>'+S.ore+'</b> · 精铁 <b>'+S.iron+'</b></p><div class="chains23">'+sorted.map(evoCard23).join('')+'</div>',0)
 }
 function farm23(){
  migrate23()
  const a=S.lesson23,m=Math.min(4,Math.floor(a.questions/5)+a.oral)
- popPage('地中海伙伴庄园',team23()+'<p>今天已答 '+a.questions+' 题 · 有效口语 '+a.oral+' 次 · 产量 ×'+m+'</p><small>每 5 题或 1 次有效口语增加一倍，最多 4 倍。当日可补领差额。派驻后切换上场会自动撤回。</small>'+
+ popPage('地中海伙伴庄园',team23('farm')+'<p>今天已答 '+a.questions+' 题 · 有效口语 '+a.oral+' 次 · 产量 ×'+m+'</p><small>每 5 题或 1 次有效口语增加一倍，最多 4 倍。当日可补领差额。派驻后切换上场会自动撤回。</small>'+
  ['橄榄矿场 · 矿石','铁匠工坊 · 精铁','风羽港 · 风羽'].map((name,i)=>{
  const id=S.homestead[i],count=(m-(a.collected[i]||0))*[3,2,1][i]
  return '<div class="row card"><b>'+name+'</b><select aria-label="'+name+'" onchange="station23('+i+',Number(this.value))"><option value="0">空闲</option>'+S.pets.filter(x=>x!==S.ally&&(x===id||!Object.values(S.homestead).includes(x))).map(x=>'<option value="'+x+'" '+(id===x?'selected':'')+'>'+names[x]+'</option>').join('')+'</select><button class="btn blue" '+(!id||count<=0?'disabled':'')+' onclick="harvest23('+i+')">收取 '+count+'</button></div>'
@@ -2209,7 +2227,7 @@ function mount23(evolve=false){
  box.prepend(stage);a.stage=stage
  if(!evolve){
  box.querySelector('.row strong').textContent=names[S.ally]+((S.evo[S.ally]||1)>1?' · '+S.evo[S.ally]+'阶':'')
- if(weak23)box.insertAdjacentHTML('beforeend','<span id="weak23">'+(trial23==='hunt'?'通缉 '+fightStreak+'/3 · ':'')+(shield?'◆ ':'◇ ')+weak23+'</span>')
+ if(weak23)box.insertAdjacentHTML('beforeend','<span id="weak23">'+(trial23==='hunt'?'通缉 '+fightStreak+'/3 · ':'')+(shield?'🛡️ 护盾×'+shield+' · ':'◇ 已破盾 · ')+weak23+'</span>')
  }
  if(old){if(a.mode==='3d'){stage.prepend(can);stage.classList.add('live23')}return}
  a.box.dataset.size=dx
@@ -2353,11 +2371,7 @@ function paint23(a,now){
   for(let j=0;j<3;j++)ring(heroX,ground+.02*j,.82+.11*j,gold,0,ty-.31,clock*1.5+j*2,'arc')
   for(let j=0;j<8;j++)fx(heroX+.83*cos(j*.785+clock),ty-.31+.83*sin(j*.785+clock),.16,.071,gold)
  }
- if(!a.evolve&&shield>0&&!doneFight){
-  const x=enemyX-.58*a.size,r=.43*a.size
-  draw('facet',x,ty-.36,r+.19,.246,r,r,clock*.12,.17,.08,[.209,.779,1,.213])
-  ring(x,r+.19,r,mint,1.57,ty-.382,1.01)
- }
+ // Blue floating hex shield removed per user feedback so 3D monster faces stay unobstructed; shield layers display cleanly on the #weak23 badge.
  const broken=age(get('shatter'))
  if(broken<.73)for(let j=0;j<17;j++){
   const p=broken*2.65
