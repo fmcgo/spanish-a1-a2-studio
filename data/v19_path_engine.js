@@ -129,7 +129,7 @@
   async function ensureA1UnitBank() {
     if (v19A1UnitBank) return v19A1UnitBank;
     try {
-      const r = await fetch('data/v19_a1_unit_bank.json?v=v22-20261214-093040');
+      const r = await fetch('data/v19_a1_unit_bank.json?v=v22-20261214-102839');
       if (r.ok) {
         v19A1UnitBank = await r.json();
         if (v19ActiveUnitId && v19ActiveUnitId.startsWith('A1-')) {
@@ -350,8 +350,8 @@
             <p class="text-[11px] text-[var(--muted-foreground)] mt-0.5">每课从五板块底层数据库按 ${lvl} 级别取数 · 覆盖听/说/读/对话/写完整闭环</p>
           </div>
           <div class="flex items-center gap-2 flex-wrap">
-            <button type="button" onclick="window.openV19LevelDbModal('${lvl}')" class="v19-chip acc cursor-pointer">📚 完整 ${lvl} 五板块底库 (${(sum['单词'] || 0).toLocaleString()} 词无压缩)</button>
-            ${(lvl === 'A1' || lvl === 'A2') ? `<button type="button" onclick="window.toggleV19LegacyEle(true)" class="v19-chip cursor-pointer">🗂️ 查看旧版 ELE 参考</button>` : ''}
+            <button type="button" onclick="window.openV19LevelDbModal('${lvl}')" class="v19-chip acc cursor-pointer">📚 完整 ${lvl} 五板块底库 (${(sum['单词'] || 0).toLocaleString()} 词)</button>
+            <button type="button" onclick="window.openAdaptivePlacementModal && window.openAdaptivePlacementModal()" class="v19-chip cursor-pointer">🧭 自适应定级 / 跳级考</button>
           </div>
         </div>
       `;
@@ -379,10 +379,14 @@
     const wrap = document.getElementById('scurve-path-nodes');
     if (!wrap) return;
     wrap.innerHTML = '';
+    const placementLv = (typeof state !== 'undefined' && state.placementLevel) || null;
+    const lvOrder = ['A1','A2','B1','B2','C1','C2'];
+    const isExemptLv = placementLv && lvOrder.indexOf(lvl) < lvOrder.indexOf(placementLv);
     units.forEach((u, i) => {
       const pct = getV19UnitPct(u.id);
-      const isFull = pct >= 100;
-      const isNext = !isFull && units.slice(0, i).every(prev => getV19UnitPct(prev.id) >= 100);
+      const isSkipped = !!(typeof state !== 'undefined' && state.skippedUnits && state.skippedUnits[u.id]);
+      const isFull = pct >= 100 || isExemptLv || isSkipped;
+      const isNext = !isFull && units.slice(0, i).every(prev => getV19UnitPct(prev.id) >= 100 || (typeof state !== 'undefined' && state.skippedUnits && state.skippedUnits[prev.id]));
       const trCount = (u.activities && u.activities.listening && u.activities.listening.tracks || []).length;
       const tc = (u.pillars && u.pillars.totalCounts) || {};
       const wCount = tc.words || (u.pillars && u.pillars.words || []).length;
@@ -398,7 +402,7 @@
           <b class="g-es">${esc(u.title)}</b>
           <em>${esc(u.zh)} · ${esc(u.book)}${trCount ? ` · 🎧 ${trCount}段原声` : ''} · ${wCount} 词${qCount ? ` · ${qCount} 题` : ''}${toyCnt ? ` · 🎭 ${toyCnt}语法机关` : ''}</em>
         </div>
-        <span class="g-p ${isFull ? 'ok' : isNext ? 'acc' : ''}">${isFull ? '已通关' : isNext ? '进行中' : pct > 0 ? pct + '%' : '进入'}</span>
+        <span class="g-p ${isFull ? 'ok' : isNext ? 'acc' : ''}">${isExemptLv || isSkipped ? '定级免修' : isFull ? '已通关' : isNext ? '进行中' : pct > 0 ? pct + '%' : '进入'}</span>
       `;
       wrap.appendChild(row);
     });
@@ -425,11 +429,8 @@
     }
   }
 
-  window.toggleV19LegacyEle = function (flag) {
-    v19UseLegacyEle = !!flag;
-    v19ActiveUnitId = null;
-    if (typeof window.activeUnitId !== 'undefined') window.activeUnitId = null;
-    if (typeof updateAllUI === 'function') updateAllUI();
+  window.toggleV19LegacyEle = function () {
+    v19UseLegacyEle = false;
     renderV19PathMap();
   };
 
@@ -1327,7 +1328,7 @@
     document.body.appendChild(wrap);
     if (!v19FullDbCache[lvl]) {
       try {
-        const res = await fetch(`data/v19_pillars_${lvl}.json?v=v22-20261214-093040`);
+        const res = await fetch(`data/v19_pillars_${lvl}.json?v=v22-20261214-102839`);
         v19FullDbCache[lvl] = await res.json();
       } catch (e) {
         document.getElementById('v19-db-list').textContent = '加载失败：' + e.message;

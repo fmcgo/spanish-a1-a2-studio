@@ -196,11 +196,15 @@
     const info = window.getRankInfo();
     const ef = info.effective;
 
-    // 1. Update Top Header Global Rank Chip (visible on Memory / Atlas / Games tabs)
+    // 1. Update Top Header Global Rank Chip (defer to unified CEFR system when loaded to avoid bronze flash)
     const chip = document.getElementById('top-rank-chip');
     if (chip) {
-      chip.style.background = '';
-      chip.innerHTML = `<span class="inline-block w-2 h-2 rounded-full shrink-0" style="background:${ef.color};box-shadow:0 0 0 2px var(--card)"></span><span class="truncate">${ef.name}</span><span class="g-num" style="color:var(--muted-foreground)">${info.isPreview ? '试玩 T' + ef.tier : info.isKing ? info.displayStars : info.displayStars + '/' + info.actual.span}</span>${window.gIcon ? window.gIcon('estrella', 12) : '★'}`;
+      if (typeof window.refreshUnifiedSystemUI === 'function') {
+        window.refreshUnifiedSystemUI();
+      } else if (typeof window.getUnifiedSpanishProfile !== 'function') {
+        chip.style.background = '';
+        chip.innerHTML = `<span class="inline-block w-2 h-2 rounded-full shrink-0" style="background:${ef.color};box-shadow:0 0 0 2px var(--card)"></span><span class="truncate">${ef.name}</span><span class="g-num" style="color:var(--muted-foreground)">${info.isPreview ? '试玩 T' + ef.tier : info.isKing ? info.displayStars : info.displayStars + '/' + info.actual.span}</span>${window.gIcon ? window.gIcon('estrella', 12) : '★'}`;
+      }
     }
 
     // 2. Update Game Lobby Ranked Banner

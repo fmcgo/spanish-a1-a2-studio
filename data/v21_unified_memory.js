@@ -40,14 +40,14 @@
   function ensureWordImgMap() {
     if (!wordImgMapCache && !wordImgMapLoading) {
       wordImgMapLoading = true;
-      fetch('./data/v21_word_img_map.json?v=v22-20261214-093040').then(r => r.ok ? r.json() : {}).then(d => {
+      fetch('./data/v21_word_img_map.json?v=v22-20261214-102839').then(r => r.ok ? r.json() : {}).then(d => {
         wordImgMapCache = d || {};
         if (document.getElementById('v21-memory-unified')) window.renderV21UnifiedMemory();
       }).catch(() => { wordImgMapCache = {}; });
     }
     if (!atlasPoolCache && !atlasPoolLoading) {
       atlasPoolLoading = true;
-      fetch('./data/v20_atlas_20domains.json?v=v22-20261214-093040').then(r => r.ok ? r.json() : { items: [] }).then(d => {
+      fetch('./data/v20_atlas_20domains.json?v=v22-20261214-102839').then(r => r.ok ? r.json() : { items: [] }).then(d => {
         atlasPoolCache = (d && Array.isArray(d.items)) ? d.items.filter(x => x && x.es && x.zh && x.img) : [];
         if (document.getElementById('v21-memory-unified')) window.renderV21UnifiedMemory();
       }).catch(() => { atlasPoolCache = []; });
@@ -391,7 +391,10 @@
     const dueCnt = all.filter(x => (x.dueAt || 0) <= now).length;
     const wordOnlyTotal = all.filter(x => x.kind === '单词' && isVocabWordOrPhrase(x)).length;
     const customMasteredCnt = all.filter(x => x.kind !== '单词' && ((x.stage >= 3 && !x.isMistake) || x.instantMastered)).length;
-    const sciVocabCnt = window.getScientificVocabCount();
+    const vocabBk = typeof window.getEffectiveVocabBreakdown === 'function'
+      ? window.getEffectiveVocabBreakdown()
+      : { total: window.getScientificVocabCount(), baseline: 0, newlyMastered: window.getScientificVocabCount(), ignoredLowLevel: 0, placementLevel: '' };
+    const sciVocabCnt = vocabBk.total;
     const queue = getActiveQueue();
     // LOCK activeCardId: keep showing the exact same card while user reads/reveals it!
     let cur = activeCardId ? queue.find(x => x.id === activeCardId) : null;
@@ -443,10 +446,12 @@
           <div class="text-[var(--muted-foreground)]">⏰ 今日待复习</div>
           <div class="text-2xl font-black mt-1 text-[var(--primary)] g-num">${dueCnt}</div>
         </div>
-        <div class="card-elevated rounded-2xl p-3.5" title="严格仅统计独立单词（艾宾浩斯第3阶4天+或标记本来就很熟）；自定义表达不计入词汇量">
-          <div class="text-[var(--muted-foreground)]">🧠 科学掌握词汇量（仅单词）</div>
-          <div class="text-2xl font-black mt-1 text-green-600 g-num">${sciVocabCnt} <span class="text-xs font-normal text-[var(--muted-foreground)]">/ ${wordOnlyTotal} 词</span></div>
-          ${customMasteredCnt > 0 ? `<div class="text-[10px] text-[var(--muted-foreground)] mt-0.5">✨ 自定义表达已熟 ${customMasteredCnt} 条</div>` : ''}
+        <div class="card-elevated rounded-2xl p-3.5" title="有效掌握词汇量 = 定级认证基线 + 本级及更高阶新掌握独立单词（低阶免修词与自定义短语不重复叠加）">
+          <div class="text-[var(--muted-foreground)]">🧠 有效掌握词汇量</div>
+          <div class="text-2xl font-black mt-1 text-green-600 g-num">${sciVocabCnt} <span class="text-xs font-normal text-[var(--muted-foreground)]">词</span></div>
+          ${vocabBk.baseline > 0
+            ? `<div class="text-[10px] text-[var(--primary)] mt-0.5">含 ${esc(vocabBk.placementLevel)} 定级基线 ${vocabBk.baseline} + 新掌握 ${vocabBk.newlyMastered}</div>`
+            : `<div class="text-[10px] text-[var(--muted-foreground)] mt-0.5">词池 ${wordOnlyTotal} 词${customMasteredCnt > 0 ? ` · 自定义已熟 ${customMasteredCnt}` : ''}</div>`}
         </div>
       </div>
 

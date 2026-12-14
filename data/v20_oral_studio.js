@@ -37,6 +37,9 @@
   let micTimerIv = null;
   let micStartTs = 0;
   let micState = 'idle'; // 'idle' | 'listening' | 'transcribing'
+  let sessionValidTurns = 0;
+
+  const MIN_WORDS_BY_LVL = { A1: 4, A2: 6, B1: 10, B2: 12, C1: 14, C2: 14 };
 
   const esc = s => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   const escJs = s => String(s || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/\n/g, ' ');
@@ -48,6 +51,7 @@
 
   function initScenario(scId) {
     activeScId = scId;
+    sessionValidTurns = 0;
     const sc = SCENARIOS.find(x => x.id === scId) || SCENARIOS[0];
     messages = [{
       role: 'assistant',
@@ -103,6 +107,8 @@
     if (!messages.length) { initScenario(activeScId); return; }
 
     const lvl = getLevelForOral();
+    const minW = MIN_WORDS_BY_LVL[lvl] || 4;
+    const totalMissions = (typeof state !== 'undefined' && Number(state.validOralMissions)) || 0;
     const sc = SCENARIOS.find(x => x.id === activeScId) || SCENARIOS[0];
     const customUrl = localStorage.getItem('ws_oral_api_url') || '';
     const customKey = localStorage.getItem('ws_oral_api_key') || '';
@@ -150,6 +156,11 @@
           </div>
         </div>
 
+        <div class="flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-2xl bg-[var(--content)] border border-[var(--border)] text-[11px]">
+          <span class="font-bold">🎯 本轮有效口语达标：<strong class="text-[var(--primary)]">${sessionValidTurns} / 3</strong> 轮 · 累计达标 <strong>${totalMissions}</strong> 次</span>
+          <span class="text-[var(--muted-foreground)]">防刷水规则：${esc(lvl)} 级每句 ≥ <strong>${minW}</strong> 个西语词且不重复，满 3 轮计 1 次有效达标（+30 经验）</span>
+        </div>
+
         <div class="flex gap-1.5 overflow-x-auto pb-1 no-scrollbar">
           ${SCENARIOS.map(s => `
             <button type="button" onclick="window._oralPickScenario('${s.id}')"
@@ -162,8 +173,10 @@
 
       <div id="oral-chat-log" class="space-y-3 min-h-[260px] max-h-[52vh] overflow-y-auto pr-1">
         ${messages.map((m, idx) => m.role === 'user' ? `
-          <div class="flex justify-end">
+          <div class="flex flex-col items-end gap-1">
             <div class="oral-bubble-me text-sm font-medium g-es">${esc(m.es)}</div>
+            ${m.validTurn === true ? `<span class="text-[10px] font-bold text-emerald-500">✓ 有效口语轮数 +1（${m.wordCount || 0} 词）</span>`
+              : (m.validTurn === false ? `<span class="text-[10px] font-bold text-amber-500">⚠️ 未计入有效达标：${esc(m.validReason || '请说完整西语句子')}</span>` : '')}
           </div>
         ` : `
           <div class="oral-bubble-ai space-y-2 text-xs">
@@ -421,6 +434,13 @@
         })
       });
       const data = await res.json();
+      const isValidTurn = data.validTurn !== false;
+      const lastUser = messages[messages.length - 1];
+      if (lastUser && lastUser.role === 'user') {
+        lastUser.validTurn = isValidTurn;
+        lastUser.validReason = data.validReason || '';
+        lastUser.wordCount = data.wordCount || 0;
+      }
       messages.push({
         role: 'assistant',
         es: data.replyEs || '¡Muy bien! ¿Qué más me quieres contar?',
@@ -429,13 +449,24 @@
         tip: data.tip || '',
         vocab: data.vocab || []
       });
-      // Award unified XP + increment unified oral turns
+      // Anti-cheese: ONLY valid turns earn XP and progress toward Valid Oral Mission (3 valid turns = 1 mission)
       if (typeof state !== 'undefined') {
-        state.xp = (Number(state.xp) || 0) + 10;
-        state.xpUpdatedAt = Date.now();
-        state.oralTurns = (Number(state.oralTurns) || 0) + 1;
-        if (typeof saveState === 'function') saveState();
-        if (typeof updateAllUI === 'function') updateAllUI();
+        if (isValidTurn) {
+          state.xp = (Number(state.xp) || 0) + 10;
+          state.xpUpdatedAt = Date.now();
+          state.oralTurns = (Number(state.oralTurns) || 0) + 1;
+          sessionValidTurns++;
+          if (sessionValidTurns >= 3) {
+            state.validOralMissions = (Number(state.validOralMissions) || 0) + 1;
+            state.xp += 30;
+            sessionValidTurns = 0;
+            if (typeof showXpFloat === 'function') showXpFloat(`🎉 完成 1 次有效口语达标（累计 ${state.validOralMissions} 次）！+30 经验`);
+          }
+          if (typeof saveState === 'function') saveState();
+          if (typeof updateAllUI === 'function') updateAllUI();
+        } else if (typeof showXpFloat === 'function') {
+          showXpFloat('⚠️ 本句太短或重复，不计入有效口语轮数');
+        }
       }
       if (autoSpeak && typeof speakES === 'function' && data.replyEs) {
         speakES(data.replyEs);

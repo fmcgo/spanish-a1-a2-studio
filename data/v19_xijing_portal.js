@@ -120,13 +120,20 @@
     const prof = window.getUnifiedSpanishProfile
       ? window.getUnifiedSpanishProfile()
       : { cefrLevel: 'A1', tier: 1, label: 'A1 入门' };
+    const effVocab = typeof window.getEffectiveVocabCount === 'function'
+      ? window.getEffectiveVocabCount()
+      : (typeof window.getScientificVocabCount === 'function' ? window.getScientificVocabCount() : 0);
+    const st = window.state || {};
     try {
-      // ONLY sync shared CEFR capability level — NEVER touch Pocket Spanish's independent RPG XP!
+      // ONLY sync shared CEFR capability level & effective vocab — NEVER touch Pocket Spanish's independent RPG XP!
       iframeEl.contentWindow.postMessage({
         type: 'WS_LEVEL_SYNC',
         cefrLevel: prof.cefrLevel,
         tier: prof.tier,
-        label: prof.label
+        label: prof.label,
+        sciVocab: effVocab,
+        placementLevel: st.placementLevel || '',
+        validOralMissions: Number(st.validOralMissions || 0)
       }, '*');
     } catch (_) {}
     const lvlEl = document.getElementById('v19-portal-lvl-val');

@@ -26,29 +26,53 @@
   let memPillarIdx = 0;
   let memPillarReveal = false;
 
-  // ==================== 1. GLOBAL UNIFIED CAPABILITY PROFILE (WORKSTATION <-> POCKET SPANISH) ====================
+  // ==================== 1. GLOBAL UNIFIED CAPABILITY PROFILE (WORKSTATION -> ALL 5 TABS + POCKET SPANISH) ====================
+  const CEFR_META = {
+    A1: { tier: 1, label: 'A1 入门', rank: 0 },
+    A2: { tier: 3, label: 'A2 进阶', rank: 1 },
+    B1: { tier: 6, label: 'B1 中级', rank: 2 },
+    B2: { tier: 8, label: 'B2 中高级', rank: 3 },
+    C1: { tier: 10, label: 'C1 高级', rank: 4 },
+    C2: { tier: 12, label: 'C2 精通', rank: 5 }
+  };
+
   window.getUnifiedSpanishProfile = function () {
     const st = (typeof state !== 'undefined' && state) ? state : {};
     const doneUnits = Object.keys(st.unitSteps || {}).filter(k => Array.isArray(st.unitSteps[k]) && st.unitSteps[k].length >= 4).length;
     const srsCount = Object.keys(st.srs || {}).length;
     const oralTurns = Number(st.oralTurns) || 0;
+    const validOralMissions = Number(st.validOralMissions) || 0;
     const rk = (st.rank && typeof st.rank === 'object') ? st.rank : {};
     const gameWins = (Number(st.arcadeWins) || 0) + (Number(st.xijingWonCount) || 0) + (Number(rk.wins) || 0);
-    const totalScore = doneUnits * 22 + srsCount * 3 + oralTurns * 6 + gameWins * 12;
+    const effVocab = typeof window.getEffectiveVocabCount === 'function'
+      ? window.getEffectiveVocabCount()
+      : (typeof window.getScientificVocabCount === 'function' ? window.getScientificVocabCount() : 0);
+    const totalScore = doneUnits * 22 + srsCount * 3 + validOralMissions * 25 + oralTurns * 4 + gameWins * 12 + Math.round(effVocab * 0.4);
 
     let cefr = 'A1', tier = 1, label = 'A1 启蒙';
-    if (totalScore >= 1600)      { cefr = 'C2'; tier = 12; label = 'C2 精通'; }
-    else if (totalScore >= 1100) { cefr = 'C1'; tier = 10; label = 'C1 高级'; }
-    else if (totalScore >= 700)  { cefr = 'B2'; tier = 8;  label = 'B2 中高级'; }
-    else if (totalScore >= 380)  { cefr = 'B1'; tier = 6;  label = 'B1 中级'; }
-    else if (totalScore >= 140)  { cefr = 'A2'; tier = 3;  label = 'A2 进阶'; }
-    else                         { cefr = 'A1'; tier = Math.max(1, Math.min(2, 1 + Math.floor(totalScore / 70))); label = 'A1 入门'; }
+    if (totalScore >= 1600 || effVocab >= 5600)      { cefr = 'C2'; tier = 12; label = 'C2 精通'; }
+    else if (totalScore >= 1100 || effVocab >= 3800) { cefr = 'C1'; tier = 10; label = 'C1 高级'; }
+    else if (totalScore >= 700 || effVocab >= 2200)  { cefr = 'B2'; tier = 8;  label = 'B2 中高级'; }
+    else if (totalScore >= 380 || effVocab >= 1200)  { cefr = 'B1'; tier = 6;  label = 'B1 中级'; }
+    else if (totalScore >= 140 || effVocab >= 550)   { cefr = 'A2'; tier = 3;  label = 'A2 进阶'; }
+    else                                             { cefr = 'A1'; tier = Math.max(1, Math.min(2, 1 + Math.floor(totalScore / 70))); label = 'A1 入门'; }
+
+    // Respect software-level certified adaptive placement floor!
+    const pl = String(st.placementLevel || '').toUpperCase();
+    if (pl && CEFR_META[pl] && CEFR_META[pl].rank > CEFR_META[cefr].rank) {
+      cefr = pl;
+      tier = CEFR_META[pl].tier;
+      label = CEFR_META[pl].label + '（定级认证）';
+    }
 
     return {
       cefrLevel: cefr,
       tier,
       label,
       totalScore,
+      effVocab,
+      placementLevel: pl,
+      validOralMissions,
       xp: Number(st.xp) || 0,
       testMode: !!st.testMode,
       doneUnits,
@@ -64,8 +88,8 @@
     const prof = window.getUnifiedSpanishProfile();
     chip.style.maxWidth = 'none';
     chip.style.whiteSpace = 'nowrap';
-    chip.innerHTML = `<span style="display:inline-block;width:7px;height:7px;border-radius:999px;background:var(--primary);flex-shrink:0"></span><span style="white-space:nowrap;font-weight:700">${prof.cefrLevel} · T${prof.tier} 统一能力</span>`;
-    chip.title = `全站统一西语能力：${prof.label}（闯关 ${prof.doneUnits} 课 · 记忆 ${prof.srsCount} 项 · 口语 ${prof.oralTurns} 轮 · 实战 ${prof.gameWins} 胜）`;
+    chip.innerHTML = `<span style="display:inline-block;width:7px;height:7px;border-radius:999px;background:var(--primary);flex-shrink:0"></span><span style="white-space:nowrap;font-weight:700">${prof.cefrLevel} · ${prof.effVocab}词 · 自适应</span>`;
+    chip.title = `全站自适应能力中心（点击定级/跳级）：${prof.label} · 有效词汇 ${prof.effVocab} 词 · 有效口语达标 ${prof.validOralMissions} 次 · 闯关 ${prof.doneUnits} 课`;
   }
 
   // ==================== 2. PLAN A 5-TAB UPGRADE (REPLACE 语法特训 -> 口语陪练) ====================

@@ -826,9 +826,10 @@ function evidence(){
  return {words:words.size,phrases:phrases.size,patterns:patterns.size,grammar:grammar.size,due,acc:S.recent.length?100*S.recent.filter(Boolean).length/S.recent.length:0}
 }
 function gearGate(g,e){
- const [level,w,p,a]=equipReq[qualityNames.indexOf(g.quality)]
- return {ok:xpLevel()>=level&&e.words>=w&&e.patterns>=p&&e.acc>=a&&(!a||S.recent.length>=20),
- text:a?'穿戴需 Lv.'+level+' · '+w+' 词 · '+p+' 句式练习 · 近 20 题 ≥ '+a+'%':''}
+ const [level,w]=equipReq[qualityNames.indexOf(g.quality)]
+ const ev=Math.max(e.words,window.WS_UNIFIED_VOCAB||0)
+ return {ok:xpLevel()>=level&&ev>=w,
+ text:w?'穿戴需 Lv.'+level+' · 有效掌握词汇 ≥ '+w+' 词':''}
 }
 function worn(){return gear.filter(g=>S.gear[g.slot]===g.id)}
 function enhancement(g){return S.plus[g.id]||0}
@@ -938,8 +939,9 @@ function sample(q,ok){
 }
 const trialSkills=[['晨光守护','战斗体力提升'],['海风回旋','增加普通攻击'],['星桥回响','加强反伤'],['橙花祝福','答对后恢复少量体力']]
 const learned=i=>S.skills[i]||0
-function metricsText(){let p=eval4();return '近 20 题准确率 '+p.acc+'% · 词汇估值 '+p.vocab+' · 句式练习 '+p.sent+' · 语法估值 '+p.gram}
-function qualify(r){let p=eval4();return p.acc>=r.acc&&p.vocab>=r.vocab&&p.gram>=r.gram&&p.sent>=1}
+function effVocab(){return Math.max(window.WS_UNIFIED_VOCAB||0,evidence().words,eval4().vocab)}
+function metricsText(){const v=effVocab(),om=window.WS_ORAL_MISSIONS||0,pl=window.WS_PLACEMENT_LEVEL||'';return '🧠 有效掌握词汇量 '+v+' 词'+(pl?'（含 '+pl+' 定级基线）':'（全站同步）')+(om?' · 🎙️ 有效口语达标 '+om+' 次':'')}
+function qualify(r){return effVocab()>=r.vocab}
 function panes(){
  return '<div class="actions">'+['伙伴','战力加点','技能学院','碎片与装备','A1 进度','飞行服'].map((v,i)=>btn('panel('+i+')',v,'blue')).join('')+'</div>'
 }
@@ -961,16 +963,16 @@ async function ally(id){if(!S.pets.includes(id))return;let i=S.pets.indexOf(id);
 function academy(){
  let list=skillDefs.map((sk,i)=>{
  let lv=learned(i),r=sk.req(Math.min(5,lv+1)),can=qualify(r)&&S.ore>=r.ore&&S.iron>=r.iron&&lv<5
- return '<div class="row card"><div><b>'+sk.icon+' '+sk.name+'　+'+lv+'</b><small>'+sk.effectText(Math.max(1,lv))+'</small><small>'+(lv>=5?'已满级':r.cefr+' · 准确率 '+r.acc+'% · 词汇 '+r.vocab+' · 语法 '+r.gram+' · 句式待定<br>矿石 '+r.ore+' · 精铁 '+r.iron)+'</small></div>'+btn('learn('+i+')',can?(lv?'升级':'学习'):'条件','blue')+'</div>'
+ return '<div class="row card"><div><b>'+sk.icon+' '+sk.name+'　+'+lv+'</b><small>'+sk.effectText(Math.max(1,lv))+'</small><small>'+(lv>=5?'已满级':r.cefr+' · 需有效词汇 ≥ '+r.vocab+' 词<br>矿石 '+r.ore+' · 精铁 '+r.iron)+'</small></div>'+btn('learn('+i+')',can?(lv?'升级':'学习'):'条件','blue')+'</div>'
  }).join('')
- popPage('技能学院','<p>'+metricsText()+'</p><small>矿石 '+S.ore+' · 精铁 '+S.iron+'。原六技按原等级门槛与耗材逐项学习。句式暂用答对的不同句例数做代理，试玩只要求有记录，正式门槛待定。使用不消耗材料，冷却按回合。</small>'+list+'<h3>四项候选 · 门槛与学习成本待定</h3><p class="mut">可逐项试用，试用状态单独保存。正式门槛、学习材料和技能名称待确认。</p>'+trialSkills.map(([s,v],i)=>'<div class="row card"><div><b>'+s+'</b><small>'+v+'</small></div>'+btn('trial('+i+')',trials>i?'试用中':'试用','blue')+'</div>').join(''))
+ popPage('技能学院','<p>'+metricsText()+'</p><small>矿石 '+S.ore+' · 精铁 '+S.iron+'。技能门槛已统一为「有效掌握词汇量 + 局内材料」（已移除准确率、语法估值与句式限制）。使用不消耗材料，冷却按回合。</small>'+list+'<h3>四项候选 · 门槛与学习成本待定</h3><p class="mut">可逐项试用，试用状态单独保存。正式门槛、学习材料和技能名称待确认。</p>'+trialSkills.map(([s,v],i)=>'<div class="row card"><div><b>'+s+'</b><small>'+v+'</small></div>'+btn('trial('+i+')',trials>i?'试用中':'试用','blue')+'</div>').join(''))
 }
 let trials=S.testCount||0
 function trial(i){if(i>trials)return say('请按顺序试用上一项');trials=Math.max(trials,i+1);S.testCount=trials;save();academy()}
 function learn(i){
  let l=learned(i);if(l===5)return say('已满级')
  let r=skillDefs[i].req(l+1)
- if(!qualify(r))return say('需满足三项原门槛，并有句式练习记录')
+ if(!qualify(r))return say('有效掌握词汇量需达到 '+r.vocab+' 词（可通过每日记忆、闯关或定级跳级考提升）')
  if(S.ore<r.ore||S.iron<r.iron)return say('矿石或精铁不足，战斗胜利可得')
  S.ore-=r.ore;S.iron-=r.iron;S.skills[i]=l+1;save();dockUI();academy();say('已掌握 '+skillDefs[i].name)
 }
@@ -1261,5 +1263,5 @@ function eventReward(n){
 function eventStatsText(){const e=S.event;return '<p>限时活动（今日）：矿谷 '+(e.runs[16]||0)+'/5 · 牧场 '+(e.runs[17]||0)+'/5 · 秘境 '+(e.runs[18]||0)+'/3 · 世界 Boss '+(e.bossUsed||0)+'/3<br>世界 Boss 伤害 今日 '+e.dayBest.toFixed(1)+'% · 本周 '+e.weekBest.toFixed(1)+'% · 历史 '+e.allBest.toFixed(1)+'%</p>'}
 
 initEvent();world()
-if(WS_EMBED){document.body.classList.add("ws-embed");window.addEventListener("message",ev=>{const d=ev&&ev.data;if(d&&(d.type==="WS_LEVEL_SYNC"||d.type==="WS_XP_SYNC")){window.WS_UNIFIED_LEVEL={cefrLevel:d.cefrLevel||"A1",tier:Number(d.tier)||1,label:d.label||"A1 入门"};dockUI()}});try{window.parent.postMessage({type:"GAME_READY"},"*")}catch{}}
+if(WS_EMBED){document.body.classList.add("ws-embed");window.addEventListener("message",ev=>{const d=ev&&ev.data;if(d&&(d.type==="WS_LEVEL_SYNC"||d.type==="WS_XP_SYNC"||d.type==="WS_VOCAB_SYNC")){if(d.cefrLevel)window.WS_UNIFIED_LEVEL={cefrLevel:d.cefrLevel||"A1",tier:Number(d.tier)||1,label:d.label||"A1 入门"};if(typeof d.sciVocab==="number")window.WS_UNIFIED_VOCAB=Math.max(0,Math.floor(d.sciVocab));if(typeof d.placementLevel==="string")window.WS_PLACEMENT_LEVEL=d.placementLevel;if(typeof d.validOralMissions==="number")window.WS_ORAL_MISSIONS=Math.max(0,Math.floor(d.validOralMissions));dockUI()}});try{window.parent.postMessage({type:"GAME_READY"},"*")}catch{}}
 </script></body></html>

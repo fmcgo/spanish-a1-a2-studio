@@ -206,23 +206,56 @@
       out.push(it);
     };
 
-    // 1. Personal mistake bank first (state.mistakeBank)
-    if (typeof state !== 'undefined' && state.mistakeBank && typeof state.mistakeBank === 'object') {
-      Object.values(state.mistakeBank).forEach(m => {
-        if (m && m.es && m.zh) {
-          const distractors = ['再见 / 回头见', '时间 / 时长', '左边 / 方向', '餐厅 / 账单', '颜色 / 衣服'].filter(x => x !== m.zh).slice(0, 3);
-          const opts = [m.zh, ...distractors].sort((a, b) => a.localeCompare(b));
-          pushItem({
-            id: m.id || ('mb_' + m.es),
-            tag: m.es.slice(0, 14),
-            isPersonal: true,
-            stem: `个人错题排雷：西语「${m.es}」的准确含义是？`,
-            esSpeak: m.es,
-            opts,
-            ans: opts.indexOf(m.zh),
-            exp: `「${m.es}」= ${m.zh}。已排雷后将从错题雷区移出。`
-          });
-        }
+    // 1. Pull strictly CLEAN personal mistakes from v21MemoryPool (NEVER raw dirty legacy mistakeBank prompts!)
+    const isCleanEs = s => {
+      s = String(s || '').trim();
+      return s.length >= 2 && !/[\u4e00-\u9fff]/.test(s) && (s.match(/[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]/g) || []).length >= 2;
+    };
+    const isCleanZh = z => {
+      z = String(z || '').trim();
+      return z.length >= 1 && z.length <= 14 && /[\u4e00-\u9fff]/.test(z) &&
+        !/(补全|____|点击下方|盲听|看实拍图|【|如何用|对应哪一条|用哪个|还是|动词变位：|翻译：|怎么说|\?|？)/.test(z);
+    };
+    // Build rich distractor pool from v22MasterPool or V19_AULA_UNITS (never hardcoded 3 strings!)
+    const zhDistractorBank = [];
+    if (Array.isArray(v22MasterPool) && v22MasterPool.length > 20) {
+      v22MasterPool.forEach(x => { if (x && isCleanZh(x.zh) && x.zh.length <= 10) zhDistractorBank.push(x.zh); });
+    } else if (window.V19_AULA_UNITS) {
+      Object.values(window.V19_AULA_UNITS).forEach(arr => (arr || []).forEach(u => ((u.pillars && u.pillars.words) || []).forEach(w => {
+        if (w && isCleanZh(w.zh) && w.zh.length <= 10) zhDistractorBank.push(w.zh);
+      })));
+    }
+    const pickDistractors = (targetZh) => {
+      const ds = [];
+      const used = new Set([targetZh]);
+      let guard = 0;
+      while (ds.length < 3 && guard < 160 && zhDistractorBank.length > 10) {
+        guard++;
+        const c = zhDistractorBank[Math.floor(Math.random() * zhDistractorBank.length)];
+        if (c && !used.has(c)) { used.add(c); ds.push(c); }
+      }
+      const backup = ['图书馆', '火腿', '星期三', '厨房', '旅行', '天气', '公园', '医生', '衣服', '火车站'];
+      for (const b of backup) { if (ds.length < 3 && !used.has(b)) { used.add(b); ds.push(b); } }
+      return ds;
+    };
+
+    if (typeof state !== 'undefined' && state.v21MemoryPool && typeof state.v21MemoryPool === 'object') {
+      const personalItems = Object.values(state.v21MemoryPool)
+        .filter(m => m && !m._deleted && m.isMistake && isCleanEs(m.es) && isCleanZh(m.zh))
+        .sort(() => Math.random() - 0.5);
+      personalItems.forEach(m => {
+        const distractors = pickDistractors(m.zh);
+        const opts = [m.zh, ...distractors].sort(() => Math.random() - 0.5);
+        pushItem({
+          id: m.id || ('mb_' + m.es),
+          tag: m.es.slice(0, 14),
+          isPersonal: true,
+          stem: `个人错题排雷：西语「${m.es}」的准确含义是？`,
+          esSpeak: m.es,
+          opts,
+          ans: opts.indexOf(m.zh),
+          exp: `「${m.es}」= ${m.zh}${m.ex ? `（例：${m.ex}）` : ''}。排雷成功后自动巩固！`
+        });
       });
     }
 
@@ -457,9 +490,9 @@
     if (v22MasterLoading) return v22MasterLoading;
     const lvls = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
     v22MasterLoading = Promise.all([
-      fetch('./data/v20_atlas_20domains.json?v=v22-20261214-093040').then(r => r.ok ? r.json() : { items: [] }).catch(() => ({ items: [] })),
-      fetch('./data/v21_word_img_map.json?v=v22-20261214-093040').then(r => r.ok ? r.json() : {}).catch(() => ({})),
-      ...lvls.map(lv => fetch(`./data/v19_pillars_${lv}.json?v=v22-20261214-093040`).then(r => r.ok ? r.json() : { words: [] }).catch(() => ({ words: [] })))
+      fetch('./data/v20_atlas_20domains.json?v=v22-20261214-102839').then(r => r.ok ? r.json() : { items: [] }).catch(() => ({ items: [] })),
+      fetch('./data/v21_word_img_map.json?v=v22-20261214-102839').then(r => r.ok ? r.json() : {}).catch(() => ({})),
+      ...lvls.map(lv => fetch(`./data/v19_pillars_${lv}.json?v=v22-20261214-102839`).then(r => r.ok ? r.json() : { words: [] }).catch(() => ({ words: [] })))
     ]).then(([atlasData, imgMap, ...pillarsArr]) => {
       const byKey = new Map();
       // 1. Add all 6,416 PCIC Atlas illustrated words first
@@ -742,7 +775,27 @@
     else startV22MemoryGame();
   };
 
-  // ==================== 4. STYLE-CONSISTENT IN-GAME STAGE HEADERS ====================
+  // ==================== 4. DEDICATED FULL-SCREEN STAGE MODE FOR ALL LOBBY GAMES ====================
+  function setDedicatedGameMode(active) {
+    const gamesTab = document.getElementById('tab-games');
+    if (gamesTab) {
+      Array.from(gamesTab.children).forEach(el => {
+        if (!el.id) { el.classList.toggle('hidden', active); return; }
+        if (el.id === 'game-active-backbar' || el.classList.contains('gpanel')) return;
+        el.classList.toggle('hidden', active);
+      });
+    }
+    const lobby = document.getElementById('games-lobby-view');
+    const bar = document.getElementById('game-active-backbar');
+    if (lobby) lobby.classList.toggle('hidden', active);
+    if (bar) {
+      bar.classList.toggle('hidden', !active);
+      if (active) {
+        bar.style.cssText = 'position:sticky;top:56px;z-index:35;background:var(--background);padding:10px 0 8px;border-bottom:1px solid var(--border);margin-bottom:10px;';
+      }
+    }
+  }
+
   function polishKeptStageHeaders() {
     // Harmonize cover images returned by v18_ui_theme.js getGameCover()
     window.getGameCover = id => {
@@ -772,40 +825,52 @@
     window.renderWeeklyScheduleBanner = renderCleanWeeklyBanner;
     window.renderIllustratedLobby = renderClean5GameLobby;
 
-    // Hook openLobbyGame so quiz launches Tactical Mistake Sweeper & memory shows unified 2-mode bar
+    // Hook backToGameLobby / closeLobbyGame so exiting restores full lobby cleanly!
+    const prevBack = window.backToGameLobby || window.closeLobbyGame;
+    window.backToGameLobby = window.closeLobbyGame = function () {
+      if (window.AntiAiTimer) window.AntiAiTimer.stop();
+      setDedicatedGameMode(false);
+      document.querySelectorAll('.gpanel').forEach(el => el.classList.add('hidden'));
+      if (typeof prevBack === 'function') {
+        try { prevBack.apply(this, arguments); } catch (_) {}
+      }
+      renderCleanWeeklyBanner();
+      renderClean5GameLobby();
+    };
+
+    // Hook openLobbyGame so EVERY game opens in its own dedicated immersive screen (hiding the lobby & Pocket Spanish banner!)
     const prevOpen = window.openLobbyGame;
     window.openLobbyGame = function (gKey) {
       if (gKey === 'espamon' && window.openXijingPortal) {
         window.openXijingPortal();
         return;
       }
+      window.inGameLobby = false;
+      setDedicatedGameMode(true);
+      const backBtn = document.querySelector('#game-active-backbar button');
+      if (backBtn) {
+        backBtn.textContent = '← 返回游戏大厅';
+        backBtn.onclick = () => window.backToGameLobby();
+      }
       if (gKey === 'quiz') {
-        window.inGameLobby = false;
         const lbl = document.getElementById('game-active-title');
         if (lbl) lbl.textContent = '💣 错题排雷战';
-        const backBtn = document.querySelector('#game-active-backbar button');
-        if (backBtn) backBtn.textContent = '← 返回游戏大厅';
-        document.getElementById('games-lobby-view').classList.add('hidden');
-        document.getElementById('game-active-backbar').classList.remove('hidden');
         document.querySelectorAll('.gpanel').forEach(el => el.classList.toggle('hidden', el.id !== 'gpanel-quiz'));
         initMineGame();
         window.scrollTo({ top: 0, behavior: 'smooth' });
         return;
       }
       if (gKey === 'memory' || gKey === 'match') {
-        window.inGameLobby = false;
-        const backBtn = document.querySelector('#game-active-backbar button');
-        if (backBtn) backBtn.textContent = '← 返回游戏大厅';
-        document.getElementById('games-lobby-view').classList.add('hidden');
-        document.getElementById('game-active-backbar').classList.remove('hidden');
         window._v20SwitchMatchSub(gKey);
         window.scrollTo({ top: 0, behavior: 'smooth' });
         return;
       }
       if (typeof prevOpen === 'function') prevOpen.apply(this, arguments);
+      setDedicatedGameMode(true);
       const found = KEPT_GAMES.find(x => x.id === gKey);
       const lbl = document.getElementById('game-active-title');
       if (lbl && found) lbl.textContent = found.title;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     };
 
     // Re-render lobby immediately if Games tab is active
