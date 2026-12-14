@@ -458,9 +458,15 @@
           sessionValidTurns++;
           if (sessionValidTurns >= 3) {
             state.validOralMissions = (Number(state.validOralMissions) || 0) + 1;
+            const bjToday = new Date(Date.now() + 28800000).toISOString().slice(0, 10);
+            if (state.oralDailyDate !== bjToday) {
+              state.oralDailyDate = bjToday;
+              state.oralDailyMissions = 0;
+            }
+            state.oralDailyMissions = (Number(state.oralDailyMissions) || 0) + 1;
             state.xp += 30;
             sessionValidTurns = 0;
-            if (typeof showXpFloat === 'function') showXpFloat(`🎉 完成 1 次有效口语达标（累计 ${state.validOralMissions} 次）！+30 经验`);
+            if (typeof showXpFloat === 'function') showXpFloat(`🎉 完成 1 次有效口语达标（今日 ${state.oralDailyMissions} 次 · 累计 ${state.validOralMissions} 次）！+30 经验`);
           }
           if (typeof saveState === 'function') saveState();
           if (typeof updateAllUI === 'function') updateAllUI();

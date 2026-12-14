@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <script>window.WS_ASSET_VER = 'a22-20261214-123614';</script>
+  <script>window.WS_ASSET_VER = 'a23-20261214-134902';</script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -11,32 +11,32 @@
   <link rel="manifest" href="manifest.json" />
   <link rel="apple-touch-icon" href="assets/app_icon.png" />
   <title>西语工作站 · A1–C2 五板块课程与闯关</title>
-  <script src="data/v18_ui_theme.js?v=a22-20261214-123614"></script>
+  <script src="data/v18_ui_theme.js?v=a23-20261214-134902"></script>
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <link rel="stylesheet" href="assets/ui_v18.css?v=18.0" />
-  <script src="data/obsidian_vault_sync.js?v=a22-20261214-123614"></script>
-  <script src="data/daily_vocab.js?v=a22-20261214-123614"></script>
-  <script src="data/visual_encyclopedia.js?v=a22-20261214-123614"></script>
-  <script src="data/grammar_theater.js?v=a22-20261214-123614"></script>
-  <script src="data/games_pack.js?v=a22-20261214-123614"></script>
-  <script src="data/arcade_worlds.js?v=a22-20261214-123614"></script>
-  <script src="data/espamon_gear_108.js?v=a22-20261214-123614"></script>
-  <script src="data/espamon_world.js?v=a22-20261214-123614"></script>
-  <script src="data/espamon_dex_1000.js?v=a22-20261214-123614"></script>
-  <script src="data/v9_engines.js?v=a22-20261214-123614"></script>
-  <script src="data/v10_rank_and_loop.js?v=a22-20261214-123614"></script>
-  <script src="data/espamon_sprites.js?v=a22-20261214-123614"></script>
-  <script src="data/espamon_v2.js?v=a22-20261214-123614"></script>
-  <script src="data/v14_antiai_timer.js?v=a22-20261214-123614"></script>
-  <script src="data/v19_aula_curriculum.js?v=a22-20261214-123614"></script>
-  <script src="data/v19_path_engine.js?v=a22-20261214-123614"></script>
-  <script src="data/v19_xijing_portal.js?v=a22-20261214-123614"></script>
-  <script src="data/v20_oral_studio.js?v=a22-20261214-123614"></script>
-  <script src="data/v20_unified_system.js?v=a22-20261214-123614"></script>
-  <script src="data/v20_game_hall.js?v=a22-20261214-123614"></script>
-  <script src="data/v21_unified_atlas.js?v=a22-20261214-123614"></script>
-  <script src="data/v21_unified_memory.js?v=a22-20261214-123614"></script>
-  <script src="data/v22_adaptive_placement.js?v=a22-20261214-123614"></script>
+  <script src="data/obsidian_vault_sync.js?v=a23-20261214-134902"></script>
+  <script src="data/daily_vocab.js?v=a23-20261214-134902"></script>
+  <script src="data/visual_encyclopedia.js?v=a23-20261214-134902"></script>
+  <script src="data/grammar_theater.js?v=a23-20261214-134902"></script>
+  <script src="data/games_pack.js?v=a23-20261214-134902"></script>
+  <script src="data/arcade_worlds.js?v=a23-20261214-134902"></script>
+  <script src="data/espamon_gear_108.js?v=a23-20261214-134902"></script>
+  <script src="data/espamon_world.js?v=a23-20261214-134902"></script>
+  <script src="data/espamon_dex_1000.js?v=a23-20261214-134902"></script>
+  <script src="data/v9_engines.js?v=a23-20261214-134902"></script>
+  <script src="data/v10_rank_and_loop.js?v=a23-20261214-134902"></script>
+  <script src="data/espamon_sprites.js?v=a23-20261214-134902"></script>
+  <script src="data/espamon_v2.js?v=a23-20261214-134902"></script>
+  <script src="data/v14_antiai_timer.js?v=a23-20261214-134902"></script>
+  <script src="data/v19_aula_curriculum.js?v=a23-20261214-134902"></script>
+  <script src="data/v19_path_engine.js?v=a23-20261214-134902"></script>
+  <script src="data/v19_xijing_portal.js?v=a23-20261214-134902"></script>
+  <script src="data/v20_oral_studio.js?v=a23-20261214-134902"></script>
+  <script src="data/v20_unified_system.js?v=a23-20261214-134902"></script>
+  <script src="data/v20_game_hall.js?v=a23-20261214-134902"></script>
+  <script src="data/v21_unified_atlas.js?v=a23-20261214-134902"></script>
+  <script src="data/v21_unified_memory.js?v=a23-20261214-134902"></script>
+  <script src="data/v22_adaptive_placement.js?v=a23-20261214-134902"></script>
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
@@ -6995,6 +6995,19 @@
         v21MemoryPool: vpMerged,
         oralTurns: Math.max(Number(a.oralTurns) || 0, Number(b.oralTurns) || 0),
         validOralMissions: Math.max(Number(a.validOralMissions) || 0, Number(b.validOralMissions) || 0),
+        oralDailyDate: (String(b.oralDailyDate || '') >= String(a.oralDailyDate || '')) ? (b.oralDailyDate || a.oralDailyDate || '') : (a.oralDailyDate || ''),
+        oralDailyMissions: (String(b.oralDailyDate || '') === String(a.oralDailyDate || ''))
+          ? Math.max(Number(a.oralDailyMissions) || 0, Number(b.oralDailyMissions) || 0)
+          : ((String(b.oralDailyDate || '') > String(a.oralDailyDate || '')) ? (Number(b.oralDailyMissions) || 0) : (Number(a.oralDailyMissions) || 0)),
+        xijingSave: (() => {
+          const sa = a.xijingSave, sb = b.xijingSave;
+          const ta = Number(sa && sa.updatedAt) || 0;
+          const tb = Number(sb && sb.updatedAt) || 0;
+          if (tb >= ta && sb && sb.payload) return sb;
+          if (sa && sa.payload) return sa;
+          return sb || sa || null;
+        })(),
+        xijingClearedKeys: Object.assign({}, a.xijingClearedKeys || {}, b.xijingClearedKeys || {}),
         placementLevel: ((Number(b.placementUpdatedAt) || 0) >= (Number(a.placementUpdatedAt) || 0) && b.placementUpdatedAt) ? (b.placementLevel || '') : (a.placementLevel || b.placementLevel || ''),
         placementUpdatedAt: Math.max(Number(a.placementUpdatedAt) || 0, Number(b.placementUpdatedAt) || 0),
         skippedUnits: u(a.skippedUnits, b.skippedUnits),
@@ -7151,7 +7164,7 @@
 <script>
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === '127.0.0.1')) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js?v=a22-20261214-123614').then(reg => {
+    navigator.serviceWorker.register('./sw.js?v=a23-20261214-134902').then(reg => {
       try { reg.update(); } catch (_) {}
     }).catch(() => {});
   });

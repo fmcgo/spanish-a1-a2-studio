@@ -490,9 +490,9 @@
     if (v22MasterLoading) return v22MasterLoading;
     const lvls = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
     v22MasterLoading = Promise.all([
-      fetch('./data/v20_atlas_20domains.json?v=a22-20261214-123614').then(r => r.ok ? r.json() : { items: [] }).catch(() => ({ items: [] })),
-      fetch('./data/v21_word_img_map.json?v=a22-20261214-123614').then(r => r.ok ? r.json() : {}).catch(() => ({})),
-      ...lvls.map(lv => fetch(`./data/v19_pillars_${lv}.json?v=a22-20261214-123614`).then(r => r.ok ? r.json() : { words: [] }).catch(() => ({ words: [] })))
+      fetch('./data/v20_atlas_20domains.json?v=a23-20261214-134902').then(r => r.ok ? r.json() : { items: [] }).catch(() => ({ items: [] })),
+      fetch('./data/v21_word_img_map.json?v=a23-20261214-134902').then(r => r.ok ? r.json() : {}).catch(() => ({})),
+      ...lvls.map(lv => fetch(`./data/v19_pillars_${lv}.json?v=a23-20261214-134902`).then(r => r.ok ? r.json() : { words: [] }).catch(() => ({ words: [] })))
     ]).then(([atlasData, imgMap, ...pillarsArr]) => {
       const byKey = new Map();
       // 1. Add all 6,416 PCIC Atlas illustrated words first

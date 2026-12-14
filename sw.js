@@ -1,4 +1,4 @@
-const CACHE_NAME = 'spanish-workstation-a22-20261214-123614';
+const CACHE_NAME = 'spanish-workstation-a23-20261214-134902';
 const CORE_PRECACHE = [
   './',
   './index.html',
@@ -20,6 +20,7 @@ const CORE_PRECACHE = [
   './data/v20_atlas_20domains.json',
   './data/v21_word_img_map.json',
   './data/v19_pillars_A1.json',
+  './data/v19_pillars_A2.json',
   './data/v19_a1_unit_bank.json',
   './games/xijing_a1.html'
 ];

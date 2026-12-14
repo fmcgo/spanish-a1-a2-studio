@@ -9,7 +9,9 @@
 (function () {
   'use strict';
 
-  const GAME_URL = './games/xijing_a1.html?embed=1&v=' + encodeURIComponent(window.WS_ASSET_VER || 'a22');
+  const GAME_URL = './games/xijing_a1.html?embed=1&v=' + encodeURIComponent(window.WS_ASSET_VER || 'a23');
+  const SAVE_KEY = 'espamon.western-atlas.A1.expansion.1';
+  const TARGET_ORIGIN = (location.protocol === 'file:' ? '*' : location.origin);
   const XP_PER_HOUR = 100; // 试行费率：100 外部经验 = 1 小时点卡（3600秒）
   const PACKS = [
     { hours: 0.5, sec: 1800,  xp: 50,  label: '30 分钟体验卡' },
@@ -23,6 +25,37 @@
   let readyTimer = null;
   let tickTimer = null;
   let tickCounter = 0;
+  let a2BankCache = null;
+  let a2BankLoading = null;
+  let savePushTimer = null;
+  let savePushDirty = false;
+
+  function beijingTodayStr() {
+    return new Date(Date.now() + 28800000).toISOString().slice(0, 10);
+  }
+  function cleanText23(s) {
+    return String(s || '').replace(/[<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, 540);
+  }
+  function mapKind23(k, es) {
+    const raw = String(k || '').toLowerCase();
+    if (raw.includes('colloc') || raw.includes('搭')) return 'colloc';
+    if (raw.includes('sent') || raw.includes('句') || raw.includes('语')) return 'sentence';
+    const toks = String(es || '').trim().split(/\s+/).filter(Boolean).length;
+    if (toks >= 5 || /[¿?¡!]/.test(String(es || ''))) return 'sentence';
+    if (toks >= 2) return 'colloc';
+    return 'word';
+  }
+  function postToGame(msg) {
+    if (!iframeEl || !iframeEl.contentWindow) return;
+    try {
+      iframeEl.contentWindow.postMessage(msg, TARGET_ORIGIN);
+    } catch (_) {}
+  }
+  function isTrustedGameEvent(ev) {
+    if (!ev || !iframeEl || ev.source !== iframeEl.contentWindow) return false;
+    if (location.protocol !== 'file:' && ev.origin !== location.origin) return false;
+    return true;
+  }
 
   function getPointSeconds() {
     if (typeof state === 'undefined') return 0;
@@ -115,6 +148,73 @@
     document.head.appendChild(st);
   }
 
+  async function loadAulaA2Bank() {
+    if (Array.isArray(a2BankCache) && a2BankCache.length) return a2BankCache;
+    if (a2BankLoading) return a2BankLoading;
+    const ver = encodeURIComponent(window.WS_ASSET_VER || 'a23');
+    a2BankLoading = fetch(`data/v19_pillars_A2.json?v=${ver}`)
+      .then(r => (r.ok ? r.json() : null))
+      .then(data => {
+        if (!data || typeof data !== 'object') return [];
+        const items = [];
+        const seen = new Set();
+        const pushItem = (esRaw, zhRaw, kind) => {
+          const es = cleanText23(esRaw);
+          const zh = cleanText23(zhRaw);
+          if (!es || !zh || es.length < 2 || zh.length < 1) return;
+          if (/待补充|待校补|点击下方|补全西语/.test(zh)) return;
+          const k = es.toLowerCase() + '|' + zh;
+          if (seen.has(k)) return;
+          seen.add(k);
+          items.push({ es, zh, kind, level: 'A2' });
+        };
+        (data.words || []).forEach(w => pushItem(w.es, w.zh, 'word'));
+        (data.collocs || []).forEach(c => pushItem(c.es, c.zh, 'colloc'));
+        (data.patterns || []).concat(data.grammar || []).forEach(p => {
+          const ex = cleanText23(p.ex);
+          const exZh = cleanText23(p.exZh);
+          if (ex && exZh) {
+            const esParts = ex.split(/\s*\/\s*/);
+            const zhParts = exZh.split(/\s*\/\s*/);
+            if (esParts.length > 1 && esParts.length === zhParts.length) {
+              esParts.forEach((ep, i) => pushItem(ep, zhParts[i], 'sentence'));
+            } else {
+              pushItem(ex, exZh, 'sentence');
+            }
+          }
+        });
+        a2BankCache = items;
+        return items;
+      })
+      .catch(() => [])
+      .finally(() => { a2BankLoading = null; });
+    return a2BankLoading;
+  }
+
+  function buildWorkstationMistakeSnapshot() {
+    const st = (typeof state !== 'undefined' && state) ? state : {};
+    const pool = (st.v21MemoryPool && typeof st.v21MemoryPool === 'object') ? st.v21MemoryPool : {};
+    const items = [];
+    const seen = new Set();
+    Object.values(pool).forEach(it => {
+      if (!it || it._deleted || !it.isMistake) return;
+      const es = cleanText23(it.es);
+      const zh = cleanText23(it.zh);
+      if (!es || !zh || es.length < 2) return;
+      const latin = (es.match(/[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]/g) || []).length;
+      const cjk = (es.match(/[\u4e00-\u9fff]/g) || []).length;
+      if (latin < 2 || cjk > latin) return;
+      if (/你的笔记库|点击下方|补全西语句子|待补充|待校补/.test(zh)) return;
+      const key = es.toLowerCase() + '|' + zh;
+      if (seen.has(key)) return;
+      seen.add(key);
+      const lv = ['A1','A2','B1','B2','C1','C2'].includes(String(it.level || '').toUpperCase())
+        ? String(it.level).toUpperCase() : 'A1';
+      items.push({ es, zh, kind: mapKind23(it.kind, es), level: lv });
+    });
+    return items;
+  }
+
   function pushLevelToGame() {
     if (!iframeEl || !iframeEl.contentWindow) return;
     const prof = window.getUnifiedSpanishProfile
@@ -123,21 +223,134 @@
     const effVocab = typeof window.getEffectiveVocabCount === 'function'
       ? window.getEffectiveVocabCount()
       : (typeof window.getScientificVocabCount === 'function' ? window.getScientificVocabCount() : 0);
-    const st = window.state || {};
-    try {
-      // ONLY sync shared CEFR capability level & effective vocab — NEVER touch Pocket Spanish's independent RPG XP!
-      iframeEl.contentWindow.postMessage({
-        type: 'WS_LEVEL_SYNC',
-        cefrLevel: prof.cefrLevel,
-        tier: prof.tier,
-        label: prof.label,
-        sciVocab: effVocab,
-        placementLevel: st.placementLevel || '',
-        validOralMissions: Number(st.validOralMissions || 0)
-      }, '*');
-    } catch (_) {}
+    const st = (typeof state !== 'undefined' && state) ? state : {};
+    const bjToday = beijingTodayStr();
+    const todayOral = (st.oralDailyDate === bjToday)
+      ? Math.max(0, Math.floor(Number(st.oralDailyMissions) || 0))
+      : 0;
+    // ONLY sync shared CEFR capability level, effective vocab & today's valid oral missions — NEVER overwrite Pocket Spanish S.xp!
+    postToGame({
+      type: 'WS_LEVEL_SYNC',
+      cefrLevel: prof.cefrLevel,
+      tier: prof.tier,
+      label: prof.label,
+      sciVocab: effVocab,
+      placementLevel: st.placementLevel || '',
+      validOralMissions: todayOral,
+      oralDate: bjToday
+    });
     const lvlEl = document.getElementById('v19-portal-lvl-val');
     if (lvlEl) lvlEl.textContent = `${prof.cefrLevel} · T${prof.tier}`;
+  }
+
+  function pushSaveRestoreToGame() {
+    if (!iframeEl || !iframeEl.contentWindow || typeof state === 'undefined') return;
+    const xs = state.xijingSave;
+    if (!xs || xs.saveKey !== SAVE_KEY || !Number.isSafeInteger(xs.updatedAt) || !xs.payload || typeof xs.payload !== 'object' || Array.isArray(xs.payload)) {
+      return;
+    }
+    postToGame({
+      type: 'WS_SAVE_RESTORE',
+      saveKey: SAVE_KEY,
+      updatedAt: xs.updatedAt,
+      payload: xs.payload
+    });
+  }
+
+  function pushMistakesToGame() {
+    if (!iframeEl || !iframeEl.contentWindow) return;
+    postToGame({
+      type: 'WS_MISTAKES_SYNC',
+      items: buildWorkstationMistakeSnapshot()
+    });
+  }
+
+  async function pushA2BankToGame() {
+    const items = await loadAulaA2Bank();
+    if (!iframeEl || !iframeEl.contentWindow || !items.length) return;
+    postToGame({
+      type: 'WS_A2_BANK',
+      items
+    });
+  }
+
+  // Handshake order per Codex a23 spec: 1. Level -> 2. Cloud Save -> 3. Mistakes -> 4. A2 Bank
+  function runFullA23Handshake() {
+    pushLevelToGame();
+    pushSaveRestoreToGame();
+    pushMistakesToGame();
+    pushA2BankToGame();
+  }
+
+  function handleGameMistakeCleared(items) {
+    if (!Array.isArray(items) || !items.length || typeof state === 'undefined') return;
+    if (!state.v21MemoryPool || typeof state.v21MemoryPool !== 'object') state.v21MemoryPool = {};
+    if (!state.xijingClearedKeys || typeof state.xijingClearedKeys !== 'object') state.xijingClearedKeys = {};
+    const bjToday = beijingTodayStr();
+    const now = Date.now();
+    let clearedCount = 0;
+
+    // Prune cleared keys older than 7 days to keep state light
+    Object.keys(state.xijingClearedKeys).forEach(k => {
+      if (now - Number(state.xijingClearedKeys[k] || 0) > 7 * 86400000) delete state.xijingClearedKeys[k];
+    });
+
+    items.forEach(raw => {
+      const es = cleanText23(raw && raw.es);
+      const zh = cleanText23(raw && raw.zh);
+      if (!es) return;
+      const idemKey = `${bjToday}|${es.toLowerCase()}|${zh}`;
+      if (state.xijingClearedKeys[idemKey]) return;
+      state.xijingClearedKeys[idemKey] = now;
+
+      const normTarget = es.toLowerCase();
+      Object.values(state.v21MemoryPool).forEach(it => {
+        if (!it || it._deleted) return;
+        if (cleanText23(it.es).toLowerCase() === normTarget) {
+          it.isMistake = false;
+          it.stage = Math.min(5, Math.max(1, (Number(it.stage) || 0) + 1));
+          it.dueAt = now + 24 * 3600 * 1000;
+          it.updatedAt = now;
+          clearedCount++;
+        }
+      });
+    });
+
+    if (clearedCount > 0) {
+      if (typeof saveState === 'function') saveState();
+      if (typeof window.renderUnifiedMemoryTab === 'function') {
+        try { window.renderUnifiedMemoryTab(); } catch (_) {}
+      }
+      if (typeof window.showXpFloat === 'function') {
+        window.showXpFloat(`🎯 错题通缉捷报：已同步销除 ${clearedCount} 条每日记忆错题`);
+      }
+    }
+    // Always re-send remaining mistake snapshot back to the game
+    pushMistakesToGame();
+  }
+
+  function flushCloudSavePush() {
+    if (savePushTimer) { clearTimeout(savePushTimer); savePushTimer = null; }
+    if (savePushDirty) {
+      savePushDirty = false;
+      if (typeof saveState === 'function') saveState();
+    }
+  }
+
+  function handleGameSavePush(d) {
+    if (!d || d.saveKey !== SAVE_KEY || !Number.isSafeInteger(d.updatedAt)) return;
+    if (!d.payload || typeof d.payload !== 'object' || Array.isArray(d.payload)) return;
+    if (d.updatedAt > Date.now() + 300000 || typeof state === 'undefined') return;
+    const curTs = Number(state.xijingSave && state.xijingSave.updatedAt) || 0;
+    if (d.updatedAt < curTs) return;
+    state.xijingSave = {
+      saveKey: SAVE_KEY,
+      updatedAt: d.updatedAt,
+      payload: d.payload
+    };
+    savePushDirty = true;
+    if (savePushTimer) clearTimeout(savePushTimer);
+    savePushTimer = setTimeout(flushCloudSavePush, 1200);
   }
 
   function updateHudTimer() {
@@ -314,13 +527,13 @@
 
     const reveal = () => {
       if (!portalEl || !isOpen) return;
-      pushLevelToGame();
+      runFullA23Handshake();
       portalEl.classList.add('ready');
       startPointTimer();
     };
     if (iframeEl) {
       iframeEl.addEventListener('load', () => {
-        pushLevelToGame();
+        runFullA23Handshake();
         clearTimeout(readyTimer);
         readyTimer = setTimeout(reveal, 300);
       });
@@ -342,6 +555,7 @@
     isOpen = false;
     stopPointTimer();
     clearTimeout(readyTimer);
+    flushCloudSavePush();
     setPointSeconds(getPointSeconds(), true);
     portalEl.classList.add('closing');
     portalEl.classList.remove('open');
@@ -354,10 +568,11 @@
   };
 
   window.addEventListener('message', ev => {
+    if (!isTrustedGameEvent(ev)) return;
     const d = ev && ev.data;
     if (!d || typeof d !== 'object') return;
     if (d.type === 'GAME_READY') {
-      pushLevelToGame();
+      runFullA23Handshake();
       if (portalEl && isOpen) {
         clearTimeout(readyTimer);
         setTimeout(() => {
@@ -367,6 +582,14 @@
           }
         }, 160);
       }
+    } else if (d.type === 'GAME_STAT_SYNC') {
+      if (typeof state !== 'undefined' && typeof d.wonCount === 'number') {
+        state.xijingWonCount = Math.max(Number(state.xijingWonCount) || 0, Math.floor(d.wonCount));
+      }
+    } else if (d.type === 'GAME_MISTAKE_CLEARED') {
+      handleGameMistakeCleared(d.items);
+    } else if (d.type === 'GAME_SAVE_PUSH') {
+      handleGameSavePush(d);
     } else if (d.type === 'GAME_REQUEST_CLOSE') {
       window.closeXijingPortal();
     }
