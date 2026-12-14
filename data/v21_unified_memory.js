@@ -17,13 +17,17 @@
 
   let queueFilter = 'all';   // 'all' | 'mistake' | 'new' | 'due'
   let kindFilter = 'all';    // 'all' | '单词' | '搭配' | '句式' | '语法'
+  let studyMode = 'bcz_mix'; // 'bcz_mix' | 'bcz_img' | 'bcz_zh' | 'flash'
   let importLvl = 'A1';
   let importUnitId = 'A1-U01';
   let revealed = false;
   let activeCardId = null;   // Locked card ID so clicking "查看释义" or background sync NEVER jumps to another word!
+  let activeQuiz = null;     // Locked Baicizhan options { cardId, mode, opts, pickedIdx, isCorrect }
   let sourcesSyncedOnce = false;
   let wordImgMapCache = null;
   let wordImgMapLoading = false;
+  let atlasPoolCache = null;
+  let atlasPoolLoading = false;
 
   function normWordKey(s) {
     return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
@@ -31,17 +35,76 @@
       .replace(/[^a-z0-9\s\-]/g, '').replace(/\s+/g, ' ').trim();
   }
   function ensureWordImgMap() {
-    if (wordImgMapCache || wordImgMapLoading) return;
-    wordImgMapLoading = true;
-    fetch('./data/v21_word_img_map.json?v=v22-20261214-083213').then(r => r.ok ? r.json() : {}).then(d => {
-      wordImgMapCache = d || {};
-      if (document.getElementById('v21-memory-unified')) window.renderV21UnifiedMemory();
-    }).catch(() => { wordImgMapCache = {}; });
+    if (!wordImgMapCache && !wordImgMapLoading) {
+      wordImgMapLoading = true;
+      fetch('./data/v21_word_img_map.json?v=v22-20261214-083520').then(r => r.ok ? r.json() : {}).then(d => {
+        wordImgMapCache = d || {};
+        if (document.getElementById('v21-memory-unified')) window.renderV21UnifiedMemory();
+      }).catch(() => { wordImgMapCache = {}; });
+    }
+    if (!atlasPoolCache && !atlasPoolLoading) {
+      atlasPoolLoading = true;
+      fetch('./data/v20_atlas_20domains.json?v=v22-20261214-083520').then(r => r.ok ? r.json() : { items: [] }).then(d => {
+        atlasPoolCache = (d && Array.isArray(d.items)) ? d.items.filter(x => x && x.es && x.zh && x.img) : [];
+        if (document.getElementById('v21-memory-unified')) window.renderV21UnifiedMemory();
+      }).catch(() => { atlasPoolCache = []; });
+    }
   }
+  window._v21WordImgLookup = function (es) {
+    if (!wordImgMapCache || !es) return '';
+    return wordImgMapCache[normWordKey(es)] || '';
+  };
   function resolveCardImg(cur) {
     if (cur && cur.img) return cur.img;
     if (!wordImgMapCache || !cur || !cur.es) return '';
     return wordImgMapCache[normWordKey(cur.es)] || '';
+  }
+
+  function buildBaicizhanQuiz(cur, desiredMode) {
+    const img = resolveCardImg(cur);
+    const hasZh = !!(cur && cur.zh && cur.zh.trim());
+    let mode = desiredMode;
+    if (mode === 'bcz_mix') {
+      if (img && hasZh) {
+        // Deterministic alternating by card hash + stage so it mixes both cleanly!
+        const h = (cur.id.charCodeAt(cur.id.length - 1) + (cur.stage || 0)) % 2;
+        mode = h === 0 ? 'bcz_img' : 'bcz_zh';
+      } else if (hasZh) {
+        mode = 'bcz_zh';
+      } else {
+        mode = 'flash';
+      }
+    }
+    if (mode === 'bcz_img' && !img) mode = hasZh ? 'bcz_zh' : 'flash';
+    if (mode === 'bcz_zh' && !hasZh) mode = 'flash';
+    if (mode === 'flash') return { cardId: cur.id, mode: 'flash', opts: [], pickedIdx: -1, isCorrect: false };
+
+    const srcPool = (atlasPoolCache && atlasPoolCache.length >= 20) ? atlasPoolCache : Object.values(ensurePool()).filter(x => x && !x._deleted && x.zh);
+    const curKey = normWordKey(cur.es);
+    const curZhNorm = String(cur.zh || '').trim();
+    const usedImgs = new Set(img ? [img] : []);
+    const usedZhs = new Set(curZhNorm ? [curZhNorm] : []);
+    const distractors = [];
+    let guard = 0;
+    while (distractors.length < 3 && guard < 180 && srcPool.length > 4) {
+      guard++;
+      const cand = srcPool[Math.floor(Math.random() * srcPool.length)];
+      if (!cand || normWordKey(cand.es) === curKey) continue;
+      const cImg = cand.img || (wordImgMapCache && wordImgMapCache[normWordKey(cand.es)]) || '';
+      const cZh = String(cand.zh || '').trim();
+      if (mode === 'bcz_img') {
+        if (!cImg || usedImgs.has(cImg)) continue;
+        usedImgs.add(cImg);
+        distractors.push({ es: cand.es, zh: cZh, img: cImg, correct: false });
+      } else {
+        if (!cZh || usedZhs.has(cZh)) continue;
+        usedZhs.add(cZh);
+        distractors.push({ es: cand.es, zh: cZh, img: cImg, correct: false });
+      }
+    }
+    if (distractors.length < 3) return { cardId: cur.id, mode: 'flash', opts: [], pickedIdx: -1, isCorrect: false };
+    const opts = [{ es: cur.es, zh: curZhNorm, img, correct: true }, ...distractors].sort(() => Math.random() - 0.5);
+    return { cardId: cur.id, mode, opts, pickedIdx: -1, isCorrect: false };
   }
 
   function ensurePool() {
@@ -317,6 +380,17 @@
         <button type="button" onclick="window._v21MemImportBatch()" class="px-3.5 py-1.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] font-extrabold cursor-pointer shrink-0">+ 导入本课 15 词</button>
       </div>
 
+      <!-- STUDY MODE SWITCHER (BAICIZHAN PICTURE-WORD + FLASHCARD) -->
+      <div class="flex flex-wrap items-center gap-1.5 text-xs">
+        <span class="font-extrabold text-[var(--muted-foreground)]">记忆模式：</span>
+        ${[
+          ['bcz_mix', '🎯 百词斩图词混刷'],
+          ['bcz_img', '🖼️ 看西语选图'],
+          ['bcz_zh',  '🇨🇳 看图词选中文'],
+          ['flash',   '🃏 经典闪卡']
+        ].map(([k, lb]) => `<button type="button" onclick="window._v21MemMode('${k}')" class="px-3 py-1.5 rounded-xl font-extrabold border cursor-pointer ${studyMode === k ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--card)] border-[var(--border)]'}">${lb}</button>`).join('')}
+      </div>
+
       <!-- FILTER BAR -->
       <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
         <div class="flex flex-wrap gap-1.5">
@@ -331,51 +405,124 @@
         </div>
       </div>
 
-      <!-- SINGLE-FOCUS EBBINGHAUS REVIEW CARD -->
-      ${cur ? `
+      <!-- SINGLE-FOCUS EBBINGHAUS + BAICIZHAN REVIEW CARD -->
+      ${cur ? (() => {
+        if (!activeQuiz || activeQuiz.cardId !== cur.id || (studyMode !== 'bcz_mix' && activeQuiz.mode !== studyMode && activeQuiz.pickedIdx === -1)) {
+          activeQuiz = buildBaicizhanQuiz(cur, studyMode);
+        }
+        const qz = activeQuiz;
+        const _img = resolveCardImg(cur);
+        const answered = qz.pickedIdx >= 0;
+        const isImgQuiz = qz.mode === 'bcz_img';
+        const isZhQuiz = qz.mode === 'bcz_zh';
+        const showAnswerBlock = revealed || answered;
+        return `
         <div class="card-elevated rounded-3xl p-5 sm:p-6 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
-            <div class="flex items-center gap-1.5">
+            <div class="flex items-center gap-1.5 flex-wrap">
               ${cur.isMistake ? `<span class="px-2.5 py-0.5 rounded-full bg-red-500/15 text-red-600 font-black">🔥 错题高优（错 ${cur.mistakeCount || 1} 次）</span>` : `<span class="px-2.5 py-0.5 rounded-full bg-[var(--primary)]/15 text-[var(--primary)] font-extrabold">✨ 艾宾浩斯 第 ${cur.stage || 0}/6 阶</span>`}
               <span class="px-2 py-0.5 rounded-full bg-[var(--content)] border border-[var(--border)] font-bold">${esc(cur.level)} · ${esc(cur.kind)}</span>
+              ${isImgQuiz ? `<span class="px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-700 font-extrabold">🖼️ 百词斩 · 听词选图</span>` : isZhQuiz ? `<span class="px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-700 font-extrabold">🇨🇳 百词斩 · 看图词选中文</span>` : ''}
             </div>
             <button type="button" onclick="speakES('${escJs(cur.es)}')" class="px-3 py-1 rounded-xl bg-[var(--content)] border border-[var(--border)] font-bold cursor-pointer">🔊 朗读</button>
           </div>
 
-          ${(() => { const _img = resolveCardImg(cur); return _img ? `<div class="h-36 rounded-2xl bg-white border border-[var(--border)] flex items-center justify-center overflow-hidden p-2"><img src="${esc(_img)}" alt="${esc(cur.es)}" class="max-h-full max-w-full object-contain"/></div>` : ''; })()}
+          ${(!isImgQuiz && _img) ? `<div class="h-40 rounded-2xl bg-white border border-[var(--border)] flex items-center justify-center overflow-hidden p-1.5"><img src="${esc(_img)}" alt="${esc(cur.es)}" class="max-h-full max-w-full object-contain"/></div>` : ''}
 
-          <div class="text-center py-2 space-y-1">
+          <div class="text-center py-1 space-y-1">
             <div class="text-2xl sm:text-3xl font-black g-es">${esc(cur.es)}</div>
-            <div class="text-[11px] text-[var(--muted-foreground)]">来源：${esc(cur.source)} · 队列剩余 ${queue.length} 项</div>
+            <div class="text-[11px] text-[var(--muted-foreground)]">${isImgQuiz ? '👇 请选出与该西语单词对应的图片' : isZhQuiz ? '👇 结合上方配图与西语，选出正确中文释义' : `来源：${esc(cur.source)} · 队列剩余 ${queue.length} 项`}</div>
           </div>
 
-          ${revealed ? `
+          ${isImgQuiz ? `
+            <div class="grid grid-cols-2 gap-3">
+              ${qz.opts.map((o, oi) => {
+                const isPicked = qz.pickedIdx === oi;
+                const cls = !answered
+                  ? 'border-[var(--border)] hover:border-[var(--primary)] cursor-pointer'
+                  : (o.correct ? 'border-green-600 ring-2 ring-green-500/35' : (isPicked ? 'border-red-500 ring-2 ring-red-500/30 opacity-85' : 'border-[var(--border)] opacity-50'));
+                const isPhoto = /\/wm_/.test(o.img || '');
+                return `
+                  <button type="button" ${answered ? 'disabled' : ''} onclick="window._v21MemPickOpt(${oi})"
+                    class="rounded-2xl bg-white border-2 overflow-hidden transition flex flex-col ${cls}">
+                    <div class="h-32 w-full flex items-center justify-center overflow-hidden ${isPhoto ? '' : 'p-1.5'}">
+                      <img src="${esc(o.img)}" alt="选项${oi + 1}" class="${isPhoto ? 'w-full h-full object-cover' : 'max-h-full max-w-full object-contain'}"/>
+                    </div>
+                    ${answered ? `<div class="px-2 py-1.5 text-[11px] font-extrabold text-center border-t ${o.correct ? 'bg-green-500/15 text-green-700' : 'bg-[var(--content)] text-[var(--muted-foreground)]'}">${o.correct ? '✅ ' : ''}${esc(o.es)} · ${esc(o.zh)}</div>` : ''}
+                  </button>`;
+              }).join('')}
+            </div>
+          ` : ''}
+
+          ${isZhQuiz ? `
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+              ${qz.opts.map((o, oi) => {
+                const isPicked = qz.pickedIdx === oi;
+                const cls = !answered
+                  ? 'bg-[var(--content)] border-[var(--border)] hover:border-[var(--primary)] cursor-pointer'
+                  : (o.correct ? 'bg-green-500/15 border-green-600 text-green-700' : (isPicked ? 'bg-red-500/15 border-red-500 text-red-600' : 'bg-[var(--content)] border-[var(--border)] opacity-55'));
+                return `
+                  <button type="button" ${answered ? 'disabled' : ''} onclick="window._v21MemPickOpt(${oi})"
+                    class="p-3.5 rounded-2xl border-2 font-black text-sm text-left transition flex items-center justify-between gap-2 ${cls}">
+                    <span>${esc(o.zh)}</span>
+                    ${answered && o.correct ? '<span>✅</span>' : (answered && isPicked ? '<span>❌</span>' : '')}
+                  </button>`;
+              }).join('')}
+            </div>
+          ` : ''}
+
+          ${showAnswerBlock ? `
             <div class="p-4 rounded-2xl bg-[var(--content)] border border-[var(--border)] space-y-2 text-xs">
-              <div class="text-base font-black text-[var(--primary)]">${esc(cur.zh || '（待补充中文释义）')}</div>
+              <div class="flex items-center justify-between gap-2">
+                <div class="text-base font-black text-[var(--primary)]">${esc(cur.zh || '（待补充中文释义）')}</div>
+                <span class="text-[11px] text-[var(--muted-foreground)]">${esc(cur.source)}</span>
+              </div>
               ${cur.ex ? `<div class="flex items-center justify-between gap-2 pt-1 border-t border-[var(--border)]/60">
                 <div><div class="italic text-sm g-es">${esc(cur.ex)}</div>${cur.exZh ? `<div class="text-[var(--muted-foreground)] mt-0.5">${esc(cur.exZh)}</div>` : ''}</div>
                 <button type="button" onclick="speakES('${escJs(cur.ex)}')" class="px-2 py-1 rounded-lg bg-[var(--card)] border border-[var(--border)] cursor-pointer shrink-0">🔊</button>
               </div>` : ''}
             </div>
-            <div class="grid grid-cols-3 gap-2.5 text-xs">
-              <button type="button" onclick="window._v21MemGrade('${cur.id}', 0)" class="py-3 rounded-2xl bg-red-500/12 border border-red-500/35 text-red-600 font-black cursor-pointer">
-                <div>😵 忘了</div><div class="text-[10px] opacity-80 mt-0.5">标错题 · 排至队尾</div>
+            ${answered ? (qz.isCorrect ? `
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                <button type="button" onclick="window._v21MemGrade('${cur.id}', 2)" class="py-3 rounded-2xl bg-green-600 text-white font-black text-sm cursor-pointer">
+                  ✅ 答对了！下一题（${INTERVALS_DAYS[Math.min(6, (cur.stage || 0) + 1)]}天后复习 +10）
+                </button>
+                <button type="button" onclick="window._v21MemGrade('${cur.id}', 3)" class="py-3 rounded-2xl bg-[var(--content)] border border-green-600/50 text-green-700 font-extrabold cursor-pointer">
+                  ⚡ 本来就滚瓜烂熟（科学掌握词汇量 +1）
+                </button>
+              </div>
+            ` : `
+              <div class="grid grid-cols-2 gap-2 text-xs">
+                <button type="button" onclick="window._v21MemGrade('${cur.id}', 0)" class="py-3 rounded-2xl bg-red-600 text-white font-black cursor-pointer">
+                  🔥 标为错题排至队尾 · 下一题
+                </button>
+                <button type="button" onclick="window._v21MemGrade('${cur.id}', 1)" class="py-3 rounded-2xl bg-amber-500/15 border border-amber-500/40 text-amber-700 font-black cursor-pointer">
+                  🤔 手滑模糊 · 明天再复检
+                </button>
+              </div>
+            `) : `
+              <div class="grid grid-cols-3 gap-2.5 text-xs">
+                <button type="button" onclick="window._v21MemGrade('${cur.id}', 0)" class="py-3 rounded-2xl bg-red-500/12 border border-red-500/35 text-red-600 font-black cursor-pointer">
+                  <div>😵 忘了</div><div class="text-[10px] opacity-80 mt-0.5">标错题 · 排至队尾</div>
+                </button>
+                <button type="button" onclick="window._v21MemGrade('${cur.id}', 1)" class="py-3 rounded-2xl bg-amber-500/12 border border-amber-500/35 text-amber-700 font-black cursor-pointer">
+                  <div>🤔 模糊</div><div class="text-[10px] opacity-80 mt-0.5">停留本阶 · 1天后</div>
+                </button>
+                <button type="button" onclick="window._v21MemGrade('${cur.id}', 2)" class="py-3 rounded-2xl bg-green-500/15 border border-green-600/40 text-green-700 font-black cursor-pointer">
+                  <div>✅ 记住了</div><div class="text-[10px] opacity-80 mt-0.5">${INTERVALS_DAYS[Math.min(6, (cur.stage || 0) + 1)]} 天后复习 (+10)</div>
+                </button>
+              </div>
+              <button type="button" onclick="window._v21MemGrade('${cur.id}', 3)" class="w-full py-2 rounded-xl bg-[var(--content)] border border-[var(--border)] hover:border-green-600 text-[11px] font-bold text-[var(--muted-foreground)] hover:text-green-700 cursor-pointer">
+                ⚡ 这个词本来就滚瓜烂熟 → 直接计入「科学掌握词汇量 +1」（30天后复检）
               </button>
-              <button type="button" onclick="window._v21MemGrade('${cur.id}', 1)" class="py-3 rounded-2xl bg-amber-500/12 border border-amber-500/35 text-amber-700 font-black cursor-pointer">
-                <div>🤔 模糊</div><div class="text-[10px] opacity-80 mt-0.5">停留本阶 · 1天后</div>
-              </button>
-              <button type="button" onclick="window._v21MemGrade('${cur.id}', 2)" class="py-3 rounded-2xl bg-green-500/15 border border-green-600/40 text-green-700 font-black cursor-pointer">
-                <div>✅ 记住了</div><div class="text-[10px] opacity-80 mt-0.5">${INTERVALS_DAYS[Math.min(6, (cur.stage || 0) + 1)]} 天后复习 (+10)</div>
-              </button>
-            </div>
-            <button type="button" onclick="window._v21MemGrade('${cur.id}', 3)" class="w-full py-2 rounded-xl bg-[var(--content)] border border-[var(--border)] hover:border-green-600 text-[11px] font-bold text-[var(--muted-foreground)] hover:text-green-700 cursor-pointer">
-              ⚡ 这个词本来就滚瓜烂熟 → 直接计入「科学掌握词汇量 +1」（30天后复检）
-            </button>
-          ` : `
+            `}
+          ` : (qz.mode === 'flash' ? `
             <button type="button" onclick="window._v21MemReveal()" class="w-full py-3.5 rounded-2xl bg-[var(--primary)] text-[var(--primary-foreground)] font-black text-sm cursor-pointer">👀 查看中文释义与例句</button>
-          `}
-        </div>
-      ` : `
+          ` : `
+            <button type="button" onclick="window._v21MemReveal()" class="w-full py-2 rounded-xl bg-[var(--content)] border border-[var(--border)] text-[11px] font-bold text-[var(--muted-foreground)] cursor-pointer">👀 实在不认识？直接看答案</button>
+          `)}
+        </div>`;
+      })() : `
         <div class="card-elevated rounded-3xl p-8 text-center space-y-3 text-xs">
           <div class="text-3xl">🎉</div>
           <div class="text-base font-black">当前队列的错题与到期复习已全部清空！</div>
@@ -389,8 +536,25 @@
   window._v21MemPickLvl = l => { importLvl = l; window.renderV21UnifiedMemory(); };
   window._v21MemPickUnit = u => { importUnitId = u; };
   window._v21MemImportBatch = () => { importFromAulaUnit(importLvl, importUnitId, 15, false); window.renderV21UnifiedMemory(); };
-  window._v21MemFilter = f => { queueFilter = f; activeCardId = null; revealed = false; window.renderV21UnifiedMemory(); };
-  window._v21MemKind = k => { kindFilter = k; activeCardId = null; revealed = false; window.renderV21UnifiedMemory(); };
+  window._v21MemMode = m => { studyMode = m; activeQuiz = null; revealed = false; window.renderV21UnifiedMemory(); };
+  window._v21MemPickOpt = oi => {
+    if (!activeQuiz || activeQuiz.pickedIdx >= 0) return;
+    activeQuiz.pickedIdx = oi;
+    const chosen = activeQuiz.opts[oi];
+    activeQuiz.isCorrect = !!(chosen && chosen.correct);
+    revealed = true;
+    if (activeQuiz.isCorrect) {
+      if (typeof playSfx === 'function') playSfx('ok');
+      const pool = ensurePool();
+      const it = pool[activeQuiz.cardId];
+      if (it && typeof speakES === 'function') speakES(it.es);
+    } else {
+      if (typeof playSfx === 'function') playSfx('err');
+    }
+    window.renderV21UnifiedMemory();
+  };
+  window._v21MemFilter = f => { queueFilter = f; activeCardId = null; activeQuiz = null; revealed = false; window.renderV21UnifiedMemory(); };
+  window._v21MemKind = k => { kindFilter = k; activeCardId = null; activeQuiz = null; revealed = false; window.renderV21UnifiedMemory(); };
   window._v21MemReveal = () => { revealed = true; window.renderV21UnifiedMemory(); };
 
   window._v21MemGrade = (id, quality) => {
@@ -442,6 +606,7 @@
     // Advance strictly to next card and unlock so next card is freshly locked!
     const nextQueue = getActiveQueue().filter(x => x.id !== id);
     activeCardId = nextQueue.length ? nextQueue[0].id : null;
+    activeQuiz = null;
     revealed = false;
     if (typeof saveState === 'function') saveState();
     if (typeof updateAllUI === 'function') updateAllUI();

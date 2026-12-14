@@ -129,7 +129,7 @@
   async function ensureA1UnitBank() {
     if (v19A1UnitBank) return v19A1UnitBank;
     try {
-      const r = await fetch('data/v19_a1_unit_bank.json?v=v22-20261214-083213');
+      const r = await fetch('data/v19_a1_unit_bank.json?v=v22-20261214-083520');
       if (r.ok) {
         v19A1UnitBank = await r.json();
         if (v19ActiveUnitId && v19ActiveUnitId.startsWith('A1-')) {
@@ -586,14 +586,18 @@
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">${slice.map(w => {
           const inMem = window.isInUnifiedMemory && window.isInUnifiedMemory(w.es);
+          const wImg = w.img || (window._v21WordImgLookup ? window._v21WordImgLookup(w.es) : '');
           return `
         <div class="lp-mem-card p-3.5 rounded-2xl bg-[var(--content)] border ${inMem ? 'border-green-600/50' : 'border-[var(--border)]'} space-y-1.5 text-xs select-none transition" style="-webkit-touch-callout:none"
-          data-lp-es="${esc(w.es)}" data-lp-zh="${esc(w.zh || '')}" data-lp-lvl="${esc(w.level || u.level)}" data-lp-kind="单词" data-lp-src="${esc(w.source || w.src || u.book)}" data-lp-ex="${esc(w.example || w.ex || '')}" data-lp-exzh="${esc(w.exampleZh || w.exZh || '')}">
+          data-lp-es="${esc(w.es)}" data-lp-zh="${esc(w.zh || '')}" data-lp-lvl="${esc(w.level || u.level)}" data-lp-kind="单词" data-lp-src="${esc(w.source || w.src || u.book)}" data-lp-ex="${esc(w.example || w.ex || '')}" data-lp-exzh="${esc(w.exampleZh || w.exZh || '')}" data-lp-img="${esc(wImg)}">
           <div class="flex items-start justify-between gap-2">
-            <div>
-              <span class="text-sm font-black g-es">${esc(w.es)}</span>
-              <span class="ml-1.5 v19-chip acc">${esc(w.level || u.level)}</span>
-              ${(w.domain || w.dom) ? `<span class="ml-1 text-[10px] text-[var(--muted-foreground)]">${esc(w.domain || w.dom)}</span>` : ''}
+            <div class="flex items-center gap-2.5 min-w-0">
+              ${wImg ? `<div class="w-12 h-12 rounded-xl bg-white border border-[var(--border)] overflow-hidden shrink-0 flex items-center justify-center p-0.5"><img src="${esc(wImg)}" alt="${esc(w.es)}" loading="lazy" class="${/\/wm_/.test(wImg) ? 'w-full h-full object-cover rounded-lg' : 'max-w-full max-h-full object-contain'}"/></div>` : ''}
+              <div class="min-w-0">
+                <span class="text-sm font-black g-es">${esc(w.es)}</span>
+                <span class="ml-1.5 v19-chip acc">${esc(w.level || u.level)}</span>
+                ${(w.domain || w.dom) ? `<div class="text-[10px] text-[var(--muted-foreground)] truncate mt-0.5">${esc(w.domain || w.dom)}</div>` : ''}
+              </div>
             </div>
             <div class="flex items-center gap-1 shrink-0">
               <button type="button" onclick="window._v22QuickAddCard(this)" class="lp-badge px-2 py-1 rounded-lg border text-[11px] font-bold cursor-pointer transition ${inMem ? 'bg-green-500/15 border-green-600/45 text-green-700' : 'bg-[var(--card)] border-[var(--border)] hover:border-[var(--primary)] text-[var(--foreground)]'}">${inMem ? '✓ 已记' : '+ 记'}</button>
@@ -1323,7 +1327,7 @@
     document.body.appendChild(wrap);
     if (!v19FullDbCache[lvl]) {
       try {
-        const res = await fetch(`data/v19_pillars_${lvl}.json?v=v22-20261214-083213`);
+        const res = await fetch(`data/v19_pillars_${lvl}.json?v=v22-20261214-083520`);
         v19FullDbCache[lvl] = await res.json();
       } catch (e) {
         document.getElementById('v19-db-list').textContent = '加载失败：' + e.message;
