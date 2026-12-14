@@ -40,14 +40,14 @@
   function ensureWordImgMap() {
     if (!wordImgMapCache && !wordImgMapLoading) {
       wordImgMapLoading = true;
-      fetch('./data/v21_word_img_map.json?v=v22-20261214-090202').then(r => r.ok ? r.json() : {}).then(d => {
+      fetch('./data/v21_word_img_map.json?v=v22-20261214-092044').then(r => r.ok ? r.json() : {}).then(d => {
         wordImgMapCache = d || {};
         if (document.getElementById('v21-memory-unified')) window.renderV21UnifiedMemory();
       }).catch(() => { wordImgMapCache = {}; });
     }
     if (!atlasPoolCache && !atlasPoolLoading) {
       atlasPoolLoading = true;
-      fetch('./data/v20_atlas_20domains.json?v=v22-20261214-090202').then(r => r.ok ? r.json() : { items: [] }).then(d => {
+      fetch('./data/v20_atlas_20domains.json?v=v22-20261214-092044').then(r => r.ok ? r.json() : { items: [] }).then(d => {
         atlasPoolCache = (d && Array.isArray(d.items)) ? d.items.filter(x => x && x.es && x.zh && x.img) : [];
         if (document.getElementById('v21-memory-unified')) window.renderV21UnifiedMemory();
       }).catch(() => { atlasPoolCache = []; });
@@ -445,6 +445,15 @@
         </div>
       </div>
 
+      <!-- CUSTOM MEMORY BAR (自由输入 / 连词自记 -> AI 自动翻译 + 匹配例句) -->
+      <div class="card-elevated rounded-2xl p-3.5 flex flex-wrap items-center gap-2 text-xs">
+        <span class="font-extrabold text-[var(--primary)]">✨ 自定义记忆：</span>
+        <input id="v21-custom-es-in" type="text" placeholder="输入想记的词或连词短语（如 tener ganas de / dar un paseo），或在任意课文里直接鼠标划选…"
+          class="flex-1 min-w-[200px] px-3 py-1.5 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs g-es focus:outline-none focus:border-[var(--primary)]"
+          onkeydown="if(event.key==='Enter')window._v21AddCustomMemory()" />
+        <button id="v21-custom-add-btn" type="button" onclick="window._v21AddCustomMemory()" class="px-3.5 py-1.5 rounded-xl bg-[var(--foreground)] text-[var(--background)] font-extrabold cursor-pointer shrink-0">✨ 自动识别中文与例句并存入</button>
+      </div>
+
       <!-- LESSON A-Z WORD PICKER (100% SYNCED WITH 闯关 A1-C2 UNITS) -->
       <div class="card-elevated rounded-2xl p-3.5 space-y-3 text-xs">
         <div class="flex flex-wrap items-center gap-2">
@@ -524,7 +533,7 @@
           ).join('')}
         </div>
         <div class="flex flex-wrap gap-1">
-          ${[['all','全部'],['单词','词'],['搭配','搭'],['句式','句'],['语法','语']].map(([k, lb]) =>
+          ${[['all','全部'],['单词','词'],['搭配','搭'],['自定义','自定义'],['句式','句'],['语法','语']].map(([k, lb]) =>
             `<button type="button" onclick="window._v21MemKind('${k}')" class="px-2.5 py-1 rounded-lg font-bold border cursor-pointer ${kindFilter === k ? 'bg-[var(--foreground)] text-[var(--background)] border-[var(--foreground)]' : 'bg-[var(--content)] border-[var(--border)]'}">${lb}</button>`
           ).join('')}
         </div>
@@ -899,10 +908,120 @@
     });
   }
 
+  // ==================== CUSTOM MEMORY (AI AUTO-TRANSLATE + EXAMPLE MATCH) & HIGHLIGHT-TO-SAVE ====================
+  window._v21AddCustomMemory = async function (rawEs) {
+    const inp = document.getElementById('v21-custom-es-in');
+    const btn = document.getElementById('v21-custom-add-btn');
+    const es = String(rawEs != null ? rawEs : (inp ? inp.value : '')).trim();
+    if (!isValidSpanishFront(es)) {
+      if (typeof window.showXpFloat === 'function') window.showXpFloat('⚠️ 请输入或划选有效的西班牙语单词/连词短语');
+      return;
+    }
+    const lvl = (window.getUnifiedSpanishProfile && window.getUnifiedSpanishProfile().cefrLevel) || 'A1';
+    if (btn && rawEs == null) { btn.disabled = true; btn.textContent = '⏳ 识别翻译与例句中…'; }
+    if (typeof window.showXpFloat === 'function') window.showXpFloat(`✨ 正在为「${es.slice(0, 26)}」识别中文并匹配例句…`);
+
+    let zh = '', ex = '', exZh = '';
+    try {
+      const r = await fetch('/api/memory/enrich', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ es, level: lvl })
+      });
+      if (r.ok) {
+        const d = await r.json();
+        if (d && d.ok) {
+          zh = d.zh || '';
+          ex = d.ex || '';
+          exZh = d.exZh || '';
+        }
+      }
+    } catch (_) {}
+
+    // Offline fallback: check local Atlas / V19 units if Mac server unreachable (e.g. pure 4G/5G offline)
+    if (!zh && atlasPoolCache) {
+      const hit = atlasPoolCache.find(x => normWordKey(x.es) === normWordKey(es));
+      if (hit) { zh = hit.zh || ''; ex = ex || hit.ex || ''; }
+    }
+
+    window.addWordToUnifiedMemory({
+      es,
+      zh: zh || '自定义西语表达（连网后可补全释义）',
+      kind: '自定义',
+      level: lvl,
+      source: '✨ 自定义记忆（连词/划词）',
+      ex,
+      exZh
+    }, true);
+    if (typeof playSfx === 'function') playSfx('ok');
+    if (typeof window.showXpFloat === 'function') {
+      window.showXpFloat(`✨ 已加入自定义记忆：${es}${zh ? ' → ' + zh : ''}`);
+    }
+    if (inp && rawEs == null) inp.value = '';
+    if (btn && rawEs == null) { btn.disabled = false; btn.textContent = '✨ 自动识别中文与例句并存入'; }
+    if (document.getElementById('v21-memory-unified')) window.renderV21UnifiedMemory();
+  };
+
+  function bindGlobalSelectionToCustomMemory() {
+    if (window._v22SelMemBound) return;
+    window._v22SelMemBound = true;
+    let pill = null;
+
+    function hidePill() {
+      if (pill) { pill.style.display = 'none'; pill.dataset.es = ''; }
+    }
+
+    function ensurePill() {
+      if (pill) return pill;
+      pill = document.createElement('button');
+      pill.type = 'button';
+      pill.id = 'v22-sel-custom-pill';
+      pill.style.cssText = 'display:none;position:fixed;z-index:210;padding:7px 14px;border-radius:999px;background:#1c1917;color:#fde68a;border:1.5px solid rgba(253,230,138,0.65);font-size:12px;font-weight:800;box-shadow:0 10px 28px rgba(0,0,0,0.42);cursor:pointer;max-width:88vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;';
+      pill.addEventListener('mousedown', e => e.preventDefault());
+      pill.addEventListener('click', () => {
+        const es = pill.dataset.es || '';
+        hidePill();
+        try { window.getSelection().removeAllRanges(); } catch (_) {}
+        if (es) window._v21AddCustomMemory(es);
+      });
+      document.body.appendChild(pill);
+      return pill;
+    }
+
+    function checkSelection() {
+      const sel = window.getSelection && window.getSelection();
+      if (!sel || sel.isCollapsed) { hidePill(); return; }
+      const anchorEl = sel.anchorNode && (sel.anchorNode.nodeType === 1 ? sel.anchorNode : sel.anchorNode.parentElement);
+      if (anchorEl && anchorEl.closest('input, textarea')) { hidePill(); return; }
+      const txt = String(sel.toString() || '').replace(/\s+/g, ' ').trim();
+      if (txt.length < 2 || txt.length > 90 || !isValidSpanishFront(txt)) { hidePill(); return; }
+      try {
+        const rect = sel.getRangeAt(0).getBoundingClientRect();
+        if (!rect || (rect.width === 0 && rect.height === 0)) { hidePill(); return; }
+        const p = ensurePill();
+        p.dataset.es = txt;
+        p.textContent = `✨ 记入自定义记忆：「${txt.length > 26 ? txt.slice(0, 26) + '…' : txt}」`;
+        p.style.display = 'block';
+        const top = Math.max(12, rect.top - 42);
+        const left = Math.min(window.innerWidth - 240, Math.max(12, rect.left + rect.width / 2 - 110));
+        p.style.top = top + 'px';
+        p.style.left = left + 'px';
+      } catch (_) { hidePill(); }
+    }
+
+    document.addEventListener('mouseup', () => setTimeout(checkSelection, 30));
+    document.addEventListener('touchend', () => setTimeout(checkSelection, 120));
+    document.addEventListener('mousedown', e => {
+      if (pill && e.target !== pill) hidePill();
+    });
+    window.addEventListener('scroll', hidePill, { passive: true, capture: true });
+  }
+
   function bootstrapV21Memory() {
     ensureWordImgMap();
     hookMistakeSources();
     bindGlobalLongPressToMemory();
+    bindGlobalSelectionToCustomMemory();
     window.renderMemoryStudio = () => window.renderV21UnifiedMemory();
     const prevSetTab = window.setBottomTab;
     if (typeof prevSetTab === 'function' && !window._v21MemTabHooked) {
