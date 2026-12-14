@@ -23,6 +23,8 @@
   let iframeEl = null;
   let isOpen = false;
   let readyTimer = null;
+  let slowTimer = null;
+  let gameReadyReceived = false;
   let tickTimer = null;
   let tickCounter = 0;
   let a2BankCache = null;
@@ -493,25 +495,52 @@
     }
   };
 
+  function teardownIframe(frame) {
+    if (!frame) return;
+    try {
+      if (frame.contentWindow) frame.contentWindow.postMessage({ type: 'WS_RELEASE_GL' }, TARGET_ORIGIN);
+    } catch (_) {}
+    try { frame.src = 'about:blank'; } catch (_) {}
+  }
+
+  function isIframeDomReady(frame) {
+    try {
+      const doc = frame && frame.contentDocument;
+      if (!doc) return false;
+      const hdr = doc.getElementById('hdr');
+      return !!(hdr && hdr.childElementCount > 0);
+    } catch (_) {
+      return false;
+    }
+  }
+
   function launchPortalNow() {
     injectPortalStyles();
     if (isOpen) return;
     isOpen = true;
+    gameReadyReceived = false;
     if (typeof playSfx === 'function') playSfx('jump');
 
     const prof = window.getUnifiedSpanishProfile ? window.getUnifiedSpanishProfile() : { cefrLevel: 'A1', tier: 1 };
-    if (portalEl) portalEl.remove();
+    if (portalEl) {
+      teardownIframe(iframeEl);
+      portalEl.remove();
+    }
     portalEl = document.createElement('div');
     portalEl.id = 'v19-xijing-portal';
     portalEl.innerHTML = `
       <div id="v19-xijing-veil">
         <div class="v19-compass-emblem">🧭</div>
         <div style="font-size:22px;font-weight:900;letter-spacing:0.06em;">口袋西语 · 西境漫游</div>
-        <div style="font-size:12px;opacity:0.84;max-width:340px;line-height:1.6;">
+        <div id="v19-veil-status" style="font-size:12px;opacity:0.84;max-width:340px;line-height:1.6;">
           共通能力等级 <strong>${prof.cefrLevel} · T${prof.tier}</strong> 已同步 · 局内 RPG 经验独立结算<br/>
           当前点卡剩余 <strong>${formatTime(getPointSeconds())}</strong>（退出即暂停计时）
         </div>
         <div class="v19-shimmer-bar"><i></i></div>
+        <div id="v19-veil-actions" style="display:none;margin-top:8px;gap:10px;align-items:center;justify-content:center;">
+          <button type="button" class="v19-portal-btn" onclick="window.retryXijingPortal()">🔄 重新加载游戏</button>
+          <button type="button" class="v19-portal-btn" onclick="window.closeXijingPortal()">← 返回工作站</button>
+        </div>
       </div>
       <div id="v19-xijing-hud">
         <button type="button" class="v19-portal-btn" onclick="window.closeXijingPortal()">← 返回西语工作站</button>
@@ -525,29 +554,68 @@
           <span style="opacity:0.8;font-size:10px">+续费</span>
         </button>
       </div>
-      <iframe id="v19-xijing-frame" src="${GAME_URL}" allow="autoplay; microphone" title="口袋西语 · 西境漫游"></iframe>
+      <iframe id="v19-xijing-frame" src="${GAME_URL}" allow="autoplay; microphone" loading="eager" title="口袋西语 · 西境漫游"></iframe>
     `;
     document.body.appendChild(portalEl);
     iframeEl = document.getElementById('v19-xijing-frame');
 
     requestAnimationFrame(() => { if (portalEl) portalEl.classList.add('open'); });
 
-    const reveal = () => {
+    const reveal = (force) => {
       if (!portalEl || !isOpen) return;
+      if (!force && !gameReadyReceived && !isIframeDomReady(iframeEl)) return;
+      clearTimeout(readyTimer);
+      clearTimeout(slowTimer);
       runFullA23Handshake();
       portalEl.classList.add('ready');
       startPointTimer();
     };
     if (iframeEl) {
       iframeEl.addEventListener('load', () => {
+        if (!isOpen) return;
         runFullA23Handshake();
         clearTimeout(readyTimer);
-        readyTimer = setTimeout(reveal, 300);
+        readyTimer = setTimeout(() => {
+          if (gameReadyReceived || isIframeDomReady(iframeEl)) {
+            reveal(true);
+          } else {
+            const st = document.getElementById('v19-veil-status');
+            const act = document.getElementById('v19-veil-actions');
+            if (st) st.innerHTML = '游戏脚本尚未完成初始化（可能是弱网或浏览器内存不足）<br/>请点下方「重新加载游戏」重试';
+            if (act) act.style.display = 'flex';
+          }
+        }, 700);
       });
     }
     clearTimeout(readyTimer);
-    readyTimer = setTimeout(reveal, 1500);
+    clearTimeout(slowTimer);
+    slowTimer = setTimeout(() => {
+      if (!portalEl || !isOpen || portalEl.classList.contains('ready')) return;
+      if (gameReadyReceived || isIframeDomReady(iframeEl)) {
+        reveal(true);
+        return;
+      }
+      const st = document.getElementById('v19-veil-status');
+      const act = document.getElementById('v19-veil-actions');
+      if (st) st.innerHTML = '正在加载游戏核心资源，当前网络稍慢…<br/>如长时间未进入可点击下方重试';
+      if (act) act.style.display = 'flex';
+    }, 6000);
   }
+
+  window.retryXijingPortal = function () {
+    if (!portalEl || !isOpen || !iframeEl) return;
+    gameReadyReceived = false;
+    portalEl.classList.remove('ready');
+    const st = document.getElementById('v19-veil-status');
+    const act = document.getElementById('v19-veil-actions');
+    if (st) st.innerHTML = '正在重新加载口袋西语…';
+    if (act) act.style.display = 'none';
+    teardownIframe(iframeEl);
+    setTimeout(() => {
+      if (!iframeEl || !isOpen) return;
+      iframeEl.src = GAME_URL + (GAME_URL.includes('?') ? '&' : '?') + '_r=' + Date.now();
+    }, 120);
+  };
 
   window.openXijingPortal = function () {
     if (getPointSeconds() <= 0) {
@@ -560,18 +628,27 @@
   window.closeXijingPortal = function () {
     if (!isOpen || !portalEl) return;
     isOpen = false;
+    gameReadyReceived = false;
     stopPointTimer();
     clearTimeout(readyTimer);
+    clearTimeout(slowTimer);
     flushCloudSavePush();
     setPointSeconds(getPointSeconds(), true);
-    portalEl.classList.add('closing');
-    portalEl.classList.remove('open');
+    const frameToDrop = iframeEl;
+    const portalToDrop = portalEl;
+    if (frameToDrop && frameToDrop.contentWindow) {
+      try { frameToDrop.contentWindow.postMessage({ type: 'WS_RELEASE_GL' }, TARGET_ORIGIN); } catch (_) {}
+    }
+    portalToDrop.classList.add('closing');
+    portalToDrop.classList.remove('open');
     if (typeof updateAllUI === 'function') updateAllUI();
     if (typeof renderIllustratedLobby === 'function') renderIllustratedLobby();
     setTimeout(() => {
-      if (portalEl) { portalEl.remove(); portalEl = null; }
-      iframeEl = null;
-    }, 380);
+      teardownIframe(frameToDrop);
+      if (portalToDrop) portalToDrop.remove();
+      if (portalEl === portalToDrop) portalEl = null;
+      if (iframeEl === frameToDrop) iframeEl = null;
+    }, 360);
   };
 
   window.addEventListener('message', ev => {
@@ -579,15 +656,17 @@
     const d = ev && ev.data;
     if (!d || typeof d !== 'object') return;
     if (d.type === 'GAME_READY') {
+      gameReadyReceived = true;
       runFullA23Handshake();
       if (portalEl && isOpen) {
         clearTimeout(readyTimer);
+        clearTimeout(slowTimer);
         setTimeout(() => {
           if (portalEl && isOpen) {
             portalEl.classList.add('ready');
             startPointTimer();
           }
-        }, 160);
+        }, 120);
       }
     } else if (d.type === 'GAME_STAT_SYNC') {
       if (typeof state !== 'undefined' && typeof d.wonCount === 'number') {
