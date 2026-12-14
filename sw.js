@@ -1,5 +1,4 @@
-const CACHE_NAME = 'spanish-workstation-a41slim-20261214-214548';
-const ASSET_CACHE = 'spanish-xijing-assets-v1';
+const CACHE_NAME = 'spanish-workstation-a41full-20261214-215040';
 const CORE_PRECACHE = [
   './',
   './index.html',
@@ -23,8 +22,7 @@ const CORE_PRECACHE = [
   './data/v19_pillars_A1.json',
   './data/v19_pillars_A2.json',
   './data/v19_a1_unit_bank.json',
-  './games/xijing_a1.html',
-  './games/xijing_assets/manifest.json'
+  './games/xijing_a1.html'
 ];
 
 const CRITICAL_PRECACHE = [
@@ -36,42 +34,6 @@ const CRITICAL_PRECACHE = [
   './data/v19_xijing_portal.js',
   './games/xijing_a1.html'
 ];
-
-async function warmXijingAssetsInBackground() {
-  try {
-    const res = await fetch('./games/xijing_assets/manifest.json', { cache: 'no-cache' });
-    if (!res || !res.ok) return;
-    const mf = await res.json();
-    const list = Array.isArray(mf && mf.assets) ? mf.assets : [];
-    if (!list.length) return;
-    const cache = await caches.open(ASSET_CACHE);
-    const keepSet = new Set();
-    for (let i = 0; i < list.length; i++) {
-      keepSet.add(new URL('./games/' + list[i].replace(/^\.\//, ''), self.registration.scope).href);
-    }
-    // Prune obsolete hashed xijing_assets no longer in manifest
-    const existingKeys = await cache.keys();
-    for (const k of existingKeys) {
-      if (k.url.includes('/games/xijing_assets/') && !keepSet.has(k.url)) {
-        await cache.delete(k);
-      }
-    }
-    // Cache missing assets gently in small batches of 4 so iOS Safari SW never spikes RAM
-    const missing = [];
-    for (const rel of list) {
-      const absUrl = new URL('./games/' + rel.replace(/^\.\//, ''), self.registration.scope).href;
-      const hit = await cache.match(absUrl);
-      if (!hit) missing.push(absUrl);
-    }
-    for (let i = 0; i < missing.length; i += 4) {
-      const batch = missing.slice(i, i + 4);
-      await Promise.allSettled(batch.map(async (u) => {
-        const r = await fetch(u);
-        if (r && r.status === 200) await cache.put(u, r);
-      }));
-    }
-  } catch (_) {}
-}
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -87,11 +49,8 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE_NAME && k !== ASSET_CACHE).map((k) => caches.delete(k)))
-    ).then(() => self.clients.claim()).then(() => {
-      // Kick off gentle non-blocking offline asset warm-up without delaying activation
-      warmXijingAssetsInBackground();
-    })
+      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
+    ).then(() => self.clients.claim())
   );
 });
 
@@ -101,13 +60,12 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;
 
-  // 1. Immutable content-hashed game assets (.meshbin / .webp / .mp3) & media: Cache-First in persistent ASSET_CACHE
-  const isXijingAsset = url.pathname.includes('/games/xijing_assets/') && !url.pathname.endsWith('manifest.json');
-  const isImmutableMedia = isXijingAsset || /\.(meshbin|mp3|webp|png|jpg|jpeg|svg|woff2?)$/i.test(url.pathname);
-  if (isImmutableMedia) {
-    const cleanUrl = url.origin + url.pathname;
+  const cleanUrl = url.origin + url.pathname;
+
+  // 1. Original full 3D games/xijing_a1.html: Cache-First by normalized pathname (single copy, instant load, zero 2x quota blowup)
+  if (url.pathname.endsWith('/games/xijing_a1.html')) {
     event.respondWith(
-      caches.open(ASSET_CACHE).then((cache) =>
+      caches.open(CACHE_NAME).then((cache) =>
         cache.match(cleanUrl).then((cached) => {
           if (cached) return cached;
           return fetch(req).then((res) => {
@@ -123,9 +81,9 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // 2. Slim games/xijing_a1.html: Cache-First by normalized pathname (eliminates 2x query-string cache & slow network reload)
-  if (url.pathname.endsWith('/games/xijing_a1.html')) {
-    const cleanUrl = url.origin + url.pathname;
+  // 2. Static images / fonts: Cache-First
+  const isImmutableMedia = /\.(webp|png|jpg|jpeg|svg|woff2?)$/i.test(url.pathname);
+  if (isImmutableMedia) {
     event.respondWith(
       caches.open(CACHE_NAME).then((cache) =>
         cache.match(cleanUrl).then((cached) => {
@@ -148,12 +106,11 @@ self.addEventListener('fetch', (event) => {
     fetch(req).then((res) => {
       if (res && res.status === 200) {
         const cp = res.clone();
-        const keyUrl = url.origin + url.pathname;
-        caches.open(CACHE_NAME).then((c) => c.put(keyUrl, cp));
+        caches.open(CACHE_NAME).then((c) => c.put(cleanUrl, cp));
       }
       return res;
     }).catch(() =>
-      caches.match(url.origin + url.pathname).then((cached) =>
+      caches.match(cleanUrl).then((cached) =>
         cached || caches.match(req, { ignoreSearch: true }).then((c2) => c2 || caches.match('./index.html'))
       )
     )
