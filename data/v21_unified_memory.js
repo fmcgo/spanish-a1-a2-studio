@@ -37,14 +37,14 @@
   function ensureWordImgMap() {
     if (!wordImgMapCache && !wordImgMapLoading) {
       wordImgMapLoading = true;
-      fetch('./data/v21_word_img_map.json?v=v22-20261214-083546').then(r => r.ok ? r.json() : {}).then(d => {
+      fetch('./data/v21_word_img_map.json?v=v22-20261214-083610').then(r => r.ok ? r.json() : {}).then(d => {
         wordImgMapCache = d || {};
         if (document.getElementById('v21-memory-unified')) window.renderV21UnifiedMemory();
       }).catch(() => { wordImgMapCache = {}; });
     }
     if (!atlasPoolCache && !atlasPoolLoading) {
       atlasPoolLoading = true;
-      fetch('./data/v20_atlas_20domains.json?v=v22-20261214-083546').then(r => r.ok ? r.json() : { items: [] }).then(d => {
+      fetch('./data/v20_atlas_20domains.json?v=v22-20261214-083610').then(r => r.ok ? r.json() : { items: [] }).then(d => {
         atlasPoolCache = (d && Array.isArray(d.items)) ? d.items.filter(x => x && x.es && x.zh && x.img) : [];
         if (document.getElementById('v21-memory-unified')) window.renderV21UnifiedMemory();
       }).catch(() => { atlasPoolCache = []; });
@@ -299,6 +299,14 @@
       if (queueFilter === 'new') return (it.stage || 0) === 0 && !it.isMistake;
       return true; // 'all' & 'due'
     });
+    // When user explicitly picks "🖼️ 看西语选图", prioritize cards that have an illustration!
+    if (studyMode === 'bcz_img') {
+      const withImg = filtered.filter(it => !!resolveCardImg(it));
+      if (withImg.length) {
+        filtered.length = 0;
+        withImg.forEach(x => filtered.push(x));
+      }
+    }
     // Stable deterministic priority:
     // 1) Never-graded items before "忘了" retried items (so "忘了" moves cleanly to the back instead of looping!)
     // 2) Mistakes first, then overdue reviews, then new words
@@ -544,7 +552,7 @@
   window._v21MemPickLvl = l => { importLvl = l; window.renderV21UnifiedMemory(); };
   window._v21MemPickUnit = u => { importUnitId = u; };
   window._v21MemImportBatch = () => { importFromAulaUnit(importLvl, importUnitId, 15, false); window.renderV21UnifiedMemory(); };
-  window._v21MemMode = m => { studyMode = m; activeQuiz = null; revealed = false; window.renderV21UnifiedMemory(); };
+  window._v21MemMode = m => { studyMode = m; activeCardId = null; activeQuiz = null; revealed = false; window.renderV21UnifiedMemory(); };
   window._v21MemPickOpt = oi => {
     if (!activeQuiz || activeQuiz.pickedIdx >= 0) return;
     activeQuiz.pickedIdx = oi;
