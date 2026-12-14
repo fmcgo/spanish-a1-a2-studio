@@ -1,4 +1,4 @@
-const CACHE_NAME = 'spanish-workstation-a28-20261214-150924';
+const CACHE_NAME = 'spanish-workstation-a29-20261214-153040';
 const CORE_PRECACHE = [
   './',
   './index.html',
