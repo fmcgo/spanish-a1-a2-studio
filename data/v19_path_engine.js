@@ -129,7 +129,7 @@
   async function ensureA1UnitBank() {
     if (v19A1UnitBank) return v19A1UnitBank;
     try {
-      const r = await fetch('data/v19_a1_unit_bank.json?v=v22-20261214-082658');
+      const r = await fetch('data/v19_a1_unit_bank.json?v=v22-20261214-083004');
       if (r.ok) {
         v19A1UnitBank = await r.json();
         if (v19ActiveUnitId && v19ActiveUnitId.startsWith('A1-')) {
@@ -581,7 +581,7 @@
       const slice = filtered.slice(0, v19PillarLimit);
       listHtml = `
         <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
-          <span class="text-[var(--muted-foreground)]">本课核心词 ${wordsFull.length.toLocaleString()} 条 · 显示 ${slice.length}/${filtered.length} · <strong class="text-[var(--primary)]">💡 长按任意词卡 0.5 秒一键加入「每日记忆」</strong></span>
+          <span class="text-[var(--muted-foreground)]">本课核心词 ${wordsFull.length.toLocaleString()} 条 · 显示 ${slice.length}/${filtered.length} · <strong class="text-[var(--primary)]">💡 电脑点「+ 记」/ 手机长按卡片均可收入「每日记忆」</strong></span>
           <input id="v19-pillar-search" type="search" value="${esc(v19PillarSearch)}" oninput="window.setV19PillarSearch(this.value)" placeholder="筛选本课单词或中文…" class="px-3 py-1.5 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs w-48" />
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">${slice.map(w => {
@@ -596,7 +596,7 @@
               ${(w.domain || w.dom) ? `<span class="ml-1 text-[10px] text-[var(--muted-foreground)]">${esc(w.domain || w.dom)}</span>` : ''}
             </div>
             <div class="flex items-center gap-1 shrink-0">
-              <span class="lp-badge px-1.5 py-0.5 rounded-md text-[10px] font-bold ${inMem ? 'bg-green-500/15 text-green-700' : 'bg-[var(--card)] text-[var(--muted-foreground)]'}">${inMem ? '✓ 已记' : '长按记'}</span>
+              <button type="button" onclick="window._v22QuickAddCard(this)" class="lp-badge px-2 py-1 rounded-lg border text-[11px] font-bold cursor-pointer transition ${inMem ? 'bg-green-500/15 border-green-600/45 text-green-700' : 'bg-[var(--card)] border-[var(--border)] hover:border-[var(--primary)] text-[var(--foreground)]'}">${inMem ? '✓ 已记' : '+ 记'}</button>
               <button type="button" onclick="speakES('${escJs(w.es)}')" class="px-2 py-1 rounded-lg bg-[var(--card)] border border-[var(--border)] cursor-pointer">🔊</button>
             </div>
           </div>
@@ -613,7 +613,7 @@
         }).join('')}</div>
         ${filtered.length > slice.length ? `<div class="text-center pt-2"><button type="button" onclick="window.moreV19PillarItems()" class="v19-chip acc cursor-pointer">展开更多单词（还有 ${filtered.length - slice.length} 条）</button></div>` : ''}`;
     } else if (v19PillarSub === 'collocs') {
-      listHtml = collocsFull.length ? `<div class="text-[11px] text-[var(--muted-foreground)] mb-2">💡 长按任意搭配卡 0.5 秒可直接收入「每日记忆」</div><div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">${collocsFull.map(c => {
+      listHtml = collocsFull.length ? `<div class="text-[11px] text-[var(--muted-foreground)] mb-2">💡 电脑点「+ 记」/ 手机长按卡片 0.5 秒即可收入「每日记忆」</div><div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">${collocsFull.map(c => {
         const inMem = window.isInUnifiedMemory && window.isInUnifiedMemory(c.es);
         return `
         <div class="lp-mem-card p-3.5 rounded-2xl bg-[var(--content)] border ${inMem ? 'border-green-600/50' : 'border-[var(--border)]'} space-y-1.5 text-xs select-none transition" style="-webkit-touch-callout:none"
@@ -621,7 +621,7 @@
           <div class="flex items-center justify-between gap-2">
             <div><span class="text-sm font-black g-es">${esc(c.es)}</span> <span class="v19-chip">${esc(c.type || '搭配')}</span></div>
             <div class="flex items-center gap-1 shrink-0">
-              <span class="lp-badge px-1.5 py-0.5 rounded-md text-[10px] font-bold ${inMem ? 'bg-green-500/15 text-green-700' : 'bg-[var(--card)] text-[var(--muted-foreground)]'}">${inMem ? '✓ 已记' : '长按记'}</span>
+              <button type="button" onclick="window._v22QuickAddCard(this)" class="lp-badge px-2 py-1 rounded-lg border text-[11px] font-bold cursor-pointer transition ${inMem ? 'bg-green-500/15 border-green-600/45 text-green-700' : 'bg-[var(--card)] border-[var(--border)] hover:border-[var(--primary)] text-[var(--foreground)]'}">${inMem ? '✓ 已记' : '+ 记'}</button>
               <button type="button" onclick="speakES('${escJs(c.es)}')" class="px-2 py-1 rounded-lg bg-[var(--card)] border border-[var(--border)] cursor-pointer">🔊</button>
             </div>
           </div>
@@ -1323,7 +1323,7 @@
     document.body.appendChild(wrap);
     if (!v19FullDbCache[lvl]) {
       try {
-        const res = await fetch(`data/v19_pillars_${lvl}.json?v=v22-20261214-082658`);
+        const res = await fetch(`data/v19_pillars_${lvl}.json?v=v22-20261214-083004`);
         v19FullDbCache[lvl] = await res.json();
       } catch (e) {
         document.getElementById('v19-db-list').textContent = '加载失败：' + e.message;

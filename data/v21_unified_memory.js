@@ -33,7 +33,7 @@
   function ensureWordImgMap() {
     if (wordImgMapCache || wordImgMapLoading) return;
     wordImgMapLoading = true;
-    fetch('./data/v21_word_img_map.json?v=v22-20261214-082658').then(r => r.ok ? r.json() : {}).then(d => {
+    fetch('./data/v21_word_img_map.json?v=v22-20261214-083004').then(r => r.ok ? r.json() : {}).then(d => {
       wordImgMapCache = d || {};
       if (document.getElementById('v21-memory-unified')) window.renderV21UnifiedMemory();
     }).catch(() => { wordImgMapCache = {}; });
@@ -491,7 +491,7 @@
       const badge = card.querySelector('.lp-badge');
       if (badge) {
         badge.textContent = '✓ 已记';
-        badge.className = 'lp-badge px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-green-500/15 text-green-700';
+        badge.className = 'lp-badge px-2 py-1 rounded-lg border text-[11px] font-bold cursor-pointer transition bg-green-500/15 border-green-600/45 text-green-700';
       }
       const addBtn = card.querySelector('button[onclick*="_v21AtlasAddMem"]');
       if (addBtn) {
@@ -502,6 +502,12 @@
       }
       setTimeout(() => { card.style.boxShadow = ''; }, 900);
     }
+
+    // 1-click desktop/mobile button handler sharing the exact same card dataset!
+    window._v22QuickAddCard = function (btn) {
+      const card = btn && btn.closest('.lp-mem-card[data-lp-es]');
+      if (card) triggerLP(card);
+    };
 
     document.addEventListener('pointerdown', (e) => {
       if (e.button && e.button !== 0) return;
