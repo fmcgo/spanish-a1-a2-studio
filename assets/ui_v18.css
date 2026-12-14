@@ -192,10 +192,11 @@ html body .bg-\[var\(--primary\)\] { color: var(--primary-foreground); }
 
 /* ---------- Header ---------- */
 html body > header.sticky {
-  background: rgba(var(--bg-rgb), .8);
+  background: rgba(var(--bg-rgb), .86);
   -webkit-backdrop-filter: saturate(180%) blur(20px);
   backdrop-filter: saturate(180%) blur(20px);
   border-bottom: .5px solid var(--hairline);
+  padding-top: env(safe-area-inset-top, 0px);
 }
 #top-cefr-pills { background: var(--content); border-color: transparent; padding: 3px; border-radius: 11px; }
 #top-cefr-pills .lvl-pill { border-radius: 8px; padding: 5px 11px; font-weight: 600; color: var(--muted-foreground); box-shadow: none; }

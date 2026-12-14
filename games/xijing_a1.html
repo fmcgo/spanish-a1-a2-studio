@@ -485,6 +485,88 @@ body.has3d27 .exit.waypoint:not(.bossSpot) span{background:rgba(78,44,4,.9);bord
 .soloChip35 img{width:22px;height:22px;object-fit:contain;border-radius:50%;background:rgba(255,255,255,.16)}
 .soloHint35{margin-left:auto;font-size:10.5px;color:#fde68a;font-weight:700}
 
+
+/* ===== a36: iPhone Safe Area + Clean Horizontal Scene HUD + Mobile World Map Anti-Clutter + 3D Dungeon Portal ===== */
+header{
+  padding-top:env(safe-area-inset-top,0px)!important;
+  height:auto!important;
+  min-height:calc(52px + env(safe-area-inset-top,0px))!important;
+  padding-bottom:6px!important;
+}
+#dock{
+  padding-bottom:max(10px,env(safe-area-inset-bottom,0px))!important;
+}
+@media(max-width:650px){
+  header{padding-left:8px!important;padding-right:8px!important;gap:6px!important;min-height:calc(46px + env(safe-area-inset-top,0px))!important}
+  header .brand{font-size:14px!important;gap:5px!important}
+  header .brand b{font-size:15px!important}
+  header .brand span{display:none!important}
+  header .nav{gap:4px!important;flex-wrap:nowrap!important;overflow-x:auto!important;scrollbar-width:none}
+  header .nav::-webkit-scrollbar{display:none}
+  header .nav .btn{padding:5px 8px!important;font-size:11.5px!important;white-space:nowrap!important;gap:3px!important;flex:none!important}
+  header .nav .btn svg{width:14px!important;height:14px!important}
+  .wantedTicker33{top:8px!important;left:8px!important;max-width:calc(100vw - 68px)!important;padding:4px 9px!important;font-size:10.5px!important}
+  .npcSpot27{max-width:130px!important;overflow:hidden!important;text-overflow:ellipsis!important}
+}
+
+/* Clean 2-Row Horizontal Scene HUD (NEVER squeezes Chinese text into vertical columns!) */
+#field .hud{
+  left:10px!important;top:10px!important;right:10px!important;
+  display:flex!important;flex-direction:column!important;align-items:flex-start!important;
+  gap:6px!important;padding:0!important;background:none!important;border:none!important;
+  box-shadow:none!important;backdrop-filter:none!important;pointer-events:none!important;
+  max-width:calc(100vw - 20px)!important;width:auto!important;
+}
+.hudTitle36{
+  display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;
+  background:linear-gradient(135deg,rgba(10,36,52,.90),rgba(14,56,74,.86));
+  border:1.5px solid rgba(255,219,131,.65);color:#fff8e7;
+  box-shadow:0 4px 14px rgba(0,0,0,.28);backdrop-filter:blur(8px);
+  pointer-events:auto;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis;
+}
+.hudTitle36 b{font-size:14.5px!important;color:#ffdb83;white-space:nowrap}
+.hudTitle36 small{font-size:11px!important;color:#dbeafe;opacity:.92;white-space:nowrap}
+.hudBar36{
+  display:flex;flex-wrap:wrap;align-items:center;gap:6px;pointer-events:auto;max-width:100%;
+}
+.hudBar36 .btn,.hudBar36 .sceneBtn33,.hudBar36 .npcBuffPill27{
+  margin:0!important;padding:5px 10px!important;font-size:11.5px!important;line-height:1.2!important;
+  border-radius:999px!important;white-space:nowrap!important;writing-mode:horizontal-tb!important;
+  flex:0 0 auto!important;min-height:0!important;height:auto!important;
+}
+.hudBar36 .dungHud33{
+  margin:0!important;padding:5px 10px!important;border-radius:12px!important;
+  font-size:11px!important;max-width:100%;
+}
+
+/* Mobile World Map Compact Anti-Clutter Mode when zoomed out (< 740px wide) */
+#land.mobCompact36 .mapName{
+  font-size:7px!important;padding:1px 4px!important;border-radius:5px!important;
+  letter-spacing:0!important;line-height:1.15!important;box-shadow:0 1px 3px rgba(0,0,0,.28)!important;
+}
+#land.mobCompact36 .mapName small{display:none!important}
+#land.mobCompact36 .pinDungeon33,#land.mobCompact36 .pinWanted33{
+  font-size:7.5px!important;padding:1px 4px!important;top:-11px!important;
+}
+#land.mobCompact36 .recBadge28{font-size:7.5px!important;padding:1px 4px!important;top:-12px!important}
+#land.mobCompact36 .city.lockedVillage30 .mapName{opacity:.82!important}
+
+/* 3D Glowing Dungeon Passage Portal Label */
+.dungPortal36{
+  position:absolute;z-index:6;transform:translate(-50%,-100%);
+  padding:5px 11px;border-radius:999px;cursor:pointer;white-space:nowrap;
+  font-size:12px;font-weight:800;color:#fef9c3;
+  background:linear-gradient(135deg,rgba(88,28,135,.94),rgba(124,58,237,.92));
+  border:1.5px solid #fde047;box-shadow:0 4px 18px rgba(124,58,237,.55);
+  transition:transform .15s,filter .15s;
+}
+.dungPortal36.unlocked{
+  background:linear-gradient(135deg,rgba(180,83,9,.95),rgba(124,58,237,.95));
+  border-color:#fef08a;box-shadow:0 0 22px rgba(250,204,21,.65);
+  animation:pulseWanted33 1.7s infinite;
+}
+.dungPortal36:hover{transform:translate(-50%,-106%) scale(1.04);filter:brightness(1.1)}
+
 @media(max-width:650px){
  .paper.battle .duel{padding:8px 34px 0 8px}
  .battle .duel>.row{padding:5px 8px}
@@ -762,7 +844,8 @@ function world(){
  let nearest=towns.map(([a,b],j)=>[j,Math.hypot(a-x,(b-y)*1.59)]).sort((a,b)=>a[1]-b[1])[0][0]
  locked(nearest)
  })
- size();roads();refreshLabels();locate(false);if(typeof decorateWorld33==='function')decorateWorld33()
+ if(!mobZoomInited36&&innerWidth<=650&&innerHeight>innerWidth){mobZoomInited36=true;mapZoom28=1.95}
+ size();roads();refreshLabels();locate(false);if(typeof decorateWorld33==='function')decorateWorld33();if(typeof syncMobileMapDensity36==='function')syncMobileMapDensity36()
 }
 function locked(i){if(i<6)return northPeek23(i+19);let a=isleLevel[i];selected=0;roads();dialog('<div class="tag">外岛 · 尚未开放</div><h2>'+islands[i]+'</h2><img style="width:46%;margin:auto" src="'+city[i]+'"><p>目前还不能进入。暂定需 '+a+' 级，地名与门槛待确认。'+(i>=19?' 这里预留航线，没有陆桥。':'')+'</p><p>区域的阅读、听力位置待确认。攻击力待定。</p>'+btn('shut()','返回航图','full blue'))}
 function size(){if(field||!$('land'))return
@@ -772,6 +855,7 @@ function size(){if(field||!$('land'))return
  const lw=Math.round(1600*s),lh=Math.round(1060*s)
  const mt=Math.max(4,Math.floor((h-74-lh)/2))
  $('land').style.cssText='width:'+lw+'px;height:'+lh+'px;margin:'+mt+'px auto 74px'
+ if(typeof syncMobileMapDensity36==='function')syncMobileMapDensity36()
 }
 
 window.addEventListener('resize',()=>{size();if(!field)locate(false)})
@@ -1057,7 +1141,9 @@ function enter(n,mode='resume',next=0){
   if(spot.left>0&&spot.left<=7)distLeft=spot.left
  }
  const buffHud27=(S.npc27&&S.npc27.buff>0)?'<div class="npcBuffPill27">☕ 满血护佑 · 剩 '+S.npc27.buff+' 场</div>':'';
- main.innerHTML='<section id="field"><div id="screen"></div><div class="tablet hud"><b>'+num(n)+'</b><small>'+title(n)+' · '+(n>=19?'北岛第一章':n>15?'今日剩余 '+eventLeft(n)+' 次':n<=12?'A1 '+Math.min(S.turns[n]||0,piles[n].length)+' / '+piles[n].length:'不限时')+'</small>'+buffHud27+bossHud(n)+(typeof sceneExtrasHtml33==='function'?sceneExtrasHtml33(n):'')+'</div><div id="autoNavHud27" class="autoNavHud27 hide"></div>'+entrances.map(({id,x,y},i)=>'<button class="exit" data-id="'+id+'" onclick="clickPortal27('+x+','+y+','+id+')" title="'+edge(n,id)[2]+'"><span>✦ '+pad(id)+' '+shortNames[id]+'</span><i></i></button>').join('')+bossSpots(n).map(b=>'<button class="exit bossSpot" data-boss="'+b.id+'" onclick="bossWalk('+b.id+')" title="'+names[b.id]+'"><span>👑 '+names[b.id]+'</span><i></i></button>').join('')+npcsHere27.map((np,idx)=>npcSpotHtml27(np,idx)).join('')+'<div id="marker" class="marker hide"></div><div id="spawn"></div><div id="boot">正在进入'+labels[n]+'…</div></section>'
+ dungPortalPos36=typeof getDungeonPortalPos36==='function'?getDungeonPortalPos36(n):null;pendingDungPortal36=false;
+ const dungBtn36=dungPortalPos36?'<button type="button" id="dungPortal36" class="dungPortal36'+(S.dungeon33?.guardDefeated?.[n]?' unlocked':'')+'" onclick="walkDungeonPortal36()">'+dungeonPortalLabel36(n)+'</button>':'';
+ main.innerHTML='<section id="field"><div id="screen"></div><div class="tablet hud"><div class="hudTitle36"><b>'+num(n)+'</b><small>'+(n>=19?'北岛远征':n>15?'今日剩 '+eventLeft(n)+' 次':n<=12?'A1 '+Math.min(S.turns[n]||0,piles[n].length)+'/'+piles[n].length:title(n))+'</small></div><div class="hudBar36" id="hudBar36">'+buffHud27+bossHud(n)+(typeof sceneExtrasHtml33==='function'?sceneExtrasHtml33(n):'')+'</div></div><div id="autoNavHud27" class="autoNavHud27 hide"></div>'+dungBtn36+entrances.map(({id,x,y},i)=>'<button class="exit" data-id="'+id+'" onclick="clickPortal27('+x+','+y+','+id+')" title="'+edge(n,id)[2]+'"><span>✦ '+pad(id)+' '+shortNames[id]+'</span><i></i></button>').join('')+bossSpots(n).map(b=>'<button class="exit bossSpot" data-boss="'+b.id+'" onclick="bossWalk('+b.id+')" title="'+names[b.id]+'"><span>👑 '+names[b.id]+'</span><i></i></button>').join('')+npcsHere27.map((np,idx)=>npcSpotHtml27(np,idx)).join('')+'<div id="marker" class="marker hide"></div><div id="spawn"></div><div id="boot">正在进入'+labels[n]+'…</div></section>'
  $('field').onclick=e=>{if(e.target.closest('button')||gameQ||pop.firstChild||!ready)return;if(autoNav27.active)stopAutoNav27(true);pendingNpc27=null;let r=$('field').getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;let pt=visible3?unproject(x,y):{x:(x-.5)*15,y:(.74-y)*13};if(!valid(pt.x,pt.y))say('前方不可通行，已选最近的地面');toward(pt.x,pt.y)}
  $('screen').className=levelFog(n)>.8||n===4?'night':levelFog(n)>.45?'dusk':''
  dockUI()
@@ -1078,7 +1164,8 @@ function enter(n,mode='resume',next=0){
 function locateActors(){
  let plot=p=>visible3?project(p):[50+p.x/15*100,74-p.y/13*100]
  const spots=entrances.concat(bossSpots(S.here));document.querySelectorAll('.exit').forEach((e,j)=>{if(!spots[j])return;const isPortal=j<entrances.length;let [x,y]=visible3?project(spots[j],isPortal?1.08:0):plot(spots[j]);e.style.left=clamp(x,5.4,94.6)+'%';e.style.top=clamp(y,14,92)+'%';e.classList.toggle('busy',dist(spots[j],actor)<.94);e.hidden=x<3||x>97||y>95||y<10})
- document.querySelectorAll('.npcSpot27').forEach((e,j)=>{const np=npcsHere27[j];if(!np)return;let [x,y]=visible3?project(np,1.24):plot(np);e.style.left=clamp(x,6,94)+'%';e.style.top=clamp(y,14,92)+'%';e.hidden=x<3||x>97||y>95||y<10})
+ document.querySelectorAll('.npcSpot27').forEach((e,j)=>{const np=npcsHere27[j];if(!np)return;let [x,y]=visible3?project(np,1.24):plot(np);e.style.left=clamp(x,12,88)+'%';e.style.top=clamp(y,16,90)+'%';e.hidden=x<3||x>97||y>95||y<10})
+ const dpEl=document.getElementById('dungPortal36');if(dpEl&&dungPortalPos36){let [x,y]=visible3?project(dungPortalPos36,1.22):plot(dungPortalPos36);dpEl.style.left=clamp(x,16,84)+'%';dpEl.style.top=clamp(y,20,88)+'%';dpEl.hidden=x<2||x>98||y>95||y<10}
  if(!visible3&&$('fallback')){
  for(let [id,p]of [['fallback',actor],['pal',friend],['wild',foe]]){let [x,y]=plot(p);if(id==='wild')$(id).hidden=!appears;$(id).style.left=x+'%';$(id).style.top=y+'%'}
  let dir=Math.round(Math.abs(Math.atan2(Math.sin(yaw),Math.cos(yaw)))*4/Math.PI),idx=walking>.22?Math.floor(gait)%20:20+Math.floor(performance.now()/420)%10
@@ -1113,7 +1200,8 @@ function tick(now){
  face=Math.atan2(actor.x-prev.x,prev.y-actor.y);gait+=len*20/(2.52*.415)
  if(!breadcrumb.length||dist(breadcrumb.at(-1),actor)>.125)breadcrumb.push({...actor})
  if(!appears&&pendingNpc27==null&&(distLeft-=len)<=0){spawn()}
- if(!appears&&(!target||!target.exit)&&pendingNpc27==null)for(let p of entrances)if(dist(p,actor)<.42){enter(p.id,'walk');return}
+ if(!appears&&dungPortalPos36&&pendingDungPortal36&&dist(dungPortalPos36,actor)<.60){pendingDungPortal36=false;target=null;way=[];enterDungeonPortal36();return}
+ if(!appears&&(!target||!target.exit)&&pendingNpc27==null&&!pendingDungPortal36)for(let p of entrances)if(dist(p,actor)<.42){enter(p.id,'walk');return}
  }
  walking+=((len>.001?1:0)-walking)*Math.min(1,dt*15)
  yaw+=Math.atan2(Math.sin(face-yaw),Math.cos(face-yaw))*Math.min(1,dt*17)
@@ -1952,6 +2040,7 @@ function endFight(win){
   if(peakP&&Math.random()<peakP){const pk=choose(gear.filter(g=>g.quality==='red'&&g.variant===2));S.shards[pk.id]=(S.shards[pk.id]||0)+1;logReward+='<br>👑 极罕奇迹 · '+pk.name+'碎片 +1'}
   if(Math.random()<.28){if(st>=5){S.wildGold=(S.wildGold||0)+1;logReward+='<br>🟡 金色万能碎片 +1'}else if(st>=3){S.wildPurple=(S.wildPurple||0)+1;logReward+='<br>🟣 紫色万能碎片 +1'}else{S.wildBlue=(S.wildBlue||0)+1;logReward+='<br>🔵 蓝色万能碎片 +1'}}
   if(Math.random()<.28){logReward+='<br>'+grantSkillShard(Math.random()<.5?'chrono':'quixote',1)}
+  if(DUNGEON_DEFS33[n]&&!S.dungeon33?.active){ensureDungeonGuardState36();S.dungeon33.guardDefeated[n]=true;S.dungeon33.relay[n]=true;logReward+='<br>🌀 <b>守卫已破！场景内开启了【迷宫深层通道（可直闯第 5 层）】！</b>'}
  }
  else if(n>=19)northLoot23(n);else if(n>15)eventReward(n)
  if(!bossMode&&n<16&&(combat.loot===1||combat.loot>0&&Math.random()<combat.loot)){
@@ -1988,7 +2077,7 @@ function finish(){if(show23?.until>performance.now()){const a=show23;setTimeout(
  if(trial23)return finishTrial23();let id=monster,win=caught||enemyHP===0,bm=bossMode,bd=bossDamage,fled33=!!rare33?.fled,inDung33=!!(S.dungeon33?.active&&S.dungeon33.active.mapId===S.here),dr34=deathReport34
  rare33=null;enemies34=null;pendingRescue34=null;deathReport34=null;resetField()
  if(dr34){field=false;enter(dr34.safeId,'resume');}
- dialog('<div class="center"><img class="fin" src="'+pet[id]+'"><h2 style="padding:0">'+(dr34?'🏥 已在'+shortNames[dr34.safeId]+'醒来':fled33?'奇遇目标逃走了':caught?'捕捉成功 · '+names[id]:win?'挑战成功':'恢复体力，再来一次')+'</h2><p>'+logReward+(bm==='world'?'<br>本次伤害 '+bd+' / 100000 · '+Math.min(100,bd/1000).toFixed(1)+'%':'')+'</p>'+(bm==='world'?btn('bossRewards()','查看 Boss 奖励','blue'):'')+'<small>足迹 '+S.won.length+' / 15 · 当前 '+S.xp+' XP</small><p>'+(dr34?'实力尚欠，已回到就近安全城休整':win?'奖励已保存':'已保留答题进度')+'</p><div class="actions" style="justify-content:center">'+(dr34?btn('healAllPetsClinic34(true);shut()','🏥 诊所免费恢复伙伴','clinicBtn34'):inDung33?btn('dungeonExtractModal33(false)','🔥 迷宫层结算 / 抉择 ›'):btn('shut()','继续探索'))+(spare()?btn('profile()','加点 × '+spare(),'blue'):'')+btn('inventory()','查看碎片','blue')+(inDung33?'':btn('world()','世界地图','plain'))+'</div></div>')
+ dialog('<div class="center"><img class="fin" src="'+pet[id]+'"><h2 style="padding:0">'+(dr34?'🏥 已在'+shortNames[dr34.safeId]+'醒来':fled33?'奇遇目标逃走了':caught?'捕捉成功 · '+names[id]:win?'挑战成功':'恢复体力，再来一次')+'</h2><p>'+logReward+(bm==='world'?'<br>本次伤害 '+bd+' / 100000 · '+Math.min(100,bd/1000).toFixed(1)+'%':'')+'</p>'+(bm==='world'?btn('bossRewards()','查看 Boss 奖励','blue'):'')+'<small>足迹 '+S.won.length+' / 15 · 当前 '+S.xp+' XP</small><p>'+(dr34?'实力尚欠，已回到就近安全城休整':win?'奖励已保存':'已保留答题进度')+'</p><div class="actions" style="justify-content:center">'+(dr34?btn('healAllPetsClinic34(true);shut()','🏥 诊所免费恢复伙伴','clinicBtn34'):inDung33?btn('dungeonExtractModal33(false)','🔥 立即结算 / 下潜下层 ›')+btn('shut();refreshDungeonPortal36()','🌀 返回场景走入下层光门','blue'):(win&&bm&&bm!=='world'&&DUNGEON_DEFS33[S.here]?btn('shut();refreshDungeonPortal36();openDungeonHub33('+S.here+')','🌀 走入迷宫深层通道（可进5F）›')+btn('shut();refreshDungeonPortal36()','留在场景查看通道','blue'):btn('shut()','继续探索')))+(spare()?btn('profile()','加点 × '+spare(),'blue'):'')+btn('inventory()','查看碎片','blue')+(inDung33?'':btn('world()','世界地图','plain'))+'</div></div>')
 }
 
 // 限时活动岛 + 常驻首领 + 周末世界 Boss（试行候选，名称与数值待冯总确认）
@@ -2344,7 +2433,7 @@ function decorateWorld33() {
   if (oldT) oldT.remove();
   if (live.length) {
     const txt = live.map(w => '<b>' + shortNames[w.mapId] + '</b>(' + w.title.split(' · ')[0] + ')').join(' · ');
-    view.insertAdjacentHTML('afterbegin', '<div class="wantedTicker33" onclick="wantedElitesModal33()" title="点击查看全图游荡通缉精英">👹 游荡精英出没：' + txt + ' &nbsp;›</div>');
+    main.insertAdjacentHTML('beforeend', '<div class="wantedTicker33" onclick="wantedElitesModal33()" title="点击查看全图游荡通缉精英">👹 游荡精英出没：' + txt + ' &nbsp;›</div>');
   }
 }
 
@@ -2386,10 +2475,11 @@ function sceneExtrasHtml33(n) {
 
 function refreshSceneHud33() {
   if (!field) return;
-  const hud = document.querySelector('#field .hud');
-  if (!hud) return;
-  hud.querySelectorAll('.sceneActs33,.dungHud33').forEach(el => el.remove());
-  hud.insertAdjacentHTML('beforeend', sceneExtrasHtml33(S.here));
+  const bar = document.getElementById('hudBar36') || document.querySelector('#field .hud');
+  if (!bar) return;
+  bar.querySelectorAll('.sceneActs33,.dungHud33').forEach(el => el.remove());
+  bar.insertAdjacentHTML('beforeend', sceneExtrasHtml33(S.here));
+  if (typeof refreshDungeonPortal36 === 'function') refreshDungeonPortal36();
 }
 
 // ===== 5-FLOOR DUNGEON LABYRINTH ENGINE =====
@@ -2423,14 +2513,19 @@ function openDungeonHub33(mapId) {
   if (S.dungeon33.active && S.dungeon33.active.mapId === mapId) return dungeonRoom33();
   const def = DUNGEON_DEFS33[mapId];
   if (!def) return;
+  ensureDungeonGuardState36();
   const hasRelay = !!S.dungeon33.relay[mapId];
-  dialog('<div class="tag">禁飞结界 · 5层立体迷宫</div><h2>' + def.name + '</h2>'
-    + '<div class="card33 dark"><b>⛔ 进入深层后飞行服失效</b><p>' + def.desc + '</p>'
+  const beatGuard = !!S.dungeon33.guardDefeated[mapId];
+  dialog('<div class="tag">禁飞结界 · 5层立体迷宫通道</div><h2>' + def.name + '</h2>'
+    + '<div class="card33 dark"><b>' + (beatGuard ? '🌀 守卫已击败 · 直通第 5 层深层通道已敞开！' : '⛔ 进入深层后飞行服失效 · 击败守卫可直通 5F') + '</b><p>' + def.desc + '</p>'
     + '<p style="margin-top:6px">• <b>1F–2F</b>：西语线索选门（选对拿宝箱，选错踩暗雷）<br>• <b>3F–4F</b>：血量延续、黑市游商现身、变异闪光概率 3 倍<br>• <b>5F</b>：击败【' + def.bossName + '】开终极通关宝箱！</p></div>'
     + '<div class="pouchBar33"><span>✨ 变异诱饵 ×' + (S.items33.lure || 0) + '</span><span>📜 保底卷轴 ×' + (S.items33.scroll || 0) + '</span></div>'
-    + '<div class="actions">' + btn('startDungeonRun33(' + mapId + ',1)', '🏰 单人 3 宠从 1F 探险', 'full') + btn('openPartyLobby34(' + mapId + ')', '🤝 开启 3 人 AI 组队多怪副本', 'blue full')
-    + (hasRelay ? btn('startDungeonRun33(' + mapId + ',3)', '🔑 消耗中继钥匙 · 直切 3F', 'blue full') : '')
-    + btn('shut()', '暂不进入', 'plain full') + '</div>');
+    + '<div class="actions">'
+    + (beatGuard ? btn('startDungeonRun33(' + mapId + ',5)', '👑 经深层通道直闯 5F 终极首领殿堂！', 'full') : '')
+    + btn('startDungeonRun33(' + mapId + ',1)', '🏰 单人 3 宠从 1F 逐层深入', beatGuard ? 'blue full' : 'full')
+    + btn('openPartyLobby34(' + mapId + ')', '🤝 开启 3 人 AI 组队多怪副本', 'blue full')
+    + (hasRelay ? btn('startDungeonRun33(' + mapId + ',3)', '🔑 从 3F 中继层切入', 'blue full') : '')
+    + btn('shut()', '返回场景走动', 'plain full') + '</div>');
 }
 
 function goDungeonEntrance33(id) {
@@ -3555,6 +3650,80 @@ function swapSoloPet35(pid) {
   say('🔄 已切换【' + names[pid] + '】站场主战！');
 }
 
+
+// ===== a36: Mobile Smart Zoom + 3D Glowing Dungeon 5F Passage Portal =====
+var dungPortalPos36 = null;
+var pendingDungPortal36 = false;
+var mobZoomInited36 = false;
+
+function ensureDungeonGuardState36() {
+  if (typeof ensureState33 === 'function') ensureState33();
+  if (!S.dungeon33.guardDefeated || typeof S.dungeon33.guardDefeated !== 'object') S.dungeon33.guardDefeated = {};
+}
+
+function getDungeonPortalPos36(n) {
+  if (!DUNGEON_DEFS33[n]) return null;
+  // Walkable scenic plaza spot clearly visible ahead of the player (well clear of exits & NPCs)
+  return nearLand(0.0, n === 3 ? 0.45 : n === 5 ? 0.15 : 0.30);
+}
+
+function dungeonPortalLabel36(n) {
+  ensureDungeonGuardState36();
+  const run = S.dungeon33?.active;
+  if (run && run.mapId === n) {
+    if (run.step === 'extract' && run.floor < 5) return '🌀 通往 ' + (run.floor + 1) + 'F 通道 ›';
+    if (run.floor >= 5) return '👑 踏入 5F 终极Boss殿堂 ›';
+    return '🌀 迷宫 ' + run.floor + 'F 铭文通道 ›';
+  }
+  if (S.dungeon33.guardDefeated[n]) return '🌀 守卫已破 · 深层通道 (直通5F) ›';
+  return '🌀 迷宫深层通道 (1F→5F) ›';
+}
+
+function walkDungeonPortal36() {
+  if (!field || !ready || gameQ || appears || !dungPortalPos36) return;
+  clearPop();
+  pendingDungPortal36 = true;
+  if (dist(dungPortalPos36, actor) < 0.65) {
+    pendingDungPortal36 = false;
+    enterDungeonPortal36();
+  } else {
+    toward(dungPortalPos36.x, dungPortalPos36.y, 0);
+  }
+}
+
+function enterDungeonPortal36() {
+  ensureDungeonGuardState36();
+  const n = S.here;
+  if (!DUNGEON_DEFS33[n]) return;
+  const run = S.dungeon33?.active;
+  if (run && run.mapId === n) {
+    if (run.step === 'extract') return dungeonExtractModal33(false);
+    return dungeonRoom33();
+  }
+  openDungeonHub33(n);
+}
+
+function refreshDungeonPortal36() {
+  const el = document.getElementById('dungPortal36');
+  if (!el || !DUNGEON_DEFS33[S.here]) return;
+  ensureDungeonGuardState36();
+  el.textContent = dungeonPortalLabel36(S.here);
+  el.classList.toggle('unlocked', !!S.dungeon33.guardDefeated[S.here] || !!(S.dungeon33.active && S.dungeon33.active.mapId === S.here));
+}
+
+function syncMobileMapDensity36() {
+  const land = $('land');
+  if (!land) return;
+  const lw = land.clientWidth || parseFloat(land.style.width) || 1200;
+  const compact = lw < 740;
+  land.classList.toggle('mobCompact36', compact);
+  // On micro-overview portrait mobile, show concise shortNames on 1..15 so labels never pile up!
+  for (let n = 1; n <= 15; n++) {
+    const sp = document.querySelector('#pin' + n + ' .mapName');
+    if (sp) sp.textContent = compact ? shortNames[n] : labels[n];
+  }
+}
+
 function migrate23(){
  S.xpZeroResetV1=1;if(typeof ensureState33==='function')ensureState33();if(typeof ensureState34==='function')ensureState34()
  for(const key of ['evo','loyal','runes','homestead','lesson23'])S[key]??={}
@@ -4434,6 +4603,19 @@ function drawPortals27(t){
   g.bindVertexArray(P.cyl.vao);g.drawElements(g.TRIANGLES,P.cyl.n,g.UNSIGNED_SHORT,0);
  }
 
+ // 1b. Glowing Purple-Gold 3D Ground Passage Portal for 5-Floor Dungeons (Maps 3/5/8)!
+ if(dungPortalPos36){
+  const dp=dungPortalPos36,z=floorZ(dp)+.018,unlk=!!S.dungeon33?.guardDefeated?.[S.here];
+  const nearDp=dist(dp,actor)<1.35,bst=nearDp?1.45:unlk?1.30:1.05;
+  if(unlk)g.uniform3f(P.u.uCol,1.0,.68,.18);else g.uniform3f(P.u.uCol,.68,.30,1.0);
+  g.uniform1f(P.u.uBoost,bst);
+  g.blendFunc(g.SRC_ALPHA,g.ONE_MINUS_SRC_ALPHA);
+  g.uniform1i(P.u.uKind,0);g.uniform4f(P.u.xform,dp.x,dp.y,z,.88);
+  g.bindVertexArray(P.disc.vao);g.drawElements(g.TRIANGLES,P.disc.n,g.UNSIGNED_SHORT,0);
+  g.blendFunc(g.SRC_ALPHA,g.ONE);
+  g.uniform1i(P.u.uKind,1);g.uniform4f(P.u.xform,dp.x,dp.y,z,.88);
+  g.bindVertexArray(P.cyl.vao);g.drawElements(g.TRIANGLES,P.cyl.n,g.UNSIGNED_SHORT,0);
+ }
  // 2. Subtle Warm Ground Ring beneath each NPC so they feel anchored & interactive
  for(const np of npcsHere27){
   const z=floorZ(np)+.013;

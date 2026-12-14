@@ -92,7 +92,10 @@
     st.textContent = `
       #v19-xijing-portal {
         position: fixed; inset: 0; z-index: 120;
-        background: radial-gradient(circle at 50% 42%, #13364b 0%, #091c28 58%, #050f16 100%);
+        display: flex; flex-direction: column;
+        padding-top: env(safe-area-inset-top, 0px);
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+        background: #082332;
         opacity: 0; transform: scale(1.03); pointer-events: none;
         transition: opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1), transform 0.56s cubic-bezier(0.22, 1, 0.36, 1);
         overflow: hidden;
@@ -100,7 +103,7 @@
       #v19-xijing-portal.open { opacity: 1; transform: scale(1); pointer-events: auto; }
       #v19-xijing-portal.closing { opacity: 0; transform: scale(0.975); pointer-events: none; transition: opacity 0.36s ease, transform 0.36s ease; }
       #v19-xijing-frame {
-        position: absolute; inset: 0; width: 100%; height: 100%; border: 0;
+        position: relative; flex: 1 1 auto; min-height: 0; width: 100%; height: 100%; border: 0; display: block;
         opacity: 0; transform: scale(0.965); filter: blur(8px);
         transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.72s cubic-bezier(0.22, 1, 0.36, 1), filter 0.65s ease;
       }
@@ -123,20 +126,24 @@
       .v19-shimmer-bar i { display: block; height: 100%; width: 48%; border-radius: 999px; background: linear-gradient(90deg, transparent, #f6c870, #fff4d2, transparent); animation: v19Shimmer 1.15s ease-in-out infinite; }
       @keyframes v19Shimmer { 0%{transform:translateX(-120%)} 100%{transform:translateX(260%)} }
       #v19-xijing-hud {
-        position: absolute; left: 14px; top: 12px; z-index: 8; display: flex; align-items: center; gap: 7px; flex-wrap: wrap;
-        opacity: 0; transform: translateY(-8px); transition: opacity 0.45s ease 0.22s, transform 0.45s ease 0.22s;
+        position: relative; flex: none; z-index: 8; display: flex; align-items: center; gap: 6px; flex-wrap: nowrap;
+        overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+        padding: 6px 12px; background: linear-gradient(180deg, #0a2a3b, #082230);
+        border-bottom: 1px solid rgba(248, 212, 136, 0.22);
+        opacity: 0; transform: translateY(-6px); transition: opacity 0.45s ease 0.22s, transform 0.45s ease 0.22s;
       }
+      #v19-xijing-hud::-webkit-scrollbar { display: none; }
       #v19-xijing-portal.ready #v19-xijing-hud { opacity: 1; transform: translateY(0); }
       .v19-portal-btn {
-        display: inline-flex; align-items: center; gap: 5px; padding: 7px 12px; border-radius: 999px;
-        background: rgba(16, 28, 38, 0.8); color: #faf5eb; border: 1px solid rgba(255, 240, 210, 0.28);
+        display: inline-flex; align-items: center; gap: 4px; padding: 5px 11px; border-radius: 999px; white-space: nowrap; flex: none;
+        background: rgba(16, 28, 38, 0.85); color: #faf5eb; border: 1px solid rgba(255, 240, 210, 0.28);
         backdrop-filter: blur(10px); font-size: 12px; font-weight: 800; cursor: pointer;
-        box-shadow: 0 6px 18px rgba(0,0,0,0.28); transition: transform 0.15s ease, background 0.15s ease;
+        box-shadow: 0 3px 10px rgba(0,0,0,0.22); transition: transform 0.15s ease, background 0.15s ease;
       }
       .v19-portal-btn:hover { background: rgba(28, 48, 64, 0.94); transform: translateY(-1px); }
       .v19-portal-pill {
-        display: inline-flex; align-items: center; gap: 5px; padding: 7px 11px; border-radius: 999px;
-        background: rgba(16, 28, 38, 0.74); color: #f8d488; border: 1px solid rgba(248, 212, 136, 0.34);
+        display: inline-flex; align-items: center; gap: 4px; padding: 5px 10px; border-radius: 999px; white-space: nowrap; flex: none;
+        background: rgba(16, 28, 38, 0.78); color: #f8d488; border: 1px solid rgba(248, 212, 136, 0.34);
         backdrop-filter: blur(10px); font-size: 12px; font-weight: 800; font-variant-numeric: tabular-nums;
       }
       .v19-portal-pill.low { color: #fca5a5; border-color: rgba(248,113,113,0.6); }
