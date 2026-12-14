@@ -1,4 +1,4 @@
-const CACHE_NAME = 'spanish-workstation-a42full-20261214-225343';
+const CACHE_NAME = 'spanish-workstation-a43full-20261215-071236';
 const CRITICAL_PRECACHE = [
   './',
   './index.html',
@@ -44,6 +44,9 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;
+
+  // CRITICAL for iOS Safari <audio>: bypass SW for MP3 listening tracks so native HTTP 206 Range streaming works cleanly!
+  if (url.pathname.includes('/aula-audio/') || /\.mp3$/i.test(url.pathname)) return;
 
   const cleanUrl = url.origin + url.pathname;
 

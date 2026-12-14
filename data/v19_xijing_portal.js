@@ -150,6 +150,10 @@
         backdrop-filter: blur(10px); font-size: 12px; font-weight: 800; font-variant-numeric: tabular-nums;
       }
       .v19-portal-pill.low { color: #fca5a5; border-color: rgba(248,113,113,0.6); }
+      @media (max-width: 650px) {
+        #v19-xijing-hud { padding: 4px 10px; gap: 5px; }
+        .v19-portal-btn, .v19-portal-pill { padding: 4px 9px; font-size: 11px; }
+      }
       #v22-pointcard-modal {
         position: fixed; inset: 0; z-index: 140; background: rgba(10, 12, 16, 0.72); backdrop-filter: blur(8px);
         display: flex; align-items: center; justify-content: center; padding: 16px;
