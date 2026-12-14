@@ -20,6 +20,9 @@
   let studyMode = 'bcz_mix'; // 'bcz_mix' | 'bcz_img' | 'bcz_zh' | 'flash'
   let importLvl = 'A1';
   let importUnitId = 'A1-U01';
+  let pickerOpen = false;
+  let pickerLetter = 'ALL';
+  let pickerSearch = '';
   let revealed = false;
   let activeCardId = null;   // Locked card ID so clicking "查看释义" or background sync NEVER jumps to another word!
   let activeQuiz = null;     // Locked Baicizhan options { cardId, mode, opts, pickedIdx, isCorrect }
@@ -37,14 +40,14 @@
   function ensureWordImgMap() {
     if (!wordImgMapCache && !wordImgMapLoading) {
       wordImgMapLoading = true;
-      fetch('./data/v21_word_img_map.json?v=v22-20261214-084005').then(r => r.ok ? r.json() : {}).then(d => {
+      fetch('./data/v21_word_img_map.json?v=v22-20261214-084328').then(r => r.ok ? r.json() : {}).then(d => {
         wordImgMapCache = d || {};
         if (document.getElementById('v21-memory-unified')) window.renderV21UnifiedMemory();
       }).catch(() => { wordImgMapCache = {}; });
     }
     if (!atlasPoolCache && !atlasPoolLoading) {
       atlasPoolLoading = true;
-      fetch('./data/v20_atlas_20domains.json?v=v22-20261214-084005').then(r => r.ok ? r.json() : { items: [] }).then(d => {
+      fetch('./data/v20_atlas_20domains.json?v=v22-20261214-084328').then(r => r.ok ? r.json() : { items: [] }).then(d => {
         atlasPoolCache = (d && Array.isArray(d.items)) ? d.items.filter(x => x && x.es && x.zh && x.img) : [];
         if (document.getElementById('v21-memory-unified')) window.renderV21UnifiedMemory();
       }).catch(() => { atlasPoolCache = []; });
@@ -378,11 +381,30 @@
     if (unitsForLvl.length && !unitsForLvl.some(u => u.id === importUnitId)) {
       importUnitId = unitsForLvl[0].id;
     }
+    const selUnitObj = unitsForLvl.find(u => u.id === importUnitId) || unitsForLvl[0] || null;
+    const unitWordsSorted = ((selUnitObj && selUnitObj.pillars && selUnitObj.pillars.words) || [])
+      .filter(w => w && isValidSpanishFront(w.es))
+      .slice()
+      .sort((a, b) => String(a.es).localeCompare(String(b.es), 'es', { sensitivity: 'base' }));
+    const unitSavedCnt = unitWordsSorted.filter(w => window.isInUnifiedMemory && window.isInUnifiedMemory(w.es)).length;
+
+    const firstLetterOf = es => {
+      const ch = String(es || '').trim().normalize('NFD').replace(/[\u0300-\u036f]/g, '').charAt(0).toUpperCase();
+      return /[A-Z]/.test(ch) ? ch : '#';
+    };
+    const availLetters = Array.from(new Set(unitWordsSorted.map(w => firstLetterOf(w.es)))).sort();
+    if (pickerLetter !== 'ALL' && !availLetters.includes(pickerLetter)) pickerLetter = 'ALL';
+    const pq = pickerSearch.trim().toLowerCase();
+    const pickerList = unitWordsSorted.filter(w => {
+      if (pickerLetter !== 'ALL' && firstLetterOf(w.es) !== pickerLetter) return false;
+      if (pq && !((w.es || '') + ' ' + (w.zh || '')).toLowerCase().includes(pq)) return false;
+      return true;
+    });
 
     root.innerHTML = `
       <div class="g-head">
         <div>
-          <div class="g-eyebrow">错题自动归集 · 按课导入新词 · 艾宾浩斯遗忘曲线统一调度</div>
+          <div class="g-eyebrow">错题自动归集 · 按课 A–Z 自由勾选词表 · 艾宾浩斯遗忘曲线统一调度</div>
           <h2 class="g-large mt-1">每日记忆</h2>
         </div>
       </div>
@@ -403,16 +425,64 @@
         </div>
       </div>
 
-      <!-- LESSON NEW-WORD IMPORTER (BY CEFR + AULA/DELE UNIT) -->
-      <div class="card-elevated rounded-2xl p-3.5 flex flex-wrap items-center gap-2 text-xs">
-        <span class="font-extrabold text-[var(--primary)]">📥 按课导入新词：</span>
-        <select onchange="window._v21MemPickLvl(this.value)" class="px-2.5 py-1.5 rounded-xl bg-[var(--content)] border border-[var(--border)] font-bold">
-          ${['A1','A2','B1','B2','C1','C2'].map(l => `<option value="${l}" ${l === importLvl ? 'selected' : ''}>${l}</option>`).join('')}
-        </select>
-        <select onchange="window._v21MemPickUnit(this.value)" class="flex-1 min-w-[160px] px-2.5 py-1.5 rounded-xl bg-[var(--content)] border border-[var(--border)] font-bold">
-          ${unitsForLvl.map(u => `<option value="${u.id}" ${u.id === importUnitId ? 'selected' : ''}>第 ${u.unitNum} 课 · ${esc(u.title)} (${esc(u.zh)})</option>`).join('')}
-        </select>
-        <button type="button" onclick="window._v21MemImportBatch()" class="px-3.5 py-1.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] font-extrabold cursor-pointer shrink-0">+ 导入本课 15 词</button>
+      <!-- LESSON A-Z WORD PICKER (100% SYNCED WITH 闯关 A1-C2 UNITS) -->
+      <div class="card-elevated rounded-2xl p-3.5 space-y-3 text-xs">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="font-extrabold text-[var(--primary)]">📥 按课选词（A–Z）：</span>
+          <select onchange="window._v21MemPickLvl(this.value)" class="px-2.5 py-1.5 rounded-xl bg-[var(--content)] border border-[var(--border)] font-bold">
+            ${['A1','A2','B1','B2','C1','C2'].map(l => `<option value="${l}" ${l === importLvl ? 'selected' : ''}>${l}</option>`).join('')}
+          </select>
+          <select onchange="window._v21MemPickUnit(this.value)" class="flex-1 min-w-[160px] px-2.5 py-1.5 rounded-xl bg-[var(--content)] border border-[var(--border)] font-bold">
+            ${unitsForLvl.map(u => {
+              const cnt = (u.pillars && u.pillars.words) ? u.pillars.words.length : 0;
+              return `<option value="${u.id}" ${u.id === importUnitId ? 'selected' : ''}>第 ${u.unitNum} 课 · ${esc(u.title)} (${esc(u.zh)} · ${cnt}词)</option>`;
+            }).join('')}
+          </select>
+          <button type="button" onclick="window._v21MemTogglePicker()" class="px-3.5 py-1.5 rounded-xl font-extrabold cursor-pointer shrink-0 ${pickerOpen ? 'bg-[var(--foreground)] text-[var(--background)]' : 'bg-[var(--primary)] text-[var(--primary-foreground)]'}">
+            ${pickerOpen ? '▲ 收起词表' : `📋 展开选词 (${unitSavedCnt}/${unitWordsSorted.length})`}
+          </button>
+        </div>
+
+        ${pickerOpen ? `
+          <div class="pt-2.5 border-t border-[var(--border)] space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="text-[11px] text-[var(--muted-foreground)]">
+                与「闯关 · ${esc(importLvl)} 第 ${selUnitObj ? selUnitObj.unitNum : 1} 课」100% 同步，按 <strong>A → Z</strong> 排列（共 <strong>${unitWordsSorted.length}</strong> 词，已勾选 <strong>${unitSavedCnt}</strong> 词；单击勾选/再点取消）
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button type="button" onclick="window._v21MemSelectAllUnit(true)" class="px-2.5 py-1 rounded-lg bg-green-600 text-white font-bold cursor-pointer">☑ 本课全选加入</button>
+                <button type="button" onclick="window._v21MemSelectAllUnit(false)" class="px-2.5 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)] font-bold cursor-pointer">☐ 取消本课已选</button>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-1">
+              <button type="button" onclick="window._v21MemPickLetter('ALL')" class="px-2 py-0.5 rounded-md border text-[11px] font-bold cursor-pointer ${pickerLetter === 'ALL' ? 'bg-[var(--primary)] text-white border-[var(--primary)]' : 'bg-[var(--content)] border-[var(--border)]'}">全部</button>
+              ${availLetters.map(ch => `<button type="button" onclick="window._v21MemPickLetter('${ch}')" class="px-2 py-0.5 rounded-md border text-[11px] font-bold cursor-pointer ${pickerLetter === ch ? 'bg-[var(--primary)] text-white border-[var(--primary)]' : 'bg-[var(--content)] border-[var(--border)]'}">${ch}</button>`).join('')}
+              <input id="v21-picker-q" type="search" value="${esc(pickerSearch)}" oninput="window._v21MemPickSearch(this.value)" placeholder="搜词/中文…" class="ml-auto px-2.5 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[11px] w-32" />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 max-h-[340px] overflow-y-auto pr-1">
+              ${pickerList.map(w => {
+                const saved = window.isInUnifiedMemory && window.isInUnifiedMemory(w.es);
+                const wImg = w.img || (window._v21WordImgLookup ? window._v21WordImgLookup(w.es) : '');
+                return `
+                  <div onclick="window._v21MemToggleUnitWord('${escJs(w.es)}')" class="p-2 rounded-xl border flex items-center justify-between gap-2 cursor-pointer transition select-none ${saved ? 'bg-green-500/12 border-green-600/50' : 'bg-[var(--content)] border-[var(--border)] hover:border-[var(--primary)]'}">
+                    <div class="flex items-center gap-2 min-w-0">
+                      ${wImg ? `<div class="w-9 h-9 rounded-lg bg-white border border-[var(--border)] shrink-0 flex items-center justify-center overflow-hidden p-0.5"><img src="${esc(wImg)}" alt="${esc(w.es)}" loading="lazy" class="max-w-full max-h-full object-contain"/></div>` : ''}
+                      <div class="min-w-0">
+                        <div class="font-black g-es truncate">${esc(w.es)}</div>
+                        <div class="text-[11px] text-[var(--primary)] font-bold truncate">${esc(w.zh || '')}</div>
+                      </div>
+                    </div>
+                    <div class="flex items-center gap-1 shrink-0">
+                      <button type="button" onclick="event.stopPropagation(); speakES('${escJs(w.es)}')" class="px-1.5 py-0.5 rounded bg-[var(--card)] border border-[var(--border)] text-[10px] cursor-pointer">🔊</button>
+                      <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold ${saved ? 'bg-green-600 text-white' : 'bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)]'}">${saved ? '✓ 已选' : '+ 选'}</span>
+                    </div>
+                  </div>`;
+              }).join('') || '<div class="col-span-full py-6 text-center text-[var(--muted-foreground)]">当前字母/筛选下暂无词条</div>'}
+            </div>
+          </div>
+        ` : ''}
       </div>
 
       <!-- STUDY MODE SWITCHER (BAICIZHAN PICTURE-WORD + FLASHCARD) -->
@@ -562,15 +632,71 @@
           <div class="text-3xl">🎉</div>
           <div class="text-base font-black">当前队列的错题与到期复习已全部清空！</div>
           <div class="text-[var(--muted-foreground)]">你可以从上方按课次导入下一批新词，或者去「闯关 / 口语陪练 / 错题排雷战」继续推进。</div>
-          <button type="button" onclick="window._v21MemImportBatch()" class="px-5 py-2.5 rounded-2xl bg-[var(--primary)] text-[var(--primary-foreground)] font-extrabold cursor-pointer">+ 再导入本课 15 词</button>
+          <button type="button" onclick="window._v21MemTogglePicker(true)" class="px-5 py-2.5 rounded-2xl bg-[var(--primary)] text-[var(--primary-foreground)] font-extrabold cursor-pointer">📋 打开本课 A–Z 词表自由选词</button>
         </div>
       `}
     `;
   };
 
-  window._v21MemPickLvl = l => { importLvl = l; window.renderV21UnifiedMemory(); };
-  window._v21MemPickUnit = u => { importUnitId = u; };
-  window._v21MemImportBatch = () => { importFromAulaUnit(importLvl, importUnitId, 15, false); window.renderV21UnifiedMemory(); };
+  window._v21MemPickLvl = l => { importLvl = l; pickerLetter = 'ALL'; pickerSearch = ''; window.renderV21UnifiedMemory(); };
+  window._v21MemPickUnit = u => { importUnitId = u; pickerLetter = 'ALL'; pickerSearch = ''; window.renderV21UnifiedMemory(); };
+  window._v21MemTogglePicker = forceOpen => { pickerOpen = forceOpen === true ? true : !pickerOpen; window.renderV21UnifiedMemory(); };
+  window._v21MemPickLetter = ch => { pickerLetter = ch; window.renderV21UnifiedMemory(); };
+  window._v21MemPickSearch = v => {
+    pickerSearch = String(v || '');
+    window.renderV21UnifiedMemory();
+    const inp = document.getElementById('v21-picker-q');
+    if (inp) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
+  };
+  window._v21MemToggleUnitWord = es => {
+    const units = (window.V19_AULA_UNITS && window.V19_AULA_UNITS[importLvl]) || [];
+    const u = units.find(x => x.id === importUnitId) || units[0];
+    const w = u && u.pillars && (u.pillars.words || []).find(x => x.es === es);
+    if (!w) return;
+    if (window.isInUnifiedMemory && window.isInUnifiedMemory(w.es)) {
+      window.removeWordFromUnifiedMemory(w.es, false);
+      if (typeof playSfx === 'function') playSfx('jump');
+    } else {
+      window.addWordToUnifiedMemory({
+        es: w.es, zh: w.zh || '', kind: '单词', level: importLvl, unitId: u.id,
+        source: `${importLvl} 第${u.unitNum}课 · ${u.book || 'Aula'}`,
+        ex: w.example || w.ex || '', exZh: w.exampleZh || w.exZh || '',
+        img: w.img || (window._v21WordImgLookup ? window._v21WordImgLookup(w.es) : '')
+      }, false);
+      if (typeof playSfx === 'function') playSfx('ok');
+    }
+    window.renderV21UnifiedMemory();
+  };
+  window._v21MemSelectAllUnit = selectAll => {
+    const units = (window.V19_AULA_UNITS && window.V19_AULA_UNITS[importLvl]) || [];
+    const u = units.find(x => x.id === importUnitId) || units[0];
+    const ws = (u && u.pillars && u.pillars.words) || [];
+    let cnt = 0;
+    ws.forEach(w => {
+      if (!w || !isValidSpanishFront(w.es)) return;
+      if (selectAll) {
+        if (!window.isInUnifiedMemory(w.es)) {
+          window.addWordToUnifiedMemory({
+            es: w.es, zh: w.zh || '', kind: '单词', level: importLvl, unitId: u.id,
+            source: `${importLvl} 第${u.unitNum}课 · ${u.book || 'Aula'}`,
+            ex: w.example || w.ex || '', exZh: w.exampleZh || w.exZh || '',
+            img: w.img || (window._v21WordImgLookup ? window._v21WordImgLookup(w.es) : '')
+          }, true);
+          cnt++;
+        }
+      } else {
+        if (window.isInUnifiedMemory(w.es)) {
+          window.removeWordFromUnifiedMemory(w.es, true);
+          cnt++;
+        }
+      }
+    });
+    if (typeof window.showXpFloat === 'function') {
+      window.showXpFloat(selectAll ? `✅ 已将本课 ${cnt} 个未记单词全部加入每日记忆` : `↩️ 已取消本课 ${cnt} 个已选单词`);
+    }
+    window.renderV21UnifiedMemory();
+  };
+  window._v21MemImportBatch = () => { pickerOpen = true; window.renderV21UnifiedMemory(); };
   window._v21MemMode = m => { studyMode = m; activeCardId = null; activeQuiz = null; revealed = false; window.renderV21UnifiedMemory(); };
   window._v21MemPickOpt = oi => {
     if (!activeQuiz || activeQuiz.pickedIdx >= 0) return;
