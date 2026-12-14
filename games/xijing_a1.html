@@ -475,6 +475,16 @@ body.has3d27 .exit.waypoint:not(.bossSpot) span{background:rgba(78,44,4,.9);bord
 .matePickCard34 b{font-size:13.5px;color:#0f172a}
 .matePickCard34 small{display:block;font-size:11.5px;color:#475569;margin-top:2px}
 
+
+/* a35: Solo 3-Pet Live Battle Strip */
+.soloStrip35{display:flex;align-items:center;gap:6px;margin:0 0 6px;padding:5px 8px;border-radius:10px;background:linear-gradient(135deg,rgba(15,23,42,.88),rgba(30,41,59,.88));border:1px solid rgba(148,163,184,.42);color:#f8fafc;font-size:11px;flex-wrap:wrap}
+.soloChip35{display:inline-flex;align-items:center;gap:5px;padding:3px 8px 3px 4px;border-radius:999px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);color:#f8fafc;font-size:11px;font-weight:700;cursor:pointer;transition:background .15s,border-color .15s}
+.soloChip35:hover{background:rgba(255,255,255,.20);border-color:#fde047}
+.soloChip35.main{background:rgba(245,158,11,.25);border-color:#fbbf24;cursor:default}
+.soloChip35.down{opacity:.42;filter:grayscale(1);cursor:default}
+.soloChip35 img{width:22px;height:22px;object-fit:contain;border-radius:50%;background:rgba(255,255,255,.16)}
+.soloHint35{margin-left:auto;font-size:10.5px;color:#fde68a;font-weight:700}
+
 @media(max-width:650px){
  .paper.battle .duel{padding:8px 34px 0 8px}
  .battle .duel>.row{padding:5px 8px}
@@ -1824,7 +1834,7 @@ function nextQ(){if(show23?.until>performance.now()){const a=show23;setTimeout((
  let n=S.here,id=monster,t=S.turns[n]||0,q=drawQuestion23(n,t);gameQ=q;if(!weak23&&(bossMode||elite))weak23=weakKind23(q)
  let left=Math.max(10,20-Math.floor((S.mixedWins||0)/2));if(q.voice)left+=bond23(19,2,3);q.ms=left*1000;q.maxMs=q.ms
  const audHtml25=(q.voice?btn('speakLocal(gameQ.voice)',icon('audio',15)+' 朗读','blue audBtn25'):'')+(q.sound!=null?btn('hear('+q.sound+')',icon('audio',15)+' 重播原音','blue hear audBtn25'):'')
- let ask='<div class="duel"><span id="em2-dmg-pop" class="fx hidden"></span><span id="em2-beam-fx" class="fx hidden">⚡</span><span id="em2-ball-fx" class="fx hidden">🔴</span><div class="row"><img id="em2-hero-spr" src="'+pet[S.ally]+'"><div><strong>'+names[S.ally]+'</strong><div id="pBar">'+hp(life,maxLife)+'</div></div></div><div class="clock" id="clock">'+(!trial23&&n>12&&n<16?'∞':left+'s')+'</div><div class="row foe"><div><strong>'+names[id]+'</strong><div id="eBar">'+hp(enemyHP,maxhp)+'</div></div><img id="em2-enemy-spr" src="'+pet[id]+'"></div></div><div class="console23">'+(typeof rareBannerHtml33==='function'?rareBannerHtml33():'')+(typeof partyStripHtml34==='function'?partyStripHtml34():'')+(typeof minionsHtml34==='function'?minionsHtml34():'')+'<div class="topStick25"><div id="spHud" class="spHud">'+spBarHtml()+'</div><div class="tagRow25"><div class="tag">'+(trial23==='tower'?'通天塔 · '+(S.tower.floor+1)+' 层':labels[n])+'　/　'+q.kind+'</div>'+(audHtml25?'<div class="audRow25">'+audHtml25+'</div>':'')+'</div></div>'
+ let ask='<div class="duel"><span id="em2-dmg-pop" class="fx hidden"></span><span id="em2-beam-fx" class="fx hidden">⚡</span><span id="em2-ball-fx" class="fx hidden">🔴</span><div class="row"><img id="em2-hero-spr" src="'+pet[S.ally]+'"><div><strong>'+names[S.ally]+'</strong><div id="pBar">'+hp(life,maxLife)+'</div></div></div><div class="clock" id="clock">'+(!trial23&&n>12&&n<16?'∞':left+'s')+'</div><div class="row foe"><div><strong>'+names[id]+'</strong><div id="eBar">'+hp(enemyHP,maxhp)+'</div></div><img id="em2-enemy-spr" src="'+pet[id]+'"></div></div><div class="console23">'+(typeof rareBannerHtml33==='function'?rareBannerHtml33():'')+(typeof partyStripHtml34==='function'?partyStripHtml34():'')+(typeof soloSquadStripHtml35==='function'?soloSquadStripHtml35():'')+(typeof minionsHtml34==='function'?minionsHtml34():'')+'<div class="topStick25"><div id="spHud" class="spHud">'+spBarHtml()+'</div><div class="tagRow25"><div class="tag">'+(trial23==='tower'?'通天塔 · '+(S.tower.floor+1)+' 层':labels[n])+'　/　'+q.kind+'</div>'+(audHtml25?'<div class="audRow25">'+audHtml25+'</div>':'')+'</div></div>'
  ask+='<div class="challenge">'+(q.text?'<div class="quote" lang="es">'+q.text+'</div>':'')+'<div class="'+(!q.text&&!q.blind?'big':'')+'">'+q.prompt+'</div>'+(q.tip?'<small>'+q.tip+'</small>':'')+'</div>'
  if(q.blind){ask+='<form class="blind" id="dict"><input type="text" placeholder="输入西语短句" lang="es" autocorrect="off" autocomplete="off" spellcheck="false" id="guess" maxlength="190"><button type="submit" class="btn">提交</button></form><div class="row" style="margin:9px 0">'+[...'áéíóúüñ'].map(c=>'<button class="btn plain" style="padding:3px 10px" data-letter="'+c+'">'+c+'</button>').join('')+'</div><small>忽略大小写、空格和标点，保留重音。可反复听。</small>'}
  else ask+='<div class="answers '+(q.options.length===3?'abc':'')+'">'+q.options.map((v,i)=>'<button class="ans" onclick="answer('+i+')"><span>'+'ABCD'[i]+'</span>'+v+'</button>').join('')+'</div>'
@@ -3141,7 +3151,7 @@ function triggerSoloAssist34() {
   const subs = S.squad34.slice(1).filter(id => !S.injured34[id] && !soloFainted34.includes(id));
   if (!subs.length) return '';
   const pid = subs[assistIdx34 % subs.length];
-  assistIdx34++;
+  assistIdx34++;assistPulse35=performance.now()+650;
   const rl = petRole34(pid);
   if (rl.key === 'tank') {
     guard = Math.min(3, guard + 1);
@@ -3171,6 +3181,7 @@ function tryRelaySwap34() {
   const nextId = S.squad34.find(id => id !== curId && !S.injured34[id] && !soloFainted34.includes(id));
   if (!nextId) return '';
   S.ally = nextId;
+  if(show23){show23.hero=evoKey23(nextId);gpu(show23.hero).catch(()=>{})}
   maxLife = healthValue();
   life = Math.max(1, Math.round(maxLife * 0.85));
   if (typeof save === 'function') save();
@@ -3304,6 +3315,8 @@ function refreshPartyUI34() {
   if (ps && partyRun34) ps.outerHTML = partyStripHtml34();
   const mb = document.getElementById('minionsBox34');
   if (mb && enemies34) mb.outerHTML = minionsHtml34();
+  const ss = document.getElementById('soloStrip35');
+  if (ss && typeof soloSquadStripHtml35==='function') ss.outerHTML = soloSquadStripHtml35();
 }
 
 // Route single-target player hit vs minions or guarded Boss
@@ -3447,6 +3460,99 @@ function settleCoopReward34(win) {
   }
   partyRun34 = null;
   enemies34 = null;
+}
+
+
+// ===== a35: Live 3D Multi-Pet Formation Engine + Solo Quick-Swap Strip =====
+var assistPulse35 = 0;
+
+function arenaExtraUnits35(evolve) {
+  if (evolve || trial23 === 'hunt') return { allies: [], foes: [] };
+  const allies = [];
+  const foes = [];
+  if (partyRun34 && Array.isArray(partyRun34.mates)) {
+    partyRun34.mates.forEach((m, idx) => {
+      allies.push({
+        key: evoKey23(m.petId),
+        dx: idx === 0 ? -1.32 : -2.30,
+        dy: idx === 0 ? 0.16 : 0.56,
+        scale: idx === 0 ? 0.86 : 0.82,
+        ko: !m.alive,
+        phase: idx * 1.4 + 0.7,
+        shiny: false
+      });
+    });
+  } else if (Array.isArray(S.squad34) && S.squad34.length > 1) {
+    const subs = S.squad34.filter(id => id !== S.ally).slice(0, 2);
+    subs.forEach((pid, idx) => {
+      const dead = !!S.injured34?.[pid] || soloFainted34.includes(pid);
+      allies.push({
+        key: evoKey23(pid),
+        dx: idx === 0 ? -1.32 : -2.30,
+        dy: idx === 0 ? 0.16 : 0.56,
+        scale: idx === 0 ? 0.82 : 0.78,
+        ko: dead,
+        phase: idx * 1.5 + 0.6,
+        shiny: Array.isArray(S.shinyPets33) && S.shinyPets33.includes(pid)
+      });
+    });
+  }
+  if (enemies34 && Array.isArray(enemies34.minions)) {
+    const mPetIds = [25, 8]; // 0: 治愈圣灵 (翠羽孔雀), 1: 岩甲卫士 (铁甲盾兽)
+    const bossSpread = (show23 && show23.size > 1.4) ? 1.32 : 1.0;
+    enemies34.minions.forEach((mn, idx) => {
+      foes.push({
+        key: 'pet' + (mPetIds[idx] || 10),
+        dx: (idx === 0 ? 1.38 : 2.28) * bossSpread,
+        dy: idx === 0 ? -0.18 : 0.34,
+        scale: idx === 0 ? 0.80 : 0.78,
+        ko: mn.hp <= 0,
+        phase: idx * 1.3 + 2.1
+      });
+    });
+  }
+  return { allies, foes };
+}
+
+function arenaExtraKeys35(evolve) {
+  const u = arenaExtraUnits35(evolve);
+  return [...u.allies.map(x => x.key), ...u.foes.map(x => x.key)];
+}
+
+function soloSquadStripHtml35() {
+  if (partyRun34 || trial23 || !Array.isArray(S.squad34) || S.squad34.length <= 1) return '';
+  const chips = S.squad34.map(pid => {
+    const isMain = pid === S.ally;
+    const dead = !!S.injured34?.[pid] || soloFainted34.includes(pid);
+    const rl = petRole34(pid);
+    return '<button type="button" class="soloChip35 ' + (isMain ? 'main' : '') + (dead ? ' down' : '') + '" '
+      + (isMain || dead ? 'disabled ' : 'onclick="swapSoloPet35(' + pid + ')" title="点击换为前台主战"') + '>'
+      + '<img src="' + pic23(pid) + '">'
+      + '<span>' + (isMain ? '⭐ ' : rl.icon + ' ') + names[pid] + (dead ? '(倒)' : '') + '</span></button>';
+  }).join('');
+  const need = 2 - (fightStreak % 2);
+  return '<div class="soloStrip35" id="soloStrip35">' + chips + '<span class="soloHint35">🤝 再连对 ' + need + ' 题触发协战 · 点替补可换人</span></div>';
+}
+
+function swapSoloPet35(pid) {
+  if (doneFight || partyRun34 || !S.squad34.includes(pid) || pid === S.ally) return;
+  if (S.injured34?.[pid] || soloFainted34.includes(pid)) return say('该伙伴重伤无法上场');
+  const ratio = Math.max(0.05, life / maxLife);
+  S.ally = pid;
+  maxLife = healthValue();
+  life = Math.max(1, Math.min(maxLife, Math.round(maxLife * ratio)));
+  if (show23) {
+    show23.hero = evoKey23(pid);
+    gpu(show23.hero).catch(() => {});
+  }
+  const heroTitle = pop.querySelector('.duel .row strong');
+  if (heroTitle) heroTitle.textContent = names[pid] + ((S.evo[pid] || 1) > 1 ? ' · ' + S.evo[pid] + '阶' : '');
+  const heroImg = $('em2-hero-spr');
+  if (heroImg) heroImg.src = pic23(pid);
+  bars(); save(); dockUI();
+  const ss = document.getElementById('soloStrip35');
+  if (ss) ss.outerHTML = soloSquadStripHtml35();
+  say('🔄 已切换【' + names[pid] + '】站场主战！');
 }
 
 function migrate23(){
@@ -3844,7 +3950,8 @@ function mount23(evolve=false){
  try{
  if(!setupGL())throw Error('WebGL2 unavailable')
  a.rig=rig23()
- await Promise.all(['map'+map,a.hero,a.enemy].map(gpu))
+ const extraK35=typeof arenaExtraKeys35==='function'?arenaExtraKeys35(evolve):[];
+ await Promise.all([...new Set(['map'+map,a.hero,a.enemy,...extraK35])].map(gpu))
  if(show23!==a)return
  a.stage.prepend(can);a.stage.classList.add('live23');a.mode='3d';a.intro=performance.now()
  if(evolve)a.intro=intro
@@ -3969,14 +4076,39 @@ function paint23(a,now){
  g.uniform4f(u.pose,0,0,0,0);g.uniform1f(u.flash,0);if(u.aura33)g.uniform1f(u.aura33,0)
  if(aCode33>0&&!ko){const sc33=aCode33===3?red:gold;for(let j=0;j<4;j++){const ca=clock*2.8+j*1.57;fx(x+cos(ca)*.52,y+sin(ca)*.32,z+.35+sin(clock*3+j)*.22,.055,sc33)}}
  }
+ const ex35=!a.evolve&&typeof arenaExtraUnits35==='function'?arenaExtraUnits35(false):{allies:[],foes:[]};
+ function extraModel35(uObj,isFoe){
+  const m=GLcache[uObj.key];if(!m)return;
+  const bx=(isFoe?sep:-sep)+uObj.dx,by=ty+(isFoe?.29:-.31)+uObj.dy;
+  const pulse=!isFoe&&assistPulse35>performance.now()?Math.sin(((assistPulse35-performance.now())/650)*PI)*.55:0;
+  const idle=uObj.ko?0:sin(clock*3.0+uObj.phase)*motion;
+  const base=(1.55*uObj.scale)/Math.max(m.height,m.width*.81);
+  const z=ground-m.foot*base+intro*.42+pulse*.34;
+  const breathe=idle*.028;
+  const angle=(isFoe?-.68:.74)+.065*idle;
+  const tilt=uObj.ko?(isFoe?-1.28:1.28):pulse*(isFoe?-.32:.32);
+  const blink=motion*Math.max(0,1-Math.abs((clock+uObj.phase)%3.9-.14)*18)*.46;
+  const shutEye=uObj.ko?.94:blink;
+  g.uniform1f(u.flash,pulse*.45);
+  if(u.aura33)g.uniform1f(u.aura33,uObj.shiny?1:0);
+  g.uniform4f(u.pose,clock*3.2+uObj.phase,m.eyeZ||m.height*.63,shutEye,1);
+  draw(uObj.key,bx+(isFoe?-pulse*.45:pulse*.45),by,z+(uObj.ko?.24:0),base*(1-breathe*.6),base,base*(1+breathe),angle,0,tilt);
+  g.uniform4f(u.pose,0,0,0,0);g.uniform1f(u.flash,0);if(u.aura33)g.uniform1f(u.aura33,0);
+ }
  if(a.evolve)model(!still&&elapsed<1.29?a.hero:a.enemy,false)
- else{model(a.hero,false);model(a.enemy,true)}
+ else{
+  model(a.hero,false);model(a.enemy,true);
+  for(const al of ex35.allies)extraModel35(al,false);
+  for(const fo of ex35.foes)extraModel35(fo,true);
+ }
  g.disable(g.CULL_FACE);g.enable(g.BLEND);g.blendFuncSeparate(g.SRC_ALPHA,g.ONE_MINUS_SRC_ALPHA,g.ONE,g.ONE_MINUS_SRC_ALPHA);g.depthMask(false)
  const shadow=[.085,.049,.14,.108]
  for(const x of a.evolve?[0]:[heroX,enemyX]){
   const r=x===enemyX&&!a.evolve?a.size*.54:.56
   for(const w of [.74,1.03,1.31])draw('globe',x,ty+(x>0?.29:-.31),ground,r*w,r*w*.78,.009,0,0,0,shadow)
  }
+ for(const al of ex35.allies){const r=.44*al.scale;for(const w of [.78,1.12])draw('globe',-sep+al.dx,ty-.31+al.dy,ground,r*w,r*w*.78,.009,0,0,0,shadow)}
+ for(const fo of ex35.foes){const r=.44*fo.scale;for(const w of [.78,1.12])draw('globe',sep+fo.dx,ty+.29+fo.dy,ground,r*w,r*w*.78,.009,0,0,0,shadow)}
  // Spinning golden cartoon dizzy stars above KO'd creature!
  if(!a.evolve&&doneFight&&!caught){
   const koFoe=life>0,kx=koFoe?enemyX:heroX,ky=ty+(koFoe?.29:-.31),kz=ground+(koFoe?1.15*Math.min(1.6,a.size):1.15);
