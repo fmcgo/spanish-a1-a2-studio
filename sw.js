@@ -1,4 +1,4 @@
-const CACHE_NAME = 'spanish-workstation-a36-20261214-192058';
+const CACHE_NAME = 'spanish-workstation-a37-20261214-200052';
 const CORE_PRECACHE = [
   './',
   './index.html',
@@ -25,12 +25,25 @@ const CORE_PRECACHE = [
   './games/xijing_a1.html'
 ];
 
+const CRITICAL_PRECACHE = [
+  './',
+  './index.html',
+  './spanish-learning-system.html',
+  './manifest.json',
+  './assets/ui_v18.css',
+  './data/v19_xijing_portal.js',
+  './games/xijing_a1.html'
+];
+
 self.addEventListener('install', (event) => {
-  self.skipWaiting();
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) =>
-      Promise.allSettled(CORE_PRECACHE.map((url) => cache.add(url)))
-    )
+    caches.open(CACHE_NAME).then(async (cache) => {
+      // Atomic guarantee: keep old cache untouched unless ALL critical a37 assets cache cleanly!
+      await Promise.all(CRITICAL_PRECACHE.map((url) => cache.add(url)));
+      const optional = CORE_PRECACHE.filter((u) => !CRITICAL_PRECACHE.includes(u));
+      await Promise.allSettled(optional.map((url) => cache.add(url)));
+      await self.skipWaiting();
+    })
   );
 });
 
