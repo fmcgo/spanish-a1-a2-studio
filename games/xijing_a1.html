@@ -316,6 +316,46 @@ body.has3d27 .exit.waypoint:not(.bossSpot) span{background:rgba(78,44,4,.9);bord
  .autoNavGrid27{grid-template-columns:1fr}
 }
 
+
+#view{background:radial-gradient(ellipse at 50% 44%,#62d4ee 0%,#2bb6dd 54%,#178fb8 100%)!important}
+#land{background:transparent!important;box-shadow:none!important}
+.seaChart28{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:.32}
+#texture{z-index:1;filter:none!important;image-rendering:auto}
+#land .mapName{display:inline-flex!important;flex-direction:column;align-items:center;padding:.18cqw .58cqw;border-radius:99px;background:rgba(255,252,240,.92);border:1px solid rgba(196,154,82,.72);box-shadow:0 2px 6px rgba(10,48,66,.26);color:#143a40!important;-webkit-text-stroke:0!important;text-shadow:none!important;font:800 clamp(10px,1.02cqw,16px)/1.18 'PingFang SC','Microsoft YaHei',sans-serif!important;letter-spacing:.01em}
+.city .mapName{padding:.14cqw .45cqw!important;font-size:clamp(9px,.84cqw,13px)!important;background:rgba(255,252,240,.86)}
+.city small{font-size:.82em;color:#5a6b5e;font-weight:700;margin-top:.06em}
+.eventIsle .mapName{padding:.16cqw .52cqw!important;background:rgba(255,250,234,.93);border-color:#d99b38}
+.eventIsle .mapName small{-webkit-text-stroke:0!important;font-size:.76em!important}
+.place:hover,.place.focus{box-shadow:inset 0 0 18px rgba(255,244,160,.62),0 0 12px rgba(255,232,120,.45)!important;background:rgba(255,238,150,.18)!important}
+.place b{display:none!important}
+#land .place[aria-current="location"] .mapName{background:linear-gradient(180deg,#124557,#0c3140)!important;color:#fff0ad!important;border-color:#ffd466!important;box-shadow:0 3px 10px rgba(8,40,56,.45)!important}
+.sundial{width:auto!important;height:auto!important;padding:4px 12px!important;border-radius:99px!important;background:rgba(12,48,64,.82)!important;color:#ffea9f!important;border:1px solid #d9ab57!important;font-size:clamp(10px,.95cqw,13px)!important;box-shadow:0 3px 10px rgba(0,22,36,.32);backdrop-filter:blur(4px);left:90%!important;top:92%!important}
+.place.cleared:after{top:18%!important;right:12%!important;width:1.45cqw;height:1.45cqw;min-width:16px;min-height:16px;padding:0!important;display:grid;place-items:center;font-size:max(10px,.85cqw);font-weight:900;background:#168358;box-shadow:0 2px 5px rgba(0,0,0,.25)}
+.recFlag28{position:absolute;top:-.3cqw;left:50%;translate:-50% -60%;z-index:6;padding:2px 7px;border-radius:99px;background:linear-gradient(120deg,#f59e0b,#ea580c);color:#fffbeb;border:1.5px solid #fef08a;font:900 clamp(9px,.78cqw,12px)/1.2 'PingFang SC',sans-serif;white-space:nowrap;box-shadow:0 3px 8px rgba(154,52,18,.42);animation:recBob28 1.9s ease-in-out infinite;pointer-events:none}
+@keyframes recBob28{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+#land .glow.heroPin28{z-index:7!important}
+.glow.heroPin28:before,.glow.heroPin28:after{width:4.2cqw;height:1.5cqw;border:2.5px solid #fff3a1;box-shadow:0 0 10px #ffd24c,inset 0 0 8px #ffe787}
+.heroAv28{position:absolute;left:50%;top:-2.8cqw;transform:translateX(-50%);width:3.5cqw;height:3.5cqw;min-width:30px;min-height:30px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fffdf0,#fde68a 70%,#d97706);border:2.5px solid #fff8d6;box-shadow:0 4px 12px rgba(10,36,52,.48),0 0 0 2px #c98628;display:grid;place-items:center;animation:bob 1.55s ease-in-out infinite}
+.heroAv28 img{width:84%;height:84%;object-fit:contain}
+.city.mistHidden28{opacity:0;pointer-events:none;transform:translate(-50%,-32%) scale(.85);transition:opacity .25s,transform .25s}
+.city.mistReg28{transition:opacity .25s,transform .25s}
+.mistBadge28{position:absolute;translate:-50% -50%;z-index:6;display:inline-flex;align-items:center;gap:6px;padding:5px 13px;border-radius:99px;background:rgba(255,253,246,.88);backdrop-filter:blur(6px);color:#1f444c;border:1.5px solid rgba(255,255,255,.95);box-shadow:0 6px 20px rgba(8,52,74,.22),0 0 18px rgba(255,255,255,.65);font:800 clamp(10px,.96cqw,14px)/1.2 'PingFang SC',sans-serif;white-space:nowrap;cursor:pointer;transition:transform .16s,background .16s}
+.mistBadge28:hover{transform:translate(-50%,-54%) scale(1.04);background:#fffef8}
+.mistBadge28 small{font-weight:700;color:#64748b;font-size:.86em}
+.mistBadge28.opened{padding:3px 9px;font-size:clamp(9px,.78cqw,11.5px);background:rgba(16,62,74,.86);color:#ffebad;border-color:#e8b959;box-shadow:0 3px 10px rgba(0,0,0,.28)}
+.mistBadge28.opened small{color:#cbd5e1}
+.zoomBar28{position:absolute;top:92px;right:18px;z-index:7;display:flex;flex-direction:column;gap:5px}
+.zoomBar28 button{width:34px;height:34px;border-radius:10px;background:rgba(10,46,60,.86);color:#ffeaab;border:1px solid #d9ab57;font:900 15px/1 system-ui;box-shadow:0 3px 10px rgba(0,22,36,.35);backdrop-filter:blur(4px);display:grid;place-items:center}
+.zoomBar28 button:hover{background:#155a6e}
+.gull28{position:absolute;width:2.2%;pointer-events:none;z-index:4;opacity:.75;animation:gullFly28 24s linear infinite}
+.gull28 svg{width:100%;height:auto;display:block;animation:gullFlap28 1.4s ease-in-out infinite}
+@keyframes gullFly28{0%{transform:translate(-6cqw,1.2cqw);opacity:0}12%{opacity:.78}50%{transform:translate(16cqw,-2.2cqw);opacity:.82}88%{opacity:.72}100%{transform:translate(38cqw,1.5cqw);opacity:0}}
+@keyframes gullFlap28{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.62)}}
+@media(max-width:650px){
+ .zoomBar28{top:68px;right:10px}.zoomBar28 button{width:30px;height:30px;font-size:13px}
+ .mistBadge28{padding:4px 9px}
+}
+
 @media(max-width:650px){
  .paper.battle .duel{padding:8px 34px 0 8px}
  .battle .duel>.row{padding:5px 8px}
@@ -426,7 +466,7 @@ function clearPop(){dropStage23();quiet();pop.className='';pop.innerHTML='';clea
 function shut(){if(ritual23)return stopEvo23();if(gameQ){if(doneFight)finish();else if(confirm('离开战斗将消耗 '+rankGap+' XP，确定逃跑吗？'))escapeTry();return}clearPop();if(!field)roads()}
 pop.onclick=ev=>{if(ev.target===pop&&!gameQ)shut()}
 function header(){
- hdr.innerHTML='<div class="brand">'+compass+'<b>口袋西语</b><small>西境漫游　/　'+(field?labels[S.here]:'世界地图')+'</small></div><nav class="nav">'+(field?'<button onclick="world()">'+icon('globe')+'大地图</button><button class="optional" onclick="exits()">'+icon('path')+'出口</button>':'<button id="routeToggle" onclick="toggleRoads()" class="'+(showRoads?'lit':'')+'">'+icon('path')+'路线</button><button class="optional" onclick="locate()">'+icon('target')+'定位</button><button class="optional" onclick="toggleSea()">'+icon('globe')+(seaCover?'全图':'铺满')+'</button>')+'<button class="miniIndex '+(field?'hiddenIndex':'')+'"  onclick="indexMap()">地名</button><button onclick="pets()">'+icon('bag')+'队伍</button><button onclick="codex()">📖 图鉴</button><button aria-label="玩法" onclick="help()">'+icon('help')+'<span class="hideSmall">玩法</span></button></nav>'
+ hdr.innerHTML='<div class="brand">'+compass+'<b>口袋西语</b><small>西境漫游　/　'+(field?labels[S.here]:'世界地图')+'</small></div><nav class="nav">'+(field?'<button onclick="world()">'+icon('globe')+'大地图</button><button class="optional" onclick="exits()">'+icon('path')+'出口</button>':'<button id="routeToggle" onclick="toggleRoads()" class="'+(showRoads?'lit':'')+'">'+icon('path')+'路线</button><button class="optional" onclick="locate()">'+icon('target')+'定位</button><button class="optional" onclick="toggleSea()">'+icon('globe')+(seaCover?'一屏全览':'铺满放大')+'</button>')+'<button class="miniIndex '+(field?'hiddenIndex':'')+'"  onclick="indexMap()">地名</button><button onclick="pets()">'+icon('bag')+'队伍</button><button onclick="codex()">📖 图鉴</button><button aria-label="玩法" onclick="help()">'+icon('help')+'<span class="hideSmall">玩法</span></button></nav>'
 }
 function dockUI(){refreshLabels();refreshBossHud();dock.innerHTML='<button class="tablet" onclick="pets()"><img class="avatar" src="'+pic23(S.ally)+'"><div style="text-align:left"><small>足迹 '+S.visited.filter(v=>v<=15).length+'/15 · 球 '+S.balls+'</small><strong>'+names[S.ally]+' · '+S.xp+' XP</strong></div></button><div class="dockTip">'+travelHint()+'</div><div class="toolsB">'+(field?hint23()+(S.here>=19?btn('returnPort23()','乘船回港','blue'):S.here>15?btn('world()','返回大地图','blue'):btn('exits()','出口 '+near(S.here).length,'blue'))+btn('approach()',(runDone?'再挑战':S.here>12?title(S.here)+'挑战':'去探索')+icon('go')):btn('enter('+S.here+')',(S.visited.length?'回到':'出发 · ')+labels[S.here]+icon('go')))+'</div>'}
 
@@ -443,38 +483,71 @@ originalTerrain.src='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABkAAAAQkCAYAA
 let sea,skin=false
 const day=()=>+new Intl.DateTimeFormat('en-GB',{hour:'2-digit',hourCycle:'h23',timeZone:'Asia/Shanghai'}).format(new Date())
 function terrain(c){
- if(sea){c.getContext('2d').drawImage(sea,0,0);c.dataset.ready='yes';return}
+ if(sea){c.width=sea.width;c.height=sea.height;const ct=c.getContext('2d');ct.imageSmoothingEnabled=true;ct.imageSmoothingQuality='high';ct.drawImage(sea,0,0);c.dataset.ready='yes';return}
  const im=new Image;im.onload=async()=>{
  await originalTerrain.decode()
- const ct=c.getContext('2d');ct.drawImage(im,0,0)
+ // 1. Process raw 1600x1060 landmass on offscreen canvas with harmonized warm Mediterranean palette
+ const rawC=document.createElement('canvas');rawC.width=1600;rawC.height=1060
+ const rct=rawC.getContext('2d');rct.drawImage(im,0,0)
  const oldCenters=[null,[792,545],[1296,526],[1040,382],[815,666],[220,702],[250,525],[475,372],[230,352],[1285,376],[490,666],[1085,525],[1125,686],[768,385],[1365,705],[515,521]]
  for(let j=1;j<=15;j++){
   let [x,y]=oldCenters[j],r=labels[j].length*13+5
-  ct.drawImage(originalTerrain,x-r,y-20,2*r,40,x-r,y-20,2*r,40)
+  rct.drawImage(originalTerrain,x-r,y-20,2*r,40,x-r,y-20,2*r,40)
  }
- // Keep the south-west crossing continuous through the old title strip.
- ct.lineCap='round'
+ rct.lineCap='round'
  for(const [width,color] of [[12,'#baa681'],[10,'#eadfb9']]){
-  ct.beginPath();ct.moveTo(316,677);ct.bezierCurveTo(313,691,301,698,301,709);ct.lineTo(301,724)
-  ct.lineWidth=width;ct.strokeStyle=color;ct.stroke()
+  rct.beginPath();rct.moveTo(316,677);rct.bezierCurveTo(313,691,301,698,301,709);rct.lineTo(301,724)
+  rct.lineWidth=width;rct.strokeStyle=color;rct.stroke()
  }
- let q=ct.getImageData(0,0,1600,1060),d=q.data
+ let q=rct.getImageData(0,0,1600,1060),d=q.data
  const townBox=(x,y)=>towns.some(([tx,ty],i)=>Math.abs(tx-x)<islands[i].length*8.5+5&&y>ty-14&&y<ty+25)
+ // Unified warm Mediterranean storybook palette harmonizing outer islands with central mainland
+ const palNorth=[156,196,136],palSW=[220,194,148],palSE=[146,194,162]
  for(let y=0,i=0;y<1060;y++)for(let x=0;x<1600;x++,i+=4){
   let r=d[i],g=d[i+1],b=d[i+2],outer=(y<248||y>805)
-  if((y<46||y>1008||x>1410&&y<62)||(x>1368&&y<180)||(x<91&&y>409&&y<560)||(x>1454&&y>401&&y<519)||(x>1386&&y>805&&y<921)||(x>1457&&y>311&&y<400)||(x>555&&x<788&&y>807)){d[i+3]=0;continue}
+  if((y<46||y>1008||x>1410&&y<62)||(x>1368&&y<180)||(x<91&&y>409&&y<560)||(x>1454&&y>401&&y<519)||(x>1386&&y>805&&y<921)||(x>1457&&y>311&&y<400)||(x>555&&x<788&&y>807)||(x>1275&&x<1590&&y>880&&y<1010)){d[i+3]=0;continue}
   if(b>166&&g>153&&b-r>42&&b-g<41&&b>g+5){d[i+3]=0;continue}
-  if(outer&&(y<220||y>824)&&townBox(x,y)&&r-b<22&&b-r<20&&Math.abs(g-r)<10){let col=y<240?[132,202,128]:x<620?[236,190,119]:[108,206,171],k=y>824?(x<620?.945:.905):1;for(let j=0;j<3;j++)d[i+j]=col[j]*k;continue}
+  if(outer&&(y<220||y>824)&&townBox(x,y)&&r-b<22&&b-r<20&&Math.abs(g-r)<10){let col=y<240?palNorth:x<620?palSW:palSE,k=y>824?(x<620?.96:.93):1;for(let j=0;j<3;j++)d[i+j]=col[j]*k;continue}
   if(outer&&Math.abs(g-r)<6&&r-b>1&&r-b<17&&b>65&&r<207&&!(x>555&&x<788&&y>807)&&!(x>1340&&y>900)){
-   let col=y<240?[132,202,128]:x<620?[236,190,119]:[108,206,171],k=(Math.abs(r-186)<6?1:(r/186)**1.5);for(let j=0;j<3;j++)d[i+j]=col[j]*k
+   let col=y<240?palNorth:x<620?palSW:palSE,k=(Math.abs(r-186)<6?1:(r/186)**1.35);for(let j=0;j<3;j++)d[i+j]=col[j]*k
   }
+  // Soften harsh dark outer-island ink lines into warm olive-umber paths matching central roads
+  if(outer&&r<95&&g<110&&b<95&&d[i+3]>180){d[i]=Math.min(255,r+58);d[i+1]=Math.min(255,g+52);d[i+2]=Math.min(255,b+36)}
+  // Subtle warm golden sunlit grading across central land so all islands feel painted with the same sun
+  if(!outer&&d[i+3]>180){d[i]=Math.min(255,r*1.02+3);d[i+1]=Math.min(255,g*1.01+2);d[i+2]=Math.max(0,b*.97)}
  }
- ct.putImageData(q,0,0)
- // Align the small gaps where the bridges meet the paths.
- ct.lineCap='round';ct.strokeStyle='#eadfb9';ct.lineWidth=9
- for(let ar of [[326,329,326,332],[891,345,891,348],[315,659,320,660]]){ct.beginPath();ct.moveTo(ar[0],ar[1]);ct.lineTo(ar[2],ar[3]);ct.stroke()}
- ct.fillStyle='#ffdc71';ct.beginPath();ct.moveTo(301,645);ct.lineTo(319,659);ct.lineTo(312,660);ct.fill()
- sea=c;c.dataset.ready='yes'
+ // Smooth 1px shoreline alpha anti-aliasing to remove staircase jaggies
+ const al=new Uint8Array(1600*1060);
+ for(let k=0;k<al.length;k++)al[k]=d[k*4+3];
+ for(let y=1;y<1059;y++)for(let x=1;x<1599;x++){
+  const p=y*1600+x;if(al[p]<250)continue;
+  const n=(al[p-1]>0)+(al[p+1]>0)+(al[p-1600]>0)+(al[p+1600]>0);
+  if(n<4)d[p*4+3]=n===3?205:n===2?145:90;
+ }
+ rct.putImageData(q,0,0)
+ rct.lineCap='round';rct.strokeStyle='#eadfb9';rct.lineWidth=9
+ for(let ar of [[326,329,326,332],[891,345,891,348],[315,659,320,660]]){rct.beginPath();rct.moveTo(ar[0],ar[1]);rct.lineTo(ar[2],ar[3]);rct.stroke()}
+ rct.fillStyle='#ffdc71';rct.beginPath();rct.moveTo(301,645);rct.lineTo(319,659);rct.lineTo(312,660);rct.fill()
+ // 2. Composite onto 2x Retina HiDPI canvas (3200x2120) with coastal turquoise shallows, surf foam & sunlit depth!
+ const hi=document.createElement('canvas');hi.width=3200;hi.height=2120
+ const hct=hi.getContext('2d');hct.imageSmoothingEnabled=true;hct.imageSmoothingQuality='high'
+ hct.save();hct.scale(2,2)
+ // Layer A: Deep turquoise coastal shallows glow
+ hct.save();hct.shadowColor='rgba(126,242,248,0.68)';hct.shadowBlur=26;hct.shadowOffsetY=2;hct.drawImage(rawC,0,0);hct.restore()
+ // Layer B: Crisp warm-white shoreline surf foam ring
+ hct.save();hct.shadowColor='rgba(255,253,242,0.88)';hct.shadowBlur=6;hct.shadowOffsetY=1;hct.drawImage(rawC,0,0);hct.restore()
+ // Layer C: Soft coastal elevation drop shadow into the sea
+ hct.save();hct.shadowColor='rgba(7,66,94,0.30)';hct.shadowBlur=12;hct.shadowOffsetY=8;hct.drawImage(rawC,0,0);hct.restore()
+ // Layer D: Crisp high-quality filtered landmass on top
+ hct.drawImage(rawC,0,0)
+ // Layer E: Whisper-soft sunlit directional warmth across the archipelago
+ const sunG=hct.createLinearGradient(0,0,1600,1060)
+ sunG.addColorStop(0,'rgba(255,250,224,0.09)');sunG.addColorStop(.5,'rgba(255,255,255,0)');sunG.addColorStop(1,'rgba(12,56,82,0.08)')
+ hct.globalCompositeOperation='source-atop';hct.fillStyle=sunG;hct.fillRect(0,0,1600,1060)
+ hct.restore()
+ c.width=3200;c.height=2120
+ const ct=c.getContext('2d');ct.imageSmoothingEnabled=true;ct.imageSmoothingQuality='high';ct.drawImage(hi,0,0)
+ sea=hi;c.dataset.ready='yes'
  };im.src=bg
 }
 // One map is one stop. Previews have no authority to set the player's position.
@@ -575,8 +648,8 @@ function world(){
  migrate23()
  checkpoint()
  clearPop();field=false;session++;header();dockUI();music(0)
- main.innerHTML='<div id="view"><div id="land"><div class="swell"></div><canvas width="1600" height="1060" id="texture"></canvas><svg class="lines" id="lines" viewBox="0 0 1600 1060" preserveAspectRatio="none"></svg></div></div><div class="stoneCompass" aria-label="指南针">'+stoneCompassSvg+'</div>'
- let l=$('land'),add=s=>l.insertAdjacentHTML('beforeend',s);terrain($('texture'));breeze22(l)
+ main.innerHTML='<div id="view"><div id="land"><div class="swell"></div>'+seaChartSvg28()+'<canvas width="3200" height="2120" id="texture"></canvas><svg class="lines" id="lines" viewBox="0 0 1600 1060" preserveAspectRatio="none"></svg></div></div><div class="stoneCompass" aria-label="指南针">'+stoneCompassSvg+'</div><div class="zoomBar28" aria-label="地图缩放"><button type="button" onclick="zoomMap28(.25)" title="放大">＋</button><button type="button" onclick="zoomMap28(0)" title="一屏全览">⊞</button><button type="button" onclick="zoomMap28(-.25)" title="缩小">－</button></div>'
+ let l=$('land'),add=s=>l.insertAdjacentHTML('beforeend',s);terrain($('texture'));breeze22(l);bindWorldGestures28()
  const pos=(x,y)=>'left:'+x/16+'%;top:'+y/10.6+'%;'
  for(let j=0;j<4;j++){
  let [x,y]=[[1424,116],[54,463],[1484,474],[1435,850]][j]
@@ -585,19 +658,24 @@ function world(){
  for(let j=0;j<6;j++)add('<i class="cloud" style="'+pos(...[[42,26],[1380,298],[56,550],[705,808],[1520,95],[1430,768]][j])+'animation-duration:'+(22+j*4)+'s;animation-delay:-'+(j*3.3)+'s"></i>')
  towns.forEach(([x,y],j)=>{
   let [X,Y]=j>=12?[[193,846],[305,845],[425,854],[109,927],[306,931],[427,934],[207,934],[953,849],[1082,841],[1191,850],[965,938],[1095,941],[1208,938]][j-12]:[x,y-(j<6?22:23)]
-  add('<button class="city town'+j+'" style="'+pos(X,Y)+'" onclick="locked('+j+')" aria-label="'+islands[j]+' 暂定"><img src="'+city[j]+'"><span class="mapName">'+islands[j]+'<small>需'+isleLevel[j]+'级</small></span></button>')
+  const reg=j<6?'':j<12?'north2':j<19?'sw':'se';
+  const hiddenCls=reg&&!mistOpen28[reg]?' mistHidden28':'';
+  add('<button class="city town'+j+(reg?' mistReg28 reg-'+reg:'')+hiddenCls+'" style="'+pos(X,Y)+'" onclick="locked('+j+')" aria-label="'+islands[j]+' 暂定"><img src="'+city[j]+'"><span class="mapName">'+islands[j]+'<small>需'+isleLevel[j]+'级</small></span></button>')
  })
+ add(mistBadgesHtml28(pos))
+ const recId28=recommendNextStop28();
  for(let i=1;i<=15;i++){
  let [x,y]=coords[i],[nx,ny]=nameXY[i]
  const nameOffset='--lx:calc(50% + '+(nx-x)/16+'cqw);--ly:calc(50% + '+(ny-y-25)/16+'cqw);'
- add('<button class="place '+(S.won.includes(i)?'cleared':'')+'" id="pin'+i+'" style="'+pos(x,y+25)+nameOffset+'" aria-label="'+num(i)+' · '+title(i)+'" onclick="peek('+i+',event)"><span class="mapName">'+(i===7?'萨拉曼卡古老学宫':labels[i])+'</span><b>'+title(i)+'</b></button>')
+ const isRec=(i===recId28&&i!==S.here);
+ add('<button class="place '+(S.won.includes(i)?'cleared':'')+(isRec?' recStop28':'')+'" id="pin'+i+'" style="'+pos(x,y+25)+nameOffset+'" aria-label="'+num(i)+' · '+title(i)+'" onclick="peek('+i+',event)">'+(isRec?'<span class="recFlag28">⭐ 推荐</span>':'')+'<span class="mapName">'+(i===7?'萨拉曼卡古老学宫':labels[i])+'</span><b>'+title(i)+'</b></button>')
  }
- eventIsles();tags23();add('<div id="chip"></div><div class="glow" style="'+pos(...coords[S.here])+'"><b></b></div><span class="sundial">'+(day()>=6&&day()<18?'☀ 日间':'☾ 夜间')+'</span>')
+ eventIsles();tags23();add(gullsHtml28()+'<div id="chip"></div><div class="glow heroPin28" style="'+pos(...coords[S.here])+'"><div class="heroAv28"><img src="'+pic23(S.ally)+'" alt=""></div></div><span class="sundial">'+(day()>=6&&day()<18?'☀ 日间':'☾ 夜间')+'</span>')
  l.addEventListener('click',e=>{
  if(e.target.closest('button'))return
  let r=l.getBoundingClientRect(),x=Math.round((e.clientX-r.x)*1600/r.width),y=Math.round((e.clientY-r.y)*1060/r.height)
  if(!((y<240&&x<1275)||(y>812&&(x<533||x>830&&x<1290))))return
- let c=$('texture').getContext('2d').getImageData(x,y,1,1).data
+ const tc=$('texture'),sx=Math.min(tc.width-1,Math.round(x*tc.width/1600)),sy=Math.min(tc.height-1,Math.round(y*tc.height/1060));let c=tc.getContext('2d').getImageData(sx,sy,1,1).data
  if(c[3]<150)return
  let nearest=towns.map(([a,b],j)=>[j,Math.hypot(a-x,(b-y)*1.59)]).sort((a,b)=>a[1]-b[1])[0][0]
  locked(nearest)
@@ -607,9 +685,11 @@ function world(){
 function locked(i){if(i<6)return northPeek23(i+19);let a=isleLevel[i];selected=0;roads();dialog('<div class="tag">外岛 · 尚未开放</div><h2>'+islands[i]+'</h2><img style="width:46%;margin:auto" src="'+city[i]+'"><p>目前还不能进入。暂定需 '+a+' 级，地名与门槛待确认。'+(i>=19?' 这里预留航线，没有陆桥。':'')+'</p><p>区域的阅读、听力位置待确认。攻击力待定。</p>'+btn('shut()','返回航图','full blue'))}
 function size(){if(field||!$('land'))return
  let w=main.clientWidth,h=main.clientHeight
- if(seaCover){const s=Math.max(w/1600,h/1060);$('land').style.cssText='width:'+1600*s+'px;height:'+1060*s+'px;margin:0';return}
- let aw=Math.max(1000,Math.min(w,(h-60)*1.51))
- $('land').style.cssText='width:'+aw+'px;height:'+aw*.6625+'px;top:'+Math.max(0,(h-aw*.6625-60)/2)+'px;margin-bottom:65px'
+ if(seaCover){const s=Math.max(w/1600,h/1060)*mapZoom28;$('land').style.cssText='width:'+Math.round(1600*s)+'px;height:'+Math.round(1060*s)+'px;margin:0';return}
+ const availH=Math.max(220,h-76),baseS=Math.min((w-8)/1600,availH/1060),s=baseS*mapZoom28
+ const lw=Math.round(1600*s),lh=Math.round(1060*s)
+ const mt=Math.max(4,Math.floor((h-72-lh)/2))
+ $('land').style.cssText='width:'+lw+'px;height:'+lh+'px;margin:'+mt+'px auto 72px'
 }
 
 window.addEventListener('resize',()=>{size();if(!field)locate(false)})
@@ -631,7 +711,7 @@ function peek(n,ev){
  let prev=S.here,link=prev!==n&&near(prev).includes(n)?edge(prev,n):null;selected=n;roads()
  let p=$('pin'+n).getBoundingClientRect()
  let rect=$('land').getBoundingClientRect(),chip=$('chip')
- chip.textContent=mapHint(n);chip.style.left=clamp((ev?.clientX||p.x+p.width/2)-rect.x,chip.offsetWidth/2+4,rect.width-chip.offsetWidth/2-4)+'px';chip.style.top=((ev?.clientY||p.y)-rect.y-12)+'px'
+ chip.textContent='';
  dialog('<img class="hero" src="'+maps[n]+'"><div class="tag">'+pad(n)+'　/　'+title(n)+' · '+(n>12?'不限时':'A1 题库')+(S.won.includes(n)?'　✓ 已通过':'')+'</div><h2>'+labels[n]+'</h2>'+zoneBadge(n)+routeCard(n)+'<p>'+(n<=12?'A1 题库 · 怪物强度候选 '+areas[n]+'<br>本图已答 '+Math.min(S.turns[n]||0,piles[n].length)+' / '+piles[n].length+' 道':'专项 · 不限时')+'<br>'+stock[n].map(i=>names[i]).join('、')+'<br>掉落候选 · '+drops(n).map(g=>g.name).join('、')+'</p>'+(link?'<div class="note"><b>'+labels[prev]+' · '+link[2]+'</b><br>'+link[3]+'。'+link[4]+'。</div>':'')+'<h3>'+near(n).length+ ' 个相邻出口</h3><div class="mut">点地名预览，路线从实际位置起算</div>'+jumps(n,true),'','preview'+(p.x<innerWidth/2?' right':''))
 }
 
@@ -1882,7 +1962,7 @@ function sail(n){if(!eventOpen(n)||field||gameQ)return;selected=0;enter(n,'sail'
 function bossSpots(n){const out=[];for(const id in bossDefs){const b=bossDefs[id];if(b.map===n){const [x,y]=bossXY[n];out.push({id:+id,x,y})}}return out}
 function bossHud(n){return bossSpots(n).map(b=>'<button class="btn blue" style="margin-top:6px" '+(b.id===105?'data-bosshud="1" ':'')+'onclick="bossWalk('+b.id+')">👑 '+names[b.id]+(b.id===105?' · 剩 '+bossLeft()+' 次':'')+'</button>').join('')}
 function refreshBossHud(){const b=document.querySelector('[data-bosshud]');if(b)b.textContent='👑 '+names[105]+' · 剩 '+bossLeft()+' 次'}
-let seaCover=true
+let seaCover=false,mapZoom28=1,mistOpen28={}
 function toggleSea(){seaCover=!seaCover;size();locate(false);header();say(seaCover?'海面铺满屏幕':'完整全图')}
 function bossWalk(id){
  if(!ready||!field||gameQ||appears||pop.firstChild)return
@@ -3189,6 +3269,84 @@ function stopAutoNav27(notify=false){
  autoNav27={active:false,dest:0,timer:0};
  renderAutoNavHud27();
  if(was&&notify)say('已取消自动寻路，切回手动控制');
+}
+
+
+// ===== a28: World Map Visual & UX Helpers =====
+function seaChartSvg28(){
+ return '<svg class="seaChart28" viewBox="0 0 1600 1060" preserveAspectRatio="none" aria-hidden="true">'
+  +'<g stroke="#e4ffff" stroke-width="1" stroke-dasharray="6 10" fill="none" opacity=".55">'
+  +'<line x1="0" y1="265" x2="1600" y2="265"/><line x1="0" y1="530" x2="1600" y2="530"/><line x1="0" y1="795" x2="1600" y2="795"/>'
+  +'<line x1="400" y1="0" x2="400" y2="1060"/><line x1="800" y1="0" x2="800" y2="1060"/><line x1="1200" y1="0" x2="1200" y2="1060"/>'
+  +'<circle cx="800" cy="530" r="360"/><circle cx="800" cy="530" r="560"/>'
+  +'</g></svg>';
+}
+function gullsHtml28(){
+ const gSvg='<svg viewBox="0 0 40 16"><path d="M2 10 Q11 2 20 9 Q29 2 38 10" fill="none" stroke="#fffef5" stroke-width="2.2" stroke-linecap="round"/></svg>';
+ return [[14,24,0],[62,18,-9],[44,76,-15]].map(([x,y,del])=>'<div class="gull28" style="left:'+x+'%;top:'+y+'%;animation-delay:'+del+'s">'+gSvg+'</div>').join('');
+}
+function mistBadgesHtml28(pos){
+ const regs=[
+  ['north2',680,192,'☁️ 北境高地 · 6 城','需 B2'],
+  ['sw',300,896,'🏜️ 黄金沙海 · 7 城','B1–C1'],
+  ['se',1085,896,'🌿 翡翠群岛 · 6 城','B1–C1']
+ ];
+ return regs.map(([k,x,y,title,sub])=>{
+  const op=!!mistOpen28[k];
+  const bx=op?(k==='north2'?1215:k==='sw'?495:1265):x,by=op?(k==='north2'?192:838):y;
+  return '<button type="button" class="mistBadge28'+(op?' opened':'')+'" data-reg="'+k+'" style="'+pos(bx,by)+'" onclick="toggleMist28(\''+k+'\')">'+(op?'✕ 收起':'<span>'+title+'</span><small>'+sub+' · 点击查看</small>')+'</button>';
+ }).join('');
+}
+function toggleMist28(reg){
+ mistOpen28[reg]=!mistOpen28[reg];
+ const op=!!mistOpen28[reg];
+ document.querySelectorAll('.reg-'+reg).forEach(el=>el.classList.toggle('mistHidden28',!op));
+ const b=document.querySelector('.mistBadge28[data-reg="'+reg+'"]');
+ if(b){
+  const cfg={north2:[680,192,1215,192,'☁️ 北境高地 · 6 城','需 B2'],sw:[300,896,495,838,'🏜️ 黄金沙海 · 7 城','B1–C1'],se:[1085,896,1265,838,'🌿 翡翠群岛 · 6 城','B1–C1']}[reg];
+  b.classList.toggle('opened',op);
+  b.style.left=(op?cfg[2]:cfg[0])/16+'%';b.style.top=(op?cfg[3]:cfg[1])/10.6+'%';
+  b.innerHTML=op?'✕ 收起':'<span>'+cfg[4]+'</span><small>'+cfg[5]+' · 点击查看</small>';
+ }
+}
+function recommendNextStop28(){
+ const myPow=strength().total;
+ const cand=Array.from({length:12},(_,i)=>i+1).filter(i=>!S.won.includes(i)&&i!==S.here);
+ if(!cand.length)return 0;
+ // Prefer uncleared cities whose recommended power is closest to (and <= myPow * 1.25)
+ cand.sort((a,b)=>{
+  const za=zones[a][2],zb=zones[b][2];
+  const fa=za<=myPow*1.25?0:1,fb=zb<=myPow*1.25?0:1;
+  return fa-fb || za-zb;
+ });
+ return cand[0];
+}
+function zoomMap28(delta){
+ if(field||!$('land'))return;
+ if(delta===0){seaCover=false;mapZoom28=1;header();size();locate(false);say('已恢复一屏全览');return;}
+ mapZoom28=clamp(+(mapZoom28+delta).toFixed(2),1,2.2);
+ size();
+}
+function bindWorldGestures28(){
+ const v=$('view');if(!v)return;
+ v.addEventListener('wheel',e=>{
+  if(field||pop.firstChild)return;
+  if(e.ctrlKey||e.metaKey||Math.abs(e.deltaY)>15){
+   e.preventDefault();
+   zoomMap28(e.deltaY<0?.18:-.18);
+  }
+ },{passive:false});
+ let drag=null;
+ v.addEventListener('pointerdown',e=>{
+  if(e.target.closest('button')||mapZoom28<=1.01&&!seaCover)return;
+  drag={x:e.clientX,y:e.clientY,sl:v.scrollLeft,st:v.scrollTop};
+ });
+ v.addEventListener('pointermove',e=>{
+  if(!drag)return;
+  v.scrollLeft=drag.sl-(e.clientX-drag.x);v.scrollTop=drag.st-(e.clientY-drag.y);
+ });
+ const endDrag=()=>{drag=null};
+ v.addEventListener('pointerup',endDrag);v.addEventListener('pointercancel',endDrag);
 }
 
 </script></body></html>
