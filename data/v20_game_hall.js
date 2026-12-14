@@ -374,7 +374,7 @@
       ` : (cur ? `
         <div class="p-4 rounded-2xl bg-[var(--content)] border border-[var(--border)] space-y-3 text-xs">
           <div class="flex items-center justify-between gap-2">
-            <span class="px-2.5 py-0.5 rounded-full font-extrabold ${cur.q.isPersonal ? 'bg-red-500/15 text-red-700' : 'bg-[var(--primary)]/15 text-[var(--primary)]'}">
+            <span class="px-2.5 py-0.5 rounded-full font-extrabold ${cur.q.isPersonal ? 'bg-red-500/20 text-red-400' : 'bg-[var(--primary)]/15 text-[var(--primary)]'}">
               ${cur.q.isPersonal ? '🔥 个人错题雷' : '⚡ 高频语法/词汇雷'} · 第 ${mineActiveIdx + 1} 号引信
             </span>
             ${cur.q.esSpeak ? `<button type="button" onclick="speakES('${escJs(cur.q.esSpeak)}')" class="px-2.5 py-1 rounded-lg bg-[var(--card)] border border-[var(--border)] font-bold cursor-pointer">🔊 听发音</button>` : ''}
@@ -384,7 +384,7 @@
             ${(cur.q.opts || []).map((op, oi) => {
               let cls = 'bg-[var(--card)] border-[var(--border)] hover:border-[var(--primary)]';
               if (cur.status !== 'armed') {
-                if (oi === cur.q.ans) cls = 'bg-green-500/15 border-green-600 text-green-800 dark:text-green-300';
+                if (oi === cur.q.ans) cls = 'bg-emerald-500/20 border-emerald-500 text-emerald-300';
                 else if (oi === cur.picked) cls = 'bg-red-500/15 border-red-600 text-red-800 dark:text-red-300';
               }
               return `
@@ -490,9 +490,9 @@
     if (v22MasterLoading) return v22MasterLoading;
     const lvls = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
     v22MasterLoading = Promise.all([
-      fetch('./data/v20_atlas_20domains.json?v=v22-20261214-102839').then(r => r.ok ? r.json() : { items: [] }).catch(() => ({ items: [] })),
-      fetch('./data/v21_word_img_map.json?v=v22-20261214-102839').then(r => r.ok ? r.json() : {}).catch(() => ({})),
-      ...lvls.map(lv => fetch(`./data/v19_pillars_${lv}.json?v=v22-20261214-102839`).then(r => r.ok ? r.json() : { words: [] }).catch(() => ({ words: [] })))
+      fetch('./data/v20_atlas_20domains.json?v=v22-20261214-103316').then(r => r.ok ? r.json() : { items: [] }).catch(() => ({ items: [] })),
+      fetch('./data/v21_word_img_map.json?v=v22-20261214-103316').then(r => r.ok ? r.json() : {}).catch(() => ({})),
+      ...lvls.map(lv => fetch(`./data/v19_pillars_${lv}.json?v=v22-20261214-103316`).then(r => r.ok ? r.json() : { words: [] }).catch(() => ({ words: [] })))
     ]).then(([atlasData, imgMap, ...pillarsArr]) => {
       const byKey = new Map();
       // 1. Add all 6,416 PCIC Atlas illustrated words first
@@ -598,7 +598,7 @@
           <span class="font-bold text-[var(--muted-foreground)]">难度：</span>
           ${Object.entries(MEM_DIFFS).map(([k, d]) => `<button type="button" onclick="window._v22MemSetDiff('${k}')" class="px-2.5 py-1 rounded-lg border font-bold cursor-pointer ${v22MemDiff === k ? 'bg-[var(--foreground)] text-[var(--background)] border-[var(--foreground)]' : 'bg-[var(--content)] border-[var(--border)]'}">${d.label}</button>`).join('')}
         </div>
-        ${won ? `<div class="p-3 rounded-2xl bg-green-500/15 border border-green-600/40 text-green-700 font-extrabold text-center">🎉 完美通关！仅用 ${v22MemMoves} 步配对全部 ${targetPairs} 组图文（+${cfg.xp} 经验）！点“换一批”继续刷词！</div>` : ''}
+        ${won ? `<div class="p-3 rounded-2xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-400 font-extrabold text-center">🎉 完美通关！仅用 ${v22MemMoves} 步配对全部 ${targetPairs} 组图文（+${cfg.xp} 经验）！点“换一批”继续刷词！</div>` : ''}
         <div class="grid ${cfg.cols} gap-2.5 pt-1">
           ${v22MemCards.map((c, idx) => `
             <div onclick="window._v22MemFlip(${idx})" class="mem-card cursor-pointer" style="height:112px">
@@ -606,10 +606,10 @@
                 <div class="mem-face bg-[var(--content)] border-2 border-[var(--border)] rounded-2xl flex flex-col items-center justify-center font-black text-base text-[var(--primary)] shadow-sm">
                   <span>🇪🇸</span><span class="text-[10px] text-[var(--muted-foreground)] mt-0.5">${esc(c.lvl)}</span>
                 </div>
-                <div class="mem-face mem-back rounded-2xl border-2 ${c.matched ? 'border-[var(--success)] bg-green-50' : 'border-[var(--primary)] bg-white'} overflow-hidden flex flex-col items-center justify-center p-1.5 text-center shadow-sm">
+                <div class="mem-face mem-back rounded-2xl border-2 ${c.matched ? 'border-emerald-500 bg-emerald-500/15' : 'border-[var(--primary)] bg-[var(--card)]'} overflow-hidden flex flex-col items-center justify-center p-2 text-center shadow-sm" ${c.type === 'img' ? 'style="background:#ffffff"' : ''}>
                   ${c.type === 'img'
                     ? `<img src="${esc(c.img)}" alt="${esc(c.es)}" class="w-full h-full object-contain rounded-lg"/>`
-                    : `<div class="text-xs sm:text-sm font-black text-[#1c1917] leading-tight g-es">${esc(c.es)}</div><div class="text-[10px] text-[#78716c] mt-1 line-clamp-2">${esc(c.zh)}</div>`}
+                    : `<div class="text-sm sm:text-base font-black text-[var(--foreground)] leading-tight g-es">${esc(c.es)}</div><div class="text-[11px] font-semibold text-[var(--muted-foreground)] mt-1 line-clamp-2">${esc(c.zh)}</div>`}
                 </div>
               </div>
             </div>
@@ -724,7 +724,7 @@
             `).join('')}
           </div>
         </div>
-        ${won ? `<div class="p-3 rounded-2xl bg-green-500/15 border border-green-600/40 text-green-700 font-extrabold text-center">🎉 全部 ${v22MatPairs.length} 组西汉连线消除完成！点“换一批”继续刷！</div>` : ''}
+        ${won ? `<div class="p-3 rounded-2xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-400 font-extrabold text-center">🎉 全部 ${v22MatPairs.length} 组西汉连线消除完成！点“换一批”继续刷！</div>` : ''}
       </div>
     `;
   }
@@ -756,7 +756,7 @@
         if (typeof markGameStar === 'function') markGameStar('match');
         if (typeof burstConfetti === 'function') burstConfetti();
       }
-      renderV22MatchPanel((v22MasterPool || []).length, pool.length, `<span class="text-green-700">✅ 配对消除！${esc(leftIt.es)} = ${esc(leftIt.zh)}</span>`);
+      renderV22MatchPanel((v22MasterPool || []).length, pool.length, `<span class="text-emerald-400 font-bold">✅ 配对消除！${esc(leftIt.es)} = ${esc(leftIt.zh)}</span>`);
     } else {
       if (typeof playSfx === 'function') playSfx('err');
       if (leftIt && window.enqueueMemoryMistake) {
