@@ -9,7 +9,7 @@
 (function () {
   'use strict';
 
-  const GAME_URL = './games/xijing_a1.html?embed=1';
+  const GAME_URL = './games/xijing_a1.html?embed=1&v=' + encodeURIComponent(window.WS_ASSET_VER || 'a22');
   const XP_PER_HOUR = 100; // 试行费率：100 外部经验 = 1 小时点卡（3600秒）
   const PACKS = [
     { hours: 0.5, sec: 1800,  xp: 50,  label: '30 分钟体验卡' },

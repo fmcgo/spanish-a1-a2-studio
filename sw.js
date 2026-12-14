@@ -1,8 +1,11 @@
-const CACHE_NAME = 'spanish-workstation-v22-20261214-113359';
+const CACHE_NAME = 'spanish-workstation-a22-20261214-123614';
 const CORE_PRECACHE = [
   './',
   './index.html',
+  './spanish-learning-system.html',
   './manifest.json',
+  './assets/ui_v18.css',
+  './data/v18_ui_theme.js',
   './data/v19_aula_curriculum.js',
   './data/v19_path_engine.js',
   './data/v19_xijing_portal.js',
@@ -11,12 +14,14 @@ const CORE_PRECACHE = [
   './data/v20_oral_studio.js',
   './data/v21_unified_atlas.js',
   './data/v21_unified_memory.js',
+  './data/v22_adaptive_placement.js',
   './data/v14_antiai_timer.js',
   './data/v10_rank_and_loop.js',
   './data/v20_atlas_20domains.json',
   './data/v21_word_img_map.json',
   './data/v19_pillars_A1.json',
-  './data/v19_a1_unit_bank.json'
+  './data/v19_a1_unit_bank.json',
+  './games/xijing_a1.html'
 ];
 
 self.addEventListener('install', (event) => {
@@ -42,10 +47,10 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;
 
-  const isStaticAsset = /\.(webp|png|jpg|jpeg|svg|woff2?)$/i.test(url.pathname) || url.pathname.includes('/games/xijing_a1.html');
-  if (isStaticAsset) {
+  const isImmutableMedia = /\.(webp|png|jpg|jpeg|svg|woff2?)$/i.test(url.pathname);
+  if (isImmutableMedia) {
     event.respondWith(
-      caches.match(req).then((cached) => cached || fetch(req).then((res) => {
+      caches.match(req, { ignoreSearch: true }).then((cached) => cached || fetch(req).then((res) => {
         if (res && res.status === 200) {
           const cp = res.clone();
           caches.open(CACHE_NAME).then((c) => c.put(req, cp));
@@ -63,6 +68,10 @@ self.addEventListener('fetch', (event) => {
         caches.open(CACHE_NAME).then((c) => c.put(req, cp));
       }
       return res;
-    }).catch(() => caches.match(req).then((cached) => cached || caches.match('./index.html')))
+    }).catch(() =>
+      caches.match(req).then((cached) =>
+        cached || caches.match(req, { ignoreSearch: true }).then((c2) => c2 || caches.match('./index.html'))
+      )
+    )
   );
 });
