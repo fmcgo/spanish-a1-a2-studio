@@ -37,14 +37,14 @@
   function ensureWordImgMap() {
     if (!wordImgMapCache && !wordImgMapLoading) {
       wordImgMapLoading = true;
-      fetch('./data/v21_word_img_map.json?v=v22-20261214-083520').then(r => r.ok ? r.json() : {}).then(d => {
+      fetch('./data/v21_word_img_map.json?v=v22-20261214-083546').then(r => r.ok ? r.json() : {}).then(d => {
         wordImgMapCache = d || {};
         if (document.getElementById('v21-memory-unified')) window.renderV21UnifiedMemory();
       }).catch(() => { wordImgMapCache = {}; });
     }
     if (!atlasPoolCache && !atlasPoolLoading) {
       atlasPoolLoading = true;
-      fetch('./data/v20_atlas_20domains.json?v=v22-20261214-083520').then(r => r.ok ? r.json() : { items: [] }).then(d => {
+      fetch('./data/v20_atlas_20domains.json?v=v22-20261214-083546').then(r => r.ok ? r.json() : { items: [] }).then(d => {
         atlasPoolCache = (d && Array.isArray(d.items)) ? d.items.filter(x => x && x.es && x.zh && x.img) : [];
         if (document.getElementById('v21-memory-unified')) window.renderV21UnifiedMemory();
       }).catch(() => { atlasPoolCache = []; });
@@ -57,7 +57,15 @@
   function resolveCardImg(cur) {
     if (cur && cur.img) return cur.img;
     if (!wordImgMapCache || !cur || !cur.es) return '';
-    return wordImgMapCache[normWordKey(cur.es)] || '';
+    const full = normWordKey(cur.es);
+    if (wordImgMapCache[full]) return wordImgMapCache[full];
+    // Token fallback for phrases/inflected verbs (e.g. 'un libro' -> 'libro', 'estoy leyendo' -> 'leyendo'/'leer')
+    const toks = full.split(' ').filter(t => t.length >= 3);
+    for (const t of toks) {
+      if (wordImgMapCache[t]) return wordImgMapCache[t];
+      if (t.endsWith('s') && wordImgMapCache[t.slice(0, -1)]) return wordImgMapCache[t.slice(0, -1)];
+    }
+    return '';
   }
 
   function buildBaicizhanQuiz(cur, desiredMode) {
