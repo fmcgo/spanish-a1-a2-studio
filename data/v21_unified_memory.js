@@ -40,14 +40,14 @@
   function ensureWordImgMap() {
     if (!wordImgMapCache && !wordImgMapLoading) {
       wordImgMapLoading = true;
-      fetch('./data/v21_word_img_map.json?v=v22-20261214-085632').then(r => r.ok ? r.json() : {}).then(d => {
+      fetch('./data/v21_word_img_map.json?v=v22-20261214-090202').then(r => r.ok ? r.json() : {}).then(d => {
         wordImgMapCache = d || {};
         if (document.getElementById('v21-memory-unified')) window.renderV21UnifiedMemory();
       }).catch(() => { wordImgMapCache = {}; });
     }
     if (!atlasPoolCache && !atlasPoolLoading) {
       atlasPoolLoading = true;
-      fetch('./data/v20_atlas_20domains.json?v=v22-20261214-085632').then(r => r.ok ? r.json() : { items: [] }).then(d => {
+      fetch('./data/v20_atlas_20domains.json?v=v22-20261214-090202').then(r => r.ok ? r.json() : { items: [] }).then(d => {
         atlasPoolCache = (d && Array.isArray(d.items)) ? d.items.filter(x => x && x.es && x.zh && x.img) : [];
         if (document.getElementById('v21-memory-unified')) window.renderV21UnifiedMemory();
       }).catch(() => { atlasPoolCache = []; });
@@ -57,27 +57,41 @@
     if (!wordImgMapCache || !es) return '';
     return wordImgMapCache[normWordKey(es)] || '';
   };
+  // Strictly distinguish standalone vocabulary words/short phrases from full sentences & grammar items!
+  function isVocabWordOrPhrase(cur) {
+    if (!cur || !cur.es) return false;
+    const k = String(cur.kind || '单词');
+    if (k === '句式' || k === '语法') return false;
+    const s = String(cur.es).trim();
+    if (/[.?!¿¡,]/.test(s)) return false;
+    const words = s.split(/\s+/).filter(Boolean);
+    return words.length >= 1 && words.length <= 3;
+  }
+
   function resolveCardImg(cur) {
+    // NEVER show pictures on full sentences or grammar rules — pictures are strictly for words & short phrases!
+    if (!isVocabWordOrPhrase(cur)) return '';
     if (cur && cur.img) return cur.img;
     if (!wordImgMapCache || !cur || !cur.es) return '';
     const full = normWordKey(cur.es);
     if (wordImgMapCache[full]) return wordImgMapCache[full];
-    // Token fallback for phrases/inflected verbs (e.g. 'un libro' -> 'libro', 'estoy leyendo' -> 'leyendo'/'leer')
-    const toks = full.split(' ').filter(t => t.length >= 3);
-    for (const t of toks) {
-      if (wordImgMapCache[t]) return wordImgMapCache[t];
-      if (t.endsWith('s') && wordImgMapCache[t.slice(0, -1)]) return wordImgMapCache[t.slice(0, -1)];
+    // Only allow singular fallback on single words (never grab random nouns out of a sentence!)
+    if (!full.includes(' ') && full.endsWith('s') && wordImgMapCache[full.slice(0, -1)]) {
+      return wordImgMapCache[full.slice(0, -1)];
     }
     return '';
   }
 
   function buildBaicizhanQuiz(cur, desiredMode) {
+    // Full sentences & grammar rules NEVER enter Baicizhan picture/word multiple-choice — always clean flashcard!
+    if (!isVocabWordOrPhrase(cur)) {
+      return { cardId: cur.id, mode: 'flash', opts: [], pickedIdx: -1, isCorrect: false };
+    }
     const img = resolveCardImg(cur);
     const hasCleanZh = isCleanVocabGloss(cur && cur.zh);
-    const isSingleWord = cur && cur.kind === '单词' && String(cur.es || '').trim().split(/\s+/).length <= 3;
     let mode = desiredMode;
     if (mode === 'bcz_mix') {
-      if (img && hasCleanZh && isSingleWord) {
+      if (img && hasCleanZh) {
         const h = (cur.id.charCodeAt(cur.id.length - 1) + (cur.stage || 0)) % 2;
         mode = h === 0 ? 'bcz_img' : 'bcz_zh';
       } else if (hasCleanZh) {
@@ -321,12 +335,18 @@
       if (queueFilter === 'new') return (it.stage || 0) === 0 && !it.isMistake;
       return true; // 'all' & 'due'
     });
-    // When user explicitly picks "🖼️ 看西语选图", prioritize cards that have an illustration!
+    // When user picks dedicated picture/word Baicizhan modes, focus strictly on words/phrases (never sentences!)
     if (studyMode === 'bcz_img') {
-      const withImg = filtered.filter(it => !!resolveCardImg(it));
+      const withImg = filtered.filter(it => isVocabWordOrPhrase(it) && !!resolveCardImg(it));
       if (withImg.length) {
         filtered.length = 0;
         withImg.forEach(x => filtered.push(x));
+      }
+    } else if (studyMode === 'bcz_zh') {
+      const vocabOnly = filtered.filter(it => isVocabWordOrPhrase(it) && isCleanVocabGloss(it.zh));
+      if (vocabOnly.length) {
+        filtered.length = 0;
+        vocabOnly.forEach(x => filtered.push(x));
       }
     }
     // Stable deterministic priority:
