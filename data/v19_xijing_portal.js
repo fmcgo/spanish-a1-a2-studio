@@ -542,13 +542,14 @@
 
   async function startGameLoadWithProgress(urlToLoad, revealFn) {
     if (!iframeEl || !isOpen) return;
-    const isLan = /^(localhost|127\.|10\.|192\.168\.|172\.)/.test(location.hostname);
+    const isNativeLocal = location.protocol === 'capacitor:' || location.protocol === 'file:';
+    const isLan = isNativeLocal || /^(localhost|127\.|10\.|192\.168\.|172\.)/.test(location.hostname);
     const absUrl = new URL(urlToLoad, location.href);
     const cleanUrl = absUrl.origin + absUrl.pathname;
 
-    // 1. Local / LAN opens in ~20ms -> load iframe directly
+    // 1. Native iOS SSD or Local/LAN opens in ~20ms -> load iframe directly
     if (isLan) {
-      setVeilProgress(85, '局域网高速直连中…', null);
+      setVeilProgress(90, isNativeLocal ? '⚡ 本地原版 3D 引擎极速启动中…' : '局域网高速直连中…', null);
       iframeEl.src = urlToLoad;
       return;
     }

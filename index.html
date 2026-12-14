@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <script>window.WS_ASSET_VER = 'a42full-20261214-224110';</script>
+  <script>window.WS_ASSET_VER = 'a42full-20261214-225343';</script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -11,32 +11,32 @@
   <link rel="manifest" href="manifest.json" />
   <link rel="apple-touch-icon" href="assets/app_icon.png" />
   <title>西语工作站 · A1–C2 五板块课程与闯关</title>
-  <script src="data/v18_ui_theme.js?v=a42full-20261214-224110"></script>
+  <script src="data/v18_ui_theme.js?v=a42full-20261214-225343"></script>
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <link rel="stylesheet" href="assets/ui_v18.css?v=a36" />
-  <script src="data/obsidian_vault_sync.js?v=a42full-20261214-224110"></script>
-  <script src="data/daily_vocab.js?v=a42full-20261214-224110"></script>
-  <script src="data/visual_encyclopedia.js?v=a42full-20261214-224110"></script>
-  <script src="data/grammar_theater.js?v=a42full-20261214-224110"></script>
-  <script src="data/games_pack.js?v=a42full-20261214-224110"></script>
-  <script src="data/arcade_worlds.js?v=a42full-20261214-224110"></script>
-  <script src="data/espamon_gear_108.js?v=a42full-20261214-224110"></script>
-  <script src="data/espamon_world.js?v=a42full-20261214-224110"></script>
-  <script src="data/espamon_dex_1000.js?v=a42full-20261214-224110"></script>
-  <script src="data/v9_engines.js?v=a42full-20261214-224110"></script>
-  <script src="data/v10_rank_and_loop.js?v=a42full-20261214-224110"></script>
-  <script src="data/espamon_sprites.js?v=a42full-20261214-224110"></script>
-  <script src="data/espamon_v2.js?v=a42full-20261214-224110"></script>
-  <script src="data/v14_antiai_timer.js?v=a42full-20261214-224110"></script>
-  <script src="data/v19_aula_curriculum.js?v=a42full-20261214-224110"></script>
-  <script src="data/v19_path_engine.js?v=a42full-20261214-224110"></script>
-  <script src="data/v19_xijing_portal.js?v=a42full-20261214-224110"></script>
-  <script src="data/v20_oral_studio.js?v=a42full-20261214-224110"></script>
-  <script src="data/v20_unified_system.js?v=a42full-20261214-224110"></script>
-  <script src="data/v20_game_hall.js?v=a42full-20261214-224110"></script>
-  <script src="data/v21_unified_atlas.js?v=a42full-20261214-224110"></script>
-  <script src="data/v21_unified_memory.js?v=a42full-20261214-224110"></script>
-  <script src="data/v22_adaptive_placement.js?v=a42full-20261214-224110"></script>
+  <script src="data/obsidian_vault_sync.js?v=a42full-20261214-225343"></script>
+  <script src="data/daily_vocab.js?v=a42full-20261214-225343"></script>
+  <script src="data/visual_encyclopedia.js?v=a42full-20261214-225343"></script>
+  <script src="data/grammar_theater.js?v=a42full-20261214-225343"></script>
+  <script src="data/games_pack.js?v=a42full-20261214-225343"></script>
+  <script src="data/arcade_worlds.js?v=a42full-20261214-225343"></script>
+  <script src="data/espamon_gear_108.js?v=a42full-20261214-225343"></script>
+  <script src="data/espamon_world.js?v=a42full-20261214-225343"></script>
+  <script src="data/espamon_dex_1000.js?v=a42full-20261214-225343"></script>
+  <script src="data/v9_engines.js?v=a42full-20261214-225343"></script>
+  <script src="data/v10_rank_and_loop.js?v=a42full-20261214-225343"></script>
+  <script src="data/espamon_sprites.js?v=a42full-20261214-225343"></script>
+  <script src="data/espamon_v2.js?v=a42full-20261214-225343"></script>
+  <script src="data/v14_antiai_timer.js?v=a42full-20261214-225343"></script>
+  <script src="data/v19_aula_curriculum.js?v=a42full-20261214-225343"></script>
+  <script src="data/v19_path_engine.js?v=a42full-20261214-225343"></script>
+  <script src="data/v19_xijing_portal.js?v=a42full-20261214-225343"></script>
+  <script src="data/v20_oral_studio.js?v=a42full-20261214-225343"></script>
+  <script src="data/v20_unified_system.js?v=a42full-20261214-225343"></script>
+  <script src="data/v20_game_hall.js?v=a42full-20261214-225343"></script>
+  <script src="data/v21_unified_atlas.js?v=a42full-20261214-225343"></script>
+  <script src="data/v21_unified_memory.js?v=a42full-20261214-225343"></script>
+  <script src="data/v22_adaptive_placement.js?v=a42full-20261214-225343"></script>
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
@@ -7133,22 +7133,30 @@
 
     async function syncProgressWithServer(pushAfter = true) {
       const dot = document.getElementById('sync-dot'), title = document.getElementById('sync-status-title');
-      if (/^(localhost|127\.|10\.|192\.168\.|172\.)/.test(location.hostname)) {
+      const isNativeApp = location.protocol === 'capacitor:' || !!window.__IS_NATIVE_IOS_APP__;
+      const isLanHost = !isNativeApp && /^(localhost|127\.|10\.|192\.168\.|172\.)/.test(location.hostname);
+      const apiEndpoint = isLanHost
+        ? '/api/progress'
+        : (isNativeApp ? (_lanUrlCache.replace(/\/spanish-learning-system\.html.*$/, '') + '/api/progress') : '');
+      if (apiEndpoint) {
         try {
-          const r = await fetch('/api/progress', { method: pushAfter ? 'POST' : 'GET', headers: { 'Content-Type': 'application/json' }, body: pushAfter ? JSON.stringify({ state }) : undefined });
+          const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+          const tmr = ctrl ? setTimeout(() => ctrl.abort(), isNativeApp ? 2200 : 8000) : null;
+          const r = await fetch(apiEndpoint, { method: pushAfter ? 'POST' : 'GET', headers: { 'Content-Type': 'application/json' }, body: pushAfter ? JSON.stringify({ state }) : undefined, signal: ctrl ? ctrl.signal : undefined });
+          if (tmr) clearTimeout(tmr);
           if (r.ok) {
             const d = await r.json();
             if (d && d.ok && d.state) {
               applyMergedState(d.state);
               if (dot) dot.textContent = '🟢';
-              if (title) { title.textContent = `🟢 局域网 + 坚果云实时同步已连接（${d.updatedAt || new Date().toLocaleTimeString()}）`; title.style.color = 'var(--success)'; }
+              if (title) { title.textContent = `🟢 ${isNativeApp ? 'iPhone 原生 App' : '局域网'} + Mac + 坚果云实时同步（${d.updatedAt || new Date().toLocaleTimeString()}）`; title.style.color = 'var(--success)'; }
               return true;
             }
           }
         } catch (e) {}
       }
       if (dot) dot.textContent = '📱';
-      if (title) { title.textContent = '📱 离线本地模式（回家同 WiFi 扫码连 Mac，或用下方存档文件一键合并）'; title.style.color = 'var(--primary)'; }
+      if (title) { title.textContent = isNativeApp ? '📱 原生 App 离线畅玩中（回家同 WiFi 自动同步 Mac + 坚果云）' : '📱 离线本地模式（回家同 WiFi 扫码连 Mac，或用下方存档文件一键合并）'; title.style.color = 'var(--primary)'; }
       return false;
     }
 
@@ -7264,7 +7272,7 @@
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === '127.0.0.1')) {
   const _hadSwCtrl = !!navigator.serviceWorker.controller;
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js?v=a42full-20261214-224110').then(reg => {
+    navigator.serviceWorker.register('./sw.js?v=a42full-20261214-225343').then(reg => {
       if (reg && reg.update) reg.update().catch(() => {});
     }).catch(() => {});
   });
