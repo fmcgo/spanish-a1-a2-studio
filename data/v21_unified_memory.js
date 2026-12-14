@@ -40,14 +40,14 @@
   function ensureWordImgMap() {
     if (!wordImgMapCache && !wordImgMapLoading) {
       wordImgMapLoading = true;
-      fetch('./data/v21_word_img_map.json?v=v22-20261214-084328').then(r => r.ok ? r.json() : {}).then(d => {
+      fetch('./data/v21_word_img_map.json?v=v22-20261214-084748').then(r => r.ok ? r.json() : {}).then(d => {
         wordImgMapCache = d || {};
         if (document.getElementById('v21-memory-unified')) window.renderV21UnifiedMemory();
       }).catch(() => { wordImgMapCache = {}; });
     }
     if (!atlasPoolCache && !atlasPoolLoading) {
       atlasPoolLoading = true;
-      fetch('./data/v20_atlas_20domains.json?v=v22-20261214-084328').then(r => r.ok ? r.json() : { items: [] }).then(d => {
+      fetch('./data/v20_atlas_20domains.json?v=v22-20261214-084748').then(r => r.ok ? r.json() : { items: [] }).then(d => {
         atlasPoolCache = (d && Array.isArray(d.items)) ? d.items.filter(x => x && x.es && x.zh && x.img) : [];
         if (document.getElementById('v21-memory-unified')) window.renderV21UnifiedMemory();
       }).catch(() => { atlasPoolCache = []; });
@@ -587,45 +587,31 @@
                 <button type="button" onclick="speakES('${escJs(cur.ex)}')" class="px-2 py-1 rounded-lg bg-[var(--card)] border border-[var(--border)] cursor-pointer shrink-0">🔊</button>
               </div>` : ''}
             </div>
-            ${answered ? (qz.isCorrect ? `
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
-                <button type="button" onclick="window._v21MemGrade('${cur.id}', 2)" class="py-3 rounded-2xl bg-green-600 text-white font-black text-sm cursor-pointer">
-                  ✅ 答对了！下一题（${INTERVALS_DAYS[Math.min(6, (cur.stage || 0) + 1)]}天后复习 +10）
-                </button>
-                <button type="button" onclick="window._v21MemGrade('${cur.id}', 3)" class="py-3 rounded-2xl bg-[var(--content)] border border-green-600/50 text-green-700 font-extrabold cursor-pointer">
-                  ⚡ 本来就滚瓜烂熟（科学掌握词汇量 +1）
-                </button>
-              </div>
-            ` : `
-              <div class="grid grid-cols-2 gap-2 text-xs">
-                <button type="button" onclick="window._v21MemGrade('${cur.id}', 0)" class="py-3 rounded-2xl bg-red-600 text-white font-black cursor-pointer">
-                  🔥 标为错题排至队尾 · 下一题
-                </button>
-                <button type="button" onclick="window._v21MemGrade('${cur.id}', 1)" class="py-3 rounded-2xl bg-amber-500/15 border border-amber-500/40 text-amber-700 font-black cursor-pointer">
-                  🤔 手滑模糊 · 明天再复检
-                </button>
-              </div>
-            `) : `
-              <div class="grid grid-cols-3 gap-2.5 text-xs">
-                <button type="button" onclick="window._v21MemGrade('${cur.id}', 0)" class="py-3 rounded-2xl bg-red-500/12 border border-red-500/35 text-red-600 font-black cursor-pointer">
-                  <div>😵 忘了</div><div class="text-[10px] opacity-80 mt-0.5">标错题 · 排至队尾</div>
-                </button>
-                <button type="button" onclick="window._v21MemGrade('${cur.id}', 1)" class="py-3 rounded-2xl bg-amber-500/12 border border-amber-500/35 text-amber-700 font-black cursor-pointer">
-                  <div>🤔 模糊</div><div class="text-[10px] opacity-80 mt-0.5">停留本阶 · 1天后</div>
-                </button>
-                <button type="button" onclick="window._v21MemGrade('${cur.id}', 2)" class="py-3 rounded-2xl bg-green-500/15 border border-green-600/40 text-green-700 font-black cursor-pointer">
-                  <div>✅ 记住了</div><div class="text-[10px] opacity-80 mt-0.5">${INTERVALS_DAYS[Math.min(6, (cur.stage || 0) + 1)]} 天后复习 (+10)</div>
-                </button>
-              </div>
-              <button type="button" onclick="window._v21MemGrade('${cur.id}', 3)" class="w-full py-2 rounded-xl bg-[var(--content)] border border-[var(--border)] hover:border-green-600 text-[11px] font-bold text-[var(--muted-foreground)] hover:text-green-700 cursor-pointer">
-                ⚡ 这个词本来就滚瓜烂熟 → 直接计入「科学掌握词汇量 +1」（30天后复检）
+            ${answered ? `<div class="text-xs font-extrabold ${qz.isCorrect ? 'text-green-600' : 'text-red-500'}">${qz.isCorrect ? '✅ 选对了！请确认本题熟练度：' : '❌ 选错了，记住释义后再确认本题熟练度：'}</div>` : ''}
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+              <button type="button" onclick="window._v21MemGrade('${cur.id}', 0)" class="py-3 px-2 rounded-2xl bg-red-500/12 border ${answered && !qz.isCorrect ? 'border-red-500 ring-2 ring-red-500/35' : 'border-red-500/35'} text-red-600 font-black cursor-pointer">
+                <div>😵 忘了</div><div class="text-[10px] opacity-80 mt-0.5">标错题 · 排至队尾</div>
               </button>
-            `}
-          ` : (qz.mode === 'flash' ? `
-            <button type="button" onclick="window._v21MemReveal()" class="w-full py-3.5 rounded-2xl bg-[var(--primary)] text-[var(--primary-foreground)] font-black text-sm cursor-pointer">👀 查看中文释义与例句</button>
+              <button type="button" onclick="window._v21MemGrade('${cur.id}', 1)" class="py-3 px-2 rounded-2xl bg-amber-500/12 border border-amber-500/35 text-amber-700 font-black cursor-pointer">
+                <div>🤔 模糊</div><div class="text-[10px] opacity-80 mt-0.5">停留本阶 · 1天后</div>
+              </button>
+              <button type="button" onclick="window._v21MemGrade('${cur.id}', 2)" class="py-3 px-2 rounded-2xl bg-green-500/15 border ${answered && qz.isCorrect ? 'border-green-600 ring-2 ring-green-500/35' : 'border-green-600/40'} text-green-700 font-black cursor-pointer">
+                <div>✅ 记住了</div><div class="text-[10px] opacity-80 mt-0.5">${INTERVALS_DAYS[Math.min(6, (cur.stage || 0) + 1)]}天后复习 (+10)</div>
+              </button>
+              <button type="button" onclick="window._v21MemGrade('${cur.id}', 3)" class="py-3 px-2 rounded-2xl bg-sky-500/12 border border-sky-500/40 text-sky-700 dark:text-sky-300 font-black cursor-pointer">
+                <div>⚡ 本来就很熟</div><div class="text-[10px] opacity-80 mt-0.5">掌握词+1 · 30天后</div>
+              </button>
+            </div>
           ` : `
-            <button type="button" onclick="window._v21MemReveal()" class="w-full py-2 rounded-xl bg-[var(--content)] border border-[var(--border)] text-[11px] font-bold text-[var(--muted-foreground)] cursor-pointer">👀 实在不认识？直接看答案</button>
-          `)}
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
+              <button type="button" onclick="window._v21MemReveal()" class="sm:col-span-2 py-3 rounded-2xl ${qz.mode === 'flash' ? 'bg-[var(--primary)] text-[var(--primary-foreground)] font-black text-sm' : 'bg-[var(--content)] border border-[var(--border)] font-bold text-[var(--muted-foreground)]'} cursor-pointer">
+                ${qz.mode === 'flash' ? '👀 查看中文释义与例句' : '👀 不确定？直接看答案'}
+              </button>
+              <button type="button" onclick="window._v21MemGrade('${cur.id}', 3)" class="py-3 rounded-2xl bg-sky-500/12 border border-sky-500/40 text-sky-700 dark:text-sky-300 font-black cursor-pointer">
+                ⚡ 本来就很熟 (+1)
+              </button>
+            </div>
+          `}
         </div>`;
       })() : `
         <div class="card-elevated rounded-3xl p-8 text-center space-y-3 text-xs">
