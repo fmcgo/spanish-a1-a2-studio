@@ -1106,7 +1106,7 @@ function pets(){
  let list=S.pets.map((id,j)=>'<button class="pet '+(S.ally===id?'equip':'')+'" onclick="ally('+id+')"><img src="'+pet[id]+'"><b>'+names[id]+'</b><small>'+(id===S.ally?'⭐ 正在同行':j<S.slots?'点击换上场':'后备 · 换入队伍')+'</small></button>').join('')
  popPage('我的队伍 · '+S.pets.length+' / 51',
   '<p>Lv.'+xpLevel()+'　总战力 '+strength().total+'　待加点 '+spare()+'　可用 '+S.xp+' XP　·　球 '+S.balls+'　·　槽位 '+S.slots+' / 5</p>'
-  +'<div class="actions">'+btn('buy()','10 XP 换 1 球')+(S.slots<5?btn('slotBuy()','试行 · 40 XP 开一槽','blue'):'')+btn('codex("mon")','📖 打开怪物图鉴 ›','blue')+'</div>'
+  +'<div class="actions">'+btn('buy()','10 XP 换 1 球')+(S.slots<5?btn('slotBuy()','试行 · 40 XP 开一槽','blue'):'')+btn("codex('mon')",'📖 打开怪物图鉴 ›','blue')+'</div>'
   +'<p class="mut">每次一只同行。槽位满时新伙伴自动入库，点击下方卡片可切换出战。</p>'
   +'<div class="grid">'+list+'</div>',0)
 }
