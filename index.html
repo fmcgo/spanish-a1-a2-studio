@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <script>window.WS_ASSET_VER = 'a41full-20261214-220256';</script>
+  <script>window.WS_ASSET_VER = 'a41full-20261214-220648';</script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -11,32 +11,32 @@
   <link rel="manifest" href="manifest.json" />
   <link rel="apple-touch-icon" href="assets/app_icon.png" />
   <title>西语工作站 · A1–C2 五板块课程与闯关</title>
-  <script src="data/v18_ui_theme.js?v=a41full-20261214-220256"></script>
+  <script src="data/v18_ui_theme.js?v=a41full-20261214-220648"></script>
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <link rel="stylesheet" href="assets/ui_v18.css?v=a36" />
-  <script src="data/obsidian_vault_sync.js?v=a41full-20261214-220256"></script>
-  <script src="data/daily_vocab.js?v=a41full-20261214-220256"></script>
-  <script src="data/visual_encyclopedia.js?v=a41full-20261214-220256"></script>
-  <script src="data/grammar_theater.js?v=a41full-20261214-220256"></script>
-  <script src="data/games_pack.js?v=a41full-20261214-220256"></script>
-  <script src="data/arcade_worlds.js?v=a41full-20261214-220256"></script>
-  <script src="data/espamon_gear_108.js?v=a41full-20261214-220256"></script>
-  <script src="data/espamon_world.js?v=a41full-20261214-220256"></script>
-  <script src="data/espamon_dex_1000.js?v=a41full-20261214-220256"></script>
-  <script src="data/v9_engines.js?v=a41full-20261214-220256"></script>
-  <script src="data/v10_rank_and_loop.js?v=a41full-20261214-220256"></script>
-  <script src="data/espamon_sprites.js?v=a41full-20261214-220256"></script>
-  <script src="data/espamon_v2.js?v=a41full-20261214-220256"></script>
-  <script src="data/v14_antiai_timer.js?v=a41full-20261214-220256"></script>
-  <script src="data/v19_aula_curriculum.js?v=a41full-20261214-220256"></script>
-  <script src="data/v19_path_engine.js?v=a41full-20261214-220256"></script>
-  <script src="data/v19_xijing_portal.js?v=a41full-20261214-220256"></script>
-  <script src="data/v20_oral_studio.js?v=a41full-20261214-220256"></script>
-  <script src="data/v20_unified_system.js?v=a41full-20261214-220256"></script>
-  <script src="data/v20_game_hall.js?v=a41full-20261214-220256"></script>
-  <script src="data/v21_unified_atlas.js?v=a41full-20261214-220256"></script>
-  <script src="data/v21_unified_memory.js?v=a41full-20261214-220256"></script>
-  <script src="data/v22_adaptive_placement.js?v=a41full-20261214-220256"></script>
+  <script src="data/obsidian_vault_sync.js?v=a41full-20261214-220648"></script>
+  <script src="data/daily_vocab.js?v=a41full-20261214-220648"></script>
+  <script src="data/visual_encyclopedia.js?v=a41full-20261214-220648"></script>
+  <script src="data/grammar_theater.js?v=a41full-20261214-220648"></script>
+  <script src="data/games_pack.js?v=a41full-20261214-220648"></script>
+  <script src="data/arcade_worlds.js?v=a41full-20261214-220648"></script>
+  <script src="data/espamon_gear_108.js?v=a41full-20261214-220648"></script>
+  <script src="data/espamon_world.js?v=a41full-20261214-220648"></script>
+  <script src="data/espamon_dex_1000.js?v=a41full-20261214-220648"></script>
+  <script src="data/v9_engines.js?v=a41full-20261214-220648"></script>
+  <script src="data/v10_rank_and_loop.js?v=a41full-20261214-220648"></script>
+  <script src="data/espamon_sprites.js?v=a41full-20261214-220648"></script>
+  <script src="data/espamon_v2.js?v=a41full-20261214-220648"></script>
+  <script src="data/v14_antiai_timer.js?v=a41full-20261214-220648"></script>
+  <script src="data/v19_aula_curriculum.js?v=a41full-20261214-220648"></script>
+  <script src="data/v19_path_engine.js?v=a41full-20261214-220648"></script>
+  <script src="data/v19_xijing_portal.js?v=a41full-20261214-220648"></script>
+  <script src="data/v20_oral_studio.js?v=a41full-20261214-220648"></script>
+  <script src="data/v20_unified_system.js?v=a41full-20261214-220648"></script>
+  <script src="data/v20_game_hall.js?v=a41full-20261214-220648"></script>
+  <script src="data/v21_unified_atlas.js?v=a41full-20261214-220648"></script>
+  <script src="data/v21_unified_memory.js?v=a41full-20261214-220648"></script>
+  <script src="data/v22_adaptive_placement.js?v=a41full-20261214-220648"></script>
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
@@ -7112,19 +7112,24 @@
         }
         if (!r2.ok) {
           let ghMsg = '', login = '';
-          const scopes = r2.headers.get('X-OAuth-Scopes') || '';
+          let scopes = r1.headers.get('X-OAuth-Scopes') || r2.headers.get('X-OAuth-Scopes') || '';
           try { const j = await r2.json(); ghMsg = (j && j.message) ? j.message : ''; } catch (_) {}
           try {
             const ru = await fetch('https://api.github.com/user', { headers: getHeaders, cache: 'no-store' });
-            if (ru.ok) { const u = await ru.json(); login = (u && u.login) || ''; }
+            if (ru.ok) {
+              const u = await ru.json();
+              login = (u && u.login) || '';
+              if (!scopes) scopes = ru.headers.get('X-OAuth-Scopes') || '';
+            }
           } catch (_) {}
+          const tokHint = token.length > 10 ? (token.slice(0, 8) + '…' + token.slice(-4)) : token;
           if (login && login.toLowerCase() !== 'fmcgo') {
-            throw new Error(`云端写入失败（HTTP ${r2.status}）：该密钥属于 GitHub 账号 @${login}，而私有存档属于 @fmcgo，请切回 fmcgo 账号生成密钥。`);
+            throw new Error(`云端写入失败（HTTP ${r2.status}）：密钥(${tokHint})属于 @${login}，而存档属于 @fmcgo。`);
           }
           if (!scopes.split(',').map(s => s.trim()).includes('gist')) {
-            throw new Error(`云端写入失败（HTTP ${r2.status}）：账号 @${login || '未知'} 的该密钥当前权限为 [${scopes || '无任何勾选'}]，确实未包含 gist（请勾选底部的 gist 项，不是顶部的 repo）。`);
+            throw new Error(`云端写入失败（HTTP ${r2.status}）：当前已存密钥(${tokHint})在 @${login || 'fmcgo'} 名下权限为 [${scopes || '无任何勾选'}]，未含 gist（${ghMsg || 'Forbidden'}）。请确认点过页面最底部绿色「Generate/Update token」按钮，并重新粘贴新密钥点「绑定」。`);
           }
-          throw new Error(`云端写入失败（PATCH HTTP ${r2.status} · @${login || '?'} · scopes:[${scopes}] · ${ghMsg || 'Forbidden'}）`);
+          throw new Error(`云端写入失败（PATCH HTTP ${r2.status} · 密钥 ${tokHint} · @${login || '?'} · scopes:[${scopes}] · ${ghMsg || 'Forbidden'}）`);
         }
       }
       return true;
@@ -7230,7 +7235,7 @@
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === '127.0.0.1')) {
   const _hadSwCtrl = !!navigator.serviceWorker.controller;
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js?v=a41full-20261214-220256').then(reg => {
+    navigator.serviceWorker.register('./sw.js?v=a41full-20261214-220648').then(reg => {
       if (reg && reg.update) reg.update().catch(() => {});
     }).catch(() => {});
   });
