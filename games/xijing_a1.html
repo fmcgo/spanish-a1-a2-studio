@@ -282,6 +282,40 @@ body.ws-embed #pop:has(>.battle){padding-top:52px}
 .invSec26.q-red2{background:linear-gradient(90deg,#7f1d1d,#9a3412);color:#fef08a;border-left:4px solid #facc15;box-shadow:0 2px 8px #7f1d1d33}
 .invSec26 small{font-weight:700;opacity:.88;font-size:11px}
 
+
+body.has3d27 .exit:not(.bossSpot) i{display:none}
+body.has3d27 .exit:not(.bossSpot){translate:-50% -100%}
+body.has3d27 .exit:not(.bossSpot) span{background:rgba(8,42,56,.82);border:1.5px solid #6ef3ff;color:#e6feff;padding:3px 9px;border-radius:99px;font-size:11.5px;font-weight:800;box-shadow:0 3px 10px rgba(0,30,45,.45);backdrop-filter:blur(4px);white-space:nowrap}
+body.has3d27 .exit.waypoint:not(.bossSpot) span{background:rgba(78,44,4,.9);border-color:#ffd766;color:#fff6c4;box-shadow:0 0 12px rgba(255,210,80,.75)}
+.npcSpot27{position:absolute;translate:-50% -110%;z-index:4;display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:0;padding:0;cursor:pointer;pointer-events:auto;transition:transform .16s}
+.npcSpot27:hover{transform:translateY(-2px) scale(1.04)}
+.npcSpot27 span{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:99px;font-size:11.5px;font-weight:800;background:rgba(255,250,235,.94);color:#183b44;border:1.5px solid #d99b38;box-shadow:0 3px 8px rgba(20,30,35,.32);white-space:nowrap}
+.npcSpot27.barista span{border-color:#d97706;color:#78350f}
+.npcSpot27.bard span{border-color:#c2410c;color:#7c2d12}
+.npcSpot27.guide span{border-color:#0284c7;color:#0c4a6e}
+.npcSpot27.tamer span{border-color:#15803d;color:#14532d}
+.npcSpot27 em{font-style:normal;font-size:10px;padding:1px 5px;border-radius:99px;background:#fef3c7;color:#92400e;font-weight:900}
+.npcSpot27.done em{background:#e2e8f0;color:#475569}
+.autoNavHud27{position:absolute;top:12px;left:50%;translate:-50% 0;z-index:8;display:flex;align-items:center;gap:8px;padding:6px 12px;border-radius:99px;background:linear-gradient(120deg,rgba(12,52,66,.94),rgba(8,34,48,.94));color:#fff7d6;border:1.5px solid #f5c35b;box-shadow:0 4px 14px rgba(0,0,0,.35);font-size:12.5px;font-weight:800;max-width:calc(100% - 24px)}
+.autoNavHud27 span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.autoNavHud27 button{flex:none;background:#f59e0b;color:#1c1917;border:0;border-radius:99px;padding:3px 10px;font-size:11.5px;font-weight:900;cursor:pointer}
+.autoNavGrid27{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:8px 0}
+.autoNavGrid27 button{padding:7px 9px;border-radius:10px;background:#fffbf0;border:1px solid #dfd0a8;color:#153e45;font-size:12.5px;font-weight:700;text-align:left;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:4px}
+.autoNavGrid27 button:hover{background:#ffefbe}
+.npcHero27{display:flex;align-items:center;gap:12px;padding:11px 13px;border-radius:14px;background:linear-gradient(120deg,#123d4a,#0a2938);color:#fff6d6;border:1px solid #d4a14a;margin:6px 0 10px}
+.npcHero27 .npcAv27{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-size:28px;background:rgba(255,235,180,.16);border:1.5px solid #ffdb83;flex:none}
+.npcHero27 b{display:block;font-size:16px;color:#ffdb83}
+.npcHero27 small{display:block;font-size:12px;color:#e7ddc0;margin-top:2px;line-height:1.45}
+.npcQuote27{padding:11px 13px;border-radius:12px;background:#fffbf0;border:1.5px solid #e2cfa4;margin:8px 0}
+.npcQuote27 .es27{font:700 17px/1.45 Georgia,'PingFang SC',serif;color:#133d46}
+.npcQuote27 .zh27{font-size:13px;color:#5b696a;margin-top:4px;line-height:1.45}
+.npcBuffPill27{display:inline-flex;align-items:center;gap:4px;margin-top:4px;padding:2px 8px;border-radius:99px;background:#fef3c7;color:#92400e;border:1px solid #f59e0b;font-size:11px;font-weight:800}
+@media(max-width:650px){
+ .autoNavHud27{top:auto;bottom:76px;font-size:11.5px;padding:5px 10px}
+ .npcSpot27 span{font-size:10.5px;padding:2px 7px}
+ .autoNavGrid27{grid-template-columns:1fr}
+}
+
 @media(max-width:650px){
  .paper.battle .duel{padding:8px 34px 0 8px}
  .battle .duel>.row{padding:5px 8px}
@@ -472,6 +506,7 @@ function routeCard(n){
  const line=route.map((id,i)=>'<span class="'+(!i?'origin':i===steps?'dest':'')+'">'+shortNames[id]+'</span>').join('<i>›</i>')
  return '<div class="tripNote"><strong>'+(steps===1?'相邻地点':'推荐路线 · '+steps+' 段')+'</strong><div class="tripLine">'+line+'</div></div>'+
  btn('beginWalk('+n+')',(steps===1?'步行前往':'先走到')+' · '+shortNames[route[1]]+icon('go'),'full foot')+
+ btn('startAutoNav27('+n+')','🧭 自动寻路直达 · '+shortNames[n]+(steps>1?'（'+steps+'段免费）':''),'blue full autoNavBtn27')+
  (steps>1?btn('flightShop('+n+')',wing+'飞行服直达 · '+(S.suit?'风羽 '+S.feathers+' / '+fare.trip:'尚未制作'),'blue full air'):'')
 }
 function walkExit(id){
@@ -536,6 +571,7 @@ addEventListener('pagehide',checkpoint)
 
 function world(){
  if(!canTravel())return
+ stopAutoNav27(false);document.body.classList.remove('has3d27')
  migrate23()
  checkpoint()
  clearPop();field=false;session++;header();dockUI();music(0)
@@ -717,7 +753,8 @@ function setupGL(){
  g.enable(g.DEPTH_TEST);g.depthFunc(g.LEQUAL);depTex=g.createTexture();g.bindTexture(g.TEXTURE_2D,depTex);g.texImage2D(g.TEXTURE_2D,0,g.DEPTH_COMPONENT24,1024,1024,0,g.DEPTH_COMPONENT,g.UNSIGNED_INT,null)
  for(let k of [g.TEXTURE_MIN_FILTER,g.TEXTURE_MAG_FILTER])g.texParameteri(g.TEXTURE_2D,k,g.NEAREST)
  fbo=g.createFramebuffer();g.bindFramebuffer(g.FRAMEBUFFER,fbo);g.framebufferTexture2D(g.FRAMEBUFFER,g.DEPTH_ATTACHMENT,g.TEXTURE_2D,depTex,0);g.drawBuffers([g.NONE]);g.readBuffer(g.NONE);g.bindFramebuffer(g.FRAMEBUFFER,null)
- can.addEventListener('webglcontextlost',e=>{e.preventDefault();say('3D 加速中断，请重新进入场景');visible3=false;for(let k of Object.keys(GLcache))delete GLcache[k]})
+ setupPortalGL27();initNpcMeshes27()
+ can.addEventListener('webglcontextlost',e=>{e.preventDefault();say('3D 加速中断，请重新进入场景');visible3=false;portalGL27=null;for(let k of Object.keys(GLcache))delete GLcache[k]})
  return true
 }
 async function gpu(k){
@@ -770,10 +807,15 @@ function drawGL(t,dt){
   const hover=[100,102,105].includes(spot.id)?.066+.05*Math.sin(t*1.64):0
   paint('pet'+spot.id,2,spot.x,spot.y,floorZ(spot)+hover,.115*Math.sin(t*.76),.68)
  }
+ for(const np of npcsHere27){
+  const nearP=dist(np,actor)<2.2,ang=nearP?Math.atan2(actor.x-np.x,np.y-actor.y):np.dir+.08*Math.sin(t*1.2+np.seed);
+  paint('npc_'+np.kind,2,np.x,np.y,floorZ(np)+.014*Math.abs(Math.sin(t*2.8+np.seed)),ang,.46)
+ }
  paint('hero',1,actor.x,actor.y,floorZ(actor),yaw,.415)
  paint(evoKey23(S.ally),2,friend.x,friend.y,floorZ(friend)+Math.abs(Math.sin(t*6))*(friend.move?.125:.018),friend.dir,.394)
  if(appears&&!bossMode)paint('pet'+(bossArt[monster]||monster),2,foe.x,foe.y,floorZ(foe)+.035*Math.abs(Math.sin(t*5)),Math.atan2(actor.x-foe.x,foe.y-actor.y),bossMode?.95:.63)
  }
+ drawPortals27(t)
 }
 
 let friend,walking=0,gait=0,yaw=0,face=0,appears=false,monster=7,distLeft=0,waitEncounter=0,way=[],entrances=[],lastTick=0,breadcrumb=[],ready=false
@@ -835,7 +877,7 @@ function enter(n,mode='resume',next=0){
   S.feathers-=fare.trip;S.destination=0
  }else if(mode==='walk'){
   const gate=entrances.find(e=>e.id===n)
-  if(!field||!ready||!near(from).includes(n)||!gate||dist(gate,actor)>.30)return
+  if(!field||!ready||!near(from).includes(n)||!gate||dist(gate,actor)>.48)return
   if(S.destination&&itinerary(from,S.destination)[1]!==n)S.destination=0
  }else if(mode!=='resume'||n!==from||field||(next&&!near(n).includes(next)))return
  const spot=mode==='resume'&&S.walk?.id===n?S.walk:null
@@ -843,24 +885,26 @@ function enter(n,mode='resume',next=0){
  if(n>=19&&from<=15)S.port23=from; if(n!==from)S.walk=null
  clearPop();field=true;session++;let entry=session;S.here=n;runDone=false;ready=false;visible3=false;appears=false;waitEncounter=0;way=[];breadcrumb=[]
  if(!S.visited.includes(n))S.visited.push(n)
- save();header();music(n);actor={x:-1.95,y:-3.52};foe={x:2.6,y:-3.31};friend={x:-2.85,y:-3.9,dir:.54};yaw=face=.48;target=null;walking=0;gait=0;cx=-1.15;cy=-12.15;distLeft=3.3+Math.random()*3.7;monster=choose(stock[n]);entrances=marks()
+ save();header();music(n);actor={x:-1.95,y:-3.52};foe={x:2.6,y:-3.31};friend={x:-2.85,y:-3.9,dir:.54};yaw=face=.48;target=null;walking=0;gait=0;cx=-1.15;cy=-12.15;distLeft=3.3+Math.random()*3.7;monster=choose(stock[n]);entrances=marks();npcsHere27=buildNpcsForMap27(n);pendingNpc27=null
  if(spot&&Number.isFinite(spot.x)&&Number.isFinite(spot.y)&&valid(spot.x,spot.y)){
   actor={x:spot.x,y:spot.y}
   if(Number.isFinite(spot.fx)&&Number.isFinite(spot.fy)&&valid(spot.fx,spot.fy))friend={x:spot.fx,y:spot.fy,dir:.54}
   if(spot.left>0&&spot.left<=7)distLeft=spot.left
  }
- main.innerHTML='<section id="field"><div id="screen"></div><div class="tablet hud"><b>'+num(n)+'</b><small>'+title(n)+' · '+(n>=19?'北岛第一章':n>15?'今日剩余 '+eventLeft(n)+' 次':n<=12?'A1 '+Math.min(S.turns[n]||0,piles[n].length)+' / '+piles[n].length:'不限时')+'</small>'+bossHud(n)+'</div>'+entrances.map(({id,x,y},i)=>'<button class="exit" data-id="'+id+'" onclick="toward('+x+','+y+','+id+')" title="'+edge(n,id)[2]+'"><span>↗ '+pad(id)+' '+shortNames[id]+'</span><i></i></button>').join('')+bossSpots(n).map(b=>'<button class="exit bossSpot" data-boss="'+b.id+'" onclick="bossWalk('+b.id+')" title="'+names[b.id]+'"><span>👑 '+names[b.id]+'</span><i></i></button>').join('')+'<div id="marker" class="marker hide"></div><div id="spawn"></div><div id="boot">正在进入'+labels[n]+'…</div></section>'
- $('field').onclick=e=>{if(e.target.closest('button')||gameQ||pop.firstChild||!ready)return;let r=$('field').getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;let pt=visible3?unproject(x,y):{x:(x-.5)*15,y:(.74-y)*13};if(!valid(pt.x,pt.y))say('前方不可通行，已选最近的地面');toward(pt.x,pt.y)}
+ const buffHud27=(S.npc27&&S.npc27.buff>0)?'<div class="npcBuffPill27">☕ 满血护佑 · 剩 '+S.npc27.buff+' 场</div>':'';
+ main.innerHTML='<section id="field"><div id="screen"></div><div class="tablet hud"><b>'+num(n)+'</b><small>'+title(n)+' · '+(n>=19?'北岛第一章':n>15?'今日剩余 '+eventLeft(n)+' 次':n<=12?'A1 '+Math.min(S.turns[n]||0,piles[n].length)+' / '+piles[n].length:'不限时')+'</small>'+buffHud27+bossHud(n)+'</div><div id="autoNavHud27" class="autoNavHud27 hide"></div>'+entrances.map(({id,x,y},i)=>'<button class="exit" data-id="'+id+'" onclick="clickPortal27('+x+','+y+','+id+')" title="'+edge(n,id)[2]+'"><span>✦ '+pad(id)+' '+shortNames[id]+'</span><i></i></button>').join('')+bossSpots(n).map(b=>'<button class="exit bossSpot" data-boss="'+b.id+'" onclick="bossWalk('+b.id+')" title="'+names[b.id]+'"><span>👑 '+names[b.id]+'</span><i></i></button>').join('')+npcsHere27.map((np,idx)=>npcSpotHtml27(np,idx)).join('')+'<div id="marker" class="marker hide"></div><div id="spawn"></div><div id="boot">正在进入'+labels[n]+'…</div></section>'
+ $('field').onclick=e=>{if(e.target.closest('button')||gameQ||pop.firstChild||!ready)return;if(autoNav27.active)stopAutoNav27(true);pendingNpc27=null;let r=$('field').getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;let pt=visible3?unproject(x,y):{x:(x-.5)*15,y:(.74-y)*13};if(!valid(pt.x,pt.y))say('前方不可通行，已选最近的地面');toward(pt.x,pt.y)}
  $('screen').className=levelFog(n)>.8||n===4?'night':levelFog(n)>.45?'dusk':''
  dockUI()
  ;(async()=>{try{
  if(!setupGL())throw Error('WebGL2 unavailable')
  await Promise.all(['map'+n,'hero',evoKey23(S.ally),'pet'+(bossArt[monster]||monster),...bossSpots(n).map(o=>'pet'+o.id)].map(gpu))
  if(entry!==session)return
- $('screen').append(can);visible3=true;drawGL(performance.now()*.001,.02)
- }catch(err){if(entry!==session)return;console.warn(err);visible3=false;$('screen').innerHTML='<img class="bg" src="'+maps[n]+'"><div id="fallback"></div><img id="pal" src="'+pic23(S.ally)+'"><img id="wild" src="'+pet[monster]+'">';say('此浏览器不支持实时 3D，已切换到兼容模式')}
- if(entry!==session)return;$('boot').remove();ready=true;locateActors();markExit()
+ $('screen').append(can);visible3=true;document.body.classList.add('has3d27');drawGL(performance.now()*.001,.02)
+ }catch(err){if(entry!==session)return;console.warn(err);visible3=false;document.body.classList.remove('has3d27');$('screen').innerHTML='<img class="bg" src="'+maps[n]+'"><div id="fallback"></div><img id="pal" src="'+pic23(S.ally)+'"><img id="wild" src="'+pet[monster]+'">';say('此浏览器不支持实时 3D，已切换到兼容模式')}
+ if(entry!==session)return;$('boot').remove();ready=true;locateActors();markExit();renderAutoNavHud27()
  if(next)walkExit(next)
+ else if(autoNav27.active){if(n===autoNav27.dest){stopAutoNav27(false);say('🎉 自动寻路已抵达 '+labels[n]+'！')}else if(n<=15){const nh=itinerary(n,autoNav27.dest)[1];if(nh)walkExit(nh);else stopAutoNav27(false)}}
  if(n>=19)say(labels[n]+' · A2 远征');else if(mode==='sail')say('乘船抵达'+labels[n]+' · 今日剩余 '+eventLeft(n)+' 次')
  else if(mode==='fly')say('飞抵'+labels[n]+' · 风羽 −'+fare.trip+' · 剩余 '+S.feathers)
  else if(mode==='walk')say('抵达'+labels[n]+(S.destination?' · 下一站 '+shortNames[itinerary(n,S.destination)[1]]:''))
@@ -868,7 +912,8 @@ function enter(n,mode='resume',next=0){
 }
 function locateActors(){
  let plot=p=>visible3?project(p):[50+p.x/15*100,74-p.y/13*100]
- const spots=entrances.concat(bossSpots(S.here));document.querySelectorAll('.exit').forEach((e,j)=>{let [x,y]=plot(spots[j]);e.style.left=clamp(x,5.4,94.6)+'%';e.style.top=y+'%';e.classList.toggle('busy',dist(spots[j],actor)<.94);e.hidden=x<3||x>97||y>95||y<18})
+ const spots=entrances.concat(bossSpots(S.here));document.querySelectorAll('.exit').forEach((e,j)=>{if(!spots[j])return;const isPortal=j<entrances.length;let [x,y]=visible3?project(spots[j],isPortal?1.08:0):plot(spots[j]);e.style.left=clamp(x,5.4,94.6)+'%';e.style.top=clamp(y,14,92)+'%';e.classList.toggle('busy',dist(spots[j],actor)<.94);e.hidden=x<3||x>97||y>95||y<10})
+ document.querySelectorAll('.npcSpot27').forEach((e,j)=>{const np=npcsHere27[j];if(!np)return;let [x,y]=visible3?project(np,1.24):plot(np);e.style.left=clamp(x,6,94)+'%';e.style.top=clamp(y,14,92)+'%';e.hidden=x<3||x>97||y>95||y<10})
  if(!visible3&&$('fallback')){
  for(let [id,p]of [['fallback',actor],['pal',friend],['wild',foe]]){let [x,y]=plot(p);if(id==='wild')$(id).hidden=!appears;$(id).style.left=x+'%';$(id).style.top=y+'%'}
  let dir=Math.round(Math.abs(Math.atan2(Math.sin(yaw),Math.cos(yaw)))*4/Math.PI),idx=walking>.22?Math.floor(gait)%20:20+Math.floor(performance.now()/420)%10
@@ -890,20 +935,20 @@ function tick(now){
  let h=k=>Number(moveKeys.has(k)),dx=(h('d')||h('arrowright'))-(h('a')||h('arrowleft')),dy=(h('w')||h('arrowup'))-(h('s')||h('arrowdown')),speed=3.12*dt,prev={...actor}
  if(appears){waitEncounter-=dt;if(waitEncounter<=0){$('spawn').textContent='';fight();return}}
  else if(dx||dy){
- target=null;let f=speed/Math.hypot(dx,dy)
+ if(autoNav27.active)stopAutoNav27(true);pendingNpc27=null;target=null;let f=speed/Math.hypot(dx,dy)
  if(valid(actor.x+dx*f,actor.y))actor.x+=dx*f
  if(valid(actor.x,actor.y+dy*f))actor.y+=dy*f
  }else if(target){
  let p=way[0],d=dist(p,actor),f=Math.min(1,speed/(d||1))
  actor.x+=(p.x-actor.x)*f;actor.y+=(p.y-actor.y)*f
- if(d<=speed){actor.x=p.x;actor.y=p.y;way.shift();if(!way.length){let a=target;target=null;if(a.exit){if(distLeft<=dist(prev,actor))spawn();else enter(a.exit,'walk');return}if(a.forced){if(pendingBoss){const b=pendingBoss;pendingBoss=null;startBoss(b)}else spawn()}}}
+ if(d<=speed){actor.x=p.x;actor.y=p.y;way.shift();if(!way.length){let a=target;target=null;if(a.exit){if(distLeft<=dist(prev,actor))spawn();else enter(a.exit,'walk');return}if(a.forced){if(pendingBoss){const b=pendingBoss;pendingBoss=null;startBoss(b)}else if(pendingNpc27!=null){const idx=pendingNpc27;pendingNpc27=null;openNpc27(idx)}else spawn()}}}
  }
  let len=dist(prev,actor)
  if(len>.0001){
  face=Math.atan2(actor.x-prev.x,prev.y-actor.y);gait+=len*20/(2.52*.415)
  if(!breadcrumb.length||dist(breadcrumb.at(-1),actor)>.125)breadcrumb.push({...actor})
- if(!appears&&(distLeft-=len)<=0){spawn()}
- if((dx||dy)&&!appears)for(let p of entrances)if(dist(p,actor)<.29){enter(p.id,'walk');return}
+ if(!appears&&pendingNpc27==null&&(distLeft-=len)<=0){spawn()}
+ if(!appears&&(!target||!target.exit)&&pendingNpc27==null)for(let p of entrances)if(dist(p,actor)<.42){enter(p.id,'walk');return}
  }
  walking+=((len>.001?1:0)-walking)*Math.min(1,dt*15)
  yaw+=Math.atan2(Math.sin(face-yaw),Math.cos(face-yaw))*Math.min(1,dt*17)
@@ -955,7 +1000,7 @@ function speakLocal(str){
  speechSynthesis.cancel();u.onerror=e=>{if(!['interrupted','canceled'].includes(e.error)&&gameQ&&!gameQ.done)say('当前环境不能朗读，可按中文补全')};speechSynthesis.speak(u)
 }
 
-function exits(){if(!canTravel()||!field||!ready)return;dialog('<div class="tag">场景出口 · 双向通行</div><h2>'+labels[S.here]+'</h2><p class="mut">选相邻地点后，角色会走到对应出口。路上可能遇怪。</p>'+stopCard()+jumps(S.here,false)+(S.here>15?'<h3>直飞回 mainland</h3>'+[1,7,12].map(i=>btn('flightShop('+i+')',wing+'直飞 '+shortNames[i],'blue full air')).join(''):'')+btn('world()','返回大地图','full blue'))}
+function exits(){if(!canTravel()||!field||!ready)return;const autoGrid=S.here<=15?'<h3>🧭 全大陆自动寻路（免费跨图跑图）</h3><p class="mut">选任意目的地，角色会自动沿途踏入传送光阵切图；途中遇怪打完后也会自动续跑。</p><div class="autoNavGrid27">'+Array.from({length:15},(_,i)=>i+1).filter(i=>i!==S.here).map(i=>{const st=itinerary(S.here,i).length-1;return '<button type="button" onclick="startAutoNav27('+i+')"><span>'+pad(i)+' '+shortNames[i]+'</span><small>'+st+'段 →</small></button>'}).join('')+'</div>':'';dialog('<div class="tag">场景出口 · 双向通行</div><h2>'+labels[S.here]+'</h2><p class="mut">点相邻出口立即前往，或直接在下方开启跨图自动寻路。</p>'+stopCard()+jumps(S.here,false)+autoGrid+(S.here>15?'<h3>直飞回主大陆</h3>'+[1,7,12].map(i=>btn('flightShop('+i+')',wing+'直飞 '+shortNames[i],'blue full air')).join(''):'')+btn('world()','返回大地图','full blue'))}
 
 const shortNames=['','太阳门','碧海滩','古城','夜花园','火山','道馆','学宫','神殿','风车岭','橙花广场','鲜市','帆船港','书街','广播塔','回声车站','矿谷','牧场','秘境']
 addEventListener('keydown',e=>{
@@ -1570,6 +1615,7 @@ function fight(){
  else maxhp=enemyHP=[(n>12?385:485),755,980,1310][d]+(elite?210:0)
  bossDamage=0
  cd={};shield=elite?2:0;critical=frozen=rage=fightStreak=chronoVuln=sp=0;guard=learned(8)>=5?1:0;dawnEndure=learned(8)>=10?1:0;doneFight=caught=false;logReward=''
+ if(S.npc27&&S.npc27.buff>0){S.npc27.buff--;maxLife=life=Math.round(maxLife*1.15);sp=Math.min(MAX_SP,sp+2);save()}
  startStats23();rankGap=1+Math.abs(xpLevel()-((elite?combat.high:combat.low)));nextQ()
 }
 function actions(){
@@ -1742,7 +1788,7 @@ function endFight(win){
  save();dockUI()
  let el=$('more')||$('feedback');el.innerHTML=btn('finish()',caught?'已捕捉 · 领取奖励':win?'胜利 · 领取奖励':'查看战果','full blue')
 }
-function resetField(){clearPop();queueMicrotask(sync23);target=null;appears=false;way=[];moveKeys.clear();runDone=true;bossMode=null;pendingBoss=null;monster=choose(stock[S.here]);if(visible3)gpu('pet'+monster);else if($('wild'))$('wild').src=pet[monster];distLeft=3+Math.random()*4;checkpoint();dockUI()}
+function resetField(){clearPop();queueMicrotask(sync23);target=null;appears=false;way=[];moveKeys.clear();runDone=true;bossMode=null;pendingBoss=null;pendingNpc27=null;monster=choose(stock[S.here]);if(visible3)gpu('pet'+monster);else if($('wild'))$('wild').src=pet[monster];distLeft=3+Math.random()*4;checkpoint();dockUI();refreshNpcHud27();if(autoNav27.active&&S.here<=15&&S.here!==autoNav27.dest){clearTimeout(autoNav27.timer);autoNav27.timer=setTimeout(()=>{if(field&&ready&&!gameQ&&!pop.firstChild&&!appears&&autoNav27.active){const nh=itinerary(S.here,autoNav27.dest)[1];if(nh)walkExit(nh)}},360)}}
 function finish(){if(show23?.until>performance.now()){const a=show23;setTimeout(()=>{if(show23===a)finish()},a.until-performance.now()+16);return}
  if(!doneFight)return
  if(trial23)return finishTrial23();let id=monster,win=caught||enemyHP===0,bm=bossMode,bd=bossDamage
@@ -2650,4 +2696,499 @@ function tags23(){
 
 setup23();world()
 if(WS_EMBED){document.body.classList.add("ws-embed");window.addEventListener("message",ev=>{if(!trusted23(ev))return;const d=ev&&ev.data;if(d&&(d.type==="WS_LEVEL_SYNC"||d.type==="WS_XP_SYNC"||d.type==="WS_VOCAB_SYNC")){if(d.cefrLevel)window.WS_UNIFIED_LEVEL={cefrLevel:d.cefrLevel||"A1",tier:Number(d.tier)||1,label:d.label||"A1 入门"};if(typeof d.sciVocab==="number")window.WS_UNIFIED_VOCAB=Math.max(0,Math.floor(d.sciVocab));if(typeof d.placementLevel==="string")window.WS_PLACEMENT_LEVEL=d.placementLevel;if(typeof d.validOralMissions==="number")window.WS_ORAL_MISSIONS=Math.max(0,Math.floor(d.validOralMissions));dockUI()}});try{window.parent.postMessage({type:"GAME_READY"},"*")}catch{}}
+
+// ===== a27: 3D Ground Sun-Compass Portals + Rising Light-Flames + Cross-Map Auto-Pathing + 4 Procedural 3D NPCs =====
+var portalGL27=null,npcsHere27=[],pendingNpc27=null,npcGame27=null;
+var autoNav27={active:false,dest:0,timer:0};
+
+function ensureNpcStore27(){
+ const day=localDay();
+ if(!S.npc27||S.npc27.day!==day)S.npc27={day,heals:{},bards:{},tamer:0,buff:S.npc27?.buff||0};
+ S.npc27.heals=S.npc27.heals||{};S.npc27.bards=S.npc27.bards||{};S.npc27.tamer=S.npc27.tamer||0;S.npc27.buff=S.npc27.buff||0;
+ return S.npc27;
+}
+
+function setupPortalGL27(){
+ if(!gl)return;
+ const g=gl;
+ const pv=`#version 300 es
+ precision highp float;
+ layout(location=0) in vec3 pos;
+ layout(location=1) in vec2 uv;
+ uniform vec3 cam;uniform vec3 proj;uniform vec4 xform;
+ out vec2 vUv;
+ void main(){
+  vec3 p=vec3(pos.x*xform.w+xform.x,pos.y*xform.w+xform.y,pos.z+xform.z);
+  vUv=uv;
+  vec3 d=p-cam;float w=d.y*proj.y-d.z*proj.z;
+  gl_Position=vec4(d.x*2.13/proj.x,2.13*(d.y*proj.z+d.z*proj.y),1.004*w-.74,w);
+ }`;
+ const pf=`#version 300 es
+ precision highp float;
+ in vec2 vUv;
+ uniform float uTime;uniform int uKind;uniform vec3 uCol;uniform float uBoost;
+ out vec4 outCol;
+ void main(){
+  if(uKind==0){
+   // Ground Iberian Sun-Compass Magic Circle (notched outer cog + counter-rotating rune ring + 8-ray compass star)
+   vec2 q=vUv*2.-1.;float r=length(q);if(r>1.)discard;
+   float a=atan(q.y,q.x);
+   float a1=a+uTime*.65,a2=a-uTime*.95;
+   float cogs=step(.0,sin(a1*12.));
+   float outerRing=smoothstep(.64,.71,r)*(1.-smoothstep(.88+.10*cogs,.94+.06*cogs,r));
+   float midRing=(1.-smoothstep(.02,.055,abs(r-.56)))*(.55+.45*step(-.15,sin(a2*16.)));
+   float innerRing=1.-smoothstep(.015,.045,abs(r-.35));
+   float star=pow(max(0.,cos(a*4.)),8.)*smoothstep(.46,.05,r)+pow(max(0.,cos(a*4.+1.5708)),12.)*smoothstep(.34,.04,r)*.7;
+   float core=exp(-r*r*9.)*.75;
+   float glow=outerRing*.92+midRing*.88+innerRing*.75+star*.85+core;
+   float pulse=.85+.18*sin(uTime*3.6-r*6.);
+   vec3 col=mix(uCol,vec3(1.,.99,.92),clamp(star*.7+innerRing*.6+core*.8,0.,1.));
+   float alpha=clamp(glow*pulse*uBoost,0.,1.)*.92;
+   if(alpha<.02)discard;
+   outCol=vec4(col*alpha,alpha);
+  }else if(uKind==1){
+   // Rising 3D Light-Flame Curtain around portal perimeter
+   float ang=vUv.x*6.2831853,h=vUv.y;
+   float wave=.45+.25*sin(ang*8.+uTime*2.8)+.16*sin(ang*15.-uTime*4.6)+.14*sin(ang*5.+uTime*1.7);
+   float flame=smoothstep(wave+.12,max(0.,wave-.32),h)*(1.-smoothstep(.75,1.,h));
+   float baseRim=exp(-h*7.5)*.72;
+   float sparkRow=fract(vUv.y*2.4-uTime*.85+sin(floor(vUv.x*24.)*12.9898));
+   float sparkAng=abs(fract(vUv.x*24.)-.5);
+   float sparks=smoothstep(.16,.02,sparkAng)*smoothstep(.14,.0,abs(sparkRow-.5))*(1.-h)*.95;
+   float a=clamp((flame*.58+baseRim+sparks)*uBoost,0.,1.)*.78;
+   if(a<.015)discard;
+   vec3 col=mix(uCol,vec3(1.,.98,.88),clamp(baseRim*.7+sparks,0.,1.));
+   outCol=vec4(col*a,a);
+  }else{
+   // Auto-Path Golden Ground Guide Dot
+   vec2 q=vUv*2.-1.;float r=length(q);if(r>1.)discard;
+   float ring=1.-smoothstep(.58,.92,r);
+   float dotCore=exp(-r*r*4.5);
+   float a=(ring*.5+dotCore*.85)*(.72+.28*sin(uTime*5.+uBoost));
+   outCol=vec4(mix(uCol,vec3(1.),dotCore*.6)*a,a);
+  }
+ }`;
+ const prog=g.createProgram();
+ for(const [src,t] of [[pv,g.VERTEX_SHADER],[pf,g.FRAGMENT_SHADER]]){
+  const sh=g.createShader(t);g.shaderSource(sh,src);g.compileShader(sh);
+  if(!g.getShaderParameter(sh,g.COMPILE_STATUS))throw Error(g.getShaderInfoLog(sh));
+  g.attachShader(prog,sh);
+ }
+ g.linkProgram(prog);
+ if(!g.getProgramParameter(prog,g.LINK_STATUS))throw Error(g.getProgramInfoLog(prog));
+ // Disc quad (-1..1 on XY, z=0)
+ const dv=new Float32Array([-1,-1,0,0,0, 1,-1,0,1,0, 1,1,0,1,1, -1,1,0,0,1]);
+ const di=new Uint16Array([0,1,2,0,2,3]);
+ const mkVao=(verts,idx)=>{
+  const vao=g.createVertexArray(),vb=g.createBuffer(),ib=g.createBuffer();
+  g.bindVertexArray(vao);
+  g.bindBuffer(g.ARRAY_BUFFER,vb);g.bufferData(g.ARRAY_BUFFER,verts,g.STATIC_DRAW);
+  g.bindBuffer(g.ELEMENT_ARRAY_BUFFER,ib);g.bufferData(g.ELEMENT_ARRAY_BUFFER,idx,g.STATIC_DRAW);
+  g.enableVertexAttribArray(0);g.vertexAttribPointer(0,3,g.FLOAT,false,20,0);
+  g.enableVertexAttribArray(1);g.vertexAttribPointer(1,2,g.FLOAT,false,20,12);
+  g.bindVertexArray(null);
+  return {vao,n:idx.length};
+ };
+ // Open cylinder for rising light-flame wall (radius 0.86, height 0..0.96, 48 segs)
+ const segs=48,cv=[],ci=[];
+ for(let i=0;i<=segs;i++){
+  const u=i/segs,th=u*Math.PI*2,x=Math.cos(th)*.86,y=Math.sin(th)*.86;
+  cv.push(x,y,0,u,0, x,y,.96,u,1);
+ }
+ for(let i=0;i<segs;i++){const a=i*2;ci.push(a,a+2,a+1, a+1,a+2,a+3);}
+ const u={};
+ for(const nm of ['cam','proj','xform','uTime','uKind','uCol','uBoost'])u[nm]=g.getUniformLocation(prog,nm);
+ portalGL27={prog,u,disc:mkVao(dv,di),cyl:mkVao(new Float32Array(cv),new Uint16Array(ci))};
+}
+
+function drawPortals27(t){
+ if(!gl||!portalGL27||!visible3)return;
+ const g=gl,P=portalGL27,co=Math.cos(tilt),si=Math.sin(tilt);
+ const nextWay=itinerary(S.here,S.destination)[1]||0;
+ g.useProgram(P.prog);
+ g.uniform3f(P.u.cam,cx,cy,cz);g.uniform3f(P.u.proj,aspect,co,si);g.uniform1f(P.u.uTime,t);
+ g.enable(g.BLEND);g.blendFunc(g.SRC_ALPHA,g.ONE);g.depthMask(false);g.disable(g.CULL_FACE);
+
+ // 1. Ground Sun-Compass Portals (crisp alpha-blend on stone/grass) + Rising Light-Flame Curtain (additive glow!)
+ for(const p of entrances){
+  const isWay=(p.id===nextWay),nearMe=dist(p,actor)<1.25;
+  const z=floorZ(p)+.016,boost=nearMe?1.25:isWay?1.15:1.0;
+  if(isWay)g.uniform3f(P.u.uCol,1.0,.72,.12);else g.uniform3f(P.u.uCol,.06,.82,1.0);
+  g.uniform1f(P.u.uBoost,boost);
+  g.blendFunc(g.SRC_ALPHA,g.ONE_MINUS_SRC_ALPHA);
+  g.uniform1i(P.u.uKind,0);g.uniform4f(P.u.xform,p.x,p.y,z,.76);
+  g.bindVertexArray(P.disc.vao);g.drawElements(g.TRIANGLES,P.disc.n,g.UNSIGNED_SHORT,0);
+  g.blendFunc(g.SRC_ALPHA,g.ONE);
+  g.uniform1i(P.u.uKind,1);g.uniform4f(P.u.xform,p.x,p.y,z,.76);
+  g.bindVertexArray(P.cyl.vao);g.drawElements(g.TRIANGLES,P.cyl.n,g.UNSIGNED_SHORT,0);
+ }
+
+ // 2. Subtle Warm Ground Ring beneath each NPC so they feel anchored & interactive
+ for(const np of npcsHere27){
+  const z=floorZ(np)+.013;
+  g.uniform3f(P.u.uCol,1.0,.82,.35);g.uniform1f(P.u.uBoost,.55);
+  g.uniform1i(P.u.uKind,2);g.uniform4f(P.u.xform,np.x,np.y,z,.38);
+  g.bindVertexArray(P.disc.vao);g.drawElements(g.TRIANGLES,P.disc.n,g.UNSIGNED_SHORT,0);
+ }
+
+ // 3. Golden Auto-Path Ground Guide Dots along active path
+ if(autoNav27.active&&way.length){
+  const pts=[actor,...way];let stepIdx=0;
+  g.uniform3f(P.u.uCol,1.0,.82,.22);g.uniform1i(P.u.uKind,2);
+  g.bindVertexArray(P.disc.vao);
+  for(let i=0;i<pts.length-1;i++){
+   const a=pts[i],b=pts[i+1],seg=dist(a,b),cnt=Math.max(1,Math.floor(seg/.82));
+   for(let k=1;k<=cnt;k++){
+    const f=k/(cnt+1),px=a.x+(b.x-a.x)*f,py=a.y+(b.y-a.y)*f;
+    g.uniform1f(P.u.uBoost,-stepIdx*.65);
+    g.uniform4f(P.u.xform,px,py,floorZ({x:px,y:py})+.022,.14);
+    g.drawElements(g.TRIANGLES,P.disc.n,g.UNSIGNED_SHORT,0);
+    stepIdx++;
+   }
+  }
+ }
+ g.bindVertexArray(null);g.depthMask(true);g.disable(g.BLEND);g.useProgram(pr);
+}
+
+// ===== Procedural 3D Stylized Chibi NPC Meshes (14-byte packed vertex format matching main shader) =====
+function buildNpcMesh27(kind){
+ const verts=[],idx=[];
+ const pushV=(x,y,z,nx,ny,nz,r,gg,b)=>{
+  const vi=verts.length/14;
+  const sx=Math.max(-32767,Math.min(32767,Math.round(x*1000)));
+  const sy=Math.max(-32767,Math.min(32767,Math.round(y*1000)));
+  const sz=Math.max(-32767,Math.min(32767,Math.round(z*1000)));
+  const l=Math.hypot(nx,ny,nz)||1;
+  const bnx=Math.max(-127,Math.min(127,Math.round(nx/l*127)));
+  const bny=Math.max(-127,Math.min(127,Math.round(ny/l*127)));
+  const bnz=Math.max(-127,Math.min(127,Math.round(nz/l*127)));
+  verts.push(sx&255,(sx>>8)&255, sy&255,(sy>>8)&255, sz&255,(sz>>8)&255, bnx&255,bny&255,bnz&255, r,gg,b, 0,0);
+  return vi;
+ };
+ const ellip=(cx,cy,cz,rx,ry,rz,col,st=8,sl=12)=>{
+  const base=verts.length/14;
+  for(let i=0;i<=st;i++){
+   const ph=Math.PI*i/st-Math.PI/2,cp=Math.cos(ph),sp=Math.sin(ph);
+   for(let j=0;j<=sl;j++){
+    const th=2*Math.PI*j/sl,ct=Math.cos(th),st2=Math.sin(th);
+    pushV(cx+rx*cp*ct,cy+ry*cp*st2,cz+rz*sp, cp*ct/rx,cp*st2/ry,sp/rz, col[0],col[1],col[2]);
+   }
+  }
+  const stride=sl+1;
+  for(let i=0;i<st;i++)for(let j=0;j<sl;j++){
+   const a=base+i*stride+j,b=a+stride;idx.push(a,a+1,b, a+1,b+1,b);
+  }
+ };
+ const cyl=(cx,cy,z0,z1,r0,r1,col,sl=12)=>{
+  const base=verts.length/14;
+  for(let i=0;i<=sl;i++){
+   const th=2*Math.PI*i/sl,ct=Math.cos(th),st2=Math.sin(th);
+   pushV(cx+r0*ct,cy+r0*st2,z0, ct,st2,0, col[0],col[1],col[2]);
+   pushV(cx+r1*ct,cy+r1*st2,z1, ct,st2,0, col[0],col[1],col[2]);
+  }
+  for(let i=0;i<sl;i++){const a=base+i*2;idx.push(a,a+2,a+1, a+1,a+2,a+3);}
+  const bot=pushV(cx,cy,z0,0,0,-1,col[0],col[1],col[2]),top=pushV(cx,cy,z1,0,0,1,col[0],col[1],col[2]);
+  for(let i=0;i<sl;i++){
+   const th1=2*Math.PI*i/sl,th2=2*Math.PI*(i+1)/sl;
+   const a=pushV(cx+r1*Math.cos(th1),cy+r1*Math.sin(th1),z1,0,0,1,col[0],col[1],col[2]);
+   const b=pushV(cx+r1*Math.cos(th2),cy+r1*Math.sin(th2),z1,0,0,1,col[0],col[1],col[2]);
+   idx.push(top,a,b);
+   const c=pushV(cx+r0*Math.cos(th1),cy+r0*Math.sin(th1),z0,0,0,-1,col[0],col[1],col[2]);
+   const d=pushV(cx+r0*Math.cos(th2),cy+r0*Math.sin(th2),z0,0,0,-1,col[0],col[1],col[2]);
+   idx.push(bot,d,c);
+  }
+ };
+ const skin=[250,214,178],shoe=[72,50,38],eye=[30,22,20],white=[252,250,242],cheek=[242,145,135],gold=[245,196,72];
+ const palettes={
+  barista:{coat:[248,242,226],apron:[124,68,38],hat:[254,252,246],hair:[92,52,32]},
+  bard:{coat:[42,74,132],apron:[214,76,52],hat:[196,46,42],hair:[48,32,26]},
+  guide:{coat:[34,98,148],apron:[246,244,234],hat:[246,248,252],hair:[134,88,46]},
+  tamer:{coat:[34,116,74],apron:[194,142,76],hat:[28,108,68],hair:[64,42,30]}
+ };
+ const pal=palettes[kind]||palettes.barista;
+ // Boots & legs
+ ellip(-.20,0,.16,.16,.20,.16,shoe,6,10);ellip(.20,0,.16,.16,.20,.16,shoe,6,10);
+ // Torso & apron/cloak
+ cyl(0,0,.22,1.02,.42,.34,pal.coat,14);
+ cyl(0,-.08,.26,.94,.39,.31,pal.apron,12);
+ // Belt / scarf
+ cyl(0,0,.64,.74,.40,.40,gold,12);
+ // Arms
+ ellip(-.48,-.04,.74,.14,.14,.28,pal.coat,6,10);ellip(.48,-.04,.74,.14,.14,.28,pal.coat,6,10);
+ ellip(-.48,-.08,.50,.11,.11,.11,skin,6,8);ellip(.48,-.08,.50,.11,.11,.11,skin,6,8);
+ // Head + hair + cute face (facing -Y so yaw=0 looks toward camera!)
+ ellip(0,0,1.44,.44,.42,.42,skin,8,14);
+ ellip(0,.08,1.52,.45,.40,.38,pal.hair,8,12);
+ ellip(-.16,-.37,1.46,.07,.06,.08,eye,5,8);ellip(.16,-.37,1.46,.07,.06,.08,eye,5,8);
+ ellip(-.14,-.41,1.49,.028,.028,.028,white,4,6);ellip(.18,-.41,1.49,.028,.028,.028,white,4,6);
+ ellip(-.26,-.33,1.35,.07,.04,.04,cheek,4,6);ellip(.26,-.33,1.35,.07,.04,.04,cheek,4,6);
+ // Signature hat & prop per role
+ if(kind==='barista'){
+  cyl(0,0,1.76,1.90,.36,.40,pal.hat,12);ellip(0,0,2.02,.42,.42,.24,pal.hat,6,12);
+  cyl(.50,-.24,.46,.72,.12,.14,white,10);cyl(.50,-.24,.66,.74,.11,.11,[108,58,28],8);
+ }else if(kind==='bard'){
+  ellip(.06,.04,1.84,.48,.46,.16,pal.hat,6,12);ellip(.38,.0,1.92,.14,.08,.08,gold,5,8);
+  ellip(-.14,-.40,.66,.26,.10,.30,[198,122,52],6,10);cyl(.16,-.36,.84,1.22,.05,.05,[112,64,32],8);
+ }else if(kind==='guide'){
+  cyl(0,0,1.78,1.96,.40,.46,pal.hat,12);cyl(0,0,1.74,1.82,.42,.42,[24,62,118],12);
+  ellip(0,-.42,.82,.14,.06,.14,gold,6,8);
+ }else{
+  cyl(0,0,1.76,1.84,.58,.58,pal.hat,14);cyl(0,0,1.82,2.14,.36,.28,pal.hat,12);
+  ellip(.36,.0,2.08,.08,.08,.24,gold,5,8);
+  ellip(.48,-.22,.56,.15,.15,.15,[224,52,48],6,10);
+ }
+ return {verts:new Uint8Array(verts),ix:new Uint32Array(idx)};
+}
+
+function initNpcMeshes27(){
+ if(!gl)return;
+ const g=gl;
+ for(const kind of ['barista','bard','guide','tamer']){
+  const k='npc_'+kind;if(GLcache[k])continue;
+  const {verts,ix}=buildNpcMesh27(kind);
+  const vao=g.createVertexArray(),buffers=[];g.bindVertexArray(vao);
+  for(const [type,data] of [[g.ARRAY_BUFFER,verts],[g.ELEMENT_ARRAY_BUFFER,ix]]){
+   const buf=g.createBuffer();buffers.push(buf);g.bindBuffer(type,buf);g.bufferData(type,data,g.STATIC_DRAW);
+  }
+  [[3,g.SHORT,false,0],[3,g.BYTE,true,6],[3,g.UNSIGNED_BYTE,true,9],[2,g.UNSIGNED_BYTE,false,12]].forEach(([len,t,n,o],i)=>{g.enableVertexAttribArray(i);g.vertexAttribPointer(i,len,t,n,14,o)});
+  GLcache[k]={vao,n:ix.length,buffers,used:performance.now(),...dimensions23(verts)};
+  g.bindVertexArray(null);
+ }
+}
+
+// ===== Map NPCs & Spanish Dialogue / Mini-Games =====
+const NPC_PROFILES27={
+ barista:{icon:'☕',role:'咖啡师',names:['玛丽亚','露西亚','卡门','安娜','苏菲亚']},
+ bard:{icon:'🎸',role:'吉他手',names:['巴勃罗','迭戈','马特奥','哈维尔','雨果']},
+ guide:{icon:'🧭',role:'向导',names:['费尔南多','伊莎贝尔','卡洛斯','艾琳娜','阿尔瓦罗']},
+ tamer:{icon:'🐾',role:'驯兽师',names:['莱奥','瓦伦蒂娜','尼古拉斯','克劳迪娅','马科斯']}
+};
+const CAFE_QA27=[
+ {es:'¡Hola! Bienvenido a la plaza. ¿Qué te pongo hoy?',zh:'你好！欢迎来到广场咖啡馆，今天想喝点什么？',ans:'Un café con leche, por favor.',opts:['Un café con leche, por favor.','Tengo veinte años.','La estación está lejos.'],exp:'点单标准表达：Un café con leche, por favor.（请给我一杯拿铁咖啡）。'},
+ {es:'¿Lo quieres frío o caliente?',zh:'你想要冰的还是热的？',ans:'Caliente, con un poco de azúcar.',opts:['Caliente, con un poco de azúcar.','Vivo en Madrid.','Son las tres de la tarde.'],exp:'Caliente（热的）+ con un poco de azúcar（加一点糖），非常地道。'},
+ {es:'¿Te apetece algo de comer con el café?',zh:'配咖啡想吃点什么吗？',ans:'Sí, un churro con chocolate.',opts:['Sí, un churro con chocolate.','Me llamo Pedro.','Hoy hace mucho viento.'],exp:'西班牙经典早餐：churro con chocolate（油条配热巧克力）！'},
+ {es:'Aquí tienes tu café. ¿Necesitas algo más?',zh:'这是你的咖啡，还需要别的吗？',ans:'No, gracias. ¿Cuánto es todo?',opts:['No, gracias. ¿Cuánto es todo?','Buenos días, profesor.','El gato es blanco.'],exp:'结账必会句：¿Cuánto es todo?（一共多少钱？）。'},
+ {es:'Son tres euros con cincuenta. ¿Pagas con tarjeta?',zh:'一共 3.5 欧元，刷卡支付吗？',ans:'Sí, con tarjeta, por favor.',opts:['Sí, con tarjeta, por favor.','Mi hermano trabaja aquí.','Voy al cine mañana.'],exp:'pagar con tarjeta（刷卡）/ en efectivo（付现金）。'},
+ {es:'¡Qué buen viaje llevas! ¿Cómo te encuentras?',zh:'旅途很精彩呀！你现在感觉怎么样？',ans:'Un poco cansado, pero muy contento.',opts:['Un poco cansado, pero muy contento.','La mesa es verde.','Necesito un pasaporte.'],exp:'estar cansado（累了）+ estar contento（很开心），情绪用 estar！'}
+];
+const GUIDE_LORE27={
+ 1:{es:'¡Bienvenido a la Puerta del Sol! Aquí está el Kilómetro Cero de toda España.',zh:'欢迎来到马德里太阳门广场！西班牙所有公路的「零公里」起点就在这里，旁边还有著名的熊与草莓树雕像。'},
+ 2:{es:'Barcelona huele a mar Mediterráneo y brilla con las obras de Gaudí.',zh:'巴塞罗那飘着地中海的海风，高迪的建筑与绵长海岸线让这座城市充满阳光活力。'},
+ 3:{es:'Toledo es la ciudad de las tres culturas, famosa por sus callejones y espadas.',zh:'托莱多是「三文化之城」，以迷宫般的古城小巷与传统锻剑工艺闻名。'},
+ 4:{es:'La Alhambra de Granada es un palacio lleno de fuentes, arcos y poesía árabe.',zh:'格拉纳达的阿尔罕布拉宫以庭院喷泉、拱廊与静谧的夜色花园著称。'},
+ 5:{es:'En Sevilla el sol brilla casi todo el año y el flamenco nace en cada plaza.',zh:'塞维利亚终年阳光炽热，每一座广场都流淌着弗拉门戈的吉他与掌声。'},
+ 6:{es:'Solo los entrenadores constantes superan el Gimnasio Real de Madrid.',zh:'只有持之以恒积累西语实力的训练师，才能征服马德里王者道馆。'},
+ 7:{es:'En la fachada de la Universidad de Salamanca se esconde una rana de piedra.',zh:'萨拉曼卡大学古老的立面上藏着一只小青蛙石雕——传说找到它考试就能顺利通过！'},
+ 8:{es:'El Panteón de Cervantes honra la lengua española y sus grandes historias.',zh:'塞万提斯万神殿致敬西班牙语与《堂吉诃德》的不朽传奇。'},
+ 9:{es:'¡Cuidado con los molinos de La Mancha! Don Quijote pensaba que eran gigantes.',zh:'拉曼恰的风车岭正是《堂吉诃德》大战风车巨人的名场面发生地。'},
+ 10:{es:'En primavera, las plazas de Sevilla huelen a azahar, la flor del naranjo.',zh:'每逢春天，塞维利亚的广场就弥漫着清甜的橙花（azahar）香气。'},
+ 11:{es:'Valencia es la tierra de la paella auténtica y las naranjas más dulces.',zh:'瓦伦西亚是正宗西班牙海鲜饭（paella）与香甜橙子的故乡。'},
+ 12:{es:'Desde el puerto de Málaga zarpan los barcos hacia el Mediterráneo.',zh:'马拉加帆船港是通往地中海与远海岛屿的重要起航枢纽。'},
+ 13:{es:'Leer un poco cada día abre las puertas de todo un mundo nuevo.',zh:'每天读几段地道西语，就能推开一个全新世界的大门。'},
+ 14:{es:'Escuchar sin miedo es el secreto para entender el español real.',zh:'大胆去听真实语速的西语，是练出母语语感的关键。'},
+ 15:{es:'En la Estación Eco cada sílaba y tilde cuenta.',zh:'在回声车站，每一个重音符号（tilde）都是精准表达的钥匙。'}
+};
+
+function buildNpcsForMap27(n){
+ if(n>15&&n<19)return []; // Keep timed activity islands focused on battles/Boss
+ const specs=n===1?[['barista',-4.2,-2.2],['bard',3.6,-2.1],['guide',-4.4,-4.2]]
+  :[2,3,5,7,10,12,19,22].includes(n)?[['barista',-3.4,-2.1],['tamer',3.2,-2.3]]
+  :[['guide',-3.3,-2.2],['bard',3.1,-2.1]];
+ return specs.map(([kind,x,y],i)=>{
+  let p=nearLand(x,y);
+  // Keep clear of portals & player spawn
+  if(entrances.some(e=>dist(e,p)<1.2)||dist(p,actor)<1.2)p=nearLand(x*.6,-2.4+i*.4);
+  const prof=NPC_PROFILES27[kind];
+  const nm=prof.names[(n+i*2)%prof.names.length];
+  return {kind,name:nm,role:prof.role,icon:prof.icon,x:p.x,y:p.y,dir:0,seed:n*3+i*7,map:n};
+ });
+}
+function npcDone27(np){
+ const st=ensureNpcStore27();
+ if(np.kind==='barista')return (st.heals[np.map]||0)>=2;
+ if(np.kind==='bard')return !!st.bards[np.map];
+ if(np.kind==='tamer')return st.tamer>=1;
+ return false;
+}
+function npcTagText27(np){
+ if(np.kind==='barista')return npcDone27(np)?'今日已满':'回血祝福';
+ if(np.kind==='bard')return npcDone27(np)?'已领奖':'3连挑战';
+ if(np.kind==='tamer')return npcDone27(np)?'明日再来':'5连亲密';
+ return '向导指路';
+}
+function npcSpotHtml27(np,idx){
+ return '<button class="npcSpot27 '+np.kind+(npcDone27(np)?' done':'')+'" data-npc="'+idx+'" onclick="npcWalk27('+idx+')" title="'+np.name+' · '+np.role+'"><span>'+np.icon+' '+np.name+' <em>'+npcTagText27(np)+'</em></span></button>';
+}
+function refreshNpcHud27(){
+ document.querySelectorAll('.npcSpot27').forEach((el,idx)=>{
+  const np=npcsHere27[idx];if(!np)return;
+  el.classList.toggle('done',npcDone27(np));
+  const em=el.querySelector('em');if(em)em.textContent=npcTagText27(np);
+ });
+ const hud=document.querySelector('#field .hud');
+ if(hud){
+  let pill=hud.querySelector('.npcBuffPill27');
+  const cnt=S.npc27?.buff||0;
+  if(cnt>0){
+   if(!pill){pill=document.createElement('div');pill.className='npcBuffPill27';hud.appendChild(pill);}
+   pill.textContent='☕ 满血护佑 · 剩 '+cnt+' 场';
+  }else if(pill)pill.remove();
+ }
+}
+function npcWalk27(idx){
+ if(!ready||!field||gameQ||appears||pop.firstChild)return;
+ const np=npcsHere27[idx];if(!np)return;
+ if(autoNav27.active)stopAutoNav27(false);
+ if(dist(np,actor)<1.35){openNpc27(idx);return;}
+ pendingNpc27=idx;
+ const dir=Math.atan2(actor.y-np.y,actor.x-np.x);
+ const stop=nearLand(np.x+Math.cos(dir)*.85,np.y+Math.sin(dir)*.85);
+ toward(stop.x,stop.y,0,true);
+}
+function openNpc27(idx){
+ const np=npcsHere27[idx];if(!np)return;
+ const st=ensureNpcStore27();
+ if(np.kind==='guide'){
+  const lore=GUIDE_LORE27[np.map]||{es:'¡Buen viaje por Iberia! Cada ciudad guarda nuevas palabras.',zh:'祝你在伊比利亚旅途愉快！每座城市都藏着新的西语宝藏。'};
+  const picks=np.map<=15?Array.from(new Set([...near(np.map),1,2,4,7,8])).filter(i=>i!==np.map&&i<=15).slice(0,6):[];
+  const navBtns=picks.length?'<h3>🧭 需要我带你自动寻路去哪里？</h3><div class="autoNavGrid27">'+picks.map(i=>{const steps=itinerary(np.map,i).length-1;return '<button type="button" onclick="startAutoNav27('+i+')"><span>'+pad(i)+' '+shortNames[i]+'</span><small>'+steps+'段 →</small></button>'}).join('')+'</div>':'';
+  dialog('<div class="npcHero27"><div class="npcAv27">🧭</div><div><b>'+np.name+' · 当地向导</b><small>'+labels[np.map]+' · 西班牙文化小贴士 & 免费自动寻路</small></div></div>'
+   +'<div class="npcQuote27"><div class="es27" lang="es">'+lore.es+'</div><div class="zh27">'+lore.zh+'</div><div style="margin-top:8px">'+btn("speakLocal('"+lore.es.replace(/'/g,"\\'")+"')",icon('audio',15)+' 朗读西语','blue audBtn25')+'</div></div>'
+   +navBtns+btn('shut()','谢谢向导，继续逛逛','full plain'));
+  return;
+ }
+ if(np.kind==='barista'){
+  const used=st.heals[np.map]||0,left=Math.max(0,2-used);
+  const sub=left>0?'答对 2 句咖啡馆西语情景对话，即可获得「☕ 满血护佑（下 3 场血量+15% & 开局+2灵感豆）」并回满通天塔残血！（今日剩 '+left+' 次，首胜另赠 召唤球+1）':'今天已经请你喝过两杯咖啡啦，明天再来聊西语吧！';
+  dialog('<div class="npcHero27"><div class="npcAv27">☕</div><div><b>'+np.name+' · 广场咖啡师</b><small>'+sub+'</small></div></div>'
+   +'<div class="npcQuote27"><div class="es27" lang="es">¡Hola! ¿Te apetece charlar un momento en español?</div><div class="zh27">嗨！要不要歇歇脚，用西语轻松聊两句？</div></div>'
+   +(left>0?btn('startNpcMini27('+idx+')','☕ 开始 2 题情景对话（免费祝福）','full blue'):'')
+   +btn('shut()','下次再来','full plain'));
+  return;
+ }
+ if(np.kind==='bard'){
+  const done=!!st.bards[np.map];
+  const sub=done?'你今天已经赢走这里的吉他手宝藏啦！仍可切磋练习西语，明日零点刷新奖励。':'连对 3 道西语快问，即可赢取随机补给（矿石 / 精铁 / 召唤球 / 风羽 / 🟢 绿万能碎片）！答错可重试。';
+  dialog('<div class="npcHero27"><div class="npcAv27">🎸</div><div><b>'+np.name+' · 游吟吉他手</b><small>'+sub+'</small></div></div>'
+   +'<div class="npcQuote27"><div class="es27" lang="es">¡Música y palabras! ¿Aceptas mi reto de tres preguntas?</div><div class="zh27">音乐与词汇！敢不敢接下我的三连西语挑战？</div></div>'
+   +btn('startNpcMini27('+idx+')',done?'🎸 趣味再练 3 题（无重复奖励）':'🎸 接受 3 连西语挑战（赢道具）','full blue')
+   +btn('shut()','稍后再来','full plain'));
+  return;
+ }
+ // tamer
+ const done=st.tamer>=1;
+ const sub=done?'今日的驯兽师特训奖励已领取，明天再来提升伙伴亲密度吧！':'连对 5 道西语进阶试炼，奖励 召唤球 ×2 + 当前伙伴（'+names[S.ally]+'）亲密度 +5！';
+ dialog('<div class="npcHero27"><div class="npcAv27">🐾</div><div><b>'+np.name+' · 流浪驯兽师</b><small>'+sub+'</small></div></div>'
+  +'<div class="npcQuote27"><div class="es27" lang="es">Un buen entrenador domina las palabras antes que a los monstruos.</div><div class="zh27">优秀的驯兽师在驯服怪兽之前，先驾驭语言。准备好了吗？</div></div>'
+  +btn('startNpcMini27('+idx+')',done?'🐾 免费切磋 5 题':'🐾 接受 5 连驯兽试炼（赢球 + 亲密度）','full blue')
+  +btn('shut()','先去准备','full plain'));
+}
+
+function drawNpcQuiz27(kind,total){
+ if(kind==='barista')return shuffle(CAFE_QA27).slice(0,total).map(c=>({es:c.es,zh:c.zh,ans:c.ans,opts:shuffle(c.opts),exp:c.exp,voice:c.es}));
+ const qs=[];
+ for(let i=0;i<total;i++){
+  const q=question(Math.min(12,Math.max(1,S.here)),((S.turns[S.here]||0)+Math.floor(Math.random()*120)+i*17));
+  qs.push({es:q.prompt,zh:q.tip||q.kind,ans:q.answer,opts:q.options,exp:q.explain||q.answer,voice:q.voice||''});
+ }
+ return qs;
+}
+function startNpcMini27(idx){
+ const np=npcsHere27[idx];if(!np)return;
+ const total=np.kind==='barista'?2:np.kind==='tamer'?5:3;
+ npcGame27={idx,np,step:0,total,qs:drawNpcQuiz27(np.kind,total),answered:false};
+ renderNpcMini27();
+}
+function renderNpcMini27(){
+ const g=npcGame27;if(!g)return;
+ const q=g.qs[g.step],np=g.np;
+ const audBtn=q.voice?btn("speakLocal('"+q.voice.replace(/'/g,"\\'")+"')",icon('audio',15)+' 朗读','blue audBtn25'):'';
+ dialog('<div class="npcHero27"><div class="npcAv27">'+np.icon+'</div><div><b>'+np.name+' · 第 '+(g.step+1)+' / '+g.total+' 题</b><small>不限时 · 连续答对全部题目即可领奖</small></div></div>'
+  +'<div class="npcQuote27"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div class="es27" lang="es">'+q.es+'</div>'+audBtn+'</div>'+(q.zh?'<div class="zh27">'+q.zh+'</div>':'')+'</div>'
+  +'<div class="answers '+(q.opts.length===3?'abc':'')+'">'+q.opts.map((v,i)=>'<button class="ans" onclick="answerNpc27('+i+')"><span>'+'ABCD'[i]+'</span>'+v+'</button>').join('')+'</div>'
+  +'<div id="npcFb27"></div>');
+ if(q.voice)speakLocal(q.voice);
+}
+function answerNpc27(i){
+ const g=npcGame27;if(!g||g.answered)return;
+ g.answered=true;const q=g.qs[g.step],ok=q.opts[i]===q.ans;
+ pop.querySelectorAll('.ans').forEach((b,j)=>{b.disabled=true;if(q.opts[j]===q.ans)b.classList.add('correct');else if(j===i)b.classList.add('wrong')});
+ if(!ok){
+  $('npcFb27').innerHTML='<div class="feedback bad">差一点！正确答案：'+q.ans+'<br>'+q.exp+'</div>'+btn('startNpcMini27('+g.idx+')','🔄 重新挑战','full blue')+btn('shut()','先告辞','full plain');
+  return;
+ }
+ if(g.step+1<g.total){
+  g.step++;
+  $('npcFb27').innerHTML='<div class="feedback good">答对了！'+q.exp+'</div>'+btn('npcNext27()','继续下一题（'+(g.step+1)+'/'+g.total+'）','full blue');
+  return;
+ }
+ // Won full streak!
+ const st=ensureNpcStore27(),np=g.np;let rewardMsg='';
+ if(np.kind==='barista'){
+  const prev=st.heals[np.map]||0;
+  if(prev<2){
+   st.heals[np.map]=prev+1;
+   st.buff=Math.min(6,(st.buff||0)+3);
+   if(S.tower&&S.tower.hp>0)S.tower.hp=healthValue();
+   rewardMsg='☕ 获得「满血护佑」（下 3 场血量 +15% & 开局 +2 灵感豆），通天塔体力已回满！';
+   if(prev===0){S.balls++;S.ore++;rewardMsg+='<br>🎁 首聊加赠：召唤球 +1 · 矿石 +1';}
+  }else rewardMsg='☕ 聊得很开心！今日祝福次数已达上限，明天再来喝咖啡。';
+ }else if(np.kind==='bard'){
+  if(!st.bards[np.map]){
+   st.bards[np.map]=1;
+   const roll=Math.random();
+   if(roll<.26){S.ore+=3;rewardMsg='⛏️ 矿石 +3';}
+   else if(roll<.50){S.iron+=2;rewardMsg='🔩 精铁 +2';}
+   else if(roll<.74){S.balls+=2;rewardMsg='🔴 召唤球 +2';}
+   else if(roll<.90){S.feathers++;rewardMsg='🪶 风羽 +1';}
+   else{S.wild++;rewardMsg='🟢 绿色万能碎片 +1';}
+   rewardMsg='🎸 3 连全对！吉他手赠予：'+rewardMsg;
+  }else rewardMsg='🎸 3 连全对！今日已领过本图吉他手奖励，明天再来赢道具。';
+ }else if(np.kind==='tamer'){
+  if(st.tamer<1){
+   st.tamer=1;S.balls+=2;S.loyal=S.loyal||{};S.loyal[S.ally]=(S.loyal[S.ally]||0)+5;
+   rewardMsg='🐾 5 连通关！获得：召唤球 +2 · '+names[S.ally]+' 亲密度 +5（当前 '+S.loyal[S.ally]+'）';
+  }else rewardMsg='🐾 5 连通关！今日驯兽师特训奖励已领取。';
+ }
+ save();dockUI();refreshNpcHud27();
+ $('npcFb27').innerHTML='<div class="feedback good">'+rewardMsg+'</div>'+btn('shut()','收下并继续冒险','full blue');
+}
+function npcNext27(){if(!npcGame27)return;npcGame27.answered=false;renderNpcMini27();}
+
+// ===== Cross-Map Auto-Path Controller =====
+function clickPortal27(x,y,id){
+ if(autoNav27.active)stopAutoNav27(false);
+ pendingNpc27=null;
+ toward(x,y,id);
+}
+function renderAutoNavHud27(){
+ const el=$('autoNavHud27');if(!el)return;
+ if(!autoNav27.active||!autoNav27.dest||S.here===autoNav27.dest){el.classList.add('hide');return;}
+ const rt=itinerary(S.here,autoNav27.dest),nh=rt[1];
+ el.classList.remove('hide');
+ el.innerHTML='<span>🧭 自动寻路 → '+shortNames[autoNav27.dest]+(nh?'（下一站 '+shortNames[nh]+' · 剩 '+(rt.length-1)+' 段）':'')+'</span><button type="button" onclick="stopAutoNav27(true)">取消</button>';
+}
+function startAutoNav27(dest){
+ if(!openStop(dest)||dest>15||gameQ)return;
+ if(dest===S.here){say('你已经在 '+labels[dest]+' 啦');return;}
+ const rt=itinerary(S.here,dest);
+ if(rt.length<2){say('暂无法规划到该地点的陆路');return;}
+ clearTimeout(autoNav27.timer);
+ autoNav27={active:true,dest,timer:0};
+ S.destination=dest;save();
+ if(!field){
+  clearPop();enter(S.here,'resume',rt[1]);
+ }else{
+  clearPop();markExit();renderAutoNavHud27();walkExit(rt[1]);
+ }
+}
+function stopAutoNav27(notify=false){
+ if(!autoNav27)autoNav27={active:false,dest:0,timer:0};
+ clearTimeout(autoNav27.timer);
+ const was=autoNav27.active;
+ autoNav27={active:false,dest:0,timer:0};
+ renderAutoNavHud27();
+ if(was&&notify)say('已取消自动寻路，切回手动控制');
+}
+
 </script></body></html>
