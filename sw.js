@@ -1,4 +1,4 @@
-const CACHE_NAME = 'spanish-workstation-a40slim-20261214-213340';
+const CACHE_NAME = 'spanish-workstation-a41slim-20261214-214548';
 const ASSET_CACHE = 'spanish-xijing-assets-v1';
 const CORE_PRECACHE = [
   './',
