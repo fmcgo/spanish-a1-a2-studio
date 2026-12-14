@@ -30,6 +30,13 @@
   let autoSpeak = true;
   let sending = false;
   let rec = null;
+  let mediaRec = null;
+  let mediaStream = null;
+  let mediaChunks = [];
+  let micCancelFlag = false;
+  let micTimerIv = null;
+  let micStartTs = 0;
+  let micState = 'idle'; // 'idle' | 'listening' | 'transcribing'
 
   const esc = s => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   const escJs = s => String(s || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/\n/g, ' ');
@@ -188,7 +195,11 @@
             class="px-3.5 py-2.5 rounded-2xl bg-[var(--primary)] text-[var(--primary-foreground)] font-extrabold text-xs cursor-pointer shrink-0">
             🎙️ 说西语
           </button>
-          <input id="oral-text-in" type="text" placeholder="点击左侧开口说西语，或直接输入西语发送（如：Hola, hoy hace buen tiempo）…"
+          <button type="button" id="oral-mic-cancel" onclick="window._oralCancelMic()"
+            class="hidden px-2.5 py-2.5 rounded-2xl bg-[var(--content)] border border-[var(--border)] text-xs font-bold text-[var(--muted-foreground)] hover:text-red-500 cursor-pointer shrink-0">
+            ✕ 取消
+          </button>
+          <input id="oral-text-in" type="text" placeholder="点左侧「说西语」开始录音，说完再点停止识别；也可直接打字…"
             class="flex-1 px-3.5 py-2.5 rounded-2xl bg-[var(--content)] border border-[var(--border)] text-sm g-es focus:outline-none focus:border-[var(--primary)]"
             onkeydown="if(event.key==='Enter')window._oralSend()" />
           <button type="button" onclick="window._oralSend()" ${sending ? 'disabled' : ''}
@@ -197,7 +208,7 @@
           </button>
         </div>
         <div id="oral-mic-hint" class="text-[11px] text-[var(--muted-foreground)]">
-          当前场景：<strong>${esc(sc.title)}（${esc(sc.es)}）</strong> · 每完成 1 轮对话 +10 统一经验并计入全站能力画像
+          当前场景：<strong>${esc(sc.title)}（${esc(sc.es)}）</strong> · 点「🎙️ 说西语」开始持续录音，说完再点一下自动识别并发送（本机 Whisper 离线识别，不依赖外网）
         </div>
       </div>
     `;
@@ -231,41 +242,156 @@
     }
   };
 
-  window._oralToggleMic = () => {
+  function setMicUi(mode, hintText) {
+    micState = mode;
     const btn = document.getElementById('oral-mic-btn');
+    const cxl = document.getElementById('oral-mic-cancel');
     const hint = document.getElementById('oral-mic-hint');
+    if (btn) {
+      btn.classList.toggle('oral-mic-rec', mode === 'listening');
+      btn.disabled = (mode === 'transcribing');
+      if (mode === 'idle') btn.textContent = '🎙️ 说西语';
+      else if (mode === 'transcribing') btn.textContent = '⏳ 识别中…';
+      else {
+        const sec = Math.max(0, Math.floor((Date.now() - micStartTs) / 1000));
+        btn.textContent = `🔴 正在听 ${sec}s（点此结束）`;
+      }
+    }
+    if (cxl) cxl.classList.toggle('hidden', mode !== 'listening');
+    if (hint && hintText) hint.textContent = hintText;
+  }
+
+  function cleanupMediaMic() {
+    if (micTimerIv) { clearInterval(micTimerIv); micTimerIv = null; }
+    if (mediaStream) {
+      try { mediaStream.getTracks().forEach(t => t.stop()); } catch (_) {}
+      mediaStream = null;
+    }
+    mediaRec = null;
+  }
+
+  window._oralCancelMic = () => {
+    micCancelFlag = true;
+    if (mediaRec && mediaRec.state !== 'inactive') {
+      try { mediaRec.stop(); } catch (_) {}
+    }
+    cleanupMediaMic();
+    if (rec) {
+      try { rec.abort(); } catch (_) {}
+      rec = null;
+    }
+    setMicUi('idle', '已取消本次录音。点击「🎙️ 说西语」可随时重新开始。');
+  };
+
+  window._oralToggleMic = async () => {
+    // 1. If already listening -> STOP & transcribe/send!
+    if (micState === 'listening') {
+      micCancelFlag = false;
+      if (mediaRec && mediaRec.state !== 'inactive') {
+        try { mediaRec.stop(); } catch (_) {}
+        return;
+      }
+      if (rec) {
+        try { rec.stop(); } catch (_) {}
+        return;
+      }
+      setMicUi('idle');
+      return;
+    }
+    if (micState === 'transcribing') return;
+
+    // 2. Prefer Local Whisper STT via MediaRecorder when talking to Mac local/LAN server (ZERO Chrome Google network error!)
+    const useLocalStt = !!(ollamaStatus.sttReady || location.hostname === '127.0.0.1' || location.hostname === 'localhost' || /^192\.168\.|^10\.|^172\./.test(location.hostname));
+    if (useLocalStt && navigator.mediaDevices && navigator.mediaDevices.getUserMedia && typeof MediaRecorder !== 'undefined') {
+      try {
+        mediaStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        mediaChunks = [];
+        micCancelFlag = false;
+        const mime = MediaRecorder.isTypeSupported('audio/webm;codecs=opus') ? 'audio/webm;codecs=opus'
+          : (MediaRecorder.isTypeSupported('audio/webm') ? 'audio/webm'
+          : (MediaRecorder.isTypeSupported('audio/mp4') ? 'audio/mp4' : ''));
+        mediaRec = mime ? new MediaRecorder(mediaStream, { mimeType: mime }) : new MediaRecorder(mediaStream);
+        mediaRec.ondataavailable = ev => { if (ev.data && ev.data.size > 0) mediaChunks.push(ev.data); };
+        mediaRec.onstop = async () => {
+          const blob = new Blob(mediaChunks, { type: (mediaRec && mediaRec.mimeType) || mime || 'audio/webm' });
+          cleanupMediaMic();
+          if (micCancelFlag || blob.size < 400) {
+            setMicUi('idle', micCancelFlag ? '已取消录音。' : '录音时间太短，请再点「🎙️ 说西语」大声说一句西语。');
+            return;
+          }
+          setMicUi('transcribing', '⏳ 本机 Whisper 正在识别你的西语发音…');
+          try {
+            const resp = await fetch('/api/oral/stt', {
+              method: 'POST',
+              headers: { 'Content-Type': blob.type || 'audio/webm' },
+              body: blob
+            });
+            const data = await resp.json();
+            if (data && data.ok && data.text) {
+              const inp = document.getElementById('oral-text-in');
+              if (inp) inp.value = data.text;
+              setMicUi('idle', `✅ 已识别西语：「${data.text}」`);
+              setTimeout(() => window._oralSend(), 220);
+            } else {
+              setMicUi('idle', '⚠️ 没听清西语内容，请靠近麦克风重试，或直接打字发送。');
+            }
+          } catch (e) {
+            setMicUi('idle', '⚠️ 本地语音识别服务暂不可用，请确认同步服务已启动或直接打字发送。');
+          }
+        };
+        micStartTs = Date.now();
+        mediaRec.start(250);
+        setMicUi('listening', '🎙️ 正在录音（持续录入你的西语）… 说完再点「🔴 正在听」自动识别发送，或点「✕ 取消」放弃。');
+        micTimerIv = setInterval(() => {
+          if (micState === 'listening') setMicUi('listening');
+        }, 500);
+        return;
+      } catch (err) {
+        cleanupMediaMic();
+        setMicUi('idle', `⚠️ 无法打开麦克风（${err && err.name ? err.name : '权限未开启'}）：请在浏览器地址栏允许麦克风权限。`);
+        return;
+      }
+    }
+
+    // 3. Fallback on pure static HTTPS (GitHub Pages): Continuous Web Speech API (stays listening until clicked again!)
     const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (!SR) {
-      if (hint) hint.textContent = '⚠️ 当前浏览器未开放 Web Speech API，请直接输入西语发送（桌面 Chrome / Safari 支持实时语音识别）。';
+      setMicUi('idle', '⚠️ 当前浏览器不支持网页麦克风识别，建议连家中 Wi-Fi 使用本机离线 Whisper 或直接打字。');
       return;
     }
-    if (rec) {
-      try { rec.stop(); } catch (_) {}
-      rec = null;
-      return;
-    }
+    micCancelFlag = false;
     rec = new SR();
     rec.lang = 'es-ES';
+    rec.continuous = true;
     rec.interimResults = true;
     rec.maxAlternatives = 1;
-    if (btn) { btn.classList.add('oral-mic-rec'); btn.textContent = '🔴 正在听…'; }
-    if (hint) hint.textContent = '🎙️ 请大声说西班牙语，说完停顿 1 秒将自动识别并填入输入框…';
+    micStartTs = Date.now();
+    setMicUi('listening', '🎙️ 正在持续听写西语… 说完再点「🔴 正在听」结束并发送，或点「✕ 取消」放弃。');
+    micTimerIv = setInterval(() => { if (micState === 'listening') setMicUi('listening'); }, 500);
     rec.onresult = ev => {
       const t = Array.from(ev.results).map(r => r[0].transcript).join(' ').trim();
       const inp = document.getElementById('oral-text-in');
       if (inp) inp.value = t;
-      if (ev.results[ev.results.length - 1].isFinal && t) {
-        setTimeout(() => window._oralSend(), 220);
-      }
     };
     rec.onerror = err => {
-      if (hint) hint.textContent = `⚠️ 麦克风提示（${err.error}）：可直接打字发送，或允许浏览器麦克风权限。`;
+      if (micTimerIv) { clearInterval(micTimerIv); micTimerIv = null; }
+      rec = null;
+      const msg = err.error === 'network'
+        ? '⚠️ 当前网页版 Chrome 语音服务受网络限制；在电脑本机/同Wi-Fi下会自动启用本机离线 Whisper 语音识别，或请使用 Safari / 直接打字。'
+        : `⚠️ 麦克风提示（${err.error}）：请允许浏览器麦克风权限或直接打字发送。`;
+      setMicUi('idle', msg);
     };
     rec.onend = () => {
-      if (btn) { btn.classList.remove('oral-mic-rec'); btn.textContent = '🎙️ 说西语'; }
+      if (micTimerIv) { clearInterval(micTimerIv); micTimerIv = null; }
+      const wasListening = (micState === 'listening');
       rec = null;
+      setMicUi('idle');
+      if (!micCancelFlag && wasListening) {
+        const inp = document.getElementById('oral-text-in');
+        if (inp && inp.value.trim()) setTimeout(() => window._oralSend(), 180);
+      }
     };
-    try { rec.start(); } catch (_) { rec = null; }
+    try { rec.start(); } catch (_) { rec = null; setMicUi('idle'); }
   };
 
   window._oralSend = async () => {
