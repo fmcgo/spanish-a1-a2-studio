@@ -678,6 +678,12 @@
       handleGameSavePush(d);
     } else if (d.type === 'GAME_REQUEST_CLOSE') {
       window.closeXijingPortal();
+    } else if (d.type === 'GAME_CLEAR_CACHE') {
+      if (typeof window.clearWorkstationPwaCaches === 'function') {
+        window.clearWorkstationPwaCaches();
+      } else {
+        location.reload();
+      }
     }
   });
 

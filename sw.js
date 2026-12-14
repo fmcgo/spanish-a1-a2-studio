@@ -1,14 +1,16 @@
-const CACHE_NAME = 'spanish-workstation-a41full-20261214-220648';
-const CORE_PRECACHE = [
+const CACHE_NAME = 'spanish-workstation-a42full-20261214-222101';
+const CRITICAL_PRECACHE = [
   './',
   './index.html',
   './spanish-learning-system.html',
   './manifest.json',
   './assets/ui_v18.css',
+  './data/v19_xijing_portal.js'
+];
+
+const OPTIONAL_PRECACHE = [
   './data/v18_ui_theme.js',
-  './data/v19_aula_curriculum.js',
   './data/v19_path_engine.js',
-  './data/v19_xijing_portal.js',
   './data/v20_unified_system.js',
   './data/v20_game_hall.js',
   './data/v20_oral_studio.js',
@@ -16,31 +18,14 @@ const CORE_PRECACHE = [
   './data/v21_unified_memory.js',
   './data/v22_adaptive_placement.js',
   './data/v14_antiai_timer.js',
-  './data/v10_rank_and_loop.js',
-  './data/v20_atlas_20domains.json',
-  './data/v21_word_img_map.json',
-  './data/v19_pillars_A1.json',
-  './data/v19_pillars_A2.json',
-  './data/v19_a1_unit_bank.json',
-  './games/xijing_a1.html'
-];
-
-const CRITICAL_PRECACHE = [
-  './',
-  './index.html',
-  './spanish-learning-system.html',
-  './manifest.json',
-  './assets/ui_v18.css',
-  './data/v19_xijing_portal.js',
-  './games/xijing_a1.html'
+  './data/v10_rank_and_loop.js'
 ];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then(async (cache) => {
       await Promise.all(CRITICAL_PRECACHE.map((url) => cache.add(url)));
-      const optional = CORE_PRECACHE.filter((u) => !CRITICAL_PRECACHE.includes(u));
-      await Promise.allSettled(optional.map((url) => cache.add(url)));
+      await Promise.allSettled(OPTIONAL_PRECACHE.map((url) => cache.add(url)));
       await self.skipWaiting();
     })
   );
@@ -62,7 +47,7 @@ self.addEventListener('fetch', (event) => {
 
   const cleanUrl = url.origin + url.pathname;
 
-  // 1. Original full 3D games/xijing_a1.html: Cache-First by normalized pathname (single copy, instant load, zero 2x quota blowup)
+  // 1. Full 3D original games/xijing_a1.html: Cache-First by normalized pathname, quota-safe put
   if (url.pathname.endsWith('/games/xijing_a1.html')) {
     event.respondWith(
       caches.open(CACHE_NAME).then((cache) =>
@@ -71,7 +56,7 @@ self.addEventListener('fetch', (event) => {
           return fetch(req).then((res) => {
             if (res && res.status === 200) {
               const cp = res.clone();
-              cache.put(cleanUrl, cp);
+              cache.put(cleanUrl, cp).catch(() => {});
             }
             return res;
           });
@@ -81,7 +66,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // 2. Static images / fonts: Cache-First
+  // 2. Static images / fonts: Cache-First, quota-safe put
   const isImmutableMedia = /\.(webp|png|jpg|jpeg|svg|woff2?)$/i.test(url.pathname);
   if (isImmutableMedia) {
     event.respondWith(
@@ -91,7 +76,7 @@ self.addEventListener('fetch', (event) => {
           return fetch(req).then((res) => {
             if (res && res.status === 200) {
               const cp = res.clone();
-              cache.put(cleanUrl, cp);
+              cache.put(cleanUrl, cp).catch(() => {});
             }
             return res;
           });
@@ -106,7 +91,7 @@ self.addEventListener('fetch', (event) => {
     fetch(req).then((res) => {
       if (res && res.status === 200) {
         const cp = res.clone();
-        caches.open(CACHE_NAME).then((c) => c.put(cleanUrl, cp));
+        caches.open(CACHE_NAME).then((c) => c.put(cleanUrl, cp).catch(() => {}));
       }
       return res;
     }).catch(() =>
