@@ -33,7 +33,7 @@
   function ensureWordImgMap() {
     if (wordImgMapCache || wordImgMapLoading) return;
     wordImgMapLoading = true;
-    fetch('./data/v21_word_img_map.json?v=v22-20261214-083004').then(r => r.ok ? r.json() : {}).then(d => {
+    fetch('./data/v21_word_img_map.json?v=v22-20261214-083213').then(r => r.ok ? r.json() : {}).then(d => {
       wordImgMapCache = d || {};
       if (document.getElementById('v21-memory-unified')) window.renderV21UnifiedMemory();
     }).catch(() => { wordImgMapCache = {}; });
@@ -87,12 +87,28 @@
 
   window.isInUnifiedMemory = function (es) {
     const pool = ensurePool();
-    return !!pool[makeId(es)];
+    const it = pool[makeId(es)];
+    return !!(it && !it._deleted);
   };
 
   window.getScientificVocabCount = function () {
     const pool = ensurePool();
-    return Object.values(pool).filter(it => it && isValidSpanishFront(it.es) && ((it.stage >= 3 && !it.isMistake) || it.instantMastered)).length;
+    return Object.values(pool).filter(it => it && !it._deleted && isValidSpanishFront(it.es) && ((it.stage >= 3 && !it.isMistake) || it.instantMastered)).length;
+  };
+
+  window.removeWordFromUnifiedMemory = function (es, silent) {
+    if (!es) return false;
+    const pool = ensurePool();
+    const id = makeId(es);
+    const prev = pool[id];
+    if (!prev || prev._deleted) return false;
+    pool[id] = { id, es: prev.es || String(es).trim(), _deleted: true, updatedAt: Date.now() };
+    if (activeCardId === id) { activeCardId = null; revealed = false; }
+    if (typeof saveState === 'function') saveState();
+    if (!silent && typeof window.showXpFloat === 'function') {
+      window.showXpFloat(`↩️ 已取消加入每日记忆：${es}`);
+    }
+    return true;
   };
 
   // Global entry point: ANY module (口语陪练 / 百科图鉴 / 闯关 / 错题排雷战) pushes Spanish items straight here!
@@ -105,6 +121,7 @@
     pool[id] = {
       id,
       es: String(item.es).trim(),
+      _deleted: false,
       zh: String(item.zh || (prev && prev.zh) || '').trim(),
       kind: item.kind || (prev && prev.kind) || '单词',
       level: item.level || (prev && prev.level) || 'A1',
@@ -202,7 +219,7 @@
     Object.keys(pool).forEach(k => {
       if (!pool[k] || !isValidSpanishFront(pool[k].es)) delete pool[k];
     });
-    const all = Object.values(pool);
+    const all = Object.values(pool).filter(it => it && !it._deleted);
     const filtered = all.filter(it => {
       if (kindFilter !== 'all' && it.kind !== kindFilter) return false;
       const isDue = (it.dueAt || 0) <= now;
@@ -245,7 +262,7 @@
     }
 
     const pool = ensurePool();
-    const all = Object.values(pool).filter(x => x && isValidSpanishFront(x.es));
+    const all = Object.values(pool).filter(x => x && !x._deleted && isValidSpanishFront(x.es));
     const now = Date.now();
     const mistakeDueCnt = all.filter(x => x.isMistake && (x.dueAt || 0) <= now).length;
     const dueCnt = all.filter(x => (x.dueAt || 0) <= now).length;
@@ -467,10 +484,38 @@
       }
     }
 
-    function triggerLP(card) {
+    function applyCardMemVisual(card, saved) {
+      if (!card) return;
+      card.style.borderColor = saved ? '#16a34a' : '';
+      card.style.boxShadow = saved ? '0 0 0 2px rgba(22,163,74,0.32)' : '';
+      const badge = card.querySelector('.lp-badge');
+      if (badge) {
+        badge.textContent = saved ? '✓ 已记' : '+ 记';
+        badge.className = saved
+          ? 'lp-badge px-2 py-1 rounded-lg border text-[11px] font-bold cursor-pointer transition bg-green-500/15 border-green-600/45 text-green-700'
+          : 'lp-badge px-2 py-1 rounded-lg border text-[11px] font-bold cursor-pointer transition bg-[var(--card)] border-[var(--border)] hover:border-[var(--primary)] text-[var(--foreground)]';
+      }
+      const addBtn = card.querySelector('button[onclick*="_v21AtlasAddMem"]');
+      if (addBtn) {
+        addBtn.textContent = saved ? '✓ 已在每日记忆（再点取消）' : '+ 加入每日记忆';
+        addBtn.style.background = saved ? 'rgba(22,163,74,0.16)' : '';
+        addBtn.style.borderColor = saved ? 'rgba(22,163,74,0.55)' : '';
+        addBtn.style.color = saved ? '#15803d' : '';
+      }
+      if (saved) setTimeout(() => { card.style.boxShadow = ''; }, 700);
+    }
+
+    function triggerLP(card, allowToggleOff) {
       if (!card || !card.dataset) return;
       const es = card.dataset.lpEs || '';
       if (!es) return;
+      const already = window.isInUnifiedMemory && window.isInUnifiedMemory(es);
+      if (already && allowToggleOff) {
+        window.removeWordFromUnifiedMemory(es, false);
+        if (typeof playSfx === 'function') playSfx('jump');
+        applyCardMemVisual(card, false);
+        return;
+      }
       const zh = card.dataset.lpZh || '';
       const level = card.dataset.lpLvl || 'A1';
       const kind = card.dataset.lpKind || '单词';
@@ -482,31 +527,17 @@
         window.addWordToUnifiedMemory({ es, zh, level, kind, source, ex, exZh, img }, true);
       }
       if (typeof window.showXpFloat === 'function') {
-        window.showXpFloat(`📌 已长按收入每日记忆：${es}`);
+        window.showXpFloat(`📌 已收入每日记忆：${es}`);
       }
       if (typeof playSfx === 'function') playSfx('ok');
       if (navigator.vibrate) { try { navigator.vibrate(25); } catch (_) {} }
-      card.style.borderColor = '#16a34a';
-      card.style.boxShadow = '0 0 0 2px rgba(22,163,74,0.32)';
-      const badge = card.querySelector('.lp-badge');
-      if (badge) {
-        badge.textContent = '✓ 已记';
-        badge.className = 'lp-badge px-2 py-1 rounded-lg border text-[11px] font-bold cursor-pointer transition bg-green-500/15 border-green-600/45 text-green-700';
-      }
-      const addBtn = card.querySelector('button[onclick*="_v21AtlasAddMem"]');
-      if (addBtn) {
-        addBtn.textContent = '✅ 已加入每日记忆';
-        addBtn.style.background = 'rgba(22,163,74,0.16)';
-        addBtn.style.borderColor = 'rgba(22,163,74,0.55)';
-        addBtn.style.color = '#15803d';
-      }
-      setTimeout(() => { card.style.boxShadow = ''; }, 900);
+      applyCardMemVisual(card, true);
     }
 
-    // 1-click desktop/mobile button handler sharing the exact same card dataset!
+    // 1-click desktop/mobile button handler: click once = save, click again = cancel/unsave!
     window._v22QuickAddCard = function (btn) {
       const card = btn && btn.closest('.lp-mem-card[data-lp-es]');
-      if (card) triggerLP(card);
+      if (card) triggerLP(card, true);
     };
 
     document.addEventListener('pointerdown', (e) => {
@@ -522,7 +553,7 @@
       timer = setTimeout(() => {
         const target = activeCard;
         clearLP();
-        triggerLP(target);
+        triggerLP(target, true);
       }, 450);
     }, { passive: true });
 

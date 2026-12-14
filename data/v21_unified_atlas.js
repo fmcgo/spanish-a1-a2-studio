@@ -136,7 +136,7 @@
   async function ensureData() {
     if (atlasData) return atlasData;
     try {
-      const r = await fetch('data/v20_atlas_20domains.json?v=v22-20261214-083004');
+      const r = await fetch('data/v20_atlas_20domains.json?v=v22-20261214-083213');
       if (r.ok) atlasData = await r.json();
     } catch (_) {}
     return atlasData;
@@ -405,11 +405,22 @@
   window._v21OnlyImg = f => { onlyImg = !!f; pageLimit = 48; window.renderV21UnifiedAtlas(); };
   window._v21AtlasMore = () => { pageLimit += 48; window.renderV21UnifiedAtlas(); };
   window._v21AtlasAddMem = (btn, es, zh, lvl, catLbl, img) => {
+    const already = window.isInUnifiedMemory && window.isInUnifiedMemory(es);
+    if (already && typeof window.removeWordFromUnifiedMemory === 'function') {
+      window.removeWordFromUnifiedMemory(es, false);
+      if (btn) {
+        btn.textContent = '+ 加入每日记忆';
+        btn.style.background = ''; btn.style.borderColor = ''; btn.style.color = '';
+        btn.className = 'w-full py-1.5 rounded-xl border text-[11px] font-bold cursor-pointer transition bg-[var(--content)] border-[var(--border)] hover:border-[var(--primary)]';
+      }
+      if (typeof playSfx === 'function') playSfx('jump');
+      return;
+    }
     if (typeof window.addWordToUnifiedMemory === 'function') {
       window.addWordToUnifiedMemory({ es, zh, level: lvl, kind: '单词', source: '百科图鉴·' + catLbl, img }, false);
     }
     if (btn) {
-      btn.textContent = '✅ 已加入每日记忆';
+      btn.textContent = '✓ 已记（再点取消）';
       btn.className = 'w-full py-1.5 rounded-xl border text-[11px] font-bold cursor-pointer transition bg-green-500/15 border-green-600/45 text-green-700';
     }
     if (typeof playSfx === 'function') playSfx('ok');
