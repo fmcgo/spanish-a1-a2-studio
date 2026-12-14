@@ -24,6 +24,7 @@
   let isOpen = false;
   let readyTimer = null;
   let slowTimer = null;
+  let downloadAbort = null;
   let gameReadyReceived = false;
   let tickTimer = null;
   let tickCounter = 0;
@@ -514,6 +515,122 @@
     }
   }
 
+  function setVeilProgress(pct, label, sub) {
+    const bar = document.getElementById('v19-prog-fill');
+    const txt = document.getElementById('v19-prog-text');
+    const st = document.getElementById('v19-veil-status');
+    if (bar && typeof pct === 'number') {
+      bar.style.animation = 'none';
+      bar.style.transform = 'none';
+      bar.style.width = Math.max(2, Math.min(100, pct)).toFixed(1) + '%';
+      bar.style.background = 'linear-gradient(90deg, #f59e0b, #fde047)';
+    }
+    if (txt && label != null) txt.textContent = label;
+    if (st && sub != null) st.innerHTML = sub;
+  }
+
+  async function findActiveSwCacheName() {
+    if (typeof caches === 'undefined') return null;
+    try {
+      const keys = await caches.keys();
+      const ws = keys.filter(k => k.startsWith('spanish-workstation-')).sort();
+      return ws.length ? ws[ws.length - 1] : null;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  async function startGameLoadWithProgress(urlToLoad, revealFn) {
+    if (!iframeEl || !isOpen) return;
+    const isLan = /^(localhost|127\.|10\.|192\.168\.|172\.)/.test(location.hostname);
+    const absUrl = new URL(urlToLoad, location.href);
+    const cleanUrl = absUrl.origin + absUrl.pathname;
+
+    // 1. Local / LAN opens in ~20ms -> load iframe directly
+    if (isLan) {
+      setVeilProgress(85, '局域网高速直连中…', null);
+      iframeEl.src = urlToLoad;
+      return;
+    }
+
+    // 2. Already cached in active Service Worker CacheStorage -> instant load!
+    const cacheName = await findActiveSwCacheName();
+    if (cacheName) {
+      try {
+        const c = await caches.open(cacheName);
+        const hit = await c.match(cleanUrl);
+        if (hit) {
+          setVeilProgress(95, '⚡ 已命中本地缓存，正在启动 3D 引擎…', null);
+          iframeEl.src = urlToLoad;
+          return;
+        }
+      } catch (_) {}
+    }
+
+    // 3. First download over remote network: stream with REAL MB / % / speed progress bar!
+    if (typeof fetch === 'function' && typeof ReadableStream !== 'undefined') {
+      if (downloadAbort) { try { downloadAbort.abort(); } catch (_) {} }
+      downloadAbort = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      const tStart = performance.now();
+      let lastPaint = 0;
+      let loadedBytes = 0;
+      try {
+        setVeilProgress(3, '正在连接服务器拉取原版完整 3D 游戏…', '首次加载需一次性下载完整 3D 资源（下完自动缓存，下次秒开），请勿中途刷新');
+        const res = await fetch(urlToLoad, { signal: downloadAbort ? downloadAbort.signal : undefined });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const hdrLen = Number(res.headers.get('Content-Length') || 0);
+        // Note: res.body delivers decompressed bytes (~23.2 MB after stripping dead PNGs), while Content-Length may be gzipped (~16.4 MB)
+        const estTotal = Math.max(hdrLen, 24300000);
+        if (res.body && typeof res.body.getReader === 'function') {
+          const reader = res.body.getReader();
+          const chunks = [];
+          while (true) {
+            const { done, value } = await reader.read();
+            if (done) break;
+            if (!isOpen) { try { reader.cancel(); } catch (_) {} return; }
+            if (value) {
+              chunks.push(value);
+              loadedBytes += value.byteLength;
+              const now = performance.now();
+              if (now - lastPaint > 90) {
+                lastPaint = now;
+                const elapsedSec = Math.max(0.2, (now - tStart) / 1000);
+                const kbps = loadedBytes / 1024 / elapsedSec;
+                const speedStr = kbps >= 1024 ? (kbps / 1024).toFixed(1) + ' MB/s' : Math.round(kbps) + ' KB/s';
+                const mbDone = (loadedBytes / 1048576).toFixed(1);
+                const mbEst = (Math.max(estTotal, loadedBytes) / 1048576).toFixed(1);
+                const pct = Math.min(97, (loadedBytes / Math.max(estTotal, loadedBytes * 1.03)) * 100);
+                setVeilProgress(pct, `正在下载原版 3D · ${mbDone} / ${mbEst} MB (${Math.round(pct)}%) · ${speedStr}`, null);
+              }
+            }
+          }
+          if (!isOpen) return;
+          setVeilProgress(99, '✅ 下载完成，正在写入本地缓存并启动 3D…', null);
+          const blob = new Blob(chunks, { type: 'text/html; charset=utf-8' });
+          if (cacheName) {
+            try {
+              const c = await caches.open(cacheName);
+              await c.put(cleanUrl, new Response(blob, { status: 200, headers: { 'Content-Type': 'text/html; charset=utf-8' } }));
+            } catch (_) {}
+          }
+          if (iframeEl && isOpen) iframeEl.src = urlToLoad;
+          return;
+        }
+      } catch (err) {
+        if (!isOpen || (err && err.name === 'AbortError')) return;
+        const st = document.getElementById('v19-veil-status');
+        const act = document.getElementById('v19-veil-actions');
+        setVeilProgress(0, '❌ 网络下载中断（' + (err && err.message ? err.message : '连接超时') + '）', '请检查网络后点击下方「重新加载游戏」重试');
+        if (st) st.innerHTML = '请检查手机/电脑网络后点击下方重试；若在家里同 WiFi，推荐直接用 Mac 局域网地址 0.3 秒秒开！';
+        if (act) act.style.display = 'flex';
+        return;
+      }
+    }
+
+    // Fallback when ReadableStream is unavailable
+    if (iframeEl && isOpen) iframeEl.src = urlToLoad;
+  }
+
   function launchPortalNow() {
     injectPortalStyles();
     if (isOpen) return;
@@ -532,11 +649,12 @@
       <div id="v19-xijing-veil">
         <div class="v19-compass-emblem">🧭</div>
         <div style="font-size:22px;font-weight:900;letter-spacing:0.06em;">口袋西语 · 西境漫游</div>
-        <div id="v19-veil-status" style="font-size:12px;opacity:0.84;max-width:340px;line-height:1.6;">
+        <div id="v19-veil-status" style="font-size:12px;opacity:0.86;max-width:340px;line-height:1.6;">
           共通能力等级 <strong>${prof.cefrLevel} · T${prof.tier}</strong> 已同步 · 局内 RPG 经验独立结算<br/>
           当前点卡剩余 <strong>${formatTime(getPointSeconds())}</strong>（退出即暂停计时）
         </div>
-        <div class="v19-shimmer-bar"><i></i></div>
+        <div class="v19-shimmer-bar" style="width:240px;height:7px;"><i id="v19-prog-fill"></i></div>
+        <div id="v19-prog-text" style="font-size:12px;font-weight:800;color:#fde68a;font-variant-numeric:tabular-nums;">正在准备启动…</div>
         <div id="v19-veil-actions" style="display:none;margin-top:8px;gap:10px;align-items:center;justify-content:center;">
           <button type="button" class="v19-portal-btn" onclick="window.retryXijingPortal()">🔄 重新加载游戏</button>
           <button type="button" class="v19-portal-btn" onclick="window.closeXijingPortal()">← 返回工作站</button>
@@ -554,7 +672,7 @@
           <span style="opacity:0.8;font-size:10px">+续费</span>
         </button>
       </div>
-      <iframe id="v19-xijing-frame" src="${GAME_URL}" allow="autoplay; microphone" loading="eager" title="口袋西语 · 西境漫游"></iframe>
+      <iframe id="v19-xijing-frame" allow="autoplay; microphone" loading="eager" title="口袋西语 · 西境漫游"></iframe>
     `;
     document.body.appendChild(portalEl);
     iframeEl = document.getElementById('v19-xijing-frame');
@@ -572,7 +690,7 @@
     };
     if (iframeEl) {
       iframeEl.addEventListener('load', () => {
-        if (!isOpen) return;
+        if (!isOpen || !iframeEl.getAttribute('src') || iframeEl.src === 'about:blank') return;
         runFullA23Handshake();
         clearTimeout(readyTimer);
         readyTimer = setTimeout(() => {
@@ -581,39 +699,40 @@
           } else {
             const st = document.getElementById('v19-veil-status');
             const act = document.getElementById('v19-veil-actions');
-            if (st) st.innerHTML = '游戏脚本尚未完成初始化（可能是弱网或浏览器内存不足）<br/>请点下方「重新加载游戏」重试';
+            if (st) st.innerHTML = '游戏脚本尚未完成初始化（可能是浏览器内存紧张）<br/>请点下方「重新加载游戏」重试';
             if (act) act.style.display = 'flex';
           }
-        }, 700);
+        }, 900);
       });
     }
     clearTimeout(readyTimer);
     clearTimeout(slowTimer);
+    // Generous 45s safety guard (never interrupts normal 25s remote first download!)
     slowTimer = setTimeout(() => {
       if (!portalEl || !isOpen || portalEl.classList.contains('ready')) return;
       if (gameReadyReceived || isIframeDomReady(iframeEl)) {
         reveal(true);
         return;
       }
-      const st = document.getElementById('v19-veil-status');
       const act = document.getElementById('v19-veil-actions');
-      if (st) st.innerHTML = '正在加载游戏核心资源，当前网络稍慢…<br/>如长时间未进入可点击下方重试';
       if (act) act.style.display = 'flex';
-    }, 6000);
+    }, 45000);
+
+    startGameLoadWithProgress(GAME_URL, reveal);
   }
 
   window.retryXijingPortal = function () {
     if (!portalEl || !isOpen || !iframeEl) return;
     gameReadyReceived = false;
     portalEl.classList.remove('ready');
-    const st = document.getElementById('v19-veil-status');
     const act = document.getElementById('v19-veil-actions');
-    if (st) st.innerHTML = '正在重新加载口袋西语…';
     if (act) act.style.display = 'none';
+    setVeilProgress(2, '正在重新下载完整 3D 游戏…', '请保持网络畅通，下载完成后会自动进入');
+    if (downloadAbort) { try { downloadAbort.abort(); } catch (_) {} downloadAbort = null; }
     teardownIframe(iframeEl);
     setTimeout(() => {
       if (!iframeEl || !isOpen) return;
-      iframeEl.src = GAME_URL + (GAME_URL.includes('?') ? '&' : '?') + '_r=' + Date.now();
+      startGameLoadWithProgress(GAME_URL + (GAME_URL.includes('?') ? '&' : '?') + '_r=' + Date.now());
     }, 120);
   };
 
@@ -629,6 +748,7 @@
     if (!isOpen || !portalEl) return;
     isOpen = false;
     gameReadyReceived = false;
+    if (downloadAbort) { try { downloadAbort.abort(); } catch (_) {} downloadAbort = null; }
     stopPointTimer();
     clearTimeout(readyTimer);
     clearTimeout(slowTimer);
