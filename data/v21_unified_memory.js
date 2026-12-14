@@ -37,14 +37,14 @@
   function ensureWordImgMap() {
     if (!wordImgMapCache && !wordImgMapLoading) {
       wordImgMapLoading = true;
-      fetch('./data/v21_word_img_map.json?v=v22-20261214-083610').then(r => r.ok ? r.json() : {}).then(d => {
+      fetch('./data/v21_word_img_map.json?v=v22-20261214-084005').then(r => r.ok ? r.json() : {}).then(d => {
         wordImgMapCache = d || {};
         if (document.getElementById('v21-memory-unified')) window.renderV21UnifiedMemory();
       }).catch(() => { wordImgMapCache = {}; });
     }
     if (!atlasPoolCache && !atlasPoolLoading) {
       atlasPoolLoading = true;
-      fetch('./data/v20_atlas_20domains.json?v=v22-20261214-083610').then(r => r.ok ? r.json() : { items: [] }).then(d => {
+      fetch('./data/v20_atlas_20domains.json?v=v22-20261214-084005').then(r => r.ok ? r.json() : { items: [] }).then(d => {
         atlasPoolCache = (d && Array.isArray(d.items)) ? d.items.filter(x => x && x.es && x.zh && x.img) : [];
         if (document.getElementById('v21-memory-unified')) window.renderV21UnifiedMemory();
       }).catch(() => { atlasPoolCache = []; });
@@ -70,31 +70,31 @@
 
   function buildBaicizhanQuiz(cur, desiredMode) {
     const img = resolveCardImg(cur);
-    const hasZh = !!(cur && cur.zh && cur.zh.trim());
+    const hasCleanZh = isCleanVocabGloss(cur && cur.zh);
+    const isSingleWord = cur && cur.kind === '单词' && String(cur.es || '').trim().split(/\s+/).length <= 3;
     let mode = desiredMode;
     if (mode === 'bcz_mix') {
-      if (img && hasZh) {
-        // Deterministic alternating by card hash + stage so it mixes both cleanly!
+      if (img && hasCleanZh && isSingleWord) {
         const h = (cur.id.charCodeAt(cur.id.length - 1) + (cur.stage || 0)) % 2;
         mode = h === 0 ? 'bcz_img' : 'bcz_zh';
-      } else if (hasZh) {
+      } else if (hasCleanZh) {
         mode = 'bcz_zh';
       } else {
         mode = 'flash';
       }
     }
-    if (mode === 'bcz_img' && !img) mode = hasZh ? 'bcz_zh' : 'flash';
-    if (mode === 'bcz_zh' && !hasZh) mode = 'flash';
+    if (mode === 'bcz_img' && !img) mode = hasCleanZh ? 'bcz_zh' : 'flash';
+    if (mode === 'bcz_zh' && !hasCleanZh) mode = 'flash';
     if (mode === 'flash') return { cardId: cur.id, mode: 'flash', opts: [], pickedIdx: -1, isCorrect: false };
 
-    const srcPool = (atlasPoolCache && atlasPoolCache.length >= 20) ? atlasPoolCache : Object.values(ensurePool()).filter(x => x && !x._deleted && x.zh);
+    const srcPool = (atlasPoolCache && atlasPoolCache.length >= 20) ? atlasPoolCache : Object.values(ensurePool()).filter(x => x && !x._deleted && isCleanVocabGloss(x.zh));
     const curKey = normWordKey(cur.es);
     const curZhNorm = String(cur.zh || '').trim();
     const usedImgs = new Set(img ? [img] : []);
     const usedZhs = new Set(curZhNorm ? [curZhNorm] : []);
     const distractors = [];
     let guard = 0;
-    while (distractors.length < 3 && guard < 180 && srcPool.length > 4) {
+    while (distractors.length < 3 && guard < 220 && srcPool.length > 4) {
       guard++;
       const cand = srcPool[Math.floor(Math.random() * srcPool.length)];
       if (!cand || normWordKey(cand.es) === curKey) continue;
@@ -105,7 +105,7 @@
         usedImgs.add(cImg);
         distractors.push({ es: cand.es, zh: cZh, img: cImg, correct: false });
       } else {
-        if (!cZh || usedZhs.has(cZh)) continue;
+        if (!isCleanVocabGloss(cZh) || cZh.length > 10 || usedZhs.has(cZh)) continue;
         usedZhs.add(cZh);
         distractors.push({ es: cand.es, zh: cZh, img: cImg, correct: false });
       }
@@ -124,13 +124,22 @@
     return state.v21MemoryPool;
   }
 
-  // Strictly enforce Spanish-only front cards (NO Chinese prompts like "……怎么说？" on card front!)
+  // Strictly enforce Spanish-only front cards (ZERO Chinese characters allowed on card front!)
   function isValidSpanishFront(es) {
     const s = String(es || '').trim();
     if (s.length < 2) return false;
+    if (/[\u4e00-\u9fff]/.test(s)) return false;
     const latin = (s.match(/[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]/g) || []).length;
-    const cjk = (s.match(/[\u4e00-\u9fff]/g) || []).length;
-    return latin >= 2 && latin >= cjk;
+    return latin >= 2;
+  }
+
+  // Strictly validate whether a Chinese string is a clean concise gloss suitable for 4-choice Baicizhan options
+  function isCleanVocabGloss(zh) {
+    const z = String(zh || '').trim();
+    if (!z || z.length > 14) return false;
+    if (!/[\u4e00-\u9fff]/.test(z)) return false;
+    if (/(补全|____|看实拍图|【|如何用|对应哪一条|用哪个|还是|动词变位：|翻译：|怎么说|\?|？)/.test(z)) return false;
+    return true;
   }
 
   // Global floating toast (fixes missing showXpFloat across Atlas / Memory / Oral / Portal!)
@@ -228,16 +237,26 @@
     sourcesSyncedOnce = true;
     const pool = ensurePool();
     let changed = false;
-    // Purge any old Chinese-only front prompts from pool so 每日记忆 stays 100% pure Spanish front!
+    // Purge old Chinese-containing fronts & sanitize any dirty quiz-prompt zh strings from localStorage!
     Object.keys(pool).forEach(k => {
-      if (!pool[k] || !isValidSpanishFront(pool[k].es)) {
-        delete pool[k];
+      const it = pool[k];
+      if (!it || it._deleted) return;
+      if (!isValidSpanishFront(it.es)) {
+        pool[k] = { id: k, es: it.es || '', _deleted: true, updatedAt: Date.now() };
+        changed = true;
+        return;
+      }
+      if (it.zh && /(补全西语句子|看实拍图|【你的笔记库】|如何用地道西语表达|对应哪一条笔记含义)/.test(it.zh)) {
+        const mParen = String(it.zh).match(/（([^）]+)）/);
+        it.zh = mParen ? mParen[1].trim() : String(it.zh).replace(/^【.*?】/, '').trim();
+        if (!isCleanVocabGloss(it.zh)) it.kind = '语法';
+        it.updatedAt = Date.now();
         changed = true;
       }
     });
     if (state.mistakeBank && typeof state.mistakeBank === 'object') {
       Object.values(state.mistakeBank).forEach(m => {
-        if (m && isValidSpanishFront(m.es) && !pool[makeId(m.es)]) {
+        if (m && isValidSpanishFront(m.es) && isCleanVocabGloss(m.zh) && !pool[makeId(m.es)]) {
           window.addWordToUnifiedMemory({ es: m.es, zh: m.zh || '', isMistake: true, source: '历史错题本', level: m.level || 'A1' }, true);
           changed = true;
         }
