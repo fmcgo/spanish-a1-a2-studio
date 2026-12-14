@@ -516,7 +516,110 @@
     };
   }
 
-  let superLisCat = 'mix'; // 'mix' | 'cardinal' | 'ordinal' | 'decimal' | 'fraction'
+  function genDateQuestion() {
+    const weekdays = [
+      ['lunes', '周一'], ['martes', '周二'], ['miércoles', '周三'],
+      ['jueves', '周四'], ['viernes', '周五'], ['sábado', '周六'], ['domingo', '周日']
+    ];
+    const months = [
+      ['enero', 1, 31], ['febrero', 2, 28], ['marzo', 3, 31], ['abril', 4, 30],
+      ['mayo', 5, 31], ['junio', 6, 30], ['julio', 7, 31], ['agosto', 8, 31],
+      ['septiembre', 9, 30], ['octubre', 10, 31], ['noviembre', 11, 30], ['diciembre', 12, 31]
+    ];
+    const year = randInt(1960, 2035);
+    const mIdx = randInt(0, 11);
+    const [mEs, mNum, mMax] = months[mIdx];
+    const day = randInt(1, mMax);
+    const dt = new Date(year, mNum - 1, day);
+    const wdIdx = (dt.getDay() + 6) % 7; // 0=Mon .. 6=Sun
+    const [wdEs, wdZh] = weekdays[wdIdx];
+    const dayEs = day === 1 ? (Math.random() < 0.5 ? 'uno' : 'primero') : numToSpanish(day);
+    const es = `el ${wdEs} ${dayEs} de ${mEs} de ${numToSpanish(year)}`;
+    const ans = `${year}年${mNum}月${day}日（${wdZh}）`;
+    const distractors = new Set([ans]);
+    let tries = 0;
+    while (distractors.size < 4 && tries < 60) {
+      tries++;
+      const mode = randInt(0, 3);
+      let y2 = year, m2 = mNum, d2 = day, w2 = wdZh;
+      if (mode === 0) {
+        w2 = weekdays[(wdIdx + [1, 2, 5, 6][randInt(0, 3)]) % 7][1];
+      } else if (mode === 1) {
+        d2 = Math.max(1, Math.min(mMax, day + [1, -1, 2, -2, 10, -10][randInt(0, 5)]));
+      } else if (mode === 2) {
+        m2 = months[(mIdx + [1, 2, 11][randInt(0, 2)]) % 12][1];
+      } else {
+        y2 = Math.max(1960, Math.min(2035, year + [1, -1, 10, -10][randInt(0, 3)]));
+      }
+      distractors.add(`${y2}年${m2}月${d2}日（${w2}）`);
+    }
+    return {
+      catLabel: '📅 星期 · 年月日 (具体日期)',
+      es,
+      ans,
+      zh: `西语日期结构「el + 星期 + 日 + de + 月 + de + 年」：${es} = ${ans}`,
+      opts: Array.from(distractors).sort(() => Math.random() - 0.5)
+    };
+  }
+
+  function genTimeQuestion() {
+    const h24 = randInt(0, 23);
+    const minsPool = [0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55];
+    const min = minsPool[randInt(0, minsPool.length - 1)];
+    const pad = n => String(n).padStart(2, '0');
+    const dispHourForPeriod = h => {
+      if (h === 0) return { h12: 12, periodEs: 'de la madrugada', periodZh: '凌晨' };
+      if (h < 6) return { h12: h, periodEs: 'de la madrugada', periodZh: '凌晨' };
+      if (h < 12) return { h12: h, periodEs: 'de la mañana', periodZh: '上午' };
+      if (h === 12) return { h12: 12, periodEs: 'del mediodía', periodZh: '中午' };
+      if (h < 20) return { h12: h - 12, periodEs: 'de la tarde', periodZh: '下午' };
+      return { h12: h - 12, periodEs: 'de la noche', periodZh: '晚上' };
+    };
+    const info = dispHourForPeriod(h24);
+    const useMenos = min > 30;
+    const spokenH24 = useMenos ? (h24 + 1) % 24 : h24;
+    const spokenH12 = spokenH24 % 12 === 0 ? 12 : spokenH24 % 12;
+    const verb = spokenH12 === 1 ? 'Es la una' : `Son las ${numToSpanish(spokenH12)}`;
+    let minEs = '';
+    if (min === 0) minEs = ' en punto';
+    else if (min === 15) minEs = ' y cuarto';
+    else if (min === 30) minEs = ' y media';
+    else if (min === 45) minEs = ' menos cuarto';
+    else if (min < 30) minEs = ` y ${numToSpanish(min)}`;
+    else minEs = ` menos ${numToSpanish(60 - min)}`;
+
+    const es = `${verb}${minEs} ${info.periodEs}`;
+    const ans = `${pad(h24)}:${pad(min)}（${info.periodZh} ${info.h12}:${pad(min)}）`;
+    const distractors = new Set([ans]);
+    let tries = 0;
+    while (distractors.size < 4 && tries < 60) {
+      tries++;
+      const mode = randInt(0, 2);
+      let ah = h24, am = min;
+      if (mode === 0) {
+        am = minsPool[randInt(0, minsPool.length - 1)];
+      } else if (mode === 1) {
+        ah = (h24 + [1, 23, 12, 2][randInt(0, 3)]) % 24;
+      } else {
+        ah = (h24 + (useMenos ? 1 : 23)) % 24;
+        am = (60 - min) % 60;
+      }
+      const ai = dispHourForPeriod(ah);
+      distractors.add(`${pad(ah)}:${pad(am)}（${ai.periodZh} ${ai.h12}:${pad(am)}）`);
+    }
+    const tip = useMenos
+      ? `超过 30 分常用「下一整点 + menos + 差的分钟数」（如 menos cuarto = 差一刻）`
+      : min === 15 ? `y cuarto = 过一刻（15分）` : min === 30 ? `y media = 半（30分）` : `整点用 en punto，1点用单数 Es la una`;
+    return {
+      catLabel: '🕒 具体时间 (24小时 · 时刻表达)',
+      es,
+      ans,
+      zh: `${es} = ${ans}（${tip}）`,
+      opts: Array.from(distractors).sort(() => Math.random() - 0.5)
+    };
+  }
+
+  let superLisCat = 'mix'; // 'mix' | 'cardinal' | 'ordinal' | 'decimal' | 'fraction' | 'date' | 'time'
   let superLisScore = 0;
   let superLisLocked = false;
   let superLisCur = null;
@@ -524,12 +627,14 @@
   function pickSuperListenQ() {
     let cat = superLisCat;
     if (cat === 'mix' || cat === 'sentence') {
-      const cats = ['cardinal', 'ordinal', 'decimal', 'fraction'];
+      const cats = ['cardinal', 'ordinal', 'decimal', 'fraction', 'date', 'time'];
       cat = cats[Math.floor(Math.random() * cats.length)];
     }
     if (cat === 'cardinal') return genCardinalQuestion();
     if (cat === 'ordinal') return genOrdinalQuestion();
     if (cat === 'decimal') return genDecimalQuestion();
+    if (cat === 'date') return genDateQuestion();
+    if (cat === 'time') return genTimeQuestion();
     return genFractionQuestion();
   }
 
@@ -542,14 +647,16 @@
     const scEl = document.getElementById('lis-score');
     if (scEl) scEl.textContent = superLisScore;
     const tagEl = document.getElementById('lis-lvl-tag');
-    if (tagEl) tagEl.textContent = '🔢 全范围纯数字盲听（1 ～ 百万级随机）';
+    if (tagEl) tagEl.textContent = '🔢 全范围数字·日期·时间盲听（1 ～ 百万级随机）';
 
     const cats = [
       { id: 'mix', label: '🎯 全能混考' },
       { id: 'cardinal', label: '1️⃣ 基数词 (1~百万)' },
       { id: 'ordinal', label: '🏅 序数词' },
       { id: 'decimal', label: '🔸 小数点' },
-      { id: 'fraction', label: '🍕 分数' }
+      { id: 'fraction', label: '🍕 分数' },
+      { id: 'date', label: '📅 星期·年月日' },
+      { id: 'time', label: '🕒 具体时间' }
     ];
     stage.innerHTML = `
       <div class="flex flex-wrap justify-center gap-1.5 pb-2 border-b border-[var(--border)] text-[11px] font-extrabold">
@@ -557,8 +664,8 @@
       </div>
       <span class="inline-block px-2.5 py-0.5 rounded-full bg-[var(--card)] border border-[var(--border)] text-xs font-extrabold text-[var(--primary)]">${it.catLabel}</span>
       <div class="py-2 flex flex-col items-center gap-2">
-        <button type="button" onclick="speakES('${escJs(it.es)}')" class="tap-card px-6 py-3.5 rounded-2xl duo-btn text-sm font-black shadow cursor-pointer">🔊 点我盲听西语数字</button>
-        <span class="text-[11px] text-[var(--muted-foreground)]">纯数字动态随机：基数词 1～百万(millón) · 全范围序数词 · 1~100万随机小数点 · 全分母随机分数！</span>
+        <button type="button" onclick="speakES('${escJs(it.es)}')" class="tap-card px-6 py-3.5 rounded-2xl duo-btn text-sm font-black shadow cursor-pointer">🔊 点我盲听西语数字 / 日期 / 时间</button>
+        <span class="text-[11px] text-[var(--muted-foreground)]">涵盖：基数词(1~百万) · 序数词 · 随机小数点 · 分数 · 星期年月日 · 具体时间！</span>
       </div>
       <div id="super-lis-opts" class="grid grid-cols-2 gap-2">
         ${it.opts.map(o => `<button type="button" onclick="window._pickSuperLis(this, '${escJs(o)}')" class="tap-card p-3 rounded-2xl bg-[var(--card)] border-2 border-[var(--border)] hover:border-[var(--primary)] text-xs sm:text-sm font-extrabold cursor-pointer">${escHtml(o)}</button>`).join('')}

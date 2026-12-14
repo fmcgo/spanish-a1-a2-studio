@@ -129,7 +129,7 @@
   async function ensureA1UnitBank() {
     if (v19A1UnitBank) return v19A1UnitBank;
     try {
-      const r = await fetch('data/v19_a1_unit_bank.json?v=v22-20261214-071141');
+      const r = await fetch('data/v19_a1_unit_bank.json?v=v22-20261214-082658');
       if (r.ok) {
         v19A1UnitBank = await r.json();
         if (v19ActiveUnitId && v19ActiveUnitId.startsWith('A1-')) {
@@ -581,18 +581,24 @@
       const slice = filtered.slice(0, v19PillarLimit);
       listHtml = `
         <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
-          <span class="text-[var(--muted-foreground)]">本课直接引用已提取原形词 ${wordsFull.length.toLocaleString()} 条（保留「展示写法」，零压缩）· 当前显示 ${slice.length} / ${filtered.length}</span>
+          <span class="text-[var(--muted-foreground)]">本课核心词 ${wordsFull.length.toLocaleString()} 条 · 显示 ${slice.length}/${filtered.length} · <strong class="text-[var(--primary)]">💡 长按任意词卡 0.5 秒一键加入「每日记忆」</strong></span>
           <input id="v19-pillar-search" type="search" value="${esc(v19PillarSearch)}" oninput="window.setV19PillarSearch(this.value)" placeholder="筛选本课单词或中文…" class="px-3 py-1.5 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs w-48" />
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">${slice.map(w => `
-        <div class="p-3.5 rounded-2xl bg-[var(--content)] border border-[var(--border)] space-y-1.5 text-xs">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">${slice.map(w => {
+          const inMem = window.isInUnifiedMemory && window.isInUnifiedMemory(w.es);
+          return `
+        <div class="lp-mem-card p-3.5 rounded-2xl bg-[var(--content)] border ${inMem ? 'border-green-600/50' : 'border-[var(--border)]'} space-y-1.5 text-xs select-none transition" style="-webkit-touch-callout:none"
+          data-lp-es="${esc(w.es)}" data-lp-zh="${esc(w.zh || '')}" data-lp-lvl="${esc(w.level || u.level)}" data-lp-kind="单词" data-lp-src="${esc(w.source || w.src || u.book)}" data-lp-ex="${esc(w.example || w.ex || '')}" data-lp-exzh="${esc(w.exampleZh || w.exZh || '')}">
           <div class="flex items-start justify-between gap-2">
             <div>
               <span class="text-sm font-black g-es">${esc(w.es)}</span>
               <span class="ml-1.5 v19-chip acc">${esc(w.level || u.level)}</span>
               ${(w.domain || w.dom) ? `<span class="ml-1 text-[10px] text-[var(--muted-foreground)]">${esc(w.domain || w.dom)}</span>` : ''}
             </div>
-            <button type="button" onclick="speakES('${escJs(w.es)}')" class="px-2 py-1 rounded-lg bg-[var(--card)] border border-[var(--border)] cursor-pointer shrink-0">🔊</button>
+            <div class="flex items-center gap-1 shrink-0">
+              <span class="lp-badge px-1.5 py-0.5 rounded-md text-[10px] font-bold ${inMem ? 'bg-green-500/15 text-green-700' : 'bg-[var(--card)] text-[var(--muted-foreground)]'}">${inMem ? '✓ 已记' : '长按记'}</span>
+              <button type="button" onclick="speakES('${escJs(w.es)}')" class="px-2 py-1 rounded-lg bg-[var(--card)] border border-[var(--border)] cursor-pointer">🔊</button>
+            </div>
           </div>
           <div class="font-bold text-[var(--primary)]">${esc(w.zh || w.domain || w.dom || '')}</div>
           ${(w.example || w.ex) ? `<div class="pt-1 border-t border-[var(--border)]/60">
@@ -603,21 +609,27 @@
             ${(w.exampleZh || w.exZh) ? `<div class="text-[11px] text-[var(--muted-foreground)]">${esc(w.exampleZh || w.exZh)}</div>` : ''}
           </div>` : ''}
           <div class="v19-src">来源：${esc(w.source || w.src || u.book)}</div>
-        </div>
-      `).join('')}</div>
+        </div>`;
+        }).join('')}</div>
         ${filtered.length > slice.length ? `<div class="text-center pt-2"><button type="button" onclick="window.moreV19PillarItems()" class="v19-chip acc cursor-pointer">展开更多单词（还有 ${filtered.length - slice.length} 条）</button></div>` : ''}`;
     } else if (v19PillarSub === 'collocs') {
-      listHtml = collocsFull.length ? `<div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">${collocsFull.map(c => `
-        <div class="p-3.5 rounded-2xl bg-[var(--content)] border border-[var(--border)] space-y-1.5 text-xs">
+      listHtml = collocsFull.length ? `<div class="text-[11px] text-[var(--muted-foreground)] mb-2">💡 长按任意搭配卡 0.5 秒可直接收入「每日记忆」</div><div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">${collocsFull.map(c => {
+        const inMem = window.isInUnifiedMemory && window.isInUnifiedMemory(c.es);
+        return `
+        <div class="lp-mem-card p-3.5 rounded-2xl bg-[var(--content)] border ${inMem ? 'border-green-600/50' : 'border-[var(--border)]'} space-y-1.5 text-xs select-none transition" style="-webkit-touch-callout:none"
+          data-lp-es="${esc(c.es)}" data-lp-zh="${esc(c.zh || '')}" data-lp-lvl="${esc(u.level)}" data-lp-kind="搭配" data-lp-src="${esc(c.source || c.src || u.book)}" data-lp-ex="${esc(c.example || c.ex || '')}" data-lp-exzh="${esc(c.exampleZh || c.exZh || '')}">
           <div class="flex items-center justify-between gap-2">
             <div><span class="text-sm font-black g-es">${esc(c.es)}</span> <span class="v19-chip">${esc(c.type || '搭配')}</span></div>
-            <button type="button" onclick="speakES('${escJs(c.es)}')" class="px-2 py-1 rounded-lg bg-[var(--card)] border border-[var(--border)] cursor-pointer">🔊</button>
+            <div class="flex items-center gap-1 shrink-0">
+              <span class="lp-badge px-1.5 py-0.5 rounded-md text-[10px] font-bold ${inMem ? 'bg-green-500/15 text-green-700' : 'bg-[var(--card)] text-[var(--muted-foreground)]'}">${inMem ? '✓ 已记' : '长按记'}</span>
+              <button type="button" onclick="speakES('${escJs(c.es)}')" class="px-2 py-1 rounded-lg bg-[var(--card)] border border-[var(--border)] cursor-pointer">🔊</button>
+            </div>
           </div>
           <div class="font-bold text-[var(--primary)]">${esc(c.zh || c.type || '')}</div>
           ${(c.example || c.ex) ? `<div class="text-[11px] italic">${esc(c.example || c.ex)} ${(c.exampleZh || c.exZh) ? '· ' + esc(c.exampleZh || c.exZh) : ''}</div>` : ''}
           <div class="v19-src">来源：${esc(c.source || c.src || u.book)}</div>
-        </div>
-      `).join('')}</div>` : `<div class="text-xs text-[var(--muted-foreground)] py-4 text-center">本课暂无已提取搭配。</div>`;
+        </div>`;
+      }).join('')}</div>` : `<div class="text-xs text-[var(--muted-foreground)] py-4 text-center">本课暂无已提取搭配。</div>`;
     } else if (v19PillarSub === 'patterns') {
       const fmtPts = s => String(s || '').split(/[；;。\n]+/).map(x => x.trim()).filter(Boolean);
       listHtml = patternsFull.length ? `<div class="space-y-3">${patternsFull.map((pt, idx) => {
@@ -1311,7 +1323,7 @@
     document.body.appendChild(wrap);
     if (!v19FullDbCache[lvl]) {
       try {
-        const res = await fetch(`data/v19_pillars_${lvl}.json?v=v22-20261214-071141`);
+        const res = await fetch(`data/v19_pillars_${lvl}.json?v=v22-20261214-082658`);
         v19FullDbCache[lvl] = await res.json();
       } catch (e) {
         document.getElementById('v19-db-list').textContent = '加载失败：' + e.message;

@@ -136,7 +136,7 @@
   async function ensureData() {
     if (atlasData) return atlasData;
     try {
-      const r = await fetch('data/v20_atlas_20domains.json?v=v22-20261214-071141');
+      const r = await fetch('data/v20_atlas_20domains.json?v=v22-20261214-082658');
       if (r.ok) atlasData = await r.json();
     } catch (_) {}
     return atlasData;
@@ -159,7 +159,7 @@
       .v21-ucard:hover { transform:translateY(-2px); border-color:var(--primary); }
       .v21-uimg { width:100%; height:132px; background:#fff; display:flex; align-items:center; justify-content:center; overflow:hidden; border-bottom:1px solid var(--border); position:relative; }
       .v21-uimg.photo img { width:100%; height:100%; object-fit:cover; }
-      .v21-uimg.picto img { max-width:86%; max-height:86%; object-fit:contain; }
+      .v21-uimg.picto img { max-width:92%; max-height:92%; object-fit:contain; }
       .v21-uimg.placeholder { background:var(--content); color:var(--muted-foreground); flex-direction:column; gap:4px; }
       .v21-lvl-tag { position:absolute; top:8px; left:8px; padding:2px 7px; border-radius:999px; font-size:10px; font-weight:800; background:rgba(20,18,16,0.72); color:#faf5eb; backdrop-filter:blur(4px); }
     `;
@@ -332,9 +332,12 @@
             <span>${bigObj.icon} ${esc(bigObj.label)} › ${esc(midObj.label)}${curSub !== 'ALL' ? ' › ' + esc(curSub) : ''} · 共 <strong>${filtered.length}</strong> 条（统一 4:3 图幅）</span>
           </div>
           <div class="v21-ugrid">
-            ${slice.map(it => `
-              <div class="v21-ucard">
-                <div class="v21-uimg ${it.img ? (it.isPhoto ? 'photo' : 'picto') : 'placeholder'}">
+            ${slice.map(it => {
+              const isRealPhoto = !!(it.isPhoto || (it.img && /\/wm_/.test(it.img)));
+              return `
+              <div class="v21-ucard lp-mem-card select-none" style="-webkit-touch-callout:none"
+                data-lp-es="${esc(it.es)}" data-lp-zh="${esc(it.zh || '')}" data-lp-lvl="${esc(it.lvl)}" data-lp-kind="单词" data-lp-src="百科图鉴 · ${esc(midObj.label)}" data-lp-img="${esc(it.img || '')}">
+                <div class="v21-uimg ${it.img ? (isRealPhoto ? 'photo' : 'picto') : 'placeholder'}">
                   <span class="v21-lvl-tag">${esc(it.lvl)}</span>
                   ${it.img
                     ? `<img src="${esc(it.img)}" alt="${esc(it.es)}" loading="lazy"/>`
@@ -354,8 +357,8 @@
                     ${window.isInUnifiedMemory && window.isInUnifiedMemory(it.es) ? '✓ 已在每日记忆' : '+ 加入每日记忆'}
                   </button>
                 </div>
-              </div>
-            `).join('') || '<div class="col-span-full text-center py-8 text-xs text-[var(--muted-foreground)]">当前筛选无匹配词条。</div>'}
+              </div>`;
+            }).join('') || '<div class="col-span-full text-center py-8 text-xs text-[var(--muted-foreground)]">当前筛选无匹配词条。</div>'}
           </div>
           ${filtered.length > slice.length ? `<div class="text-center pt-2"><button type="button" onclick="window._v21AtlasMore()" class="v21-pill on">展开更多（还有 ${filtered.length - slice.length} 条）</button></div>` : ''}
         ` : `<div id="v21-special-host" class="space-y-4"></div>`}

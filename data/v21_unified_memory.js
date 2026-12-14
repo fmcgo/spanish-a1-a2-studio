@@ -33,7 +33,7 @@
   function ensureWordImgMap() {
     if (wordImgMapCache || wordImgMapLoading) return;
     wordImgMapLoading = true;
-    fetch('./data/v21_word_img_map.json?v=v22-20261214-071141').then(r => r.ok ? r.json() : {}).then(d => {
+    fetch('./data/v21_word_img_map.json?v=v22-20261214-082658').then(r => r.ok ? r.json() : {}).then(d => {
       wordImgMapCache = d || {};
       if (document.getElementById('v21-memory-unified')) window.renderV21UnifiedMemory();
     }).catch(() => { wordImgMapCache = {}; });
@@ -451,9 +451,89 @@
     }
   }
 
+  // Global Long-Press (0.45s touch or mouse hold) on ANY .lp-mem-card -> instant add to 「每日记忆」!
+  function bindGlobalLongPressToMemory() {
+    if (window._v22LongPressBound) return;
+    window._v22LongPressBound = true;
+    let timer = null;
+    let startX = 0, startY = 0;
+    let activeCard = null;
+
+    function clearLP() {
+      if (timer) { clearTimeout(timer); timer = null; }
+      if (activeCard) {
+        activeCard.style.transform = '';
+        activeCard = null;
+      }
+    }
+
+    function triggerLP(card) {
+      if (!card || !card.dataset) return;
+      const es = card.dataset.lpEs || '';
+      if (!es) return;
+      const zh = card.dataset.lpZh || '';
+      const level = card.dataset.lpLvl || 'A1';
+      const kind = card.dataset.lpKind || '单词';
+      const source = card.dataset.lpSrc || '长按收藏';
+      const ex = card.dataset.lpEx || '';
+      const exZh = card.dataset.lpExzh || '';
+      const img = card.dataset.lpImg || '';
+      if (typeof window.addWordToUnifiedMemory === 'function') {
+        window.addWordToUnifiedMemory({ es, zh, level, kind, source, ex, exZh, img }, true);
+      }
+      if (typeof window.showXpFloat === 'function') {
+        window.showXpFloat(`📌 已长按收入每日记忆：${es}`);
+      }
+      if (typeof playSfx === 'function') playSfx('ok');
+      if (navigator.vibrate) { try { navigator.vibrate(25); } catch (_) {} }
+      card.style.borderColor = '#16a34a';
+      card.style.boxShadow = '0 0 0 2px rgba(22,163,74,0.32)';
+      const badge = card.querySelector('.lp-badge');
+      if (badge) {
+        badge.textContent = '✓ 已记';
+        badge.className = 'lp-badge px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-green-500/15 text-green-700';
+      }
+      const addBtn = card.querySelector('button[onclick*="_v21AtlasAddMem"]');
+      if (addBtn) {
+        addBtn.textContent = '✅ 已加入每日记忆';
+        addBtn.style.background = 'rgba(22,163,74,0.16)';
+        addBtn.style.borderColor = 'rgba(22,163,74,0.55)';
+        addBtn.style.color = '#15803d';
+      }
+      setTimeout(() => { card.style.boxShadow = ''; }, 900);
+    }
+
+    document.addEventListener('pointerdown', (e) => {
+      if (e.button && e.button !== 0) return;
+      if (e.target && e.target.closest('button, input, select, a')) return;
+      const card = e.target && e.target.closest('.lp-mem-card[data-lp-es]');
+      if (!card) return;
+      clearLP();
+      activeCard = card;
+      startX = e.clientX;
+      startY = e.clientY;
+      card.style.transform = 'scale(0.985)';
+      timer = setTimeout(() => {
+        const target = activeCard;
+        clearLP();
+        triggerLP(target);
+      }, 450);
+    }, { passive: true });
+
+    document.addEventListener('pointermove', (e) => {
+      if (!timer) return;
+      if (Math.abs(e.clientX - startX) > 10 || Math.abs(e.clientY - startY) > 10) clearLP();
+    }, { passive: true });
+
+    ['pointerup', 'pointercancel', 'scroll'].forEach(ev => {
+      window.addEventListener(ev, clearLP, { passive: true, capture: true });
+    });
+  }
+
   function bootstrapV21Memory() {
     ensureWordImgMap();
     hookMistakeSources();
+    bindGlobalLongPressToMemory();
     window.renderMemoryStudio = () => window.renderV21UnifiedMemory();
     const prevSetTab = window.setBottomTab;
     if (typeof prevSetTab === 'function' && !window._v21MemTabHooked) {
