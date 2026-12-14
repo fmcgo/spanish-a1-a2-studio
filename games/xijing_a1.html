@@ -735,6 +735,7 @@ vec3 hash22(vec3 v){
  return fract((q.xxy+q.yxx)*q.zyx);
 }
 void main(){
+ if(mode==0&&worldP.z>.36&&length(paint-vec3(.655,.871,.976))<.055)discard;
  if(depth){result=vec4(1);return;}
  // Microrelief in model space, stable when walking or rotating.
  vec3 p=worldP,N=normalize(normal),sun=normalize(vec3(-.78,-.52,1.)),v=normalize(cam-p);
@@ -763,7 +764,7 @@ void main(){
  vec3 c=pigment*(indirect+vec3(.677,.491,.264)*lit*(.32*dif+.68*smoothstep(.01,.89,dif)));
  c+=vec3(1.,.851,.598)*lit*(.027+.22*gloss)*pow(max(dot(N,normalize(sun+v)),0.),13.+54.*gloss);
  c+=rim*sky*(mode==0?.049:.132)*vec3(1.,.85,.53);
- if(water)c+=vec3(.34,.78,.91)*smoothstep(.88,.999,fleck)*.22;
+ if(water){float wr=length(p.xy-vec2(0.,.27));float rip=sin(wr*20.-fx.x*6.8)*.5+.5;c+=vec3(.34,.82,.96)*smoothstep(.82,.995,fleck)*.26+vec3(.62,.94,1.)*pow(rip,5.)*.22;}
  // Smooth highlight shoulder in display space.
  vec3 excess=max(c-.79,vec3(0.));
  c=min(c,vec3(.79))+excess/(1.+4.71*excess);
@@ -813,6 +814,7 @@ function setupGL(){
 async function gpu(k){
  if(GLcache[k]){GLcache[k].used=performance.now();return}
  let {verts,ix}=await unpack(k),g=gl;if(GLcache[k])return
+ if(k.startsWith('pet')||k.startsWith('evo'))tagPetEyes31(verts)
  let vao=g.createVertexArray(),buffers=[];g.bindVertexArray(vao)
  for(let [type,data] of [[g.ARRAY_BUFFER,verts],[g.ELEMENT_ARRAY_BUFFER,ix]]){let buf=g.createBuffer();buffers.push(buf);g.bindBuffer(type,buf);g.bufferData(type,data,g.STATIC_DRAW)}
  ;[[3,g.SHORT,false,0],[3,g.BYTE,true,6],[3,g.UNSIGNED_BYTE,true,9],[2,g.UNSIGNED_BYTE,false,12]].forEach(([len,t,n,o],i)=>{g.enableVertexAttribArray(i);g.vertexAttribPointer(i,len,t,n,14,o)})
@@ -2348,23 +2350,24 @@ const vs23=`#version 300 es
 precision highp float;
 layout(location=0)in vec3 pos;layout(location=1)in vec3 norm;layout(location=2)in vec3 rgb;layout(location=3)in vec2 tag;
 uniform vec3 origin,span,target;uniform mat3 rot;uniform vec4 eye,pose;uniform vec2 lens;
-out vec3 N,C,P;out float lightTag;
+out vec3 N,C,P;out float lightTag,vEye,vKoClose,vMap31;
 void main(){
  vec3 v=pos*.001;
  if(tag.x==1. && pose.w>0.) v.z=mix(v.z,pose.y,pose.z);
  if(tag.x==2. && pose.w>0.) v.y+=sin(pose.x+v.z*2.)*.094;
- P=rot*(v*span)+origin;N=rot*norm;C=rgb;lightTag=tag.y;
+ P=rot*(v*span)+origin;N=rot*norm;C=rgb;lightTag=tag.y;vEye=(tag.x==1.&&pose.w>0.)?1.:0.;vKoClose=pose.z;vMap31=pose.w<.5?1.:0.;
  vec3 d=P-target;float r=d.x*eye.x+d.y*eye.y,h=d.y*eye.x-d.x*eye.y;
  float w=lens.y+h*eye.z-d.z*eye.w;
  gl_Position=vec4(r*2.12/lens.x,2.12*(d.z*eye.z+h*eye.w)-.19*w,w*1.004-.31,w);
 }`
 const fs23=`#version 300 es
 precision highp float;
-in vec3 N,C,P;in float lightTag;
+in vec3 N,C,P;in float lightTag,vEye,vKoClose,vMap31;
 uniform vec4 tint;uniform vec3 light;uniform float flash,freeze;
 out vec4 frag;
 void main(){
  if(tint.a>0.){frag=tint;return;}
+ if(vMap31>.5&&P.z>.36&&length(C-vec3(.655,.871,.976))<.055)discard;
  vec3 n=normalize(N);
  float l=max(0.,dot(n,normalize(vec3(-.62,-.56,1.))));
  float rim=pow(1.-abs(dot(n,normalize(vec3(0.,-1.,.34)))),3.);
@@ -2374,6 +2377,7 @@ void main(){
  if(lightTag>.5&&lightTag<1.5)color=C*1.2;
  if(lightTag>1.5)color+=.058*sin(P.y*20.+P.x);
  color=mix(color,vec3(.32,.61,.94)*dot(color,vec3(.28,.58,.14))+.09+metal*.21,freeze);
+ if(vEye>.5&&vKoClose>.62)color=mix(color,vec3(.15,.09,.10),smoothstep(.62,.88,vKoClose));
  color=min(color,vec3(.79))+max(color-.79,vec3(0.))/(1.+4.55*max(color-.79,vec3(0.)));
  frag=vec4(mix(color,vec3(1.,.95,.71),flash),1.);
 }`
@@ -2410,12 +2414,13 @@ function rig23(){
 }
 function dimensions23(bytes){
  const v=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength)
- let low=1e5,high=-1e5,x=0
+ let low=1e5,high=-1e5,x=0,ez=0,ec=0
  for(let i=0;i<bytes.length;i+=14){
   const z=v.getInt16(i+4,true)
   low=Math.min(low,z);high=Math.max(high,z);x=Math.max(x,Math.abs(v.getInt16(i,true)))
+  if(bytes[i+12]===1){ez+=z;ec++}
  }
- return {foot:low*.001,height:(high-low)*.001,width:x*.002}
+ return {foot:low*.001,height:(high-low)*.001,width:x*.002,eyeZ:ec?(ez/ec)*.001:(low+(high-low)*.63)*.001}
 }
 function dropStage23(){
  const a=show23;if(!a)return
@@ -2569,7 +2574,8 @@ function paint23(a,now){
  const angle=(foe?-.7:.79)+.072*idle+(a.evolve?Math.min(1,still?1:elapsed/1.4)*PI*2-.94:0)
  const tilt=(foe?-1:1)*(jump*.43-flinch*.293-ko*1.31)
  g.uniform1f(u.flash,flinch*.64)
- g.uniform4f(u.pose,clock*3.4,m.height*.63,motion*Math.max(0,1-Math.abs((clock+(foe?.8:0))%3.7-.14)*18)*.46,1)
+ const blink31=motion*Math.max(0,1-Math.abs((clock+(foe?.8:0))%3.7-.14)*18)*.46,eyeShut31=Math.max(blink31,ko*.94);
+ g.uniform4f(u.pose,clock*3.4,m.eyeZ||m.height*.63,eyeShut31,1)
  draw(key,x+(foe?1:-1)*flinch*.163,y,z+ko*.36,s*(1-breathe*.68),s,s*(1+breathe),angle,0,tilt)
  g.uniform4f(u.pose,0,0,0,0);g.uniform1f(u.flash,0)
  }
@@ -2580,6 +2586,16 @@ function paint23(a,now){
  for(const x of a.evolve?[0]:[heroX,enemyX]){
   const r=x===enemyX&&!a.evolve?a.size*.54:.56
   for(const w of [.74,1.03,1.31])draw('globe',x,ty+(x>0?.29:-.31),ground,r*w,r*w*.78,.009,0,0,0,shadow)
+ }
+ // Spinning golden cartoon dizzy stars above KO'd creature!
+ if(!a.evolve&&doneFight&&!caught){
+  const koFoe=life>0,kx=koFoe?enemyX:heroX,ky=ty+(koFoe?.29:-.31),kz=ground+(koFoe?1.15*Math.min(1.6,a.size):1.15);
+  for(let j=0;j<3;j++){const ca=clock*4.2+j*2.094;draw('shard',kx+cos(ca)*.46,ky+sin(ca)*.24,kz+sin(clock*5+j)*.06,.065,.065,.11,ca,0,.4,gold)}
+ }
+ // Live animated fountain water droplets in battle backdrop for Map 10 & Map 4!
+ if(a.map===10||a.map===4){
+  const fc=a.map===10?[0,.27,2.24,1.42,.42,10]:[.03,2.56,1.12,.56,.22,6];
+  for(let j=0;j<fc[5];j++){const ang=j*6.283185/fc[5];for(let k=0;k<4;k++){const p=(clock*1.55+k*.25+(j%3)*.08)%1,rr=fc[3]*p,zz=fc[2]+.28*p-(fc[2]+.28-fc[4])*p*p;draw('globe',fc[0]+cos(ang)*rr,fc[1]+sin(ang)*rr,zz,.052,.052,.075,0,0,0,[.76,.97,1,.78*(1-.35*p)])}}
  }
  if(a.id===105)for(let j=0;j<3;j++)ring(enemyX,2.7,2.04+j*.269,j===1?mint:gold,1.1+.31*j,ty+.537,clock*(.26+j*.05))
  if(trial23==='hunt')ring(enemyX,2.025,.593,red,.25,ty+.28,clock)
@@ -2812,6 +2828,26 @@ function setupPortalGL27(){
    if(a<.015)discard;
    vec3 col=mix(uCol,vec3(1.,.98,.88),clamp(baseRim*.7+sparks,0.,1.));
    outCol=vec4(col*a,a);
+  }else if(uKind==3){
+   // Flowing 3D Parabolic Fountain Water Stream Ribbon (scrolling aqua-foam droplets + translucent edges)
+   float flow1=sin(vUv.x*22.-uTime*14.+uBoost)*.5+.5;
+   float flow2=sin(vUv.x*38.-uTime*21.+uBoost*1.7)*.5+.5;
+   float edge=1.-smoothstep(.15,.5,abs(vUv.y-.5));
+   float tip=smoothstep(0.,.08,vUv.x)*(1.-smoothstep(.88,1.,vUv.x));
+   float foam=pow(flow1,2.)*.65+pow(flow2,3.)*.55;
+   float a=edge*(.36+.48*foam)*(.55+.45*tip);
+   if(a<.03)discard;
+   vec3 col=mix(vec3(.24,.84,1.),vec3(.96,.99,1.),clamp(foam*.78+.22*edge,0.,1.));
+   outCol=vec4(col*a,a*.88);
+  }else if(uKind==4){
+   // Expanding Concentric Fountain Splash Ripples on Pool Surface
+   vec2 q=vUv*2.-1.;float r=length(q);if(r>1.)discard;
+   float phase=fract(r*2.2-uTime*1.35+uBoost);
+   float ring=smoothstep(.65,.88,phase)*(1.-smoothstep(.88,.99,phase));
+   float fade=1.-smoothstep(.15,1.,r);
+   float a=ring*fade*.82;
+   if(a<.02)discard;
+   outCol=vec4(vec3(.88,.98,1.)*a,a);
   }else{
    // Auto-Path Golden Ground Guide Dot
    vec2 q=vUv*2.-1.;float r=length(q);if(r>1.)discard;
@@ -2851,7 +2887,7 @@ function setupPortalGL27(){
  for(let i=0;i<segs;i++){const a=i*2;ci.push(a,a+2,a+1, a+1,a+2,a+3);}
  const u={};
  for(const nm of ['cam','proj','xform','uTime','uKind','uCol','uBoost'])u[nm]=g.getUniformLocation(prog,nm);
- portalGL27={prog,u,disc:mkVao(dv,di),cyl:mkVao(new Float32Array(cv),new Uint16Array(ci))};
+ portalGL27={prog,u,disc:mkVao(dv,di),cyl:mkVao(new Float32Array(cv),new Uint16Array(ci)),f10:buildFountainVao31(mkVao,10),f4:buildFountainVao31(mkVao,4)};
 }
 
 function drawPortals27(t){
@@ -2900,6 +2936,7 @@ function drawPortals27(t){
    }
   }
  }
+ drawFountain31(t);
  g.bindVertexArray(null);g.depthMask(true);g.disable(g.BLEND);g.useProgram(pr);
 }
 
@@ -3320,6 +3357,93 @@ function bindWorldGestures28(){
  });
  const endDrag=()=>{drag=null};
  v.addEventListener('pointerup',endDrag);v.addEventListener('pointercancel',endDrag);
+}
+
+
+// ===== a31: Auto Eye Tagger (for all 75 pets KO eye shut) + Real 3D Flowing Fountain Water Streams =====
+function tagPetEyes31(verts){
+ const cnt=verts.length/14;
+ for(let i=0;i<cnt;i++)if(verts[i*14+12]===1)return; // already tagged by art23
+ const dv=new DataView(verts.buffer,verts.byteOffset,verts.byteLength);
+ let minY=1e9,maxX=0,loZ=1e9,hiZ=-1e9;
+ for(let i=0;i<cnt;i++){
+  const o=i*14,x=dv.getInt16(o,true),y=dv.getInt16(o+2,true),z=dv.getInt16(o+4,true);
+  if(y<minY)minY=y;if(Math.abs(x)>maxX)maxX=Math.abs(x);if(z<loZ)loZ=z;if(z>hiZ)hiZ=z;
+ }
+ const h=hiZ-loZ,dark=[];
+ for(let i=0;i<cnt;i++){
+  const o=i*14,x=dv.getInt16(o,true),y=dv.getInt16(o+2,true),z=dv.getInt16(o+4,true);
+  const r=verts[o+9],g=verts[o+10],b=verts[o+11];
+  if(y<minY*.55&&z>loZ+h*.32&&Math.abs(x)<maxX*.58&&r<120&&g<85&&b<85){dark.push([i,x,y,z]);verts[o+12]=1;}
+ }
+ if(!dark.length)return;
+ let dy0=1e9,dy1=-1e9,dz0=1e9,dz1=-1e9,dx1=0;
+ for(const [,x,y,z] of dark){if(y<dy0)dy0=y;if(y>dy1)dy1=y;if(z<dz0)dz0=z;if(z>dz1)dz1=z;if(Math.abs(x)>dx1)dx1=Math.abs(x);}
+ dy0-=120;dy1+=80;dz0-=60;dz1+=60;dx1+=80;
+ for(let i=0;i<cnt;i++){
+  const o=i*14;if(verts[o+12]===1)continue;
+  const x=dv.getInt16(o,true),y=dv.getInt16(o+2,true),z=dv.getInt16(o+4,true);
+  const r=verts[o+9],g=verts[o+10],b=verts[o+11];
+  if(y>=dy0&&y<=dy1&&z>=dz0&&z<=dz1&&Math.abs(x)<=dx1&&r>215&&g>210&&b>160)verts[o+12]=1;
+ }
+}
+
+function buildFountainVao31(mkVao,mapId){
+ const verts=[],idx=[];
+ const addStream=(cx,cy,z0,r0,r1,z1,apex,ang,halfW,segs)=>{
+  const ca=Math.cos(ang),sa=Math.sin(ang),tx=-sa,ty=ca;
+  const base=verts.length/5;
+  for(let i=0;i<=segs;i++){
+   const u=i/segs;
+   const r=r0+(r1-r0)*u;
+   const z=z0*(1-u)*(1-u)+2*apex*(1-u)*u+z1*u*u;
+   const w=halfW*(.55+.75*u);
+   const px=cx+ca*r,py=cy+sa*r;
+   // Cross-ribbon (horizontal + vertical thickness so stream looks lush from every angle)
+   verts.push(px-tx*w,py-ty*w,z,u,0, px+tx*w,py+ty*w,z,u,1);
+  }
+  for(let i=0;i<segs;i++){const a=base+i*2;idx.push(a,a+2,a+1, a+1,a+2,a+3);}
+ };
+ if(mapId===10){
+  // 12 upper graceful parabolic jets from crown (0, 0.27, 2.26) into upper teal bowl (r=0.82, z=1.64)
+  for(let j=0;j<12;j++){
+   const ang=j*Math.PI*2/12;
+   addStream(0,.27,2.24,.10,.80,1.65,2.56,ang,.065,14);
+  }
+  // 16 sparkling cascading waterfall curtains from upper bowl rim (r=0.92, z=1.64) into lower pool (r=1.44, z=0.41)
+  for(let j=0;j<16;j++){
+   const ang=(j+.5)*Math.PI*2/16;
+   addStream(0,.27,1.64,.90,1.44,.41,1.74,ang,.085,14);
+  }
+ }else{
+  // Map 4 Alhambra courtyard fountain: 8 graceful jets from (0.03, 2.56, 1.10) into pool (r=0.56, z=0.22)
+  for(let j=0;j<8;j++){
+   const ang=j*Math.PI*2/8;
+   addStream(.03,2.56,1.10,.06,.56,.22,1.34,ang,.055,12);
+  }
+ }
+ return mkVao(new Float32Array(verts),new Uint16Array(idx));
+}
+
+function drawFountain31(t){
+ if(!portalGL27||(S.here!==10&&S.here!==4))return;
+ const g=gl,P=portalGL27;
+ g.blendFunc(g.SRC_ALPHA,g.ONE_MINUS_SRC_ALPHA);
+ g.uniform1i(P.u.uKind,3);g.uniform4f(P.u.xform,0,0,0,1);g.uniform1f(P.u.uBoost,0);
+ const vao=S.here===10?P.f10:P.f4;
+ g.bindVertexArray(vao.vao);g.drawElements(g.TRIANGLES,vao.n,g.UNSIGNED_SHORT,0);
+ // Expanding splash ripples on the pool water surface!
+ g.blendFunc(g.SRC_ALPHA,g.ONE);
+ g.uniform1i(P.u.uKind,4);
+ g.bindVertexArray(P.disc.vao);
+ if(S.here===10){
+  // Outer pool splash ring + upper bowl shimmer + nozzle spray mist
+  g.uniform4f(P.u.xform,0,.27,.435,1.68);g.uniform1f(P.u.uBoost,0);g.drawElements(g.TRIANGLES,P.disc.n,g.UNSIGNED_SHORT,0);
+  g.uniform4f(P.u.xform,0,.27,1.68,.88);g.uniform1f(P.u.uBoost,.45);g.drawElements(g.TRIANGLES,P.disc.n,g.UNSIGNED_SHORT,0);
+  g.uniform1i(P.u.uKind,2);g.uniform3f(P.u.uCol,.82,.97,1.);g.uniform4f(P.u.xform,0,.27,2.34,.28);g.uniform1f(P.u.uBoost,0);g.drawElements(g.TRIANGLES,P.disc.n,g.UNSIGNED_SHORT,0);
+ }else{
+  g.uniform4f(P.u.xform,.03,2.56,.23,.78);g.uniform1f(P.u.uBoost,0);g.drawElements(g.TRIANGLES,P.disc.n,g.UNSIGNED_SHORT,0);
+ }
 }
 
 </script></body></html>
