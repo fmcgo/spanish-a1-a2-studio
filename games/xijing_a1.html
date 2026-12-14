@@ -431,6 +431,50 @@ body.has3d27 .exit.waypoint:not(.bossSpot) span{background:rgba(78,44,4,.9);bord
  .wantedTicker33{top:6px;font-size:11px;padding:5px 10px;max-width:86vw}
 }
 
+/* a34: 3-Pet Squad Relay + AI Co-op Party (3P) + Multi-Enemy AOE + Death Penalty & Clinic */
+.squadBar34{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0 12px}
+.squadSlot34{padding:8px 6px;border-radius:12px;border:1.5px solid #cbd5e1;background:#f8fafc;text-align:center;position:relative}
+.squadSlot34.main{border-color:#d97706;background:linear-gradient(180deg,#fffbeb,#fef3c7)}
+.squadSlot34.sub{border-color:#0284c7;background:linear-gradient(180deg,#f0f9ff,#e0f2fe)}
+.squadSlot34.injured{border-color:#ef4444;background:#fef2f2;opacity:.85}
+.squadSlot34 img{width:46px;height:46px;object-fit:contain;margin:0 auto 2px;display:block}
+.squadSlot34 b{display:block;font-size:12px;color:#0f172a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.squadSlot34 small{display:block;font-size:10.5px;color:#475569}
+
+.roleTag34{display:inline-block;padding:1px 6px;border-radius:999px;font-size:10px;font-weight:800;margin-left:3px;vertical-align:middle}
+.roleTag34.tank{background:#dbeafe;color:#1d4ed8}
+.roleTag34.atk{background:#fee2e2;color:#b91c1c}
+.roleTag34.heal{background:#dcfce7;color:#15803d}
+.injTag34{display:inline-block;padding:1px 6px;border-radius:999px;background:#dc2626;color:#fff;font-size:10px;font-weight:800;margin-left:4px}
+
+.clinicBar34{padding:9px 12px;border-radius:12px;background:linear-gradient(135deg,#fef2f2,#fee2e2);border:1.5px solid #f87171;color:#991b1b;margin:8px 0;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;font-size:12.5px}
+.clinicBtn34{background:linear-gradient(135deg,#059669,#10b981)!important;color:#fff!important;border:1px solid #6ee7b7!important}
+
+/* Battle Compact Co-op Party Strip & Multi-Enemy Minion Pills */
+.partyStrip34{display:grid;grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:6px;margin:0 0 6px;padding:6px 8px;border-radius:10px;background:linear-gradient(135deg,rgba(15,23,42,.92),rgba(30,41,59,.92));border:1px solid rgba(148,163,184,.45);color:#f8fafc;font-size:11px}
+.mateBox34{display:flex;align-items:center;gap:6px;padding:3px 6px;border-radius:8px;background:rgba(255,255,255,.07)}
+.mateBox34.down{opacity:.45;filter:grayscale(1)}
+.mateBox34 img{width:24px;height:24px;object-fit:contain;border-radius:50%;background:rgba(255,255,255,.15)}
+.mateHp34{height:5px;border-radius:99px;background:rgba(255,255,255,.2);overflow:hidden;margin-top:2px}
+.mateHp34 i{display:block;height:100%;background:linear-gradient(90deg,#22c55e,#4ade80)}
+
+.minionsRow34{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px;align-items:center}
+.minionPill34{flex:1;min-width:130px;padding:5px 8px;border-radius:9px;border:1.5px solid #cbd5e1;background:#fff;text-align:left;cursor:pointer;font-size:11.5px;transition:border-color .15s,background .15s}
+.minionPill34.focus{border-color:#dc2626;background:#fef2f2;box-shadow:0 0 0 2px rgba(220,38,38,.18)}
+.minionPill34.dead{opacity:.42;text-decoration:line-through;cursor:default;background:#f1f5f9}
+.minionBar34{height:5px;border-radius:99px;background:#e2e8f0;overflow:hidden;margin-top:3px}
+.minionBar34 i{display:block;height:100%;background:linear-gradient(90deg,#ef4444,#f97316)}
+
+.rescueBox34{margin:8px 0;padding:9px 11px;border-radius:11px;background:linear-gradient(135deg,#fffbeb,#fef3c7);border:1.5px solid #f59e0b;color:#78350f;font-size:12.5px}
+.rescueBox34 b{color:#b45309}
+.aoeTag34{display:inline-block;padding:0 5px;border-radius:6px;background:#ea580c;color:#fff;font-size:9.5px;font-weight:800;margin-left:3px}
+
+.matePickCard34{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;border:1.5px solid #cbd5e1;background:#fff;margin:6px 0;cursor:pointer;transition:border-color .15s,background .15s}
+.matePickCard34.on{border-color:#2563eb;background:#eff6ff;box-shadow:0 2px 10px rgba(37,99,235,.16)}
+.matePickCard34 img{width:44px;height:44px;object-fit:contain}
+.matePickCard34 b{font-size:13.5px;color:#0f172a}
+.matePickCard34 small{display:block;font-size:11.5px;color:#475569;margin-top:2px}
+
 @media(max-width:650px){
  .paper.battle .duel{padding:8px 34px 0 8px}
  .battle .duel>.row{padding:5px 8px}
@@ -1464,11 +1508,11 @@ function stats(){
 }
 
 function pets(){
- let list=S.pets.map((id,j)=>{const sh=Array.isArray(S.shinyPets33)&&S.shinyPets33.includes(id);return '<button class="pet '+(S.ally===id?'equip':'')+(sh?' isShiny33':'')+'" onclick="ally('+id+')"><img src="'+pic23(id)+'"><b>'+names[id]+(sh?'<span class="shinyBadge33">✨变异+20%</span>':'')+'</b><small>'+(id===S.ally?'⭐ 正在同行':j<S.slots?'点击换上场':'后备 · 换入队伍')+'</small></button>'}).join('')
+ let list=S.pets.map((id,j)=>{const sh=Array.isArray(S.shinyPets33)&&S.shinyPets33.includes(id);const rl=typeof petRole34==='function'?petRole34(id):null;const isSub=Array.isArray(S.squad34)&&S.squad34.slice(1).includes(id);const inj=!!S.injured34?.[id];return '<div class="pet '+(S.ally===id?'equip':'')+(sh?' isShiny33':'')+'" style="display:flex;flex-direction:column;align-items:center;gap:3px"><img src="'+pic23(id)+'" style="cursor:pointer" onclick="ally('+id+')"><b>'+names[id]+(rl?'<span class="roleTag34 '+rl.cls+'">'+rl.icon+rl.label+'</span>':'')+(sh?'<span class="shinyBadge33">✨变异+20%</span>':'')+(inj?'<span class="injTag34">重伤</span>':'')+'</b><small>'+(id===S.ally?'⭐ 正在主战':isSub?'🤝 协战位中':'点击切换主战')+'</small><div style="display:flex;gap:4px;margin-top:2px">'+(id!==S.ally?'<button type="button" class="btn plain" style="padding:2px 7px;font-size:10.5px" onclick="ally('+id+')">主战</button><button type="button" class="btn blue" style="padding:2px 7px;font-size:10.5px" onclick="toggleSubPet34('+id+')">'+(isSub?'移出协战':'+协战')+'</button>':'')+(inj?'<button type="button" class="btn clinicBtn34" style="padding:2px 7px;font-size:10.5px" onclick="'+(isSafeTown34(S.here)?'healAllPetsClinic34(true)':'fieldReviveQuiz34('+id+')')+'">复苏</button>':'')+'</div></div>'}).join('')
  popPage('我的队伍 · '+S.pets.length+' / 69',
   team23('pets')+'<p>Lv.'+xpLevel()+'　总战力 '+strength().total+'　待加点 '+spare()+'　可用 '+S.xp+' XP　·　球 '+S.balls+'　·　槽位 '+S.slots+' / 5</p>'
   +'<div class="actions">'+btn('buy()','10 XP 换 1 球')+(S.slots<5?btn('slotBuy()','试行 · 40 XP 开一槽','blue'):'')+btn("codex('mon')",'📖 打开怪物图鉴 ›','blue')+'</div>'
-  +'<p class="mut">每次一只同行。槽位满时新伙伴自动入库，点击下方卡片可切换出战；查看进化请点上方「✨ 伙伴进化」。</p>'
+  +(typeof squadBannerHtml34==='function'?squadBannerHtml34():'')+'<p class="mut">单人出战 1 主战 + 2 协战替补（连对 2 题协战合击，主战倒下自动接力）；3 人组队副本各带 1 宠迎战多怪群。</p>'
   +'<div class="grid">'+list+'</div>',0)
 }
 function buy(){if(S.xp<10)return say('需要 10 XP');S.xp-=10;S.balls++;save();dockUI();pets()}
@@ -1726,6 +1770,7 @@ function fight(){
  else maxhp=enemyHP=[(n>12?385:485),755,980,1310][d]+(elite?210:0)
  bossDamage=0
  cd={};shield=elite?2:0;critical=frozen=rage=fightStreak=chronoVuln=sp=0;guard=learned(8)>=5?1:0;dawnEndure=learned(8)>=10?1:0;doneFight=caught=false;logReward=''
+ if(typeof ensureState34==='function'){ensureState34();if(S.injured34[S.ally]){const okP=S.squad34.find(p=>!S.injured34[p])||S.pets.find(p=>!S.injured34[p]);if(okP){S.ally=okP;maxLife=life=healthValue()}else{delete S.injured34[S.ally]}}}
  if(typeof rollWildRare33==='function')rollWildRare33(n);
  if(rare33?.kind==='wanted')maxhp=enemyHP=Math.round(maxhp*1.35+220);
  if(S.dungeon33?.active&&S.dungeon33.active.mapId===n&&!trial23){
@@ -1735,6 +1780,7 @@ function fight(){
   else maxhp=enemyHP=Math.round(maxhp*(0.95+S.dungeon33.active.floor*0.14));
  }
  if(S.npc27&&S.npc27.buff>0){S.npc27.buff--;maxLife=life=Math.round(maxLife*1.15);sp=Math.min(MAX_SP,sp+2);save()}
+ if(typeof initBattleSquad34==='function')initBattleSquad34(n);
  startStats23();rankGap=1+Math.abs(xpLevel()-((elite?combat.high:combat.low)));nextQ()
 }
 function actions(){
@@ -1742,7 +1788,8 @@ function actions(){
  const actBtns=SKILL_V2.filter(sk=>sk.cd>0&&learned(sk.idx)).map(sk=>{
   const i=sk.idx,lv=learned(i),cost=skCost(sk),enough=sp>=cost,dis=!enough||(gameQ&&(gameQ.skill||gameQ.done));
   const img=SKILL_BADGES[sk.key]?'<img src="'+SKILL_BADGES[sk.key]+'" alt="">':'';
-  return '<button class="btn blue skBBtn '+sk.tier+(enough&&!dis?' ready':'')+'" '+(dis?'disabled ':'')+'onclick="useSkill('+i+')">'+img+'<span>'+sk.name+' Lv.'+lv+'</span><span class="skCost">⚡'+cost+'豆</span></button>';
+  const aoeB34=Array.isArray(AOE_SKILLS34)&&AOE_SKILLS34.includes(i)?'<span class="aoeTag34">群攻</span>':'';
+  return '<button class="btn blue skBBtn '+sk.tier+(enough&&!dis?' ready':'')+'" '+(dis?'disabled ':'')+'onclick="useSkill('+i+')">'+img+'<span>'+sk.name+' Lv.'+lv+aoeB34+'</span><span class="skCost">⚡'+cost+'豆</span></button>';
  }).join('');
  const passPills=SKILL_V2.filter(sk=>sk.cd===0&&learned(sk.idx)).map(sk=>{
   const img=SKILL_BADGES[sk.key]?'<img src="'+SKILL_BADGES[sk.key]+'" alt="">':'';
@@ -1766,8 +1813,10 @@ function useSkill(i){
  if(i===3){const dur=(3.4+l*.65+(l>=5?2:0))*1000*skillFactor()*flow;frozen=performance.now()+dur;rage=0;if(l>=10)chronoVuln=2}
  if(i===4){const hPct=l>=10?.65:(.24+l*.04);life=Math.min(maxLife,life+Math.round(maxLife*hPct*skillFactor()*flow));critical=l>=10?1.0:(.20+l*.04);if(l>=5)rage=0}
  if(i===6){d=Math.max(22,Math.round(power()*(1.35+l*.18)));if(l>=5&&Math.random()<.35)d=Math.round(d*1.45);if(l>=10)critical=1.0;if(shield){shield--;d=Math.round(d*.6)}}
- if(hadShield23&&!shield)signal23('shatter');if(d){if(hadShield23&&temper23(2))d*=1.35;if(chronoVuln>0)d=Math.round(d*1.3);d=adjustedHit(d*skillFactor()*flow);if(trial23==='hunt')d=0;signal23('strike',{damage:d,color:'crit'});enemyHP=Math.max(0,enemyHP-d);if(bossMode==='world')bossDamage+=d;clearPose22();triggerFx('hero_atk','−'+d,i===6?'#38bdf8':i?'#fb923c':'#fde047')}
- bars();say((sk?sk.name:skillDefs[i].name)+' Lv.'+l+' · 消耗⚡'+cost+'豆'+(flow>1?' · 心流+25%':''));$('actions').innerHTML=actions()
+ let aoeNote34='';
+ if(partyRun34&&(i===4||i===2)){for(const mt of partyRun34.mates)if(mt.alive){if(i===4)mt.hp=Math.min(mt.maxHp,mt.hp+Math.round(mt.maxHp*.35));else partyRun34.shields=Math.min(2,(partyRun34.shields||0)+1)}if(typeof refreshPartyUI34==='function')refreshPartyUI34();aoeNote34=' · 🤝 生效全队！'}
+ if(hadShield23&&!shield)signal23('shatter');if(d){if(hadShield23&&temper23(2))d*=1.35;if(chronoVuln>0)d=Math.round(d*1.3);d=adjustedHit(d*skillFactor()*flow);if(trial23==='hunt')d=0;signal23('strike',{damage:d,color:'crit'});enemyHP=Math.max(0,enemyHP-d);if(bossMode==='world')bossDamage+=d;if((i===1||i===6)&&typeof applyAoeToMinions34==='function')aoeNote34+=applyAoeToMinions34(d,i===1?1.0:0.75,sk?sk.name:'群攻');clearPose22();triggerFx('hero_atk','−'+d,i===6?'#38bdf8':i?'#fb923c':'#fde047')}
+ bars();say((sk?sk.name:skillDefs[i].name)+' Lv.'+l+' · 消耗⚡'+cost+'豆'+(flow>1?' · 心流+25%':'')+aoeNote34);$('actions').innerHTML=actions()
  if(!enemyHP)endFight(true)
 }
 function nextQ(){if(show23?.until>performance.now()){const a=show23;setTimeout(()=>{if(show23===a&&gameQ?.done&&!doneFight)nextQ()},a.until-performance.now()+16);return}
@@ -1775,7 +1824,7 @@ function nextQ(){if(show23?.until>performance.now()){const a=show23;setTimeout((
  let n=S.here,id=monster,t=S.turns[n]||0,q=drawQuestion23(n,t);gameQ=q;if(!weak23&&(bossMode||elite))weak23=weakKind23(q)
  let left=Math.max(10,20-Math.floor((S.mixedWins||0)/2));if(q.voice)left+=bond23(19,2,3);q.ms=left*1000;q.maxMs=q.ms
  const audHtml25=(q.voice?btn('speakLocal(gameQ.voice)',icon('audio',15)+' 朗读','blue audBtn25'):'')+(q.sound!=null?btn('hear('+q.sound+')',icon('audio',15)+' 重播原音','blue hear audBtn25'):'')
- let ask='<div class="duel"><span id="em2-dmg-pop" class="fx hidden"></span><span id="em2-beam-fx" class="fx hidden">⚡</span><span id="em2-ball-fx" class="fx hidden">🔴</span><div class="row"><img id="em2-hero-spr" src="'+pet[S.ally]+'"><div><strong>'+names[S.ally]+'</strong><div id="pBar">'+hp(life,maxLife)+'</div></div></div><div class="clock" id="clock">'+(!trial23&&n>12&&n<16?'∞':left+'s')+'</div><div class="row foe"><div><strong>'+names[id]+'</strong><div id="eBar">'+hp(enemyHP,maxhp)+'</div></div><img id="em2-enemy-spr" src="'+pet[id]+'"></div></div><div class="console23">'+(typeof rareBannerHtml33==='function'?rareBannerHtml33():'')+'<div class="topStick25"><div id="spHud" class="spHud">'+spBarHtml()+'</div><div class="tagRow25"><div class="tag">'+(trial23==='tower'?'通天塔 · '+(S.tower.floor+1)+' 层':labels[n])+'　/　'+q.kind+'</div>'+(audHtml25?'<div class="audRow25">'+audHtml25+'</div>':'')+'</div></div>'
+ let ask='<div class="duel"><span id="em2-dmg-pop" class="fx hidden"></span><span id="em2-beam-fx" class="fx hidden">⚡</span><span id="em2-ball-fx" class="fx hidden">🔴</span><div class="row"><img id="em2-hero-spr" src="'+pet[S.ally]+'"><div><strong>'+names[S.ally]+'</strong><div id="pBar">'+hp(life,maxLife)+'</div></div></div><div class="clock" id="clock">'+(!trial23&&n>12&&n<16?'∞':left+'s')+'</div><div class="row foe"><div><strong>'+names[id]+'</strong><div id="eBar">'+hp(enemyHP,maxhp)+'</div></div><img id="em2-enemy-spr" src="'+pet[id]+'"></div></div><div class="console23">'+(typeof rareBannerHtml33==='function'?rareBannerHtml33():'')+(typeof partyStripHtml34==='function'?partyStripHtml34():'')+(typeof minionsHtml34==='function'?minionsHtml34():'')+'<div class="topStick25"><div id="spHud" class="spHud">'+spBarHtml()+'</div><div class="tagRow25"><div class="tag">'+(trial23==='tower'?'通天塔 · '+(S.tower.floor+1)+' 层':labels[n])+'　/　'+q.kind+'</div>'+(audHtml25?'<div class="audRow25">'+audHtml25+'</div>':'')+'</div></div>'
  ask+='<div class="challenge">'+(q.text?'<div class="quote" lang="es">'+q.text+'</div>':'')+'<div class="'+(!q.text&&!q.blind?'big':'')+'">'+q.prompt+'</div>'+(q.tip?'<small>'+q.tip+'</small>':'')+'</div>'
  if(q.blind){ask+='<form class="blind" id="dict"><input type="text" placeholder="输入西语短句" lang="es" autocorrect="off" autocomplete="off" spellcheck="false" id="guess" maxlength="190"><button type="submit" class="btn">提交</button></form><div class="row" style="margin:9px 0">'+[...'áéíóúüñ'].map(c=>'<button class="btn plain" style="padding:3px 10px" data-letter="'+c+'">'+c+'</button>').join('')+'</div><small>忽略大小写、空格和标点，保留重音。可反复听。</small>'}
  else ask+='<div class="answers '+(q.options.length===3?'abc':'')+'">'+q.options.map((v,i)=>'<button class="ans" onclick="answer('+i+')"><span>'+'ABCD'[i]+'</span>'+v+'</button>').join('')+'</div>'
@@ -1812,9 +1861,13 @@ function answer(k){
  const crack=weak23&&weakKind23(q)===weak23,armored=shield>0;if(mult>1)mult*=1+bond23(4,.1,.2);let hit=adjustedHit(Math.max(35,power()-Math.max(0,12*d-bonus('basePen')))*mult*comboMult*(crack?2:shield?.45:1)*(armored&&temper23(2)?1.35:1)*(chronoVuln>0?1.3:1));
  if(chronoVuln>0)chronoVuln--;
  let dbl=(sb>=5&&Math.random()<.15);if(dbl)hit=Math.round(hit*1.45);
- if(crack)shield=0;else if(shield)shield--;if(armored&&!shield)signal23('shatter');if(trial23==='hunt')hit=1;signal23('strike',{damage:hit,color:mult>=3.5?'ult':crack?'weak':mult>1?'crit':''});critical=0;enemyHP=Math.max(0,enemyHP-hit);if(bossMode==='world')bossDamage+=hit;clearPose22();triggerFx('hero_atk','−'+hit,'#fde047');
+ if(crack)shield=0;else if(shield)shield--;if(armored&&!shield)signal23('shatter');if(trial23==='hunt')hit=1;
+ if(partyRun34?.boost>1)hit=Math.round(hit*partyRun34.boost);
+ const rt34=typeof routeHit34==='function'?routeHit34(hit):{hitBoss:hit,note:''};
+ signal23('strike',{damage:hit,color:mult>=3.5?'ult':crack?'weak':mult>1?'crit':''});critical=0;enemyHP=Math.max(0,enemyHP-rt34.hitBoss);if(bossMode==='world')bossDamage+=rt34.hitBoss;clearPose22();triggerFx('hero_atk','−'+hit,'#fde047');
  msg=(trial23==='hunt'?'通缉连答 '+fightStreak+'/3 · ':crack?'弱点破防 ×2 · ':mult>=3.5?'天启斩 · ':'')+'答对 · 造成 '+hit+' 伤害'+(fightStreak>=2?' · 🔥'+fightStreak+'连对':'')+(spDelta>0?' · ⚡+'+spDelta+'豆':'')+(fast5?'(速答)':'')+(dbl?' · 海风二连击!':'');
  if(bl){const heal=(14+bl*7)*(bl>=10&&fast5?2:1);life=Math.min(maxLife,life+heal);msg+=' · 🍊橙花回血+'+heal}
+ msg+=rt34.note+(typeof triggerSoloAssist34==='function'?triggerSoloAssist34():'');
  life=Math.min(maxLife,life+Math.round(maxLife*bond23(10,.02,.04)));gain(5)
  }else{
  if(trial23==='hunt')enemyHP=3;const hadSp=sp;fightStreak=0;sp=Math.max(0,sp-1);
@@ -1833,13 +1886,15 @@ function answer(k){
  damage=Math.round(damage*(1-bond23(5,.06,.12)));if(frozen>performance.now()){msg+=' · 时停打断';frozen=0}
  else if(Math.random()<Math.min(.32,S.attrs[3]*.006)){msg+=' · 闪避'}
  else if(guard){guard--;const br=learned(2),stb=learned(9);const pct=(br>=10?1.0:.40+br*.06)+(stb?(.10+stb*.04):0);let back=Math.round(Math.min(damage,520)*skillFactor()*pct);enemyHP=Math.max(0,enemyHP-back);if(stb>=5)rage=Math.max(0,rage-1);msg+=' · 格挡反伤 '+back}
- else {const bl=learned(7),stb=learned(9);if(bl>=5)damage=Math.round(damage*.92);if(stb){const ref=Math.round(Math.min(damage,420)*(.10+stb*.04));enemyHP=Math.max(0,enemyHP-ref);if(stb>=5)rage=Math.max(0,rage-1);msg+=' · 星桥反伤 '+ref}signal23('counter',{damage,color:'crit'});life=Math.max(0,life-damage);if(!life&&boon23(4)&&S.tower.spent>0){S.tower.spent--;life=Math.ceil(maxLife*.32);msg+=' · 祝福复活'}else if(!life&&dawnEndure>0){dawnEndure--;life=Math.max(1,Math.round(maxLife*.15));msg+=' · 🌅 晨光不屈保底!'}else{clearPose22();triggerFx('enemy_atk','','');msg+=' · 受到 '+damage+' 伤害'}}
+ else {const bl=learned(7),stb=learned(9);if(bl>=5)damage=Math.round(damage*.92);if(stb){const ref=Math.round(Math.min(damage,420)*(.10+stb*.04));enemyHP=Math.max(0,enemyHP-ref);if(stb>=5)rage=Math.max(0,rage-1);msg+=' · 星桥反伤 '+ref}signal23('counter',{damage,color:'crit'});life=Math.max(0,life-damage);if(!life&&boon23(4)&&S.tower.spent>0){S.tower.spent--;life=Math.ceil(maxLife*.32);msg+=' · 祝福复活'}else if(!life&&dawnEndure>0){dawnEndure--;life=Math.max(1,Math.round(maxLife*.15));msg+=' · 🌅 晨光不屈保底!'}else{clearPose22();triggerFx('enemy_atk','','');msg+=' · 受到 '+damage+' 伤害';if(life<=0&&typeof tryRelaySwap34==='function'){const sw34=tryRelaySwap34();if(sw34)msg+=sw34}}}
  }
+ if(enemyHP>0&&life>0&&typeof stepPartyAndMinionsTurn34==='function')msg+=stepPartyAndMinionsTurn34();
+ if(typeof refreshPartyUI34==='function')refreshPartyUI34();
  if(trial23==='hunt')enemyHP=Math.max(0,3-fightStreak);
  if(typeof stepRareTurn33==='function')msg+=stepRareTurn33(ok);
  if(typeof checkStudyMapMilestone33==='function')checkStudyMapMilestone33();
  bars();save();dockUI()
- $('feedback').innerHTML='<div class="feedback '+(ok?'good':'bad')+'">'+msg+'<br>'+(q.explain||q.answer)+(q.sound!=null&&!q.blind?'<br>'+clips[q.sound][4]:'')+'</div><p><small>'+q.ref+'</small></p><div id="more">'+btn('nextQ()','下一题','full blue')+'</div>'
+ $('feedback').innerHTML='<div class="feedback '+(ok?'good':'bad')+'">'+msg+'<br>'+(q.explain||q.answer)+(q.sound!=null&&!q.blind?'<br>'+clips[q.sound][4]:'')+'</div><p><small>'+q.ref+'</small></p>'+(typeof rescuePromptHtml34==='function'?rescuePromptHtml34():'')+'<div id="more">'+btn('nextQ()','下一题','full blue')+'</div>'
  if(!enemyHP||!life||rare33?.fled)endFight(!enemyHP&&!rare33?.fled)
  else $('actions').innerHTML=actions()
  if($('weak23'))$('weak23').textContent=(trial23==='hunt'?'通缉 '+fightStreak+'/3 · ':'')+(shield?'🛡️ 护盾×'+shield+' · ':'◇ 已破盾 · ')+weak23;const pane=pop.querySelector('.console23'),moreEl=$('more');if(pane&&moreEl){const pr=pane.getBoundingClientRect(),mr=moreEl.getBoundingClientRect();if(mr.bottom>pr.bottom-2)pane.scrollTop+=Math.ceil(mr.bottom-pr.bottom+6)}
@@ -1911,6 +1966,8 @@ function endFight(win){
  }
  if(win&&trial23!=='hunt'&&combat.loot&&temper23(3)&&Math.random()<.1)logReward+='<br>'+grantSkillShard(choose(['chrono','quixote']),1);if(xpLevel()>levelAtStart)tone23('rise');logReward='本场经验 +'+earnedFight+' · 收益 '+combat.rate+'%'+(xpLevel()>levelAtStart?'<br>升至 Lv.'+xpLevel()+' · 新增 '+5*(xpLevel()-levelAtStart)+' 个属性点':'')+(logReward?'<br>'+logReward:'')
  if(typeof settleRareReward33==='function')settleRareReward33(win);
+ if(partyRun34&&typeof settleCoopReward34==='function')settleCoopReward34(win);
+ if(!win&&!trial23&&!rare33?.fled&&bossMode!=='world'&&typeof penalizeDeath34==='function'){const dp34=penalizeDeath34(n);if(dp34)logReward=(logReward?logReward+'<br>':'')+dp34}
  if(!trial23&&S.dungeon33?.active&&S.dungeon33.active.mapId===S.here&&typeof settleDungeonFight33==='function')settleDungeonFight33(win);
  save();dockUI()
  let el=$('more')||$('feedback');el.innerHTML=btn('finish()',caught?'已捕捉 · 领取奖励':win?'胜利 · 领取奖励':'查看战果','full blue')
@@ -1918,9 +1975,10 @@ function endFight(win){
 function resetField(){clearPop();queueMicrotask(sync23);target=null;appears=false;way=[];moveKeys.clear();runDone=true;bossMode=null;pendingBoss=null;pendingNpc27=null;monster=choose(stock[S.here]);if(visible3)gpu('pet'+monster);else if($('wild'))$('wild').src=pet[monster];distLeft=3+Math.random()*4;checkpoint();dockUI();refreshNpcHud27();if(autoNav27.active&&S.here<=15&&S.here!==autoNav27.dest){clearTimeout(autoNav27.timer);autoNav27.timer=setTimeout(()=>{if(field&&ready&&!gameQ&&!pop.firstChild&&!appears&&autoNav27.active){const nh=itinerary(S.here,autoNav27.dest)[1];if(nh)walkExit(nh)}},360)}}
 function finish(){if(show23?.until>performance.now()){const a=show23;setTimeout(()=>{if(show23===a)finish()},a.until-performance.now()+16);return}
  if(!doneFight)return
- if(trial23)return finishTrial23();let id=monster,win=caught||enemyHP===0,bm=bossMode,bd=bossDamage,fled33=!!rare33?.fled,inDung33=!!(S.dungeon33?.active&&S.dungeon33.active.mapId===S.here)
- rare33=null;resetField()
- dialog('<div class="center"><img class="fin" src="'+pet[id]+'"><h2 style="padding:0">'+(fled33?'奇遇目标逃走了':caught?'捕捉成功 · '+names[id]:win?'挑战成功':'恢复体力，再来一次')+'</h2><p>'+logReward+(bm==='world'?'<br>本次伤害 '+bd+' / 100000 · '+Math.min(100,bd/1000).toFixed(1)+'%':'')+'</p>'+(bm==='world'?btn('bossRewards()','查看 Boss 奖励','blue'):'')+'<small>足迹 '+S.won.length+' / 15 · 当前 '+S.xp+' XP</small><p>'+(win?'奖励已保存':'已保留答题进度')+'</p><div class="actions" style="justify-content:center">'+(inDung33?btn('dungeonExtractModal33(false)','🔥 迷宫层结算 / 抉择 ›'):btn('shut()','继续探索'))+(spare()?btn('profile()','加点 × '+spare(),'blue'):'')+btn('inventory()','查看碎片','blue')+(inDung33?'':btn('world()','世界地图','plain'))+'</div></div>')
+ if(trial23)return finishTrial23();let id=monster,win=caught||enemyHP===0,bm=bossMode,bd=bossDamage,fled33=!!rare33?.fled,inDung33=!!(S.dungeon33?.active&&S.dungeon33.active.mapId===S.here),dr34=deathReport34
+ rare33=null;enemies34=null;pendingRescue34=null;deathReport34=null;resetField()
+ if(dr34){field=false;enter(dr34.safeId,'resume');}
+ dialog('<div class="center"><img class="fin" src="'+pet[id]+'"><h2 style="padding:0">'+(dr34?'🏥 已在'+shortNames[dr34.safeId]+'醒来':fled33?'奇遇目标逃走了':caught?'捕捉成功 · '+names[id]:win?'挑战成功':'恢复体力，再来一次')+'</h2><p>'+logReward+(bm==='world'?'<br>本次伤害 '+bd+' / 100000 · '+Math.min(100,bd/1000).toFixed(1)+'%':'')+'</p>'+(bm==='world'?btn('bossRewards()','查看 Boss 奖励','blue'):'')+'<small>足迹 '+S.won.length+' / 15 · 当前 '+S.xp+' XP</small><p>'+(dr34?'实力尚欠，已回到就近安全城休整':win?'奖励已保存':'已保留答题进度')+'</p><div class="actions" style="justify-content:center">'+(dr34?btn('healAllPetsClinic34(true);shut()','🏥 诊所免费恢复伙伴','clinicBtn34'):inDung33?btn('dungeonExtractModal33(false)','🔥 迷宫层结算 / 抉择 ›'):btn('shut()','继续探索'))+(spare()?btn('profile()','加点 × '+spare(),'blue'):'')+btn('inventory()','查看碎片','blue')+(inDung33?'':btn('world()','世界地图','plain'))+'</div></div>')
 }
 
 // 限时活动岛 + 常驻首领 + 周末世界 Boss（试行候选，名称与数值待冯总确认）
@@ -2309,6 +2367,9 @@ function sceneExtrasHtml33(n) {
   if (S.items33.lure > 0) {
     btns.push('<button class="sceneBtn33 lure" onclick="treasureMapsModal33()">✨ 变异诱饵 ×' + S.items33.lure + '</button>');
   }
+  if (typeof injuredList34 === 'function' && injuredList34().length) {
+    btns.push(isSafeTown34(n) ? '<button class="sceneBtn33 clinicBtn34" onclick="healAllPetsClinic34(true)">🏥 诊所免费恢复 (' + injuredList34().length + ')</button>' : '<button class="sceneBtn33 lure" onclick="fieldReviveQuiz34(' + injuredList34()[0] + ')">📖 答题复苏伙伴</button>');
+  }
   if (btns.length) html += '<div class="sceneActs33">' + btns.join('') + '</div>';
   return html;
 }
@@ -2357,7 +2418,7 @@ function openDungeonHub33(mapId) {
     + '<div class="card33 dark"><b>⛔ 进入深层后飞行服失效</b><p>' + def.desc + '</p>'
     + '<p style="margin-top:6px">• <b>1F–2F</b>：西语线索选门（选对拿宝箱，选错踩暗雷）<br>• <b>3F–4F</b>：血量延续、黑市游商现身、变异闪光概率 3 倍<br>• <b>5F</b>：击败【' + def.bossName + '】开终极通关宝箱！</p></div>'
     + '<div class="pouchBar33"><span>✨ 变异诱饵 ×' + (S.items33.lure || 0) + '</span><span>📜 保底卷轴 ×' + (S.items33.scroll || 0) + '</span></div>'
-    + '<div class="actions">' + btn('startDungeonRun33(' + mapId + ',1)', '🏰 从 1F 开始探险', 'full')
+    + '<div class="actions">' + btn('startDungeonRun33(' + mapId + ',1)', '🏰 单人 3 宠从 1F 探险', 'full') + btn('openPartyLobby34(' + mapId + ')', '🤝 开启 3 人 AI 组队多怪副本', 'blue full')
     + (hasRelay ? btn('startDungeonRun33(' + mapId + ',3)', '🔑 消耗中继钥匙 · 直切 3F', 'blue full') : '')
     + btn('shut()', '暂不进入', 'plain full') + '</div>');
 }
@@ -2912,8 +2973,484 @@ function checkStudyMapMilestone33() {
   }
 }
 
+// ===== a34: Nearest-City Death Revival + XP Penalty + Clinic/Quiz Pet Revive + Solo 3-Pet Squad Relay & Assist + 3P AI Co-op Dungeon + Multi-Enemy AOE =====
+var partyRun34 = null;       // Active 3P AI co-op state: { mapId, mates:[{key,name,role,petId,acc,hp,maxHp,alive}], shields, boost }
+var enemies34 = null;        // Active multi-enemy state: { target:-1, minions:[{id,name,role,desc,hp,maxHp}] }
+var soloFainted34 = [];      // Pet IDs fainted in current solo battle
+var assistIdx34 = 0;         // Rotating sub-pet index for assist combos
+var pendingRescue34 = null;  // { mateKey, mateName, quote, q, done }
+var deathReport34 = null;    // { safeId, loss, injuredNames }
+var pendingCoopMap34 = 0;    // Flag to start co-op dungeon multi-enemy fight
+
+const SAFE_TOWNS34 = [1, 10, 11, 12, 7, 2, 13];
+const AOE_SKILLS34 = [1, 6]; // 1: 变位炎爆 (100% AOE), 6: 海风回旋 (75% AOE splash)
+
+const AI_MATES34 = {
+  carlos: {
+    key: 'carlos', name: '卡洛斯 Carlos', role: 'tank', roleLbl: '🛡️ 守护盾卫', petId: 8, acc: 0.78,
+    okQuote: '“¡Escudo arriba! 交给我扛！”',
+    failQuote: '“¡Ayuda! 这题 ser/estar 我选晕了…”',
+    desc: '正确率 78% · 答对为全队套盾并降低首领 30% 伤害'
+  },
+  lucia: {
+    key: 'lucia', name: '露西亚 Lucía', role: 'heal', roleLbl: '🌿 灵药疗愈', petId: 25, acc: 0.75,
+    okQuote: '“¡Ánimo equipo! 全队回血！”',
+    failQuote: '“¡Socorro! 这个词义我一时卡壳了…”',
+    desc: '正确率 75% · 答对全队回复 14% 血量并增伤 15%'
+  },
+  diego: {
+    key: 'diego', name: '迪亚哥 Diego', role: 'aoe', roleLbl: '🔥 烈焰群攻', petId: 12, acc: 0.70,
+    okQuote: '“¡Fuego total! 烈焰横扫全场！”',
+    failQuote: '“¡Ups! 动词变位手滑答错了…”',
+    desc: '正确率 70% · 答对释放烈焰群攻同时轰炸首领与全部护卫'
+  }
+};
+
+function petRole34(id) {
+  const m = Number(id) % 3;
+  if (m === 0) return { key: 'tank', cls: 'tank', icon: '🛡️', label: '守护', skill: '守护壁垒（+1格挡盾 & 回血8%）' };
+  if (m === 1) return { key: 'atk', cls: 'atk', icon: '⚔️', label: '强攻', skill: '破甲协击（追击65%伤害 & 破1盾）' };
+  return { key: 'heal', cls: 'heal', icon: '🌿', label: '治愈', skill: '生机咏唱（回血16% & 降敌狂暴）' };
+}
+
+function ensureState34() {
+  if (!S.injured34 || typeof S.injured34 !== 'object') S.injured34 = {};
+  if (!Array.isArray(S.squad34)) S.squad34 = [];
+  // Keep squad valid (all owned pets, S.ally always slot 0, max 3)
+  S.squad34 = S.squad34.filter(id => S.pets.includes(id));
+  if (!S.squad34.includes(S.ally) && S.pets.includes(S.ally)) S.squad34.unshift(S.ally);
+  else if (S.squad34[0] !== S.ally && S.pets.includes(S.ally)) {
+    S.squad34 = [S.ally, ...S.squad34.filter(x => x !== S.ally)];
+  }
+  if (S.squad34.length < 3 && S.pets.length > S.squad34.length && !S._squad34Manual) {
+    for (const pid of S.pets) {
+      if (S.squad34.length >= 3) break;
+      if (!S.squad34.includes(pid)) S.squad34.push(pid);
+    }
+  }
+  S.squad34 = S.squad34.slice(0, 3);
+  if (!Array.isArray(S.partyPick34) || !S.partyPick34.length) S.partyPick34 = ['carlos', 'lucia'];
+  S.partyPick34 = S.partyPick34.filter(k => AI_MATES34[k]).slice(0, 2);
+}
+
+function isSafeTown34(n) {
+  return SAFE_TOWNS34.includes(n);
+}
+
+function nearestSafeCity34(from) {
+  const visitedSafe = SAFE_TOWNS34.filter(t => t !== from && S.visited.includes(t));
+  const pool = visitedSafe.length ? visitedSafe : SAFE_TOWNS34.filter(t => t !== from);
+  let best = 1, bestDist = 999;
+  for (const t of pool) {
+    const r = itinerary(from <= 15 ? from : 1, t);
+    const d = r && r.length ? r.length : 50;
+    if (d < bestDist) { bestDist = d; best = t; }
+  }
+  return best;
+}
+
+function injuredList34() {
+  ensureState34();
+  return S.pets.filter(id => S.injured34[id]);
+}
+
+function healAllPetsClinic34(fromClinicBtn = false) {
+  ensureState34();
+  const cnt = injuredList34().length;
+  S.injured34 = {};
+  save(); dockUI(); refreshSceneHud33();
+  if (fromClinicBtn) {
+    say(cnt ? '🏥 城镇精灵诊所免费疗养完毕，' + cnt + ' 位伙伴已元气满满！' : '🏥 伙伴们都非常健康！');
+  }
+  if (pop.firstChild && !gameQ) pets();
+}
+
+var reviveQuizState34 = null;
+function fieldReviveQuiz34(petId) {
+  ensureState34();
+  if (!S.injured34[petId]) return say('这位伙伴无需复活');
+  const q = drawQuestion23(S.here <= 15 ? S.here : 1, S.turns[S.here] || 0);
+  reviveQuizState34 = { petId, q };
+  const opts = (q.options || []).map((o, i) => '<button class="btn blue full" style="margin:4px 0;text-align:left" onclick="answerReviveQuiz34(' + i + ')">' + String.fromCharCode(65 + i) + '. ' + o + '</button>').join('');
+  dialog('<div class="tag">野外应急苏醒 · 答对 1 题满血拉起</div><h2>📖 唤醒【' + names[petId] + '】</h2>'
+    + '<div class="card33 gold"><p><b>' + (q.prompt || q.es || '选出正确释义') + '</b>' + (q.sub ? '<br><small>' + q.sub + '</small>' : '') + '</p></div>'
+    + '<div>' + (opts || btn('answerReviveQuiz34(-1)', '确认唤醒：' + q.answer, 'full')) + '</div>'
+    + '<div class="actions">' + btn('pets()', '返回队伍', 'plain full') + '</div>');
+}
+
+function answerReviveQuiz34(idx) {
+  if (!reviveQuizState34) return;
+  const { petId, q } = reviveQuizState34;
+  reviveQuizState34 = null;
+  const ok = idx === -1 || (q.options && q.options[idx] === q.answer);
+  if (ok) {
+    delete S.injured34[petId];
+    save(); dockUI(); refreshSceneHud33();
+    dialog('<div class="tag">苏醒成功！</div><h2>✨ 【' + names[petId] + '】满血归队！</h2><div class="card33 gold"><p>答对西语复习题：<b>' + q.answer + '</b><br>你的声音唤醒了重伤伙伴！</p></div><div class="actions">' + btn('pets()', '查看队伍', 'full') + btn('shut()', '继续冒险', 'blue full') + '</div>');
+  } else {
+    dialog('<div class="tag">答错了 · 暂未唤醒</div><h2>💫 还差一点点！</h2><div class="card33"><p>正确答案是：<b>' + q.answer + '</b><br>可再试一次，或回就近安全城镇诊所免费恢复。</p></div><div class="actions">' + btn('fieldReviveQuiz34(' + petId + ')', '再答 1 题唤醒', 'full') + btn('pets()', '返回队伍', 'plain full') + '</div>');
+  }
+}
+
+// ===== 3-PET SQUAD MANAGEMENT UI =====
+function toggleSubPet34(id) {
+  ensureState34();
+  if (id === S.ally) return say('当前主战伙伴已在 1 号位');
+  S._squad34Manual = 1;
+  if (S.squad34.includes(id)) {
+    S.squad34 = S.squad34.filter(x => x !== id);
+    say('已将 ' + names[id] + ' 移出协战位');
+  } else {
+    if (S.squad34.length >= 3) S.squad34[2] = id;
+    else S.squad34.push(id);
+    say('已将 ' + names[id] + ' 编入协战位（连对2题触发合击 / 阵亡自动接力）！');
+  }
+  save(); pets();
+}
+
+function squadBannerHtml34() {
+  ensureState34();
+  const inj = injuredList34();
+  let h = '';
+  if (inj.length) {
+    h += '<div class="clinicBar34"><span>💫 有 <b>' + inj.length + '</b> 位伙伴重伤休养中（' + inj.map(id => names[id]).join('、') + '）</span>'
+      + (isSafeTown34(S.here) ? btn('healAllPetsClinic34(true)', '🏥 城镇诊所免费全员恢复', 'clinicBtn34') : btn('fieldReviveQuiz34(' + inj[0] + ')', '📖 野外答1题现场复活', 'blue'))
+      + '</div>';
+  }
+  const slots = [0, 1, 2].map(idx => {
+    const pid = S.squad34[idx];
+    if (!pid) return '<div class="squadSlot34"><small style="padding:18px 0">协战位 ' + (idx + 1) + '<br>点下方卡片加入</small></div>';
+    const rl = petRole34(pid);
+    const bad = !!S.injured34[pid];
+    return '<div class="squadSlot34 ' + (bad ? 'injured' : idx === 0 ? 'main' : 'sub') + '">'
+      + '<img src="' + pic23(pid) + '">'
+      + '<b>' + (idx === 0 ? '⭐主战 ' : '🤝协战 ') + names[pid] + '</b>'
+      + '<small><span class="roleTag34 ' + rl.cls + '">' + rl.icon + rl.label + '</span>' + (bad ? '<span class="injTag34">重伤</span>' : '') + '</small>'
+      + '<small style="margin-top:2px">' + (idx === 0 ? '站场主战' : rl.skill.split('（')[0]) + '</small>'
+      + '</div>';
+  }).join('');
+  h += '<div style="font-size:12px;font-weight:800;color:#334155;margin-top:6px">🐾 单人三宠编队（1 主战 + 2 协战替补 · 连对 2 题协战合击 / 阵亡接力）</div>'
+    + '<div class="squadBar34">' + slots + '</div>';
+  return h;
+}
+
+// ===== SOLO 3-PET ASSIST COMBO & RELAY SWAP =====
+function triggerSoloAssist34() {
+  if (partyRun34 || trial23 || doneFight || fightStreak < 2 || fightStreak % 2 !== 0) return '';
+  ensureState34();
+  const subs = S.squad34.slice(1).filter(id => !S.injured34[id] && !soloFainted34.includes(id));
+  if (!subs.length) return '';
+  const pid = subs[assistIdx34 % subs.length];
+  assistIdx34++;
+  const rl = petRole34(pid);
+  if (rl.key === 'tank') {
+    guard = Math.min(3, guard + 1);
+    const heal = Math.round(maxLife * 0.08);
+    life = Math.min(maxLife, life + heal);
+    return ' · 🤝 协战【🛡️' + names[pid] + '】守护壁垒：+1盾 & 回血+' + heal;
+  }
+  if (rl.key === 'atk') {
+    const bonusD = adjustedHit(Math.round(power() * 0.65));
+    if (shield > 0) shield--;
+    enemyHP = Math.max(0, enemyHP - bonusD);
+    if (bossMode === 'world') bossDamage += bonusD;
+    return ' · 🤝 协战【⚔️' + names[pid] + '】破甲追击 −' + bonusD;
+  }
+  const heal = Math.round(maxLife * 0.16);
+  life = Math.min(maxLife, life + heal);
+  rage = Math.max(0, rage - 1);
+  return ' · 🤝 协战【🌿' + names[pid] + '】生机咏唱：回血+' + heal;
+}
+
+function tryRelaySwap34() {
+  if (partyRun34 || trial23 || bossMode === 'world' || life > 0) return '';
+  ensureState34();
+  const curId = S.ally;
+  if (!soloFainted34.includes(curId)) soloFainted34.push(curId);
+  S.injured34[curId] = 1;
+  const nextId = S.squad34.find(id => id !== curId && !S.injured34[id] && !soloFainted34.includes(id));
+  if (!nextId) return '';
+  S.ally = nextId;
+  maxLife = healthValue();
+  life = Math.max(1, Math.round(maxLife * 0.85));
+  if (typeof save === 'function') save();
+  return ' · 🔄 【' + names[curId] + '】重伤倒下！替补【' + names[nextId] + '】紧急接力登场（❤️' + life + '）！';
+}
+
+// ===== DEATH PENALTY & NEAREST SAFE CITY REVIVAL =====
+function penalizeDeath34(fromMapId) {
+  ensureState34();
+  deathReport34 = null;
+  if (trial23 || bossMode === 'world' || rare33?.fled) return '';
+  const loss = Math.min(S.xp, Math.min(30, Math.max(15, Math.round(S.xp * 0.08))));
+  S.xp = Math.max(0, S.xp - loss);
+  // Mark active pet injured
+  S.injured34[S.ally] = 1;
+  const injNames = [names[S.ally], ...soloFainted34.filter(x => x !== S.ally).map(x => names[x])];
+  const safeId = nearestSafeCity34(fromMapId);
+  S.here = safeId;
+  S.walk = null;
+  if (!S.visited.includes(safeId)) S.visited.push(safeId);
+  deathReport34 = { safeId, loss, injNames };
+  save();
+  return '🏥 <b>重伤倒下 · 护送回【' + labels[safeId] + '】复活</b><br>⚠️ 实力尚欠：扣除 <b>' + loss + ' XP</b>（绝不掉级）<br>💫 ' + injNames.join('、') + ' 进入重伤休养（城内诊所免费恢复或野外答 1 题复活）';
+}
+
+// ===== 3-PERSON AI CO-OP DUNGEON LOBBY & MULTI-ENEMY AOE ENGINE =====
+function openPartyLobby34(mapId = 3) {
+  ensureState34();
+  const picks = S.partyPick34;
+  const cards = Object.values(AI_MATES34).map(m => {
+    const on = picks.includes(m.key);
+    return '<div class="matePickCard34 ' + (on ? 'on' : '') + '" onclick="togglePartyMate34(\'' + m.key + '\',' + mapId + ')">'
+      + '<img src="' + pic23(m.petId) + '">'
+      + '<div style="flex:1"><b>' + (on ? '✅ ' : '⬜ ') + m.name + ' <span class="roleTag34 ' + (m.role === 'tank' ? 'tank' : m.role === 'heal' ? 'heal' : 'atk') + '">' + m.roleLbl + '</span></b>'
+      + '<small>' + m.desc + '</small></div></div>';
+  }).join('');
+  const mapBtns = [3, 5, 8].map(id => '<button class="btn ' + (id === mapId ? '' : 'plain') + '" style="flex:1;padding:6px" onclick="openPartyLobby34(' + id + ')">' + DUNGEON_DEFS33[id].badge + '</button>').join('');
+  popPage('人机组队副本（最多 3 人 · 多怪群攻）',
+    routes23()
+    + '<p>组建最多 <b>3 人小队（你 + 1~2 位 AI 学伴）</b>，每人各带 1 只招牌宠迎战「<b>1 首领 + 2 护卫小怪</b>」！AI 队友每回合也会真实答题，<b>答错时可点击「⚡ 救场纠错」触发全队默契群攻合击</b>！</p>'
+    + '<div style="display:flex;gap:6px;margin:8px 0">' + mapBtns + '</div>'
+    + '<div style="font-size:12px;font-weight:800;color:#334155">选择 1–2 位 AI 队友（当前 ' + (1 + picks.length) + ' / 3 人）：</div>'
+    + cards
+    + '<div class="actions" style="margin-top:10px">'
+    + btn('startCoopDungeon34(' + mapId + ')', '⚔️ 率领 ' + (1 + picks.length) + ' 人小队开启【' + DUNGEON_DEFS33[mapId].name + '】！', 'full')
+    + '</div>', 4);
+}
+
+function togglePartyMate34(key, mapId) {
+  ensureState34();
+  if (S.partyPick34.includes(key)) {
+    if (S.partyPick34.length <= 1) return say('组队模式至少保留 1 位 AI 队友');
+    S.partyPick34 = S.partyPick34.filter(k => k !== key);
+  } else {
+    if (S.partyPick34.length >= 2) S.partyPick34.shift();
+    S.partyPick34.push(key);
+  }
+  save(); openPartyLobby34(mapId);
+}
+
+function startCoopDungeon34(mapId) {
+  ensureState34();
+  const def = DUNGEON_DEFS33[mapId] || DUNGEON_DEFS33[3];
+  const baseHp = healthValue();
+  partyRun34 = {
+    mapId,
+    shields: 0,
+    boost: 1,
+    mates: S.partyPick34.slice(0, 2).map(k => {
+      const m = AI_MATES34[k];
+      const mh = Math.round(baseHp * (m.role === 'tank' ? 1.25 : 0.92));
+      return { ...m, hp: mh, maxHp: mh, alive: true, lastMsg: '准备就绪！' };
+    })
+  };
+  pendingCoopMap34 = mapId;
+  shut();
+  if (!field || S.here !== mapId) {
+    S.here = mapId;
+    enter(mapId, 'resume');
+  }
+  bossMode = def.bossId;
+  monster = def.bossId;
+  setTimeout(() => { if (!gameQ) fight(); }, 80);
+}
+
+function initBattleSquad34(n) {
+  ensureState34();
+  soloFainted34 = [];
+  pendingRescue34 = null;
+  deathReport34 = null;
+  enemies34 = null;
+  // Spawn Multi-Enemy Tactical Squad (1 Main Boss + 2 Minions) in Co-op OR Dungeon 3F-5F!
+  const isDungMulti = !!(S.dungeon33?.active && S.dungeon33.active.mapId === n && S.dungeon33.active.floor >= 3);
+  if (partyRun34 || isDungMulti) {
+    const mHp = Math.round(maxhp * 0.38);
+    enemies34 = {
+      target: -1, // -1 = Main Boss, 0/1 = Minions
+      minions: [
+        { id: 0, name: '🌿 治愈圣灵', role: 'heal', desc: '每回合给首领回血6%', hp: mHp, maxHp: mHp },
+        { id: 1, name: '🛡️ 岩甲卫士', role: 'guard', desc: '首领单体减伤35%', hp: Math.round(mHp * 1.15), maxHp: Math.round(mHp * 1.15) }
+      ]
+    };
+    if (partyRun34) maxhp = enemyHP = Math.round(maxhp * 1.25);
+  }
+}
+
+function selectTarget34(idx) {
+  if (!enemies34 || doneFight) return;
+  if (idx >= 0 && (!enemies34.minions[idx] || enemies34.minions[idx].hp <= 0)) return;
+  enemies34.target = idx;
+  const box = document.getElementById('minionsBox34');
+  if (box) box.outerHTML = minionsHtml34();
+}
+
+function partyStripHtml34() {
+  if (!partyRun34) return '';
+  const me = '<div class="mateBox34"><img src="' + pic23(S.ally) + '"><div style="flex:1;min-width:0"><b>⭐ 你</b><div class="mateHp34"><i style="width:' + Math.round(100 * life / maxLife) + '%"></i></div></div></div>';
+  const mates = partyRun34.mates.map(m => '<div class="mateBox34 ' + (m.alive ? '' : 'down') + '"><img src="' + pic23(m.petId) + '"><div style="flex:1;min-width:0"><b>' + m.roleLbl.slice(0, 2) + ' ' + m.name.split(' ')[0] + '</b><div class="mateHp34"><i style="width:' + Math.round(100 * m.hp / m.maxHp) + '%"></i></div></div></div>').join('');
+  return '<div class="partyStrip34" id="partyStrip34">' + me + mates + '</div>';
+}
+
+function minionsHtml34() {
+  if (!enemies34) return '';
+  const bossBtn = '<button type="button" class="minionPill34 ' + (enemies34.target === -1 ? 'focus' : '') + '" onclick="selectTarget34(-1)"><b>' + (enemies34.target === -1 ? '🎯 ' : '') + '👑 主首领</b><small style="display:block;color:#64748b">' + (enemies34.minions[1]?.hp > 0 ? '🛡️ 岩甲减伤中' : '破防状态') + '</small></button>';
+  const mins = enemies34.minions.map((mn, i) => '<button type="button" class="minionPill34 ' + (mn.hp <= 0 ? 'dead' : enemies34.target === i ? 'focus' : '') + '" onclick="selectTarget34(' + i + ')"><b>' + (enemies34.target === i && mn.hp > 0 ? '🎯 ' : '') + mn.name + '</b><small style="display:block;color:#64748b">' + (mn.hp <= 0 ? '已击倒' : mn.desc + ' · ' + mn.hp) + '</small><div class="minionBar34"><i style="width:' + Math.round(100 * Math.max(0, mn.hp) / mn.maxHp) + '%"></i></div></button>').join('');
+  return '<div class="minionsRow34" id="minionsBox34">' + bossBtn + mins + '</div>';
+}
+
+function refreshPartyUI34() {
+  const ps = document.getElementById('partyStrip34');
+  if (ps && partyRun34) ps.outerHTML = partyStripHtml34();
+  const mb = document.getElementById('minionsBox34');
+  if (mb && enemies34) mb.outerHTML = minionsHtml34();
+}
+
+// Route single-target player hit vs minions or guarded Boss
+function routeHit34(hit) {
+  if (!enemies34) return { hitBoss: hit, note: '' };
+  if (enemies34.target >= 0) {
+    const mn = enemies34.minions[enemies34.target];
+    if (mn && mn.hp > 0) {
+      mn.hp = Math.max(0, mn.hp - hit);
+      let note = ' · 🎯 集火【' + mn.name + '】−' + hit + (mn.hp <= 0 ? '（已击破！）' : '');
+      if (mn.hp <= 0) enemies34.target = -1;
+      return { hitBoss: 0, note };
+    }
+    enemies34.target = -1;
+  }
+  const guarded = enemies34.minions[1] && enemies34.minions[1].hp > 0;
+  if (guarded) {
+    const reduced = Math.max(15, Math.round(hit * 0.65));
+    return { hitBoss: reduced, note: '（岩甲护卫减伤35%，可用群攻清怪！）' };
+  }
+  return { hitBoss: hit, note: '' };
+}
+
+// Apply AOE damage to ALL alive minions + bonus note!
+function applyAoeToMinions34(dmg, splashRatio = 1.0, skillName = '群攻') {
+  if (!enemies34) return '';
+  let killed = [], hitCnt = 0;
+  const sd = Math.max(15, Math.round(dmg * splashRatio));
+  for (const mn of enemies34.minions) {
+    if (mn.hp > 0) {
+      hitCnt++;
+      mn.hp = Math.max(0, mn.hp - sd);
+      if (mn.hp <= 0) { killed.push(mn.name); if (enemies34.target === mn.id) enemies34.target = -1; }
+    }
+  }
+  refreshPartyUI34();
+  if (!hitCnt) return '';
+  return ' · 🔥 ' + skillName + '群攻溅射 ' + hitCnt + ' 只护卫各 −' + sd + (killed.length ? '（击倒 ' + killed.join('、') + '！）' : '');
+}
+
+// End-of-turn AI Teammates answering + Minion heal aura
+function stepPartyAndMinionsTurn34() {
+  let logs = [];
+  pendingRescue34 = null;
+  // 1. Minion Heal Aura
+  if (enemies34 && enemyHP > 0 && enemies34.minions[0]?.hp > 0) {
+    const healB = Math.round(maxhp * 0.06);
+    enemyHP = Math.min(maxhp, enemyHP + healB);
+    logs.push('🌿 护卫【治愈圣灵】为首领回复 +' + healB + ' HP');
+  }
+  // 2. AI Teammates real turn-by-turn Spanish answering!
+  if (partyRun34 && enemyHP > 0) {
+    partyRun34.boost = 1;
+    for (const m of partyRun34.mates) {
+      if (!m.alive) continue;
+      const aiOk = Math.random() < m.acc;
+      if (aiOk) {
+        if (m.role === 'tank') {
+          partyRun34.shields = Math.min(2, (partyRun34.shields || 0) + 1);
+          guard = Math.min(2, guard + 1);
+          const d = Math.round(power() * 0.42);
+          enemyHP = Math.max(0, enemyHP - d);
+          logs.push('🛡️ <b>' + m.name.split(' ')[0] + '答对</b> ' + m.okQuote + '（全队套盾 & 击中 −' + d + '）');
+        } else if (m.role === 'heal') {
+          const hpP = Math.round(maxLife * 0.14);
+          life = Math.min(maxLife, life + hpP);
+          for (const o of partyRun34.mates) if (o.alive) o.hp = Math.min(o.maxHp, o.hp + Math.round(o.maxHp * 0.14));
+          partyRun34.boost = 1.15;
+          logs.push('🌿 <b>' + m.name.split(' ')[0] + '答对</b> ' + m.okQuote + '（全队回血 +' + hpP + ' & 下击+15%）');
+        } else {
+          const d = Math.round(power() * 0.62);
+          enemyHP = Math.max(0, enemyHP - d);
+          const aoeNote = applyAoeToMinions34(d, 0.9, '迪亚哥');
+          logs.push('🔥 <b>' + m.name.split(' ')[0] + '答对</b> ' + m.okQuote + '（群攻首领 −' + d + aoeNote + '）');
+        }
+      } else {
+        const chip = Math.round(m.maxHp * 0.18);
+        m.hp = Math.max(0, m.hp - chip);
+        if (m.hp <= 0) m.alive = false;
+        logs.push('⚠️ <b>' + m.name.split(' ')[0] + '答错了！</b>' + m.failQuote + '（受创 −' + chip + '）');
+        if (!pendingRescue34 && m.alive) {
+          pendingRescue34 = {
+            mateKey: m.key,
+            mateName: m.name.split(' ')[0],
+            quote: m.failQuote,
+            q: drawQuestion23(S.here <= 15 ? S.here : 1, S.turns[S.here] || 0),
+            done: false
+          };
+        }
+      }
+    }
+    refreshPartyUI34();
+  }
+  return logs.length ? '<br>' + logs.join('<br>') : '';
+}
+
+function rescuePromptHtml34() {
+  if (!pendingRescue34 || pendingRescue34.done || doneFight) return '';
+  return '<div class="rescueBox34" id="rescueBox34"><b>⚡ 队友求救！' + pendingRescue34.mateName + '：</b>' + pendingRescue34.quote
+    + '<div style="margin-top:6px">' + btn('openRescueQuiz34()', '🤝 帮 ' + pendingRescue34.mateName + ' 纠错救场 → 触发全队默契群攻合击！', 'full') + '</div></div>';
+}
+
+function openRescueQuiz34() {
+  if (!pendingRescue34 || pendingRescue34.done || doneFight) return;
+  const r = pendingRescue34, q = r.q;
+  const box = document.getElementById('rescueBox34');
+  if (!box) return;
+  const opts = (q.options || []).map((o, i) => '<button type="button" class="btn blue" style="margin:3px 4px 0 0;padding:5px 10px;font-size:12px" onclick="answerRescueQuiz34(' + i + ')">' + String.fromCharCode(65 + i) + '. ' + o + '</button>').join('');
+  box.innerHTML = '<b>⚡ 替 ' + r.mateName + ' 纠错：</b>' + (q.prompt || q.es || '选出正确西语答案') + '<div style="margin-top:6px">' + (opts || btn('answerRescueQuiz34(-1)', '纠错：' + q.answer)) + '</div>';
+}
+
+function answerRescueQuiz34(idx) {
+  if (!pendingRescue34 || pendingRescue34.done || doneFight) return;
+  const r = pendingRescue34;
+  r.done = true;
+  const ok = idx === -1 || (r.q.options && r.q.options[idx] === r.q.answer);
+  const box = document.getElementById('rescueBox34');
+  if (ok) {
+    const mate = partyRun34?.mates.find(m => m.key === r.mateKey);
+    if (mate && mate.alive) mate.hp = Math.min(mate.maxHp, mate.hp + Math.round(mate.maxHp * 0.25));
+    const comboD = adjustedHit(Math.round(power() * 1.35));
+    enemyHP = Math.max(0, enemyHP - comboD);
+    const aoeNote = applyAoeToMinions34(comboD, 1.0, '默契合击');
+    bars(); refreshPartyUI34();
+    if (box) box.innerHTML = '<b>🤝 救场纠错大成功！</b>替 ' + r.mateName + ' 改对【' + r.q.answer + '】，队友回血 +25% 并发动全队<b>默契群攻合击 −' + comboD + '</b>' + aoeNote + '！';
+    if (!enemyHP) endFight(true);
+  } else {
+    if (box) box.innerHTML = '<span>😅 差一点！正确答案是 <b>' + r.q.answer + '</b> · ' + r.mateName + ' 喊道：“¡No pasa nada, seguimos!”</span>';
+  }
+}
+
+function settleCoopReward34(win) {
+  if (!partyRun34) return;
+  const run = partyRun34;
+  if (win) {
+    S.ore += 7; S.iron += 3;
+    S.wildPurple = (S.wildPurple || 0) + 1;
+    const skMsg = Math.random() < 0.55 ? '<br>' + grantSkillShard(Math.random() < 0.5 ? 'chrono' : 'quixote', 1) : '';
+    const tm = grantTreasureMap33(0, true);
+    logReward = '🤝 <b>【3人组队副本通关奖励】</b><br>⛏️ 矿石 +7 · 🔩 精铁 +3 · 🟣 紫色万能碎片 +1' + (tm ? ' · ' + tm : '') + skMsg;
+  }
+  partyRun34 = null;
+  enemies34 = null;
+}
+
 function migrate23(){
- S.xpZeroResetV1=1;if(typeof ensureState33==='function')ensureState33()
+ S.xpZeroResetV1=1;if(typeof ensureState33==='function')ensureState33();if(typeof ensureState34==='function')ensureState34()
  for(const key of ['evo','loyal','runes','homestead','lesson23'])S[key]??={}
  S.mistakes??=[];S.updatedAt??=0
  const d=localDay(),w=week23()
@@ -3072,7 +3609,7 @@ function drawQuestion23(n,t){
 }
 function northLoot23(n){const r=Math.random(),q=n<=21?(r<.75?'blue':'purple'):(r<.45?'blue':r<.85?'purple':'gold');const g=choose(gear.filter(x=>x.quality===q));S.shards[g.id]=(S.shards[g.id]||0)+1;logReward=g.name+' · 专属碎片 +1'}
 function routes23(){
- return '<div class="subTabs">'+btn('dungeonHubModal33()','🏰 迷宫','blue')+btn('treasureMapsModal33()','🗺️ 藏宝图','blue')+btn('wantedElitesModal33()','👹 游荡精英','blue')+btn('northMenu23()','⛵ 北岛','blue')+btn('wanted23()','🎯 错题通缉','blue')+btn('tower23()','🗼 通天塔','blue')+'</div>'
+ return '<div class="subTabs">'+btn('dungeonHubModal33()','🏰 迷宫','blue')+btn('openPartyLobby34()','🤝 组队副本','blue')+btn('treasureMapsModal33()','🗺️ 藏宝图','blue')+btn('wantedElitesModal33()','👹 游荡精英','blue')+btn('northMenu23()','⛵ 北岛','blue')+btn('wanted23()','🎯 错题通缉','blue')+btn('tower23()','🗼 通天塔','blue')+'</div>'
 }
 function mistakes23(){
  const used=S.bounty.used,local=Object.entries(S.recall).filter(([k,r])=>r.stage===0&&cards[k]).map(([k])=>({es:cards[k].line||cards[k].es,zh:cards[k].zh,kind:voc[k].kind,level:'A1'}))
