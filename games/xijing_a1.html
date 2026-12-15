@@ -970,7 +970,7 @@ const title=n=>n>=19?'A2 远征':n>15?'限时活动':n>12?['阅读','纯听力',
 const main=$('main'),pop=$('pop'),dock=$('dock'),hdr=$('hdr'),storeKey='espamon.western-atlas.A1.expansion.1'
 let S={suit:false,feathers:0,destination:0,walk:null,ore:0,iron:0,slots:1,skills:{},shards:{},made:{},gear:{},wild:0,wins:{},recent:[],dictOffset:0,patterns:{},vh:0,gh:0,escapeDebt:0,xp:0,balls:5,here:1,visited:[],won:[],pets:[1],ally:1,correct:0,total:0,turns:{},audio:false}
 let canStore=true
-try{let tmp=JSON.parse(localStorage.getItem(storeKey));if(tmp&&Array.isArray(tmp.visited)&&tmp.here>=1&&tmp.here<=24)Object.assign(S,tmp)}catch{canStore=false}
+try{let tmp=JSON.parse(localStorage.getItem(storeKey));if(tmp&&Array.isArray(tmp.visited)&&tmp.here>=1&&tmp.here<=43)Object.assign(S,tmp)}catch{canStore=false}
 if(!S.xpZeroResetV1&&S.xp>=50000){S.xp=0;S.earned=0;S.xpFraction=0;S.escapeDebt=0;S.xpZeroResetV1=1;try{localStorage.setItem(storeKey,JSON.stringify(S))}catch{}}
 const WS_EMBED=new URLSearchParams(location.search).get("embed")==="1"||window.self!==window.top;function save(){S.updatedAt=Math.max(Date.now(),(S.updatedAt||0)+1);try{localStorage.setItem(storeKey,JSON.stringify(S))}catch{canStore=false}if(WS_EMBED&&window.parent!==window){posted23();try{window.parent.postMessage({type:"GAME_STAT_SYNC",wonCount:(S.won||[]).length,correct:S.correct||0,total:S.total||0},"*")}catch{}}}
 let field=false,selected=0,showRoads=false,msgT,actor=null,foe=null,target=null,moveKeys=new Set(),last=performance.now(),gameQ=null,qTimer=0,playing=null,runDone=false,manual=false,trail=[],session=0
@@ -1129,7 +1129,7 @@ function world(){if(typeof stopAutoHunt44==='function')stopAutoHunt44(true);if(h
  towns.forEach(([x,y],j)=>{
   const [X,Y]=townPos30[j]||[x,y];
   const cls=j<6?' a2Village29':' lockedVillage30';
-  const subTxt=j<6?'需'+isleLevel[j]+'级':'🔒 需'+isleLevel[j];
+  const subTxt=j<6?'需'+isleLevel[j]+'级':(isleLevel[j]==='C1'?'🔒 需C级':'🔒 需'+isleLevel[j]);
   add('<button class="city town'+j+cls+'" style="'+pos(X,Y)+'" onclick="locked('+j+')" aria-label="'+islands[j]+' 暂定"><span class="mapName">'+islands[j]+'<small>'+subTxt+'</small></span></button>')
  })
  const recId28=recommendNextStop28();
@@ -1355,7 +1355,7 @@ function drawGL(t,dt){
  for(let d=1;d>=0;d--){
  g.bindFramebuffer(g.FRAMEBUFFER,d?fbo:null);g.bindTexture(g.TEXTURE_2D,d?null:depTex);g.viewport(0,0,d?1024:can.width,d?1024:can.height)
  let z=levelFog(n);g.clearColor(0,0,0,0);g.clear(g.COLOR_BUFFER_BIT|g.DEPTH_BUFFER_BIT);g.uniform1i(us.depth,d)
- paint('map'+n,0,0,0,0,0,1)
+ paint('map'+(typeof mapMeshId49==='function'?mapMeshId49(n):n),0,0,0,0,0,1)
  for(const spot of bossSpots(n)){
   if(typeof bossCooldownLeft41==='function'&&bossCooldownLeft41(spot.id)>0)continue;
   const hover=[100,102,105].includes(spot.id)?.066+.05*Math.sin(t*1.64):0
@@ -1424,7 +1424,7 @@ function marks(){
 }
 function enter(n,mode='resume',next=0){
  if(!openStop(n)||!canTravel())return
- if(n>=19&&!north23())return say('北岛需要 A2 或掌握 559 词');if(n>15&&!eventOpen(n))return say('该活动岛今日未开放')
+ if(n>=19&&!(typeof outerUnlocked49==='function'?outerUnlocked49(n):north23()))return say('尚未达到该外岛解锁条件');if(n>15&&!eventOpen(n))return say('该活动岛今日未开放')
  const from=S.here
  if(mode==='sail'){if(field||from===n||!eventOpen(n))return}else if(mode==='fly'){
   if((field&&from<=15)||from===n||!S.suit||S.feathers<fare.trip||!pop.querySelector('.takeoff')||selected!==n)return
@@ -1455,7 +1455,7 @@ function enter(n,mode='resume',next=0){
  dockUI()
  ;(async()=>{try{
  if(!setupGL())throw Error('WebGL2 unavailable')
- await Promise.all(['map'+n,'hero',evoKey23(S.ally),'pet'+(bossArt[monster]||monster),...bossSpots(n).map(o=>'pet'+o.id)].map(gpu))
+ await Promise.all(['map'+(typeof mapMeshId49==='function'?mapMeshId49(n):n),'hero',evoKey23(S.ally),'pet'+(bossArt[monster]||monster),...bossSpots(n).map(o=>'pet'+o.id)].map(gpu))
  if(entry!==session)return
  $('screen').append(can);visible3=true;document.body.classList.add('has3d27');drawGL(performance.now()*.001,.02)
  }catch(err){if(entry!==session)return;console.warn('3D boot err:',err);visible3=false;document.body.classList.remove('has3d27');const reason=(err&&err.message)?String(err.message).slice(0,120):'WebGL2 初始化中断';$('screen').innerHTML='<div class="glFail42"><div class="glCard42"><h3>🧭 实时 3D 渲染未就绪</h3><p>检测到当前页面缓存或 WebGL2 上下文异常，为保证画质已停止降级为低清 2D 画面。点击下方即可清理旧缓存并恢复完整 3D（<b>不会删除学习进度与游戏存档</b>）。</p><div class="glErr42">原因：'+reason.replace(/[<>&]/g,'')+'</div><div class="glBtns42"><button class="btn" onclick="retry3D42()">🔄 重新加载 3D 场景</button><button class="btn blue" onclick="requestClearCache42()">🧹 清理旧缓存并重载（保留存档）</button><button class="btn plain" onclick="world()">← 返回世界地图</button></div></div></div>';say('实时 3D 未就绪：'+reason)}
@@ -2227,7 +2227,7 @@ function useSkill(i){
  if(partyRun34&&(i===4||i===2)){for(const mt of partyRun34.mates)if(mt.alive){if(i===4)mt.hp=Math.min(mt.maxHp,mt.hp+Math.round(mt.maxHp*.35));else partyRun34.shields=Math.min(2,(partyRun34.shields||0)+1)}if(typeof refreshPartyUI34==='function')refreshPartyUI34();aoeNote34=' · 🤝 生效全队！'}
  if(typeof isBossFight41==='function'&&isBossFight41()&&d&&fightStreak>=3&&shield>0)shield=Math.max(0,shield-1);if(hadShield23&&!shield)signal23('shatter');if(d){if(hadShield23&&temper23(2))d*=1.35;if(chronoVuln>0)d=Math.round(d*1.3);if(typeof isBossFight41==='function'&&isBossFight41())d=Math.round(d*1.45);d=adjustedHit(d*skillFactor()*flow);if(typeof capBossHit41==='function')d=capBossHit41(d,'skill');if(trial23==='hunt')d=0;signal23('strike',{damage:d,color:'crit'});enemyHP=Math.max(0,enemyHP-d);if(bossMode==='world')bossDamage+=d;if((i===1||i===6)&&typeof applyAoeToMinions34==='function')aoeNote34+=applyAoeToMinions34(d,i===1?1.0:0.75,sk?sk.name:'群攻');clearPose22();triggerFx('hero_atk','−'+d,i===6?'#38bdf8':i?'#fb923c':'#fde047')}
  if(!partyRun34&&Array.isArray(mateAnim38)){const _sn=performance.now();mateAnim38[0]={kind:d?'atk':'shield',start:_sn,until:_sn+680};mateAnim38[1]={kind:d?'atk':'heal',start:_sn+120,until:_sn+800};}if(typeof refreshBossBar41==='function')refreshBossBar41();bars();say((sk?sk.name:skillDefs[i].name)+' Lv.'+l+' · 消耗⚡'+cost+'豆'+(flow>1?' · 心流+25%':'')+aoeNote34);$('actions').innerHTML=actions()
- if(!enemyHP)endFight(true)
+ if(typeof allFoesDefeated49==='function'?allFoesDefeated49():!enemyHP)endFight(true)
 }
 function nextQ(){if(show23?.until>performance.now()){const a=show23;setTimeout(()=>{if(show23===a&&gameQ?.done&&!doneFight)nextQ()},a.until-performance.now()+16);return}
  clearInterval(qTimer);quiet()
@@ -2292,10 +2292,10 @@ function answer(k){
  msg=(k===-2?'时间到':'答错')+(hadSp>sp?' · 连对清零 · ⚡灵感−1豆':'');
  }
  rage++
- if(enemyHP&&(!ok||combat.tier===0||(typeof activeRealm46==='object'&&activeRealm46&&activeRealm46.realmTier>=3)||combat.tier===1&&rage%2===0||(typeof isBossFight41==='function'&&isBossFight41()&&rage%2===0)||(d>=1&&rage%[10,4,3,2][d]===0))){
+ const anyFoeUp49=enemyHP>0||(typeof aliveWildMinions49==='function'&&aliveWildMinions49()>0);if(anyFoeUp49&&(!ok||combat.tier===0||(typeof activeRealm46==='object'&&activeRealm46&&activeRealm46.realmTier>=3)||combat.tier===1&&rage%2===0||(typeof isBossFight41==='function'&&isBossFight41()&&rage%2===0)||(d>=1&&rage%[10,4,3,2][d]===0))){
  let damage=ok?[0,92,162,315][d]:[157,259,410,940][d]
  damage=Math.max(30,damage-bonus('baseDef')-S.attrs[2]*3-Math.floor((power()-139)*.4))+(elite?53:0)
- damage=Math.round(damage*[2.4,1.55,1.2,1,.77,.55][combat.tier])
+ damage=Math.round(damage*[2.4,1.55,1.2,1,.77,.55][combat.tier]*(enemies34&&enemies34.wildPack49?(enemyHP>0?(1+0.18*aliveWildMinions49()):(0.55+0.18*aliveWildMinions49())):1))
  if(bossMode==='world')damage=Math.round((180+60*rage)*[2.4,1.55,1.2,1,.77,.55][combat.tier])
  else if(bossMode)damage=Math.round(damage*(1+bossStars()*.3))
  if(rare33?.kind==='goblin')damage=5
@@ -2319,7 +2319,7 @@ function answer(k){
  bars();save();dockUI()
  const fbCanSp44=q.sound!=null||(typeof extractQuestionEs44==='function'&&!!extractQuestionEs44(q))
  $('feedback').innerHTML='<div class="feedback '+(ok?'good':'bad')+(fbCanSp44?' speakHit44':'')+'"'+(fbCanSp44?' onclick="speakCurrentQ44()" title="点击重听西语完整发音"':'')+'>'+msg+'<br>'+(fbCanSp44?'🔊 ':'')+(q.explain||q.answer)+(q.sound!=null&&!q.blind?'<br>'+clips[q.sound][4]:'')+'</div><p><small>'+q.ref+'</small></p>'+(typeof rescuePromptHtml34==='function'?rescuePromptHtml34():'')+'<div id="more">'+btn('nextQ()','下一题','full blue')+'</div>'
- if(!enemyHP||!life||rare33?.fled)endFight(!enemyHP&&!rare33?.fled)
+ const foesGone49=typeof allFoesDefeated49==='function'?allFoesDefeated49():!enemyHP;if(foesGone49||!life||rare33?.fled)endFight(foesGone49&&!rare33?.fled)
  else $('actions').innerHTML=actions()
  if($('weak23'))$('weak23').textContent=(trial23==='hunt'?'通缉 '+fightStreak+'/3 · ':'')+(shield?'🛡️ 护盾×'+shield+' · ':'◇ 已破盾 · ')+weak23;const pane=pop.querySelector('.console23'),moreEl=$('more');if(pane&&moreEl){const pr=pane.getBoundingClientRect(),mr=moreEl.getBoundingClientRect();if(mr.bottom>pr.bottom-2)pane.scrollTop+=Math.ceil(mr.bottom-pr.bottom+6)}
 }
@@ -2402,7 +2402,7 @@ function endFight(win){
  }else if(!bossMode&&n<16){if(!combat.loot){S.ore++;const ir48=Math.random()<.35;if(ir48)S.iron++;logReward='复习材料：矿石 +1'+(ir48?' · 精铁 +1':'')}else{logReward='本场未掉落装备或材料'}}
  }
  if(win&&trial23!=='hunt'&&combat.loot&&temper23(3)&&Math.random()<.1)logReward+='<br>'+grantSkillShard(choose(['chrono','quixote']),1);if(xpLevel()>levelAtStart)tone23('rise');logReward=(combat.rate>0?('本场经验 +'+earnedFight+(combat.rate<100?' · 收益 '+combat.rate+'%':'')):'本场经验 +0')+(xpLevel()>levelAtStart?'<br>升至 Lv.'+xpLevel()+' · 新增 '+5*(xpLevel()-levelAtStart)+' 个属性点':'')+(logReward?'<br>'+logReward:'')
- if(typeof settleRareReward33==='function')settleRareReward33(win);
+ if(win&&enemies34&&enemies34.wildPack49&&enemies34.foeCount>=2){const fc49=enemies34.foeCount;const bonusXp49=Math.round(earnedFight*(fc49>=3?0.75:0.35));if(bonusXp49>0)gain(bonusXp49);const bOre49=fc49>=3?2:1,bIron49=fc49>=3?1:0;S.ore+=bOre49;S.iron+=bIron49;logReward+='<br>⚔️ '+(fc49>=3?'三怪群战':'双怪合战')+'加成 ×'+(fc49>=3?'1.75':'1.35')+' · 额外矿石 +'+bOre49+(bIron49?' 精铁 +'+bIron49:'')}if(typeof settleRareReward33==='function')settleRareReward33(win);
  if(!hall37&&partyRun34&&typeof settleCoopReward34==='function')settleCoopReward34(win);
  if(!win&&!trial23&&!rare33?.fled&&bossMode!=='world'&&typeof penalizeDeath34==='function'){const dp34=penalizeDeath34(n);if(dp34)logReward=(logReward?logReward+'<br>':'')+dp34}
  if(hall37)settleWalk37(win);else if(!trial23&&S.dungeon33?.active&&S.dungeon33.active.mapId===S.here&&typeof settleDungeonFight33==='function')settleDungeonFight33(win);
@@ -2431,7 +2431,7 @@ const bossArt={};for(const k in bossDefs)bossArt[k]=bossDefs[k].art
 const bossXY={9:[0,-4.6],3:[0,2.6],4:[3.5,1.5],5:[0,2.6],8:[0,2.6],18:[0,2.95]}
 let bossMode=null,pendingBoss=null,bossDamage=0
 const weekKey=()=>Math.floor(localDay()/7)
-const eventOpen=n=>n>=19?north23():n>15&&(S.previewEvents===true||eventMeta[n].days.includes(new Date(Date.now()+8*3600000).getUTCDay()))
+const eventOpen=n=>n>=19?(typeof outerUnlocked49==='function'?outerUnlocked49(n):north23()):n>15&&(S.previewEvents===true||eventMeta[n].days.includes(new Date(Date.now()+8*3600000).getUTCDay()))
 function togglePreview(){S.previewEvents=!S.previewEvents;save();refreshEventIsles();say(S.previewEvents?'预览模式：三座活动岛全部开放（仅本地试玩）':'已恢复按开放日开放');if(!field)world()}
 const eventLeft=n=>Math.max(0,(eventMeta[n]?eventMeta[n].limit:0)-(S.event.runs[n]||0))
 const eventUse=n=>{S.event.runs[n]=(S.event.runs[n]||0)+1;save()}
@@ -5045,7 +5045,7 @@ function paint23(a,now){
  g.uniform4f(u.pose,0,0,0,0)
  g.enable(g.CULL_FACE)
  const ground=hall37?.065:(a.map===25?.021:floorZ({}))+.037
- if(hall37)draw('hall'+hall37.run.floor,0,0,-.04,1.9,1,1);else draw('map'+a.map,0,0,0,1,1,1)
+ if(hall37)draw('hall'+hall37.run.floor,0,0,-.04,1.9,1,1);else draw('map'+(typeof mapMeshId49==='function'?mapMeshId49(a.map):a.map),0,0,0,1,1,1)
  const ring=(x,z,r,c,tilt=0,y=ty,angle=0,key='halo')=>draw(key,x,y,z,r,r,r,angle,tilt,0,c)
  const gold=[1,.751,.21,.94],hot=[1,.244,.078,.89],mint=[.2,.955,1,.88],white=[1,.98,.75,.94],lilac=[.68,.51,1,.9],red=[1,.18,.29,.93]
  const fx=(x,y,z,r,c)=>draw('shard',x,y,z,r,r,r*1.75,clock,.3,0,c)
@@ -5281,7 +5281,7 @@ function restore23(d){
  if(next.tower.pick.some(i=>!Number.isInteger(i)||!grace23[i])||next.tower.boons.some(i=>!Number.isInteger(i)||!grace23[i]))return
  S=next;S.updatedAt=d.updatedAt;S.mistakes=clean23(S.mistakes)
  migrate23();initEvent();ensureSkillStore()
- if(S.here>18&&!north23()){S.here=S.port23>=1&&S.port23<=15?S.port23:1;S.walk=null}
+ if(S.here>18&&!(typeof outerUnlocked49==='function'?outerUnlocked49(S.here):north23())){S.here=S.port23>=1&&S.port23<=15?S.port23:1;S.walk=null}
  ready=false;field=false;clearPop();world();restoreHall37()
  localStorage.setItem(storeKey,JSON.stringify(S));say('已同步更新的工作站存档')
  }catch{S=old;field=false;clearPop();world();say('存档格式不匹配，保留本地进度')}
@@ -5292,6 +5292,7 @@ if(WS_EMBED)window.addEventListener('message',e=>{
  if(d?.type==='WS_SAVE_RESTORE')restore23(d)
  if(d?.type==='WS_MISTAKES_SYNC'&&Array.isArray(d.items)){S.mistakes=clean23(d.items);dockUI();tags23()}
  if(d?.type==='WS_A2_BANK'&&Array.isArray(d.items))window.WS_A2_BANK=d.items
+ if(d?.type==='WS_CEFR_BANKS'&&d.banks&&typeof d.banks==='object'){window.WS_CEFR_BANKS=d.banks;if(Array.isArray(d.banks.A2)&&d.banks.A2.length)window.WS_A2_BANK=d.banks.A2;if(typeof cefrShuf49==='object')cefrShuf49={}}
  if(d?.type==='WS_LEVEL_SYNC'){
  if(typeof d.validOralMissions==='number'&&Number.isFinite(d.validOralMissions)){
  const num=Math.max(0,Math.floor(d.validOralMissions))
@@ -7357,5 +7358,449 @@ bossStatusBarHtml41 = function () {
       : '<span class="bossTag41 gap">⚠️ 跨阶（推荐' + rp.reqCefr + '）</span>';
   return html.replace('<div class="bossMeta41">', '<div class="bossMeta41">' + tag);
 };
+
+
+// ===== a49: Dynamic Multi-Pet Wild Encounters (1v1 / 2v1-2 / 3v1-3) + Full A1-C2 Question Banks + All 25 Outer Islands (C1+C2 Fusion) =====
+
+// ---------- PART A: Dynamic Multi-Pet Wild Encounters ----------
+function activeSquadSize49() {
+  if (partyRun34) return 3;
+  if (typeof ensureState34 === 'function') ensureState34();
+  const subs = Array.isArray(S.squad34) ? S.squad34.filter(id => id !== S.ally).slice(0, 2) : [];
+  const aliveSubs = subs.filter(pid => !S.injured34?.[pid] && !soloFainted34.includes(pid));
+  return Math.min(3, 1 + aliveSubs.length);
+}
+
+function aliveWildMinions49() {
+  if (!enemies34 || !enemies34.wildPack49 || !Array.isArray(enemies34.minions)) return 0;
+  return enemies34.minions.filter(m => m.hp > 0).length;
+}
+
+function allFoesDefeated49() {
+  return enemyHP <= 0 && aliveWildMinions49() === 0;
+}
+
+function mapMeshId49(n) {
+  return n > 24 ? (19 + ((n - 19) % 6)) : n;
+}
+
+// Wrap initBattleSquad34 to spawn dynamic 1-N wild monster packs matching player's active pet count!
+const _prevInitSquad34 = initBattleSquad34;
+initBattleSquad34 = function (n) {
+  _prevInitSquad34(n);
+  // Bosses stay solo by default (co-op / 3F-5F dungeon guards keep their existing Boss+Minions)
+  if (enemies34 || partyRun34 || trial23 || bossMode || hall37) return;
+  if (typeof isBossFight41 === 'function' && isBossFight41()) return;
+  if (rare33?.kind === 'goblin') return;
+
+  const myCnt = activeSquadSize49();
+  let foeCount = 1;
+  if (myCnt === 2) {
+    foeCount = Math.random() < 0.50 ? 1 : 2;
+  } else if (myCnt >= 3) {
+    const r = Math.random();
+    foeCount = r < 0.25 ? 1 : (r < 0.70 ? 2 : 3);
+  }
+  if (foeCount <= 1) return;
+
+  const pool = (stock[n] && stock[n].length ? stock[n] : stock[1]).filter(id => id >= 1 && id <= 69);
+  const sidekicks = [];
+  for (let i = 0; i < foeCount - 1; i++) {
+    const alt = pool.filter(id => id !== monster);
+    const pid = choose(alt.length ? alt : pool);
+    const mHp = Math.max(80, Math.round(maxhp * 0.58));
+    sidekicks.push({
+      id: i,
+      petId: pid,
+      petKey: 'pet' + pid,
+      name: names[pid] || ('野生伙伴#' + (i + 1)),
+      role: 'wild',
+      desc: '协同野怪 · 群攻可一并清场',
+      hp: mHp,
+      maxHp: mHp
+    });
+    if (visible3 && typeof gpu === 'function') gpu('pet' + pid);
+  }
+  enemies34 = {
+    target: -1,
+    wildPack49: true,
+    foeCount: foeCount,
+    minions: sidekicks
+  };
+};
+
+// Upgrade arenaExtraUnits35 so wild multi-foe battles render real 3D wild monster meshes!
+const _prevArenaExtra35 = arenaExtraUnits35;
+arenaExtraUnits35 = function (evolve) {
+  const res = _prevArenaExtra35(evolve);
+  if (enemies34 && enemies34.wildPack49 && Array.isArray(enemies34.minions) && res && Array.isArray(res.foes)) {
+    enemies34.minions.forEach((mn, idx) => {
+      if (res.foes[idx] && mn.petKey) {
+        res.foes[idx].key = mn.petKey;
+      }
+    });
+  }
+  return res;
+};
+
+// Upgrade minionsHtml34 so wild multi-foe battles show crisp wild monster labels & target selector!
+const _prevMinionsHtml34 = minionsHtml34;
+minionsHtml34 = function () {
+  if (!enemies34 || !enemies34.wildPack49) return _prevMinionsHtml34();
+  const mainDead = enemyHP <= 0;
+  const mainBtn = '<button type="button" class="minionPill34 ' + (mainDead ? 'dead' : (enemies34.target === -1 ? 'focus' : '')) + '" onclick="selectTarget34(-1)">'
+    + '<b>' + (!mainDead && enemies34.target === -1 ? '🎯 ' : '') + '⚔️ 主怪 · ' + (names[monster] || '主怪') + '</b>'
+    + '<small style="display:block;color:#cbd5e1">' + (mainDead ? '已击倒' : ('HP ' + Math.ceil(enemyHP))) + '</small></button>';
+  const mins = enemies34.minions.map((mn, i) =>
+    '<button type="button" class="minionPill34 ' + (mn.hp <= 0 ? 'dead' : enemies34.target === i ? 'focus' : '') + '" onclick="selectTarget34(' + i + ')">'
+    + '<b>' + (enemies34.target === i && mn.hp > 0 ? '🎯 ' : '') + mn.name + '</b>'
+    + '<small style="display:block;color:#cbd5e1">' + (mn.hp <= 0 ? '已击倒' : ('副怪 · ' + mn.hp)) + '</small>'
+    + '<div class="minionBar34"><i style="width:' + Math.round(100 * Math.max(0, mn.hp) / Math.max(1, mn.maxHp)) + '%"></i></div></button>'
+  ).join('');
+  return '<div id="minionsBox34" class="minionsBox34">' + mainBtn + mins + '</div>';
+};
+
+// Upgrade selectTarget34 & routeHit34 for wild multi-foe packs (no Boss rock-armor, seamless auto-retarget!)
+const _prevSelectTarget34 = selectTarget34;
+selectTarget34 = function (idx) {
+  if (!enemies34 || doneFight) return;
+  if (enemies34.wildPack49) {
+    if (idx === -1 && enemyHP <= 0) return;
+    if (idx >= 0 && (!enemies34.minions[idx] || enemies34.minions[idx].hp <= 0)) return;
+    enemies34.target = idx;
+    if (typeof refreshPartyUI34 === 'function') refreshPartyUI34();
+    return;
+  }
+  _prevSelectTarget34(idx);
+};
+
+const _prevRouteHit34 = routeHit34;
+routeHit34 = function (hit) {
+  if (!enemies34 || !enemies34.wildPack49) return _prevRouteHit34(hit);
+  // Auto-retarget if current target is already dead
+  if (enemies34.target === -1 && enemyHP <= 0) {
+    const aliveIdx = enemies34.minions.findIndex(m => m.hp > 0);
+    if (aliveIdx >= 0) enemies34.target = aliveIdx;
+  } else if (enemies34.target >= 0 && (!enemies34.minions[enemies34.target] || enemies34.minions[enemies34.target].hp <= 0)) {
+    const nextAlive = enemies34.minions.findIndex(m => m.hp > 0);
+    enemies34.target = enemyHP > 0 ? -1 : nextAlive;
+  }
+  if (show23) show23.focus37 = enemies34.target;
+  if (enemies34.target >= 0) {
+    const mn = enemies34.minions[enemies34.target];
+    if (mn && mn.hp > 0) {
+      mn.hp = Math.max(0, mn.hp - hit);
+      let note = ' · 🎯 命中【' + mn.name + '】−' + hit + (mn.hp <= 0 ? ' 💥击倒!' : '（剩 ' + mn.hp + '）');
+      if (mn.hp <= 0) {
+        const nextIdx = enemies34.minions.findIndex(m => m.hp > 0);
+        enemies34.target = enemyHP > 0 ? -1 : nextIdx;
+      }
+      return { hitBoss: 0, note };
+    }
+  }
+  // Hitting main wild monster: if this hit kills main monster, auto-shift target to remaining living sidekick!
+  const willKillMain = enemyHP - hit <= 0;
+  let note = '';
+  if (willKillMain) {
+    const nextIdx = enemies34.minions.findIndex(m => m.hp > 0);
+    if (nextIdx >= 0) {
+      enemies34.target = nextIdx;
+      note = ' · 💥 主怪倒下！已自动锁定【' + enemies34.minions[nextIdx].name + '】';
+    }
+  }
+  return { hitBoss: hit, note };
+};
+
+// Upgrade stepPartyAndMinionsTurn34 so wild sidekicks do NOT heal Boss 6%, and instead stay clean!
+const _prevStepPartyMinions34 = stepPartyAndMinionsTurn34;
+stepPartyAndMinionsTurn34 = function () {
+  if (enemies34 && enemies34.wildPack49) {
+    const alive = aliveWildMinions49();
+    if (alive > 0 && life > 0 && !doneFight && enemyHP <= 0) {
+      // Main monster is down, remaining wild sidekicks deal a light counter chip on wrong answers (handled in answer),
+      // nothing to heal here.
+    }
+    return '';
+  }
+  return _prevStepPartyMinions34();
+};
+
+// ---------- PART B: Full A1-C2 Banks + All 25 Outer Islands (C1+C2 Fusion) + Dual-Track Question Engine ----------
+window.WS_CEFR_BANKS = window.WS_CEFR_BANKS || {};
+var cefrShuf49 = {};
+var cefrShufSeed49 = 0;
+
+function cefrBankList49(lv) {
+  lv = String(lv || '').toUpperCase();
+  const src = (window.WS_CEFR_BANKS && Array.isArray(window.WS_CEFR_BANKS[lv]) && window.WS_CEFR_BANKS[lv].length)
+    ? window.WS_CEFR_BANKS[lv]
+    : (lv === 'A2' ? (typeof bank23 === 'function' && bank23().length ? bank23() : reserve23) : []);
+  if (!src.length) return [];
+  if (!S.qSeed44) S.qSeed44 = Math.floor(1 + Math.random() * 2147483640);
+  const key = lv + ':' + src.length;
+  if (cefrShuf49[key] && cefrShufSeed49 === S.qSeed44) return cefrShuf49[key];
+  const arr = src.slice();
+  let st = (S.qSeed44 ^ (lv.charCodeAt(0) * 131 + (lv.charCodeAt(1) || 0) * 17)) >>> 0;
+  const rnd = () => {
+    st = (st + 0x6D2B79F5) >>> 0;
+    let t = Math.imul(st ^ (st >>> 15), 1 | st);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(rnd() * (i + 1));
+    const tmp = arr[i]; arr[i] = arr[j]; arr[j] = tmp;
+  }
+  cefrShuf49[key] = arr;
+  cefrShufSeed49 = S.qSeed44;
+  return arr;
+}
+
+const OUTER_META49 = {}; // mapId (19..43) -> { townIdx, reqCefr, cFused, reqVocab, tierLabel }
+
+function outerUnlocked49(n) {
+  if (n < 19) return true;
+  if (S.previewNorth) return true;
+  const meta = OUTER_META49[n];
+  if (!meta) return north23();
+  const needRank = typeof cefrIdx === 'function' ? cefrIdx(meta.reqCefr) : 1;
+  const curRank = typeof cefrIdx === 'function' ? cefrIdx(effCefr()) : 0;
+  return curRank >= needRank || effVocab() >= meta.reqVocab;
+}
+
+function setupOuterIsles49() {
+  const vocabMap = { A2: 550, B1: 1200, B2: 2200, C1: 3800 };
+  const basePowerMap = { A2: 1040, B1: 1860, B2: 2440, C1: 3250 };
+  const lvlRangeMap = { A2: [8, 23], B1: [17, 28], B2: [24, 36], C1: [32, 46] };
+  const perTierIdx = { A2: 0, B1: 0, B2: 0, C1: 0 };
+
+  for (let j = 0; j < islands.length; j++) {
+    const n = 19 + j;
+    const rawLv = (isleLevel && isleLevel[j]) || 'A2';
+    const cFused = (rawLv === 'C1' || rawLv === 'C2');
+    const reqCefr = cFused ? 'C1' : rawLv;
+    const ti = perTierIdx[reqCefr] || 0;
+    perTierIdx[reqCefr] = ti + 1;
+
+    OUTER_META49[n] = {
+      townIdx: j,
+      reqCefr,
+      cFused,
+      reqVocab: vocabMap[reqCefr] || 550,
+      tierLabel: cFused ? 'C1–C2 融合' : reqCefr
+    };
+
+    if (j >= 6) {
+      const name = islands[j];
+      shortNames[n] = name;
+      labels[n] = name;
+      if (!M[n]) M[n] = [name, reqCefr, '外岛远征'];
+      if (!maps[n]) maps[n] = maps[19 + (j % 6)];
+      coords[n] = [towns[j][0], towns[j][1] - 22];
+      areas[n] = reqCefr;
+      const [lo, hi] = lvlRangeMap[reqCefr] || [16, 28];
+      zones[n] = [lo + ti, hi + ti, (basePowerMap[reqCefr] || 1800) + ti * 85];
+      bounds[n] = 2.3;
+      blocks[n] = [];
+      // Assign rich 3-pet roster from existing 3D pet pool (1..69)
+      const basePet = 20 + ((j * 7) % 44);
+      stock[n] = [
+        1 + ((basePet) % 69),
+        1 + ((basePet + 13) % 69),
+        1 + ((basePet + 29) % 69)
+      ];
+    }
+  }
+}
+
+// Refresh ALL 25 outer island labels on the world map (showing C1-C2 Fusion & unlock status!)
+refreshNorth23 = function () {
+  if (field) return;
+  for (let j = 0; j < islands.length; j++) {
+    const n = 19 + j;
+    const meta = OUTER_META49[n];
+    if (!meta) continue;
+    const el = document.querySelector('.town' + j + ' small');
+    if (!el) continue;
+    const on = outerUnlocked49(n);
+    if (on) {
+      el.textContent = (meta.cFused ? 'C1–C2' : meta.reqCefr) + ' · 可远征';
+    } else {
+      el.textContent = (j < 6 ? '' : '🔒 ') + '需' + (meta.cFused ? 'C级' : meta.reqCefr);
+    }
+  }
+};
+
+function outerPeek49(n) {
+  if (n < 19 || n > 43 || gameQ) return;
+  const meta = OUTER_META49[n];
+  if (!meta) return northPeek23(n);
+  if (!outerUnlocked49(n)) {
+    const scopeTxt = meta.cFused ? 'C1–C2 融合专精题库' : ('100% 纯 ' + meta.reqCefr + ' 专精题库');
+    return dialog(
+      '<div class="tag">' + meta.tierLabel + ' 专属外岛 · 尚未开放</div><h2>' + labels[n] + '</h2>'
+      + '<p>解锁条件：综合能力达到 <b>' + meta.reqCefr + '</b> 或有效掌握词汇达到 <b>' + meta.reqVocab + ' 词</b>（当前 ' + effCefr() + ' · ' + effVocab() + ' 词）。</p>'
+      + '<p>岛内特色：<b>' + scopeTxt + '</b> · 掉落对应高阶装备碎片与稀缺材料。</p>'
+      + (S.here >= 19 ? btn('returnPort23()', '乘船回港', 'full plain') : '')
+      + btn('northMenu23()', '查看全大陆外岛航线', 'full blue'),
+      '', 'preview'
+    );
+  }
+  if (field) world();
+  selected = n;
+  const scopeTag = meta.cFused
+    ? '🎯 C1–C2 宗师融合专精（' + (effCefr() === 'C2' ? '70% C2 + 30% C1' : '55% C1 + 45% C2') + '）'
+    : ('🎯 100% 纯 ' + meta.reqCefr + ' 专精训练');
+  const dropNote = meta.cFused
+    ? '传说金装 / 神话红装 / 巅峰红装专属碎片'
+    : meta.reqCefr === 'B2'
+      ? '史诗紫 / 传说金 / 神话红装专属碎片'
+      : meta.reqCefr === 'B1'
+        ? '稀有蓝 / 史诗紫 / 传说金装专属碎片'
+        : '稀有蓝 / 史诗紫 / 传说金装专属碎片';
+  dialog(
+    '<img class="hero" src="' + maps[n] + '"><h2>' + labels[n] + '</h2>'
+    + zoneBadge(n)
+    + '<p style="font-weight:700;color:#0f766e">' + scopeTag + '</p>'
+    + '<p>' + stock[n].map(i => names[i]).join(' · ') + '</p>'
+    + '<p>' + dropNote + '</p>'
+    + (S.here === n
+      ? btn('enter(' + n + ')', '继续探索', 'blue full')
+      : btn('enter(' + n + ',\'sail\')', '乘船前往', 'blue full') + btn('flightShop(' + n + ')', '飞行服直飞', 'air full plain')),
+    '', 'preview'
+  );
+}
+
+// Replace locked(i) so ALL 25 outer islands open our rich outerPeek49!
+locked = function (i) {
+  return outerPeek49(19 + i);
+};
+
+// Upgrade northMenu23() into full A2 / B1 / B2 / C1-C2 Outer Archipelago Hub!
+northMenu23 = function () {
+  const groups = [
+    { lbl: '🏝️ A2 北岛专精（纯 A2 · 6 城）', req: 'A2', list: [19,20,21,22,23,24] },
+    { lbl: '⛵ B1 远征群岛（纯 B1 · 6 城）', req: 'B1', list: [32,33,34,38,39,40] },
+    { lbl: '🔥 B2 高阶群岛（纯 B2 · 7 城）', req: 'B2', list: [25,26,27,28,29,30,31] },
+    { lbl: '👑 C 级宗师群岛（C1–C2 融合 · 6 城）', req: 'C1', list: [35,36,37,41,42,43] }
+  ];
+  const html = groups.map(g =>
+    '<div style="margin:8px 0"><b>' + g.lbl + '</b><div class="row" style="margin-top:5px">'
+    + g.list.map(id => btn('outerPeek49(' + id + ')', (outerUnlocked49(id) ? '' : '🔒 ') + labels[id], outerUnlocked49(id) ? 'blue' : 'plain')).join(' ')
+    + '</div></div>'
+  ).join('');
+  popPage(
+    '全大陆外岛远征（A2–C2）',
+    routes23()
+    + '<p>当前综合能力 <b>' + effCefr() + ' · ' + effVocab() + ' 词</b>。主大陆采用「本级为主加权螺旋复习」，外岛均为 <b>100% 纯本级专精</b>（C1+C2 融合）。</p>'
+    + html
+    + '<p>' + btn('previewNorth23()', S.previewNorth ? '关闭全外岛试玩预览' : '开启全外岛试玩预览（免门槛体验）', 'plain') + '</p>',
+    4
+  );
+};
+
+// Tiered loot for all outer islands (19..43)
+const _prevNorthLoot23 = northLoot23;
+northLoot23 = function (n) {
+  if (n <= 24) return _prevNorthLoot23(n);
+  const meta = OUTER_META49[n];
+  const r = Math.random();
+  let q = 'purple', oreG = 3, ironG = 1;
+  if (meta && meta.cFused) {
+    oreG = 5; ironG = 3;
+    if (r < 0.06) {
+      const pk = choose(gear.filter(x => x.quality === 'red' && x.variant === 2));
+      if (pk) { S.shards[pk.id] = (S.shards[pk.id] || 0) + 1; S.ore += oreG; S.iron += ironG; logReward = '👑 宗师群岛奇珍 · ' + pk.name + '碎片 +1 · 矿石 +' + oreG + ' 精铁 +' + ironG; return; }
+    }
+    q = r < 0.25 ? 'red' : 'gold';
+  } else if (meta && meta.reqCefr === 'B2') {
+    oreG = 4; ironG = 2;
+    q = r < 0.14 ? 'red' : (r < 0.72 ? 'gold' : 'purple');
+  } else {
+    oreG = 3; ironG = 2;
+    q = r < 0.35 ? 'gold' : (r < 0.85 ? 'purple' : 'blue');
+  }
+  const pool = gear.filter(x => x.quality === q && (q !== 'red' || x.variant !== 2));
+  const g = choose(pool.length ? pool : gear.filter(x => x.quality === 'gold'));
+  S.shards[g.id] = (S.shards[g.id] || 0) + 1;
+  S.ore += oreG; S.iron += ironG;
+  logReward = g.name + '专属碎片 +1 · 矿石 +' + oreG + ' · 精铁 +' + ironG;
+};
+
+// Dual-Track Weighted Main Continent + Pure-Tier Outer Island Question Picker!
+const _prevDrawQuestion23 = drawQuestion23;
+function pickCefrItem49(lv, n, t, labelPrefix) {
+  const list = cefrBankList49(lv);
+  if (!list.length) return null;
+  const idx = (t + Math.floor(list.length * ((n * 7) % 19) / 19)) % list.length;
+  const row = list[idx];
+  const q = item23(row, list, t, labelPrefix);
+  q.esRead44 = row.es;
+  return q;
+}
+
+drawQuestion23 = function (n, t) {
+  if (trial23 === 'hunt' || trial23 === 'tower') return _prevDrawQuestion23(n, t);
+
+  // Track 2: Outer Islands (19..43) -> 100% Pure Target-Level Mastery (C1+C2 fused on C islands!)
+  if (n >= 19) {
+    const meta = OUTER_META49[n];
+    if (meta && meta.cFused) {
+      const c2Share = effCefr() === 'C2' ? 14 : 9; // out of 20: 70% C2 when C2, else 45% C2 + 55% C1
+      const slot = ((t * 7 + n) % 20);
+      const wantLv = slot < c2Share ? 'C2' : 'C1';
+      const altLv = wantLv === 'C2' ? 'C1' : 'C2';
+      const q = pickCefrItem49(wantLv, n, t, 'C1–C2 融合 · ' + wantLv) || pickCefrItem49(altLv, n, t, 'C1–C2 融合 · ' + altLv);
+      if (q) return q;
+    } else if (meta) {
+      const q = pickCefrItem49(meta.reqCefr, n, t, '纯 ' + meta.reqCefr + ' 专精');
+      if (q) return q;
+    }
+    return _prevDrawQuestion23(n, t);
+  }
+
+  // Track 1: Main Continent (1..12) -> Weighted Current-Level Primary + Lower-Level Spiral Review!
+  if (n >= 1 && n <= 12) {
+    const mapLv = String(areas[n] || 'A1').toUpperCase();
+    const slot = ((t * 7 + n * 3) % 20); // even 20-turn distribution (zero long streaks of low-tier!)
+    if (mapLv === 'A2') {
+      // 70% A2 (14/20) + 30% A1 (6/20)
+      if (slot < 14) {
+        const q = pickCefrItem49('A2', n, t, 'A2 主修');
+        if (q) return q;
+      }
+      return question(n, t);
+    }
+    if (mapLv === 'B1') {
+      // 65% B1 (13/20) + 25% A2 (5/20) + 10% A1 (2/20)
+      if (slot < 13) {
+        const q = pickCefrItem49('B1', n, t, 'B1 主修');
+        if (q) return q;
+      } else if (slot < 18) {
+        const q = pickCefrItem49('A2', n, t, 'A2 螺旋复习');
+        if (q) return q;
+      }
+      return question(n, t);
+    }
+    if (mapLv === 'B2') {
+      // 60% B2 (12/20) + 25% B1 (5/20) + 15% A1-A2 (3/20)
+      if (slot < 12) {
+        const q = pickCefrItem49('B2', n, t, 'B2 主修');
+        if (q) return q;
+      } else if (slot < 17) {
+        const q = pickCefrItem49('B1', n, t, 'B1 螺旋复习');
+        if (q) return q;
+      } else if (slot < 19) {
+        const q = pickCefrItem49('A2', n, t, 'A2 螺旋复习');
+        if (q) return q;
+      }
+      return question(n, t);
+    }
+  }
+  return _prevDrawQuestion23(n, t);
+};
+
+// Initialize all 25 outer islands cleanly immediately!
+setupOuterIsles49();
 
 </script></body></html>

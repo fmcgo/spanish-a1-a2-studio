@@ -30,6 +30,8 @@
   let tickCounter = 0;
   let a2BankCache = null;
   let a2BankLoading = null;
+  let cefrBanksCache = null;
+  let cefrBanksLoading = null;
   let savePushTimer = null;
   let savePushDirty = false;
 
@@ -162,47 +164,62 @@
     document.head.appendChild(st);
   }
 
+  function parsePillarBankItems(data, lvl) {
+    if (!data || typeof data !== 'object') return [];
+    const items = [];
+    const seen = new Set();
+    const pushItem = (esRaw, zhRaw, kind) => {
+      const es = cleanText23(esRaw);
+      const zh = cleanText23(zhRaw);
+      if (!es || !zh || es.length < 2 || zh.length < 1) return;
+      if (/待补充|待校补|点击下方|补全西语/.test(zh)) return;
+      const k = es.toLowerCase() + '|' + zh;
+      if (seen.has(k)) return;
+      seen.add(k);
+      items.push({ es, zh, kind, level: lvl });
+    };
+    (data.words || []).forEach(w => pushItem(w.es, w.zh, 'word'));
+    (data.collocs || []).forEach(c => pushItem(c.es, c.zh, 'colloc'));
+    (data.patterns || []).concat(data.grammar || []).forEach(p => {
+      const ex = cleanText23(p.ex);
+      const exZh = cleanText23(p.exZh);
+      if (ex && exZh) {
+        const esParts = ex.split(/\s*\/\s*/);
+        const zhParts = exZh.split(/\s*\/\s*/);
+        if (esParts.length > 1 && esParts.length === zhParts.length) {
+          esParts.forEach((ep, i) => pushItem(ep, zhParts[i], 'sentence'));
+        } else {
+          pushItem(ex, exZh, 'sentence');
+        }
+      }
+    });
+    return items;
+  }
+
+  async function loadAllCefrBanks() {
+    if (cefrBanksCache) return cefrBanksCache;
+    if (cefrBanksLoading) return cefrBanksLoading;
+    const ver = encodeURIComponent(window.WS_ASSET_VER || 'a49');
+    const levels = ['A2', 'B1', 'B2', 'C1', 'C2'];
+    cefrBanksLoading = Promise.all(levels.map(lv =>
+      fetch(`data/v19_pillars_${lv}.json?v=${ver}`)
+        .then(r => (r.ok ? r.json() : null))
+        .then(data => [lv, parsePillarBankItems(data, lv)])
+        .catch(() => [lv, []])
+    )).then(entries => {
+      const map = {};
+      entries.forEach(([lv, list]) => { map[lv] = list; });
+      cefrBanksCache = map;
+      a2BankCache = map.A2 || [];
+      return map;
+    }).finally(() => { cefrBanksLoading = null; });
+    return cefrBanksLoading;
+  }
+
   async function loadAulaA2Bank() {
     if (Array.isArray(a2BankCache) && a2BankCache.length) return a2BankCache;
-    if (a2BankLoading) return a2BankLoading;
-    const ver = encodeURIComponent(window.WS_ASSET_VER || 'a23');
-    a2BankLoading = fetch(`data/v19_pillars_A2.json?v=${ver}`)
-      .then(r => (r.ok ? r.json() : null))
-      .then(data => {
-        if (!data || typeof data !== 'object') return [];
-        const items = [];
-        const seen = new Set();
-        const pushItem = (esRaw, zhRaw, kind) => {
-          const es = cleanText23(esRaw);
-          const zh = cleanText23(zhRaw);
-          if (!es || !zh || es.length < 2 || zh.length < 1) return;
-          if (/待补充|待校补|点击下方|补全西语/.test(zh)) return;
-          const k = es.toLowerCase() + '|' + zh;
-          if (seen.has(k)) return;
-          seen.add(k);
-          items.push({ es, zh, kind, level: 'A2' });
-        };
-        (data.words || []).forEach(w => pushItem(w.es, w.zh, 'word'));
-        (data.collocs || []).forEach(c => pushItem(c.es, c.zh, 'colloc'));
-        (data.patterns || []).concat(data.grammar || []).forEach(p => {
-          const ex = cleanText23(p.ex);
-          const exZh = cleanText23(p.exZh);
-          if (ex && exZh) {
-            const esParts = ex.split(/\s*\/\s*/);
-            const zhParts = exZh.split(/\s*\/\s*/);
-            if (esParts.length > 1 && esParts.length === zhParts.length) {
-              esParts.forEach((ep, i) => pushItem(ep, zhParts[i], 'sentence'));
-            } else {
-              pushItem(ex, exZh, 'sentence');
-            }
-          }
-        });
-        a2BankCache = items;
-        return items;
-      })
-      .catch(() => [])
-      .finally(() => { a2BankLoading = null; });
-    return a2BankLoading;
+    const all = await loadAllCefrBanks();
+    return (all && all.A2) || [];
   }
 
   function buildWorkstationMistakeSnapshot() {
@@ -280,12 +297,12 @@
   }
 
   async function pushA2BankToGame() {
-    const items = await loadAulaA2Bank();
-    if (!iframeEl || !iframeEl.contentWindow || !items.length) return;
-    postToGame({
-      type: 'WS_A2_BANK',
-      items
-    });
+    const banks = await loadAllCefrBanks();
+    if (!iframeEl || !iframeEl.contentWindow || !banks) return;
+    if (banks.A2 && banks.A2.length) {
+      postToGame({ type: 'WS_A2_BANK', items: banks.A2 });
+    }
+    postToGame({ type: 'WS_CEFR_BANKS', banks });
   }
 
   // Handshake order per Codex a23 spec: 1. Level -> 2. Cloud Save -> 3. Mistakes -> 4. A2 Bank
