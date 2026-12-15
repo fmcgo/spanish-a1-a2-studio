@@ -2195,7 +2195,7 @@ function skillFactor(){return 1+Math.min(1,S.attrs[4]*.015)}
 let combat,earnedFight=0,levelAtStart=1
 function adjustedHit(v){return Math.max(1,Math.round(v*[.3,.63,.86,1,1.2,1.5][combat.tier]))}
 
-function help(){dialog('<div class="tag">西境漫游 · a52</div><h2>出发前</h2>'+panes()+'<p>点城市查看推荐总战力。伙伴 → 战力加点可分配属性点、复习到期条目。若战力不足推荐值一半，怪物会在首回合发动致命攻击。等级超出地图上限 5 级后可复习，无常规奖励。金色箭头是你的位置。点击地标只预览，橙色虚线显示最短路线。步行每次只走到下一张图，途中遇怪后点「出口」继续。伙伴里可用经验兑换风羽、制作飞行服。点远处的开放地点可消耗风羽直飞。小屏可拖动地图或用地名索引。外岛名称与等级均为暂定。点地面或用方向键、WASD 移动，路上会随机遇怪。出口可往返。</p><p>混合图 20 秒起，最低 10 秒。按 1–4 选答案。专项图不限时，盲听保留重音。答对造成伤害，答错或超时会受伤。残血时捕捉更容易，用一次扣一颗球。逃跑收经验，余额不足时从后续经验抵扣。</p><p>限时活动岛：黄金矿谷周一/三/五、丰收牧场周二/四、失落秘境周六/日开放（北京时间），每天次数有限，开战才扣、进岛不扣。失落秘境深处有世界 Boss，按单次最高伤害百分比领奖励，每档每天限领一次。五张通用图设有常驻首领。活动名称与数值均为试行候选。</p><p>本版保留完整 A1，新增 A2 北岛，航程可进入通天塔与错题通缉，难度梯度、生命值、经验、掉落、槽位与技能试算都待确认。三维场景需要 WebGL 2，无法使用时切换至 2.5D。队伍里可进化、派驻伙伴，装备可洗练。航程里可挑战通天塔、查看通缉目标或乘船远征。'+(canStore?'本地自动存档。':'当前环境无法保存进度。')+'</p>'+petToggle50()+' '+btn('musicSwitch()',enabled?'关闭背景音乐':'开启背景音乐','blue')+' '+btn('shut()','继续') )}
+function help(){dialog('<div class="tag">西境漫游 · a53</div><h2>出发前</h2>'+panes()+'<p>点城市查看推荐总战力。伙伴 → 战力加点可分配属性点、复习到期条目。若战力不足推荐值一半，怪物会在首回合发动致命攻击。等级超出地图上限 5 级后可复习，无常规奖励。金色箭头是你的位置。点击地标只预览，橙色虚线显示最短路线。步行每次只走到下一张图，途中遇怪后点「出口」继续。伙伴里可用经验兑换风羽、制作飞行服。点远处的开放地点可消耗风羽直飞。小屏可拖动地图或用地名索引。外岛名称与等级均为暂定。点地面或用方向键、WASD 移动，路上会随机遇怪。出口可往返。</p><p>混合图 20 秒起，最低 10 秒。按 1–4 选答案。专项图不限时，盲听保留重音。答对造成伤害，答错或超时会受伤。残血时捕捉更容易，用一次扣一颗球。逃跑收经验，余额不足时从后续经验抵扣。</p><p>限时活动岛：黄金矿谷周一/三/五、丰收牧场周二/四、失落秘境周六/日开放（北京时间），每天次数有限，开战才扣、进岛不扣。失落秘境深处有世界 Boss，按单次最高伤害百分比领奖励，每档每天限领一次。五张通用图设有常驻首领。活动名称与数值均为试行候选。</p><p>本版保留完整 A1，新增 A2 北岛，航程可进入通天塔与错题通缉，难度梯度、生命值、经验、掉落、槽位与技能试算都待确认。三维场景需要 WebGL 2，无法使用时切换至 2.5D。队伍里可进化、派驻伙伴，装备可洗练。航程里可挑战通天塔、查看通缉目标或乘船远征。'+(canStore?'本地自动存档。':'当前环境无法保存进度。')+'</p>'+petToggle50()+' '+btn('musicSwitch()',enabled?'关闭背景音乐':'开启背景音乐','blue')+' '+btn('shut()','继续') )}
 
 let life,enemyHP,maxhp,maxLife,guard,shield,cd,critical,frozen,elite,rage,doneFight,caught,logReward,rankGap,fightStreak=0,dawnEndure=0,chronoVuln=0,sp=0
 function hp(n,m){return '<div class="bar"><i style="width:'+100*n/m+'%"></i></div><span class="hpnum">'+Math.ceil(n)+' / '+m+'</span>'}
@@ -2204,7 +2204,7 @@ function spBarHtml(){
  const cTxt=fightStreak>=4?'🔥🔥🔥 '+fightStreak+'连对 · 西语心流(普攻×1.45 技能+25%)':fightStreak===3?'🔥🔥 3连对(普攻×1.30 · 赠+1豆)':fightStreak===2?'🔥 2连对(普攻×1.15)':'答对+1豆 · 5秒速答+2豆';
  return '<span class="spGems">⚡ 灵感 '+dots+' <b>'+sp+'/'+MAX_SP+'</b>'+petToggle50()+'</span><span class="spCombo'+(fightStreak>=4?' flow':'')+'">'+cTxt+'</span>';
 }
-function bars(){$('eBar').innerHTML=hp(enemyHP,maxhp);$('pBar').innerHTML=hp(life,maxLife);if($('spHud'))$('spHud').innerHTML=spBarHtml()}
+function bars(){const f53=typeof activeFoeHud53==='function'?activeFoeHud53():{name:names[monster],curHp:enemyHP,maxHpVal:maxhp,petId:monster};if($('eName53'))$('eName53').textContent=f53.name;if($('em2-enemy-spr')&&pet[f53.petId])$('em2-enemy-spr').src=pet[f53.petId];if($('eBar'))$('eBar').innerHTML=hp(f53.curHp,f53.maxHpVal);if($('pBar'))$('pBar').innerHTML=hp(life,maxLife);if($('spHud'))$('spHud').innerHTML=spBarHtml()}
 function fight(){
  if(hall37&&!S.dungeon33.active){hall37=null;$('vault37')?.remove();document.body.classList.remove('below37')}
 
@@ -2218,7 +2218,7 @@ function fight(){
  else if(bossMode)maxhp=enemyHP=Math.round([(n>12?385:485),755,980,1310][d]*(1.6+bossStars()*.5)+400)
  else maxhp=enemyHP=[(n>12?385:485),755,980,1310][d]+(elite?210:0)
  bossDamage=0
- cd={};shield=elite?2:0;critical=frozen=rage=fightStreak=chronoVuln=sp=0;guard=learned(8)>=5?1:0;dawnEndure=learned(8)>=10?1:0;doneFight=caught=false;logReward=''
+ cd={};shield=elite?2:0;critical=frozen=rage=fightStreak=chronoVuln=sp=0;guard=learned(8)>=5?1:0;dawnEndure=learned(8)>=10?1:0;doneFight=caught=false;caughtList53=[];logReward=''
  if(typeof ensureState34==='function'){ensureState34();if(S.injured34[S.ally]){const okP=S.squad34.find(p=>!S.injured34[p])||S.pets.find(p=>!S.injured34[p]);if(okP){S.ally=okP;maxLife=life=healthValue()}else{delete S.injured34[S.ally]}}}
  if(typeof rollWildRare33==='function')rollWildRare33(n);
  if(rare33?.kind==='wanted')maxhp=enemyHP=Math.round(maxhp*1.35+220);
@@ -2246,8 +2246,10 @@ function actions(){
   const img=SKILL_BADGES[sk.key]?'<img src="'+SKILL_BADGES[sk.key]+'" alt="">':'';
   return '<span class="skPassPill" title="'+sk.desc(learned(sk.idx))+'">'+img+sk.name+' Lv.'+learned(sk.idx)+'</span>';
  }).join('');
- const canSh33=rare33?.kind==='shiny'&&Array.isArray(S.shinyPets33)&&!S.shinyPets33.includes(monster);
- return (trial23||bossMode||rare33?.kind==='wanted'?'':btn('catchTry()',canSh33?'✨ 捕捉变异 · 球 '+S.balls:S.pets.includes(monster)?'已收集':'捕捉 · 球 '+S.balls,'blue'))
+ const ct53=typeof catchTarget53==='function'?catchTarget53():{petId:monster,name:names[monster],isShiny:rare33?.kind==='shiny'};
+ const canSh33=ct53&&ct53.isShiny&&Array.isArray(S.shinyPets33)&&!S.shinyPets33.includes(ct53.petId);
+ const owned53=ct53&&S.pets.includes(ct53.petId);
+ return (trial23||bossMode||rare33?.kind==='wanted'||!ct53?'':btn('catchTry()',canSh33?'✨ 捕捉变异 · 球 '+S.balls:owned53?'已收集':'捕捉 · 球 '+S.balls,'blue'))
   +btn('escapeTry()','逃跑 −'+rankGap+' XP','plain')
   +actBtns
   +(passPills?'<div class="skPassRow"><small style="color:#5c4b2c;font-weight:700">生效被动：</small>'+passPills+'</div>':'');
@@ -2277,7 +2279,7 @@ function nextQ(){clear50();if(show23?.until>performance.now()){const a=show23;se
  const esAudio44=typeof extractQuestionEs44==='function'?extractQuestionEs44(q):''
  const pol44=typeof questionAudioPolicy44==='function'?questionAudioPolicy44(q):{autoBefore:false,btnLabel:'',autoAfter:false,clickPrompt:false}
  const audHtml25=(q.sound!=null?btn('hear('+q.sound+')',icon('audio',15)+' 重播原音','blue hear audBtn25'):(pol44.btnLabel&&(q.voice||esAudio44))?btn('speakCurrentQ44()',(pol44.mode==='cloze'?'':icon('audio',15)+' ')+pol44.btnLabel,'blue audBtn25'):'')
- let ask='<div class="duel"><span id="em2-dmg-pop" class="fx hidden"></span><span id="em2-beam-fx" class="fx hidden">⚡</span><span id="em2-ball-fx" class="fx hidden">🔴</span><div class="row"><img id="em2-hero-spr" src="'+pet[S.ally]+'"><div><strong>'+names[S.ally]+'</strong><div id="pBar">'+hp(life,maxLife)+'</div></div></div><div class="clock" id="clock">'+(!trial23&&n>12&&n<16?'∞':left+'s')+'</div><div class="row foe"><div><strong>'+names[id]+'</strong><div id="eBar">'+hp(enemyHP,maxhp)+'</div></div><img id="em2-enemy-spr" src="'+pet[id]+'"></div></div><div class="console23">'+(typeof rareBannerHtml33==='function'?rareBannerHtml33():'')+(typeof partyStripHtml34==='function'?partyStripHtml34():'')+(typeof soloSquadStripHtml35==='function'?soloSquadStripHtml35():'')+(typeof minionsHtml34==='function'?minionsHtml34():'')+(typeof bossStatusBarHtml41==='function'?bossStatusBarHtml41():'')+(typeof realmBannerHtml46==='function'?realmBannerHtml46():'')+'<div class="topStick25"><div id="spHud" class="spHud">'+spBarHtml()+'</div><div class="tagRow25"><div class="tag">'+(trial23==='tower'?'通天塔 · '+(S.tower.floor+1)+' 层':labels[n])+'　/　'+q.kind+'</div>'+(audHtml25?'<div class="audRow25">'+audHtml25+'</div>':'')+'</div></div>'
+ let ask='<div class="duel"><span id="em2-dmg-pop" class="fx hidden"></span><span id="em2-beam-fx" class="fx hidden">⚡</span><span id="em2-ball-fx" class="fx hidden">🔴</span><div class="row"><img id="em2-hero-spr" src="'+pet[S.ally]+'"><div><strong>'+names[S.ally]+'</strong><div id="pBar">'+hp(life,maxLife)+'</div></div></div><div class="clock" id="clock">'+(!trial23&&n>12&&n<16?'∞':left+'s')+'</div><div class="row foe"><div><strong id="eName53">'+(typeof activeFoeHud53==='function'?activeFoeHud53().name:names[id])+'</strong><div id="eBar">'+(typeof activeFoeHud53==='function'?hp(activeFoeHud53().curHp,activeFoeHud53().maxHpVal):hp(enemyHP,maxhp))+'</div></div><img id="em2-enemy-spr" src="'+(typeof activeFoeHud53==='function'&&pet[activeFoeHud53().petId]?pet[activeFoeHud53().petId]:pet[id])+'"></div></div><div class="console23">'+(typeof rareBannerHtml33==='function'?rareBannerHtml33():'')+(typeof partyStripHtml34==='function'?partyStripHtml34():'')+(typeof soloSquadStripHtml35==='function'?soloSquadStripHtml35():'')+(typeof minionsHtml34==='function'?minionsHtml34():'')+(typeof bossStatusBarHtml41==='function'?bossStatusBarHtml41():'')+(typeof realmBannerHtml46==='function'?realmBannerHtml46():'')+'<div class="topStick25"><div id="spHud" class="spHud">'+spBarHtml()+'</div><div class="tagRow25"><div class="tag">'+(trial23==='tower'?'通天塔 · '+(S.tower.floor+1)+' 层':labels[n])+'　/　'+q.kind+'</div>'+(audHtml25?'<div class="audRow25">'+audHtml25+'</div>':'')+'</div></div>'
  const canClickSp44=!!(pol44.clickPrompt&&(q.sound!=null||esAudio44))
  const qClick44=canClickSp44?' onclick="speakCurrentQ44()" title="点击朗读西语"':''
  const qCue44=(canClickSp44&&pol44.mode==='es2zh')?'<span class="speakCue44">🔊</span>':''
@@ -2374,14 +2376,43 @@ function gain(k){
 function catchTry(){
  if(doneFight||!gameQ)return
  if(trial23)return say('专项挑战不可捕捉');if(bossMode)return say('首领无法捕捉')
- const canShinyCatch33=rare33?.kind==='shiny'&&Array.isArray(S.shinyPets33)&&!S.shinyPets33.includes(monster);
- if(S.pets.includes(monster)&&!canShinyCatch33)return say('这位伙伴已在图鉴中')
+ const ct53=typeof catchTarget53==='function'?catchTarget53():{isMinion:false,idx:-1,petId:monster,name:names[monster],curHp:enemyHP,maxHpVal:maxhp,isShiny:rare33?.kind==='shiny'};
+ if(!ct53||ct53.curHp<=0)return say('当前目标已离场，请先切换其他存活怪物')
+ const canShinyCatch33=ct53.isShiny&&Array.isArray(S.shinyPets33)&&!S.shinyPets33.includes(ct53.petId);
+ if(S.pets.includes(ct53.petId)&&!canShinyCatch33)return say('【'+ct53.name+'】已在图鉴中'+(enemies34?.wildPack49?'，可点击切换其他怪捕捉':''))
  if(!S.balls)return say('召唤球已用完，可在伙伴中用经验兑换')
  if(gameQ.attempt)return say('本题已经尝试过捕捉')
- if(enemyHP===maxhp)return say('先答题使对方受伤，再尝试捕捉')
+ if(ct53.curHp>=ct53.maxHpVal)return say('先答题使【'+ct53.name+'】受伤，再尝试捕捉')
  gameQ.attempt=true;S.balls--;triggerFx('ball');save();dockUI()
- if(Math.random()<Math.min(.98,.05+bonus('baseCatch')+.9*(1-enemyHP/maxhp)**2)){caught=true;if(!S.pets.includes(monster))S.pets.push(monster);if(rare33?.kind==='shiny'&&!S.shinyPets33.includes(monster))S.shinyPets33.push(monster);endFight(true);signal23('catch',{won:true})}
- else{$('actions').innerHTML=actions();say('挣脱了，消耗 1 颗球 · 残血时再试');signal23('catch',{won:false})}
+ if(Math.random()<Math.min(.98,.05+bonus('baseCatch')+.9*(1-ct53.curHp/Math.max(1,ct53.maxHpVal))**2)){
+  if(!S.pets.includes(ct53.petId))S.pets.push(ct53.petId);
+  if(ct53.isShiny&&!S.shinyPets33.includes(ct53.petId))S.shinyPets33.push(ct53.petId);
+  if(!Array.isArray(caughtList53))caughtList53=[];
+  caughtList53.push({id:ct53.petId,name:ct53.name});
+  if(ct53.isMinion&&enemies34?.minions?.[ct53.idx]){
+   enemies34.minions[ct53.idx].hp=0;
+   enemies34.minions[ct53.idx].captured=true;
+  }else{
+   enemyHP=0;
+   if(enemies34)enemies34.mainCaptured53=true;
+  }
+  const allGone53=typeof allFoesDefeated49==='function'?allFoesDefeated49():enemyHP<=0;
+  if(allGone53){
+   caught=true;endFight(true);signal23('catch',{won:true,minionIdx:ct53.isMinion?ct53.idx:null});
+  }else{
+   // Still other monsters alive -> auto-retarget, keep fighting!
+   if(enemies34){
+    const nextIdx=enemies34.minions.findIndex(m=>m.hp>0);
+    enemies34.target=enemyHP>0?-1:nextIdx;
+    if(show23)show23.focus37=enemies34.target;
+   }
+   const rem53=(enemyHP>0?1:0)+(typeof aliveWildMinions49==='function'?aliveWildMinions49():0);
+   bars();if(typeof refreshPartyUI34==='function')refreshPartyUI34();
+   $('actions').innerHTML=actions();save();dockUI();
+   signal23('catch',{won:true,partial53:true,minionIdx:ct53.isMinion?ct53.idx:null});
+   say('🎉 成功捕捉【'+ct53.name+'】！场上还有 '+rem53+' 只怪，战斗继续！');
+  }
+ }else{$('actions').innerHTML=actions();say('挣脱了，消耗 1 颗球 · 残血时再试');signal23('catch',{won:false,minionIdx:ct53.isMinion?ct53.idx:null})}
 }
 function escapeTry(){if(typeof stopAutoHunt44==='function')stopAutoHunt44(true);
  if(doneFight){finish();return}
@@ -2454,7 +2485,7 @@ function endFight(win){
 function resetField(){clearPop();queueMicrotask(sync23);target=null;appears=false;way=[];moveKeys.clear();runDone=true;bossMode=null;pendingBoss=null;bossSt41=null;if(typeof activeRealm46!=='undefined')activeRealm46=null;pendingNpc27=null;monster=choose(stock[S.here]);if(visible3)gpu('pet'+monster);else if($('wild'))$('wild').src=pet[monster];distLeft=3+Math.random()*4;checkpoint();dockUI();refreshNpcHud27();if(typeof refreshBossCdUI41==='function')refreshBossCdUI41();if(autoNav27.active&&S.here<=15&&S.here!==autoNav27.dest){clearTimeout(autoNav27.timer);autoNav27.timer=setTimeout(()=>{if(field&&ready&&!gameQ&&!pop.firstChild&&!appears&&autoNav27.active){const nh=itinerary(S.here,autoNav27.dest)[1];if(nh)walkExit(nh)}},360)}}
 function finish(){clear50();if(show23?.until>performance.now()){const a=show23;setTimeout(()=>{if(show23===a)finish()},a.until-performance.now()+16);return}
  if(!doneFight)return
- if(hall37)return finishWalk37();if(trial23)return finishTrial23();let id=monster,win=caught||enemyHP===0,bm=bossMode,bd=bossDamage,fled33=!!rare33?.fled,inDung33=!!(S.dungeon33?.active&&S.dungeon33.active.mapId===S.here),dr34=deathReport34
+ if(hall37)return finishWalk37();if(trial23)return finishTrial23();const cl53=Array.isArray(caughtList53)?caughtList53.slice():[];caughtList53=[];const hadCatch53=caught||cl53.length>0;const id=cl53.length?cl53[cl53.length-1].id:monster,catchNames53=cl53.length?cl53.map(x=>x.name).join('、'):names[id],win=hadCatch53||enemyHP===0,bm=bossMode,bd=bossDamage,fled33=!!rare33?.fled,inDung33=!!(S.dungeon33?.active&&S.dungeon33.active.mapId===S.here),dr34=deathReport34
  rare33=null;enemies34=null;pendingRescue34=null;deathReport34=null;resetField()
  if(dr34){if(typeof stopAutoHunt44==='function')stopAutoHunt44(true);field=false;enter(dr34.safeId,'resume');}
  else if(typeof autoHunt44!=='undefined'&&autoHunt44&&win&&!bm&&!inDung33&&!fled33){
@@ -2463,7 +2494,7 @@ function finish(){clear50();if(show23?.until>performance.now()){const a=show23;s
   return;
  }
  else if(!win&&typeof stopAutoHunt44==='function')stopAutoHunt44(true);
- dialog('<div class="center"><img class="fin" src="'+pet[id]+'"><h2 style="padding:0">'+(dr34?'🏥 已在'+shortNames[dr34.safeId]+'醒来':fled33?'奇遇目标逃走了':caught?'捕捉成功 · '+names[id]:win?'挑战成功':'恢复体力，再来一次')+'</h2><p>'+logReward+(bm==='world'?'<br>本次伤害 '+bd+' / 100000 · '+Math.min(100,bd/1000).toFixed(1)+'%':'')+'</p>'+(bm==='world'?btn('bossRewards()','查看 Boss 奖励','blue'):'')+'<small>足迹 '+S.won.length+' / 15 · 当前 '+S.xp+' XP</small><p>'+(dr34?'实力尚欠，已回到就近安全城休整':win?'奖励已保存':'已保留答题进度')+'</p><div class="actions" style="justify-content:center">'+(dr34?btn('healAllPetsClinic34(true);shut()','🏥 诊所免费恢复伙伴','clinicBtn34'):inDung33?btn('dungeonExtractModal33(false)','🔥 立即结算 / 下潜下层 ›')+btn('shut();refreshDungeonPortal36()','🌀 返回场景走入下层光门','blue'):(win&&bm&&bm!=='world'&&DUNGEON_DEFS33[S.here]?btn('shut();refreshDungeonPortal36();openDungeonHub33('+S.here+')','🌀 走入迷宫深层通道（可进5F）›')+btn('shut();refreshDungeonPortal36()','留在场景查看通道','blue'):btn('shut()','继续探索')))+(spare()?btn('profile()','加点 × '+spare(),'blue'):'')+btn('inventory()','查看碎片','blue')+(inDung33?'':btn('world()','世界地图','plain'))+'</div></div>')
+ dialog('<div class="center"><img class="fin" src="'+pet[id]+'"><h2 style="padding:0">'+(dr34?'🏥 已在'+shortNames[dr34.safeId]+'醒来':fled33?'奇遇目标逃走了':hadCatch53?'捕捉成功 · '+catchNames53:win?'挑战成功':'恢复体力，再来一次')+'</h2><p>'+logReward+(bm==='world'?'<br>本次伤害 '+bd+' / 100000 · '+Math.min(100,bd/1000).toFixed(1)+'%':'')+'</p>'+(bm==='world'?btn('bossRewards()','查看 Boss 奖励','blue'):'')+'<small>足迹 '+S.won.length+' / 15 · 当前 '+S.xp+' XP</small><p>'+(dr34?'实力尚欠，已回到就近安全城休整':win?'奖励已保存':'已保留答题进度')+'</p><div class="actions" style="justify-content:center">'+(dr34?btn('healAllPetsClinic34(true);shut()','🏥 诊所免费恢复伙伴','clinicBtn34'):inDung33?btn('dungeonExtractModal33(false)','🔥 立即结算 / 下潜下层 ›')+btn('shut();refreshDungeonPortal36()','🌀 返回场景走入下层光门','blue'):(win&&bm&&bm!=='world'&&DUNGEON_DEFS33[S.here]?btn('shut();refreshDungeonPortal36();openDungeonHub33('+S.here+')','🌀 走入迷宫深层通道（可进5F）›')+btn('shut();refreshDungeonPortal36()','留在场景查看通道','blue'):btn('shut()','继续探索')))+(spare()?btn('profile()','加点 × '+spare(),'blue'):'')+btn('inventory()','查看碎片','blue')+(inDung33?'':btn('world()','世界地图','plain'))+'</div></div>')
 }
 
 // 限时活动岛 + 常驻首领 + 周末世界 Boss（试行候选，名称与数值待冯总确认）
@@ -5096,11 +5127,13 @@ function paint23(a,now){
  const fx=(x,y,z,r,c)=>draw('shard',x,y,z,r,r,r*1.75,clock,.3,0,c)
  const ageC=still?9:age(grab),capture=!!grab&&ageC<2.26,ballX=sep*.94
  let heroX=-sep+rush*sep*1.31,enemyX=sep-ret*sep*1.23
- const focus=ageC<.53?1:ageC<.77?1-(ageC-.53)/.24:grab?.won?0:clamp((ageC-1.5)*5,0,1)
+ const mainGrab53=!!grab&&grab.minionIdx==null;const focus=!mainGrab53?1:(ageC<.53?1:ageC<.77?1-(ageC-.53)/.24:grab?.won?0:clamp((ageC-1.5)*5,0,1))
  function model(key,foe){
+ if(foe&&enemies34?.mainCaptured53&&!(capture&&mainGrab53))return;
  const m=GLcache[key],x=foe?enemyX:heroX,y=ty+(foe&&enemies34?1.57:foe?.29:-.31)
- const win=!a.evolve&&doneFight&&!caught&&life>0,dead=doneFight&&!caught&&((foe&&win)||(!foe&&!win))&&elapsed>.2
- const end=age(get(win?'win':'ko')),ko=dead?clamp(end*3,0,1):0
+ const mainMidDown53=foe&&!a.evolve&&!doneFight&&enemies34?.wildPack49&&enemyHP<=0&&!enemies34.mainCaptured53;
+ const win=!a.evolve&&doneFight&&!caught&&life>0,dead=mainMidDown53||(doneFight&&!caught&&((foe&&win)||(!foe&&!win))&&elapsed>.2)
+ const end=age(get(win?'win':'ko')),ko=mainMidDown53?1:(dead?clamp(end*3,0,1):0)
  const jump=foe?ret:rush
  const idle=sin(clock*3.1+(foe?1:0))*motion
  const flinch=(foe?age(attack):age(counter))<.46?hit:0
@@ -5136,6 +5169,7 @@ function paint23(a,now){
  ex35.foes.forEach((v,i)=>{v.dx=span37*(i?.33:.082)-sep;v.dy=-1.18;v.slot=i})
  
  function extraModel35(uObj,isFoe){
+  if(isFoe&&enemies34?.minions?.[uObj.slot]?.captured)return;
   const m=GLcache[uObj.key];if(!m)return;
   const bx=(isFoe?sep:-sep)+uObj.dx,by=ty+(isFoe?.29:-.31)+uObj.dy;
   const ma=!isFoe&&Array.isArray(mateAnim38)?mateAnim38[uObj.slot]:null;
@@ -7530,11 +7564,11 @@ minionsHtml34 = function () {
   const mainDead = enemyHP <= 0;
   const mainBtn = '<button type="button" class="minionPill34 ' + (mainDead ? 'dead' : (enemies34.target === -1 ? 'focus' : '')) + '" onclick="selectTarget34(-1)">'
     + '<b>' + (!mainDead && enemies34.target === -1 ? '🎯 ' : '') + '⚔️ 主怪 · ' + (names[monster] || '主怪') + '</b>'
-    + '<small style="display:block;color:#cbd5e1">' + (mainDead ? '已击倒' : ('HP ' + Math.ceil(enemyHP))) + '</small></button>';
+    + '<small style="display:block;color:#cbd5e1">' + (mainDead ? (enemies34.mainCaptured53 ? '🔴 已捕捉' : '已击倒') : ('HP ' + Math.ceil(enemyHP))) + '</small></button>';
   const mins = enemies34.minions.map((mn, i) =>
     '<button type="button" class="minionPill34 ' + (mn.hp <= 0 ? 'dead' : enemies34.target === i ? 'focus' : '') + '" onclick="selectTarget34(' + i + ')">'
     + '<b>' + (enemies34.target === i && mn.hp > 0 ? '🎯 ' : '') + mn.name + '</b>'
-    + '<small style="display:block;color:#cbd5e1">' + (mn.hp <= 0 ? '已击倒' : ('副怪 · ' + mn.hp)) + '</small>'
+    + '<small style="display:block;color:#cbd5e1">' + (mn.hp <= 0 ? (mn.captured ? '🔴 已捕捉' : '已击倒') : ('副怪 · ' + mn.hp)) + '</small>'
     + '<div class="minionBar34"><i style="width:' + Math.round(100 * Math.max(0, mn.hp) / Math.max(1, mn.maxHp)) + '%"></i></div></button>'
   ).join('');
   return '<div id="minionsBox34" class="minionsBox34">' + mainBtn + mins + '</div>';
@@ -7542,16 +7576,65 @@ minionsHtml34 = function () {
 
 // Upgrade selectTarget34 & routeHit34 for wild multi-foe packs (no Boss rock-armor, seamless auto-retarget!)
 const _prevSelectTarget34 = selectTarget34;
+var caughtList53 = [];
+function activeFoeHud53() {
+  if (enemies34 && Array.isArray(enemies34.minions)) {
+    // Auto-heal target pointer if pointed at a dead/captured enemy while others live
+    if (enemies34.target === -1 && enemyHP <= 0) {
+      const aliveI = enemies34.minions.findIndex(m => m && m.hp > 0);
+      if (aliveI >= 0) enemies34.target = aliveI;
+    } else if (enemies34.target >= 0 && (!enemies34.minions[enemies34.target] || enemies34.minions[enemies34.target].hp <= 0)) {
+      const aliveI = enemies34.minions.findIndex(m => m && m.hp > 0);
+      if (enemyHP > 0) enemies34.target = -1;
+      else if (aliveI >= 0) enemies34.target = aliveI;
+    }
+    if (enemies34.target >= 0 && enemies34.minions[enemies34.target]) {
+      const mn = enemies34.minions[enemies34.target];
+      return {
+        isMinion: true,
+        idx: enemies34.target,
+        petId: mn.petId || monster,
+        name: mn.name || names[monster],
+        curHp: Math.max(0, Math.ceil(mn.hp)),
+        maxHpVal: Math.max(1, Math.ceil(mn.maxHp)),
+        isShiny: false
+      };
+    }
+  }
+  return {
+    isMinion: false,
+    idx: -1,
+    petId: monster,
+    name: names[monster] || '对手',
+    curHp: Math.max(0, Math.ceil(enemyHP)),
+    maxHpVal: Math.max(1, Math.ceil(maxhp)),
+    isShiny: rare33?.kind === 'shiny'
+  };
+}
+function catchTarget53() {
+  const f = activeFoeHud53();
+  if (f.isMinion && !enemies34?.wildPack49) {
+    // Boss minions in co-op/dungeon are non-capturable; fallback to main
+    return { isMinion: false, idx: -1, petId: monster, name: names[monster], curHp: Math.max(0, Math.ceil(enemyHP)), maxHpVal: Math.max(1, Math.ceil(maxhp)), isShiny: rare33?.kind === 'shiny' };
+  }
+  return f;
+}
 selectTarget34 = function (idx) {
   if (!enemies34 || doneFight) return;
   if (enemies34.wildPack49) {
     if (idx === -1 && enemyHP <= 0) return;
     if (idx >= 0 && (!enemies34.minions[idx] || enemies34.minions[idx].hp <= 0)) return;
     enemies34.target = idx;
+    if (show23) show23.focus37 = idx;
     if (typeof refreshPartyUI34 === 'function') refreshPartyUI34();
+    if (typeof bars === 'function') bars();
+    if ($('actions') && !doneFight) $('actions').innerHTML = actions();
     return;
   }
   _prevSelectTarget34(idx);
+  if (show23) show23.focus37 = enemies34.target;
+  if (typeof bars === 'function') bars();
+  if ($('actions') && !doneFight) $('actions').innerHTML = actions();
 };
 
 const _prevRouteHit34 = routeHit34;

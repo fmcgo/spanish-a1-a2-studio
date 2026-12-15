@@ -136,7 +136,7 @@
   async function ensureData() {
     if (atlasData) return atlasData;
     try {
-      const r = await fetch('data/v20_atlas_20domains.json?v=a52full-20261215-110041');
+      const r = await fetch('data/v20_atlas_20domains.json?v=a53full-20261215-133343');
       if (r.ok) atlasData = await r.json();
     } catch (_) {}
     return atlasData;
