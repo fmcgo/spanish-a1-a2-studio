@@ -2399,9 +2399,9 @@ function endFight(win){
    else if(isB2&&Math.random()<.015){const r=choose(gear.filter(x=>x.quality==='red'&&x.variant!==2));S.shards[r.id]=(S.shards[r.id]||0)+1;logReward+='<br>🔴 极罕掉落 · '+r.name+'碎片 +1'}
    if(isB2&&Math.random()<.0008){const item=choose(gear.filter(x=>x.quality==='red'&&x.variant!==2));S.made[item.id]=1;logReward+='<br>🔴 神话成品奇迹 · '+item.name}
   }
- }else if(!bossMode&&n<16)logReward=combat.loot?'本场未掉落装备或材料':'本场仅复习 · 不掉落装备或材料'
+ }else if(!bossMode&&n<16){if(!combat.loot){S.ore++;const ir48=Math.random()<.35;if(ir48)S.iron++;logReward='复习材料：矿石 +1'+(ir48?' · 精铁 +1':'')}else{logReward='本场未掉落装备或材料'}}
  }
- if(win&&trial23!=='hunt'&&combat.loot&&temper23(3)&&Math.random()<.1)logReward+='<br>'+grantSkillShard(choose(['chrono','quixote']),1);if(xpLevel()>levelAtStart)tone23('rise');logReward='本场经验 +'+earnedFight+' · 收益 '+combat.rate+'%'+(xpLevel()>levelAtStart?'<br>升至 Lv.'+xpLevel()+' · 新增 '+5*(xpLevel()-levelAtStart)+' 个属性点':'')+(logReward?'<br>'+logReward:'')
+ if(win&&trial23!=='hunt'&&combat.loot&&temper23(3)&&Math.random()<.1)logReward+='<br>'+grantSkillShard(choose(['chrono','quixote']),1);if(xpLevel()>levelAtStart)tone23('rise');logReward=(combat.rate>0?('本场经验 +'+earnedFight+(combat.rate<100?' · 收益 '+combat.rate+'%':'')):'本场经验 +0')+(xpLevel()>levelAtStart?'<br>升至 Lv.'+xpLevel()+' · 新增 '+5*(xpLevel()-levelAtStart)+' 个属性点':'')+(logReward?'<br>'+logReward:'')
  if(typeof settleRareReward33==='function')settleRareReward33(win);
  if(!hall37&&partyRun34&&typeof settleCoopReward34==='function')settleCoopReward34(win);
  if(!win&&!trial23&&!rare33?.fled&&bossMode!=='world'&&typeof penalizeDeath34==='function'){const dp34=penalizeDeath34(n);if(dp34)logReward=(logReward?logReward+'<br>':'')+dp34}
@@ -2416,7 +2416,7 @@ function finish(){if(show23?.until>performance.now()){const a=show23;setTimeout(
  rare33=null;enemies34=null;pendingRescue34=null;deathReport34=null;resetField()
  if(dr34){if(typeof stopAutoHunt44==='function')stopAutoHunt44(true);field=false;enter(dr34.safeId,'resume');}
  else if(typeof autoHunt44!=='undefined'&&autoHunt44&&win&&!bm&&!inDung33&&!fled33){
-  say('🤖 自动刷题胜利！'+(logReward?logReward+' · ':'')+'即将寻找下一只怪…');
+  const cleanToast48=String(logReward||'').replace(/<br\s*\/?>/gi,' · ').replace(/<[^>]+>/g,'').replace(/\s*·\s*·\s*/g,' · ').trim();say('🤖 自动刷题胜利！'+(cleanToast48?cleanToast48+' · ':'')+'即将寻找下一只怪…');
   scheduleAutoHuntStep44(950);
   return;
  }
@@ -4183,7 +4183,7 @@ function coopShieldIntercept38(damage) {
 
 
 // ===== a41: Boss Tug-of-War Combat, Signature Skills, 5-10m Respawn Cooldown, Per-Zone Rare Drop Cap & Prominent 3D Assist Partners =====
-const BOSS_RARE_CAP41 = 2; // 每个常驻首领区域每日最多享有 2 次稀有掉落，超出后仅掉落常规补给
+const BOSS_RARE_CAP41 = 3; // 每个常驻首领区域每日最多享有 2 次稀有掉落，超出后仅掉落常规补给
 const BOSS_SKILLS41 = {
   100: [
     { name: '狂风压境', icon: '🌪️', desc: '全队风压重击 + 吹散 1⚡灵感豆', dmgMult: 1.32, drainSp: 1 },
