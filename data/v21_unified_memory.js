@@ -40,14 +40,14 @@
   function ensureWordImgMap() {
     if (!wordImgMapCache && !wordImgMapLoading) {
       wordImgMapLoading = true;
-      fetch('./data/v21_word_img_map.json?v=a54full-20261215-134258').then(r => r.ok ? r.json() : {}).then(d => {
+      fetch('./data/v21_word_img_map.json?v=a55full-20261215-141748').then(r => r.ok ? r.json() : {}).then(d => {
         wordImgMapCache = d || {};
         if (document.getElementById('v21-memory-unified')) window.renderV21UnifiedMemory();
       }).catch(() => { wordImgMapCache = {}; });
     }
     if (!atlasPoolCache && !atlasPoolLoading) {
       atlasPoolLoading = true;
-      fetch('./data/v20_atlas_20domains.json?v=a54full-20261215-134258').then(r => r.ok ? r.json() : { items: [] }).then(d => {
+      fetch('./data/v20_atlas_20domains.json?v=a55full-20261215-141748').then(r => r.ok ? r.json() : { items: [] }).then(d => {
         atlasPoolCache = (d && Array.isArray(d.items)) ? d.items.filter(x => x && x.es && x.zh && x.img) : [];
         if (document.getElementById('v21-memory-unified')) window.renderV21UnifiedMemory();
       }).catch(() => { atlasPoolCache = []; });
