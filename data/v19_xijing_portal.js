@@ -793,6 +793,7 @@
     gameReadyReceived = false;
     if (downloadAbort) { try { downloadAbort.abort(); } catch (_) {} downloadAbort = null; }
     stopPointTimer();
+    if (typeof window.stopSpeakES === 'function') window.stopSpeakES();
     clearTimeout(readyTimer);
     clearTimeout(slowTimer);
     flushCloudSavePush();
@@ -840,7 +841,14 @@
     } else if (d.type === 'GAME_SAVE_PUSH') {
       handleGameSavePush(d);
     } else if (d.type === 'GAME_SPEAK_ES') {
-      if (d.text && typeof window.speakES === 'function') window.speakES(String(d.text));
+      if (d.text && typeof window.speakES === 'function') {
+        const opts = {};
+        if (typeof d.pitch === 'number' && Number.isFinite(d.pitch)) opts.pitch = Math.max(0.75, Math.min(1.35, d.pitch));
+        if (typeof d.rate === 'number' && Number.isFinite(d.rate)) opts.rate = Math.max(0.5, Math.min(1.35, d.rate));
+        window.speakES(String(d.text), Object.keys(opts).length ? opts : undefined);
+      }
+    } else if (d.type === 'GAME_STOP_SPEAK') {
+      if (typeof window.stopSpeakES === 'function') window.stopSpeakES();
     } else if (d.type === 'GAME_REQUEST_CLOSE') {
       window.closeXijingPortal();
     } else if (d.type === 'GAME_CLEAR_CACHE') {
