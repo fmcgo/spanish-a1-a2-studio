@@ -2151,7 +2151,7 @@ function fight(){
  if(!hall37&&S.npc27&&S.npc27.buff>0){S.npc27.buff--;maxLife=life=Math.round(maxLife*1.15);sp=Math.min(MAX_SP,sp+2);save()}
  if(hall37&&isDungeonGateElite38(hall37.run)){const fl38=hall37.run.floor||1;const em38=[1,2.2,2.4,2.6,2.9,1][fl38]||2.2;elite=true;shield=fl38>=3?3:2;enemyHP=maxhp=Math.round(maxhp*em38)}
  if(typeof initBattleSquad34==='function')initBattleSquad34(n);
- if(typeof initBossBattle41==='function')initBossBattle41();
+ if(typeof initBossBattle41==='function')initBossBattle41();if(!isBossFight41()&&typeof applyRealmFightScaling46==='function')applyRealmFightScaling46();
  quick37=0;startStats23();rankGap=1+Math.abs(xpLevel()-((elite?combat.high:combat.low)));nextQ()
 }
 function actions(){
@@ -2197,7 +2197,7 @@ function nextQ(){if(show23?.until>performance.now()){const a=show23;setTimeout((
  const esAudio44=typeof extractQuestionEs44==='function'?extractQuestionEs44(q):''
  const pol44=typeof questionAudioPolicy44==='function'?questionAudioPolicy44(q):{autoBefore:false,btnLabel:'',autoAfter:false,clickPrompt:false}
  const audHtml25=(q.sound!=null?btn('hear('+q.sound+')',icon('audio',15)+' 重播原音','blue hear audBtn25'):(pol44.btnLabel&&(q.voice||esAudio44))?btn('speakCurrentQ44()',(pol44.mode==='cloze'?'':icon('audio',15)+' ')+pol44.btnLabel,'blue audBtn25'):'')
- let ask='<div class="duel"><span id="em2-dmg-pop" class="fx hidden"></span><span id="em2-beam-fx" class="fx hidden">⚡</span><span id="em2-ball-fx" class="fx hidden">🔴</span><div class="row"><img id="em2-hero-spr" src="'+pet[S.ally]+'"><div><strong>'+names[S.ally]+'</strong><div id="pBar">'+hp(life,maxLife)+'</div></div></div><div class="clock" id="clock">'+(!trial23&&n>12&&n<16?'∞':left+'s')+'</div><div class="row foe"><div><strong>'+names[id]+'</strong><div id="eBar">'+hp(enemyHP,maxhp)+'</div></div><img id="em2-enemy-spr" src="'+pet[id]+'"></div></div><div class="console23">'+(typeof rareBannerHtml33==='function'?rareBannerHtml33():'')+(typeof partyStripHtml34==='function'?partyStripHtml34():'')+(typeof soloSquadStripHtml35==='function'?soloSquadStripHtml35():'')+(typeof minionsHtml34==='function'?minionsHtml34():'')+(typeof bossStatusBarHtml41==='function'?bossStatusBarHtml41():'')+'<div class="topStick25"><div id="spHud" class="spHud">'+spBarHtml()+'</div><div class="tagRow25"><div class="tag">'+(trial23==='tower'?'通天塔 · '+(S.tower.floor+1)+' 层':labels[n])+'　/　'+q.kind+'</div>'+(audHtml25?'<div class="audRow25">'+audHtml25+'</div>':'')+'</div></div>'
+ let ask='<div class="duel"><span id="em2-dmg-pop" class="fx hidden"></span><span id="em2-beam-fx" class="fx hidden">⚡</span><span id="em2-ball-fx" class="fx hidden">🔴</span><div class="row"><img id="em2-hero-spr" src="'+pet[S.ally]+'"><div><strong>'+names[S.ally]+'</strong><div id="pBar">'+hp(life,maxLife)+'</div></div></div><div class="clock" id="clock">'+(!trial23&&n>12&&n<16?'∞':left+'s')+'</div><div class="row foe"><div><strong>'+names[id]+'</strong><div id="eBar">'+hp(enemyHP,maxhp)+'</div></div><img id="em2-enemy-spr" src="'+pet[id]+'"></div></div><div class="console23">'+(typeof rareBannerHtml33==='function'?rareBannerHtml33():'')+(typeof partyStripHtml34==='function'?partyStripHtml34():'')+(typeof soloSquadStripHtml35==='function'?soloSquadStripHtml35():'')+(typeof minionsHtml34==='function'?minionsHtml34():'')+(typeof bossStatusBarHtml41==='function'?bossStatusBarHtml41():'')+(typeof realmBannerHtml46==='function'?realmBannerHtml46():'')+'<div class="topStick25"><div id="spHud" class="spHud">'+spBarHtml()+'</div><div class="tagRow25"><div class="tag">'+(trial23==='tower'?'通天塔 · '+(S.tower.floor+1)+' 层':labels[n])+'　/　'+q.kind+'</div>'+(audHtml25?'<div class="audRow25">'+audHtml25+'</div>':'')+'</div></div>'
  const canClickSp44=!!(pol44.clickPrompt&&(q.sound!=null||esAudio44))
  const qClick44=canClickSp44?' onclick="speakCurrentQ44()" title="点击朗读西语"':''
  const qCue44=(canClickSp44&&pol44.mode==='es2zh')?'<span class="speakCue44">🔊</span>':''
@@ -2251,14 +2251,14 @@ function answer(k){
  msg=(k===-2?'时间到':'答错')+(hadSp>sp?' · 连对清零 · ⚡灵感−1豆':'');
  }
  rage++
- if(enemyHP&&(!ok||combat.tier===0||combat.tier===1&&rage%2===0||(typeof isBossFight41==='function'&&isBossFight41()&&rage%2===0)||(d>=1&&rage%[10,4,3,2][d]===0))){
+ if(enemyHP&&(!ok||combat.tier===0||(typeof activeRealm46==='object'&&activeRealm46&&activeRealm46.realmTier>=3)||combat.tier===1&&rage%2===0||(typeof isBossFight41==='function'&&isBossFight41()&&rage%2===0)||(d>=1&&rage%[10,4,3,2][d]===0))){
  let damage=ok?[0,92,162,315][d]:[157,259,410,940][d]
  damage=Math.max(30,damage-bonus('baseDef')-S.attrs[2]*3-Math.floor((power()-139)*.4))+(elite?53:0)
  damage=Math.round(damage*[2.4,1.55,1.2,1,.77,.55][combat.tier])
  if(bossMode==='world')damage=Math.round((180+60*rage)*[2.4,1.55,1.2,1,.77,.55][combat.tier])
  else if(bossMode)damage=Math.round(damage*(1+bossStars()*.3))
  if(rare33?.kind==='goblin')damage=5
- if(combat.tier===0)damage=Math.max(damage,maxLife+5)
+ if(typeof enforceRealmEnemyDamage46==='function')damage=enforceRealmEnemyDamage46(damage,typeof isBossFight41==='function'&&isBossFight41(),ok);if(combat.tier===0&&!(typeof activeRealm46==='object'&&activeRealm46&&activeRealm46.realmTier<3))damage=Math.max(damage,maxLife+5)
  if(combat.tier===1)damage=Math.max(damage,Math.ceil(maxLife*(ok?.22:.52)))
  if(hall37&&isDungeonGateElite38(hall37.run))damage=Math.round(damage*1.28);
  if(partyRun34&&rage>0&&rage%3===0){damage=Math.round(damage*1.45);msg+=' · ⚡ 首领蓄力全屏震爆！';spawnArenaFx38('miss','⚡ 首领暗影震爆！',68,26,false)}
@@ -2368,7 +2368,7 @@ function endFight(win){
  save();dockUI()
  let el=$('more')||$('feedback');el.innerHTML=btn('finish()',caught?'已捕捉 · 领取奖励':win?'胜利 · 领取奖励':'查看战果','full blue')
 }
-function resetField(){clearPop();queueMicrotask(sync23);target=null;appears=false;way=[];moveKeys.clear();runDone=true;bossMode=null;pendingBoss=null;bossSt41=null;pendingNpc27=null;monster=choose(stock[S.here]);if(visible3)gpu('pet'+monster);else if($('wild'))$('wild').src=pet[monster];distLeft=3+Math.random()*4;checkpoint();dockUI();refreshNpcHud27();if(typeof refreshBossCdUI41==='function')refreshBossCdUI41();if(autoNav27.active&&S.here<=15&&S.here!==autoNav27.dest){clearTimeout(autoNav27.timer);autoNav27.timer=setTimeout(()=>{if(field&&ready&&!gameQ&&!pop.firstChild&&!appears&&autoNav27.active){const nh=itinerary(S.here,autoNav27.dest)[1];if(nh)walkExit(nh)}},360)}}
+function resetField(){clearPop();queueMicrotask(sync23);target=null;appears=false;way=[];moveKeys.clear();runDone=true;bossMode=null;pendingBoss=null;bossSt41=null;if(typeof activeRealm46!=='undefined')activeRealm46=null;pendingNpc27=null;monster=choose(stock[S.here]);if(visible3)gpu('pet'+monster);else if($('wild'))$('wild').src=pet[monster];distLeft=3+Math.random()*4;checkpoint();dockUI();refreshNpcHud27();if(typeof refreshBossCdUI41==='function')refreshBossCdUI41();if(autoNav27.active&&S.here<=15&&S.here!==autoNav27.dest){clearTimeout(autoNav27.timer);autoNav27.timer=setTimeout(()=>{if(field&&ready&&!gameQ&&!pop.firstChild&&!appears&&autoNav27.active){const nh=itinerary(S.here,autoNav27.dest)[1];if(nh)walkExit(nh)}},360)}}
 function finish(){if(show23?.until>performance.now()){const a=show23;setTimeout(()=>{if(show23===a)finish()},a.until-performance.now()+16);return}
  if(!doneFight)return
  if(hall37)return finishWalk37();if(trial23)return finishTrial23();let id=monster,win=caught||enemyHP===0,bm=bossMode,bd=bossDamage,fled33=!!rare33?.fled,inDung33=!!(S.dungeon33?.active&&S.dungeon33.active.mapId===S.here),dr34=deathReport34
@@ -7058,6 +7058,263 @@ toggleAutoHunt44 = function () {
   syncAutoHuntBtns45();
   say('🤖 已开启自动刷怪（自动连刷西语题）！再点按钮可随时暂停');
   scheduleAutoHuntStep44(260);
+};
+
+
+// ===== a46: 3D Comprehensive Difficulty Model (CEFR Level x Effective Vocab x Combat Power) =====
+// Governs BOTH Wild/Elite Monsters AND Bosses so cross-CEFR gaps (e.g. A2 vs B2 +1000 power) feel authentically lethal,
+// while same-tier & +1-tier fights remain tactical, skill-driven, and conquerable!
+
+const CEFR_VOCAB_REQ46 = { A1: 0, A2: 550, B1: 1200, B2: 2200, C1: 3800, C2: 5600 };
+
+function mapReqCefr46(n) {
+  const raw = String((areas && areas[n]) || '').toUpperCase();
+  if (['A1', 'A2', 'B1', 'B2', 'C1', 'C2'].includes(raw)) return raw;
+  if (n >= 19) return 'A2';
+  return 'A1';
+}
+
+function realmProfile46(n, isBoss, playerTotalOverride) {
+  const reqCefr = mapReqCefr46(n);
+  const reqRank = typeof cefrIdx === 'function' ? cefrIdx(reqCefr) : ({ A1: 0, A2: 1, B1: 2, B2: 3, C1: 4, C2: 5 }[reqCefr] || 0);
+  const playerCefr = typeof effCefr === 'function' ? effCefr() : 'A1';
+  const playerRank = typeof cefrIdx === 'function' ? cefrIdx(playerCefr) : 0;
+  const baseVocab = CEFR_VOCAB_REQ46[reqCefr] || 0;
+  const reqVocab = isBoss ? Math.round(baseVocab * 1.25) : baseVocab;
+  const playerVocab = typeof effVocab === 'function' ? effVocab() : 0;
+
+  const baseNeed = (zones && zones[n] && zones[n][2]) || 800;
+  let need = baseNeed;
+  if (isBoss) {
+    if (bossMode === 'resident') {
+      const st = Math.max(1, (typeof bossStars === 'function' ? bossStars() : 2) || 2);
+      // Calibrated exponential Boss power jump matched to real strength() curve (600..3600):
+      // 2★:+203, 3★:+294 (A2 古城=1814), 4★:+427 (B1 夜花园=2287), 5★:+619 (B2 烈焰火山=2999), 6★:+897 (B2 万神殿=3747)
+      need = baseNeed + Math.round(140 * Math.pow(1.45, st - 1));
+    } else if (S.dungeon33?.active?.inBoss || (hall37 && hall37.run && hall37.run.fightId === 'boss')) {
+      need = baseNeed + Math.round(260 * Math.pow(1.32, Math.max(0, hardGrade(n))));
+    }
+  }
+
+  const total = playerTotalOverride != null ? playerTotalOverride : strength().total;
+  const cefrGap = Math.max(0, reqRank - playerRank);
+  const vocabRatio = reqVocab > 0 ? Math.min(1, playerVocab / reqVocab) : 1;
+  const powerRatio = total / Math.max(1, need);
+  const powerGap = Math.max(0, need - total);
+
+  // Exponential realm suppression: each CEFR tier gap compounds 0.62x + vocabulary deficit penalty
+  const cefrMult = Math.pow(0.62, cefrGap);
+  const vocabMult = 0.65 + 0.35 * vocabRatio;
+  const effRatio = powerRatio * cefrMult * vocabMult;
+
+  // 4 clear suppression levels:
+  // 3 = 境界碾压 (cefrGap >= 2 OR effRatio < 0.36 -> lethal 1-shot unless actively guarded/time-stopped!)
+  // 2 = 严重越级 (cefrGap === 1 && effRatio < 0.52 OR effRatio < 0.48 -> massive 55-90% hits!)
+  // 1 = 跨阶挑战 (cefrGap >= 1 OR effRatio < 0.76 -> tough tactical fight!)
+  // 0 = 同阶适配 (normal/conquerable!)
+  let realmTier = 0;
+  if (cefrGap >= 2 || effRatio < 0.36) realmTier = 3;
+  else if ((cefrGap === 1 && effRatio < 0.52) || effRatio < 0.48) realmTier = 2;
+  else if (cefrGap >= 1 || effRatio < 0.76) realmTier = 1;
+
+  // Multipliers for wild/elite/boss scaling
+  const wildHpMult = [1, 1.48, 2.15, 3.15][realmTier];
+  const playerDmgMult = isBoss
+    ? [1, 0.72, 0.36, 0.12][realmTier]
+    : [1, 0.62, 0.30, 0.14][realmTier];
+  const enemyDmgMult = isBoss
+    ? [1, 1.45, 2.25, 3.60][realmTier]
+    : [1, 1.45, 2.15, 3.20][realmTier];
+
+  const tierLabel = realmTier === 3
+    ? '⛔ ' + reqCefr + ' 境界碾压 · 一招秒杀'
+    : realmTier === 2
+      ? '🔥 严重越级 · 极易战败'
+      : realmTier === 1
+        ? '⚠️ 跨阶硬核挑战'
+        : '✅ 同阶适配';
+
+  return {
+    reqCefr, reqRank, reqVocab,
+    playerCefr, playerRank, playerVocab,
+    need, total, powerGap, powerRatio,
+    cefrGap, vocabRatio, effRatio,
+    realmTier, wildHpMult, playerDmgMult, enemyDmgMult, tierLabel, isBoss: !!isBoss
+  };
+}
+
+var activeRealm46 = null;
+
+// Override zoneInfo so map cards & danger bands reflect TRUE 3D capability (CEFR + Vocab + Power)
+zoneInfo = function (n, total = strength().total) {
+  const [low, high, need] = zones[n];
+  const rp = realmProfile46(n, false, total);
+  const ratio = rp.powerRatio;
+  let tier = tierFor(rp.effRatio);
+  if (rp.realmTier === 3) tier = 0; // Force red "极易被秒杀 / 境界碾压" when 2+ CEFR tiers behind!
+  else if (rp.realmTier === 2 && tier > 1) tier = 1;
+  return { low, high, need, ratio, effRatio: rp.effRatio, tier, total, realm46: rp, ...penalty(n) };
+};
+
+// Upgrade Map Preview Card to display CEFR level + Vocabulary + Power 3-way comparison
+zoneBadge = function (n) {
+  const z = zoneInfo(n);
+  const rp = z.realm46;
+  const vocabHint = rp.reqVocab > 0
+    ? ('推荐能力 <b>' + rp.reqCefr + '（' + rp.reqVocab + '词）</b> · 当前 ' + rp.playerCefr + '（' + rp.playerVocab + '词）')
+    : ('推荐能力 <b>' + rp.reqCefr + '</b> · 当前 ' + rp.playerCefr + '（' + rp.playerVocab + '词）');
+  const badgeTxt = rp.realmTier === 3 ? ('⛔ ' + rp.reqCefr + ' 境界碾压') : trialTiers[z.tier];
+  return '<div class="dangerCard band' + z.tier + '"><div><span>推荐总战力 <b>' + z.need + '</b></span><strong>' + badgeTxt + '</strong></div>'
+    + '<div><span>我的战力 <b>' + z.total + '</b></span><span>建议 Lv.' + z.low + '–' + z.high + '</span></div>'
+    + '<div style="font-size:11.5px;opacity:.92"><span>' + vocabHint + '</span></div>'
+    + '<div class="scale"><i style="width:' + Math.min(100, rp.effRatio * 100) + '%"></i></div>'
+    + '<div><span>经验 ' + z.rate + '% · ' + (z.loot === 1 ? '正常掉落' : z.loot ? '掉落减半' : '无常规掉落') + '</span><button onclick="profile(' + n + ')">战力加点 ›</button></div></div>';
+};
+
+// Apply 3D Realm Scaling to ALL battles (Wild, Elite, AND Boss!) — idempotent per fight!
+function applyRealmFightScaling46() {
+  if (trial23 === 'hunt' || bossMode === 'world') { activeRealm46 = null; return; }
+  if (activeRealm46 && activeRealm46._applied) return;
+  const isB = typeof isBossFight41 === 'function' && isBossFight41();
+  const rp = realmProfile46(S.here, isB);
+  rp._applied = true;
+  activeRealm46 = rp;
+  if (combat) {
+    combat.need = rp.need;
+    combat.ratio = rp.powerRatio;
+    combat.effRatio = rp.effRatio;
+    combat.realm46 = rp;
+    // Allow TRUE tier 0 (lethal 1-shot) whenever realmTier === 3 (e.g. A2 vs B2)!
+    // Only protect same-tier / mild +1 tier fights from cheap turn-1 instant kills!
+    if (rp.realmTier === 3) combat.tier = 0;
+    else if (rp.realmTier === 2) combat.tier = 1;
+    else combat.tier = Math.max(1, tierFor(rp.effRatio));
+  }
+  if (!isB && rp.realmTier >= 1) {
+    maxhp = enemyHP = Math.round(maxhp * rp.wildHpMult);
+    if (rp.realmTier >= 2) shield = Math.max(shield, rp.realmTier === 3 ? 3 : 1);
+  }
+}
+
+// Re-hook initBossBattle41 so Boss uses exact 3D realm scaling (including lethal tier 0 on A2 vs B2!)
+const _prevInitBoss44 = initBossBattle41;
+initBossBattle41 = function () {
+  activeRealm46 = null;
+  _prevInitBoss44();
+  applyRealmFightScaling46();
+};
+
+// Override adjustedHit to enforce 3D Realm Damage Suppression on BOTH Wild & Boss fights!
+const _origAdjustedHit46 = adjustedHit;
+adjustedHit = function (v) {
+  let out = _origAdjustedHit46(v);
+  if (activeRealm46 && activeRealm46.realmTier >= 1 && trial23 !== 'hunt' && bossMode !== 'world') {
+    out = Math.max(1, Math.round(out * activeRealm46.playerDmgMult));
+  }
+  return out;
+};
+
+// Override bossGapDamp44 & capBossHit41 so 2+ CEFR gap Bosses truly suppress unchained scrapes to <1% HP!
+bossGapDamp44 = function (isSkillOrHighCombo) {
+  const rp = activeRealm46;
+  if (!rp || rp.realmTier === 0) return 1;
+  if (rp.realmTier === 3) {
+    // B2 Realm Crush vs A2: scrapes suppressed 90%+; only 5+ streak + high skills can pierce modestly (~28%)
+    return isSkillOrHighCombo ? 0.28 : 0.08;
+  }
+  if (rp.realmTier === 2) return isSkillOrHighCombo ? 0.58 : 0.24;
+  return isSkillOrHighCombo ? 0.85 : 0.55;
+};
+
+bossGapAtkMult44 = function () {
+  const rp = activeRealm46;
+  if (!rp || rp.realmTier === 0) return 1;
+  return rp.enemyDmgMult;
+};
+
+// Lethal Enemy / Boss Damage Floor under Realm Suppression (A2 vs B2 = TRUE 1-shot unless Guard/Time-Stop!)
+function enforceRealmEnemyDamage46(dmg, isBossStrike, ok) {
+  const rp = activeRealm46;
+  if (!rp || rp.realmTier === 0 || trial23 === 'hunt' || bossMode === 'world' || rare33?.kind === 'goblin') return dmg;
+  if (rp.realmTier === 3) {
+    // 境界碾压 (e.g. A2 fighting B2 烈焰火山 / 熔岩巨兽):
+    // Boss strike or wrong-answer wild hit = TRUE 1-shot (115%–150% maxLife); even right-answer wild counter = 78% maxLife!
+    const mult = isBossStrike ? (ok ? 1.18 : 1.48) : (ok ? 0.78 : 1.15);
+    return Math.max(dmg, Math.ceil(maxLife * mult));
+  }
+  if (rp.realmTier === 2) {
+    const mult = isBossStrike ? (ok ? 0.55 : 0.92) : (ok ? 0.36 : 0.68);
+    return Math.max(dmg, Math.ceil(maxLife * mult));
+  }
+  if (rp.realmTier === 1) {
+    const mult = isBossStrike ? (ok ? 0.30 : 0.52) : (ok ? 0.20 : 0.38);
+    return Math.max(dmg, Math.ceil(maxLife * mult));
+  }
+  return dmg;
+}
+
+// Enhance Boss Armor Riposte & Phase 2/3 counter-attacks so Realm Crush (tier 3) can ACTUALLY one-shot unguarded players!
+const _prevStepBoss44 = stepBossSkill41;
+stepBossSkill41 = function (ok, fast5) {
+  if (!isBossFight41() || !bossSt41 || enemyHP <= 0 || life <= 0) return '';
+  const rp = activeRealm46;
+  // Under Realm Crush (e.g. A2 vs B2 熔岩巨兽): if player didn't break armor (streak < 3 or shield > 0) and isn't shielded/time-stopped,
+  // Boss unleashes an instant Realm-Crush Counter-Kill!
+  if (rp && rp.realmTier === 3 && enemyHP > 0 && life > 0) {
+    if (frozen > performance.now()) {
+      return ' · ⏳ 时停暂缓【' + rp.reqCefr + ' 绝对领域】秒杀反击！' + _prevStepBoss44(ok, fast5);
+    }
+    if (guard > 0) {
+      guard--;
+      const chip = Math.round(maxLife * 0.28);
+      life = Math.max(1, life - chip);
+      return ' · 🛡️ 护盾极限硬抗【' + rp.reqCefr + ' 灭世重击】（碎盾承伤 −' + chip + '）！';
+    }
+    const crushDmg = enforceRealmEnemyDamage46(Math.round(maxLife * 1.25), true, ok);
+    signal23('counter', { damage: crushDmg, color: 'crit' });
+    life = Math.max(0, life - crushDmg);
+    if (!life && dawnEndure > 0) {
+      dawnEndure--;
+      life = Math.max(1, Math.round(maxLife * 0.15));
+      return ' · 💥 <b>首领【' + rp.reqCefr + ' 境界碾压】</b>一击 −' + crushDmg + ' · 🌅 晨光不屈保底残血！';
+    }
+    let swNote = '';
+    if (life <= 0 && typeof tryRelaySwap34 === 'function') { const sw = tryRelaySwap34(); if (sw) swNote = sw; }
+    if (typeof spawnArenaFx38 === 'function') {
+      spawnArenaFx38('miss', '☠️ ' + rp.reqCefr + ' 境界碾压秒杀！', 60, 24, false);
+      spawnArenaFx38('dmg', '−' + crushDmg, 28, 42, true);
+    }
+    return ' · ☠️ <b>首领【' + rp.reqCefr + ' 境界碾压】灭世反击 −' + crushDmg + '（一招秒杀！当前 ' + rp.playerCefr + ' 距 ' + rp.reqCefr + ' 差 ' + rp.cefrGap + ' 阶，请提升词汇/等级/装备后再战）</b>' + swNote;
+  }
+  return _prevStepBoss44(ok, fast5);
+};
+
+// Realm Warning Banner HTML for non-Boss wild/elite battles (Boss battles display it directly inside bossStatusBarHtml41)
+function realmBannerHtml46() {
+  const rp = activeRealm46;
+  if (!rp || rp.realmTier === 0) return '';
+  if (typeof isBossFight41 === 'function' && isBossFight41()) return '';
+  const cls = rp.realmTier === 3 ? ' warn' : '';
+  const txt = rp.realmTier === 3
+    ? '☠️ <b>' + rp.reqCefr + ' 境界碾压</b>（当前 ' + rp.playerCefr + ' · ' + rp.playerVocab + '/' + rp.reqVocab + '词 · 战力 ' + rp.total + '/' + rp.need + '）· 我方伤害压制 86%，怪物出手极易一招秒杀！'
+    : rp.realmTier === 2
+      ? '🔥 <b>严重越级</b>（推荐 ' + rp.reqCefr + ' / ' + rp.reqVocab + '词 / 战力 ' + rp.need + '）· 怪物血量×2.15、伤害剧增，请先提升词汇与装备！'
+      : '⚠️ <b>跨阶挑战</b>（推荐 ' + rp.reqCefr + ' / 战力 ' + rp.need + '）· 怪物强度提升，需注意连击与回血。';
+  return '<div class="bossBar41' + cls + '" style="padding:5px 9px"><div class="bossIntent41">' + txt + '</div></div>';
+}
+
+// Also enrich Boss Status Bar with explicit CEFR / Vocab / Realm Crush tag!
+const _prevBossBar44 = bossStatusBarHtml41;
+bossStatusBarHtml41 = function () {
+  let html = _prevBossBar44();
+  const rp = activeRealm46;
+  if (!html || !rp || rp.realmTier === 0) return html;
+  const tag = rp.realmTier === 3
+    ? '<span class="bossTag41 phase3">☠️ ' + rp.reqCefr + ' 境界碾压（差' + rp.cefrGap + '阶 · 无盾即秒）</span>'
+    : rp.realmTier === 2
+      ? '<span class="bossTag41 phase2">🔥 严重越级（推荐' + rp.reqCefr + '·' + rp.reqVocab + '词）</span>'
+      : '<span class="bossTag41 gap">⚠️ 跨阶（推荐' + rp.reqCefr + '）</span>';
+  return html.replace('<div class="bossMeta41">', '<div class="bossMeta41">' + tag);
 };
 
 </script></body></html>

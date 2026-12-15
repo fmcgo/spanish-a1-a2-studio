@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <script>window.WS_ASSET_VER = 'a45full-20261215-091709';</script>
+  <script>window.WS_ASSET_VER = 'a46full-20261215-092505';</script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -11,32 +11,32 @@
   <link rel="manifest" href="manifest.json" />
   <link rel="apple-touch-icon" href="assets/app_icon.png" />
   <title>西语工作站 · A1–C2 五板块课程与闯关</title>
-  <script src="data/v18_ui_theme.js?v=a45full-20261215-091709"></script>
+  <script src="data/v18_ui_theme.js?v=a46full-20261215-092505"></script>
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <link rel="stylesheet" href="assets/ui_v18.css?v=a36" />
-  <script src="data/obsidian_vault_sync.js?v=a45full-20261215-091709"></script>
-  <script src="data/daily_vocab.js?v=a45full-20261215-091709"></script>
-  <script src="data/visual_encyclopedia.js?v=a45full-20261215-091709"></script>
-  <script src="data/grammar_theater.js?v=a45full-20261215-091709"></script>
-  <script src="data/games_pack.js?v=a45full-20261215-091709"></script>
-  <script src="data/arcade_worlds.js?v=a45full-20261215-091709"></script>
-  <script src="data/espamon_gear_108.js?v=a45full-20261215-091709"></script>
-  <script src="data/espamon_world.js?v=a45full-20261215-091709"></script>
-  <script src="data/espamon_dex_1000.js?v=a45full-20261215-091709"></script>
-  <script src="data/v9_engines.js?v=a45full-20261215-091709"></script>
-  <script src="data/v10_rank_and_loop.js?v=a45full-20261215-091709"></script>
-  <script src="data/espamon_sprites.js?v=a45full-20261215-091709"></script>
-  <script src="data/espamon_v2.js?v=a45full-20261215-091709"></script>
-  <script src="data/v14_antiai_timer.js?v=a45full-20261215-091709"></script>
-  <script src="data/v19_aula_curriculum.js?v=a45full-20261215-091709"></script>
-  <script src="data/v19_path_engine.js?v=a45full-20261215-091709"></script>
-  <script src="data/v19_xijing_portal.js?v=a45full-20261215-091709"></script>
-  <script src="data/v20_oral_studio.js?v=a45full-20261215-091709"></script>
-  <script src="data/v20_unified_system.js?v=a45full-20261215-091709"></script>
-  <script src="data/v20_game_hall.js?v=a45full-20261215-091709"></script>
-  <script src="data/v21_unified_atlas.js?v=a45full-20261215-091709"></script>
-  <script src="data/v21_unified_memory.js?v=a45full-20261215-091709"></script>
-  <script src="data/v22_adaptive_placement.js?v=a45full-20261215-091709"></script>
+  <script src="data/obsidian_vault_sync.js?v=a46full-20261215-092505"></script>
+  <script src="data/daily_vocab.js?v=a46full-20261215-092505"></script>
+  <script src="data/visual_encyclopedia.js?v=a46full-20261215-092505"></script>
+  <script src="data/grammar_theater.js?v=a46full-20261215-092505"></script>
+  <script src="data/games_pack.js?v=a46full-20261215-092505"></script>
+  <script src="data/arcade_worlds.js?v=a46full-20261215-092505"></script>
+  <script src="data/espamon_gear_108.js?v=a46full-20261215-092505"></script>
+  <script src="data/espamon_world.js?v=a46full-20261215-092505"></script>
+  <script src="data/espamon_dex_1000.js?v=a46full-20261215-092505"></script>
+  <script src="data/v9_engines.js?v=a46full-20261215-092505"></script>
+  <script src="data/v10_rank_and_loop.js?v=a46full-20261215-092505"></script>
+  <script src="data/espamon_sprites.js?v=a46full-20261215-092505"></script>
+  <script src="data/espamon_v2.js?v=a46full-20261215-092505"></script>
+  <script src="data/v14_antiai_timer.js?v=a46full-20261215-092505"></script>
+  <script src="data/v19_aula_curriculum.js?v=a46full-20261215-092505"></script>
+  <script src="data/v19_path_engine.js?v=a46full-20261215-092505"></script>
+  <script src="data/v19_xijing_portal.js?v=a46full-20261215-092505"></script>
+  <script src="data/v20_oral_studio.js?v=a46full-20261215-092505"></script>
+  <script src="data/v20_unified_system.js?v=a46full-20261215-092505"></script>
+  <script src="data/v20_game_hall.js?v=a46full-20261215-092505"></script>
+  <script src="data/v21_unified_atlas.js?v=a46full-20261215-092505"></script>
+  <script src="data/v21_unified_memory.js?v=a46full-20261215-092505"></script>
+  <script src="data/v22_adaptive_placement.js?v=a46full-20261215-092505"></script>
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
@@ -7115,6 +7115,18 @@
     }
     // Clear any legacy broken GitHub Gist token so users never see old 403 errors
     try { localStorage.removeItem(CLOUD_TOKEN_KEY); } catch (e) {}
+    // Auto-evict obsolete pre-a46 cached xijing_a1.html entries (100% preserves localStorage progress & saves!)
+    (async () => {
+      try {
+        const curVer = String(window.WS_ASSET_VER || '');
+        if (!curVer || localStorage.getItem('ws_cache_pruned_ver') === curVer) return;
+        if ('caches' in window) {
+          const keys = await caches.keys();
+          await Promise.all(keys.filter(k => k.startsWith('spanish-workstation-') && !k.includes(curVer)).map(k => caches.delete(k)));
+        }
+        localStorage.setItem('ws_cache_pruned_ver', curVer);
+      } catch (_) {}
+    })();
 
     const MAC_ORIGIN_KEY = 'ws_mac_lan_origin';
     let _macOriginCache = (localStorage.getItem(MAC_ORIGIN_KEY) || 'http://192.168.1.15:18423').replace(/\/+$/, '');
@@ -7476,7 +7488,7 @@
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === '127.0.0.1')) {
   const _hadSwCtrl = !!navigator.serviceWorker.controller;
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js?v=a45full-20261215-091709').then(reg => {
+    navigator.serviceWorker.register('./sw.js?v=a46full-20261215-092505').then(reg => {
       if (reg && reg.update) reg.update().catch(() => {});
     }).catch(() => {});
   });
