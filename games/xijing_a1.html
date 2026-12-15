@@ -889,6 +889,7 @@ body.ws-embed #dock{
 #spHud .petSwitch50{font-size:10px;padding:2px 6px;position:relative}
 #spHud .petSwitch50:after{position:absolute;content:'';inset:-5px 0}
 .petSwitch50[aria-pressed=false]{background:#263943;color:#d0dfdf;border-color:#749198}
+.petSwitch50[data-mode=all]{background:#18523e;color:#fff4c4;border-color:#7af0be88}
 .duel.answering50 :is(.banner23,#weak23,.rareBanner33){visibility:hidden}
 #ansBanner50,.ray50{position:absolute;z-index:6;left:50%;transform:translateX(-50%);pointer-events:none}
 #ansBanner50{--edge50:#82ffca;--halo50:#18d79685;--deep50:#10463f;
@@ -1015,7 +1016,7 @@ if(!S.xpZeroResetV1&&S.xp>=50000){S.xp=0;S.earned=0;S.xpFraction=0;S.escapeDebt=
 const WS_EMBED=new URLSearchParams(location.search).get("embed")==="1"||window.self!==window.top;function save(){S.updatedAt=Math.max(Date.now(),(S.updatedAt||0)+1);try{localStorage.setItem(storeKey,JSON.stringify(S))}catch{canStore=false}if(WS_EMBED&&window.parent!==window){posted23();try{window.parent.postMessage({type:"GAME_STAT_SYNC",wonCount:(S.won||[]).length,correct:S.correct||0,total:S.total||0},"*")}catch{}}}
 let field=false,selected=0,showRoads=false,msgT,actor=null,foe=null,target=null,moveKeys=new Set(),last=performance.now(),gameQ=null,qTimer=0,playing=null,runDone=false,manual=false,trail=[],session=0
 function say(t){clearTimeout(msgT);$('toast').textContent=t;msgT=setTimeout(()=>$('toast').textContent='',2700)}
-function quiet(){if(window.speechSynthesis)speechSynthesis.cancel();if(playing){playing.pause();playing=null}}
+function quiet(){if(window.speechSynthesis)speechSynthesis.cancel();if(playing){playing.pause();playing=null}if(WS_EMBED&&typeof send23==='function'){try{send23({type:'GAME_STOP_SPEAK'})}catch{}}}
 function hear(i){quiet();playing=new Audio(audio[i]);playing.play().catch(()=>say('音频未能播放，请点重播或换用本地浏览器。'))}
 function dialog(html,classes='',bg=''){if(field&&appears&&!gameQ)return;$('toast').textContent='';moveKeys.clear();pop.className=bg;pop.innerHTML='<section role="dialog" aria-modal="'+(!bg)+'" class="paper '+classes+'">'+closeB+html+'</section>';pop.firstChild.scrollTop=0}
 function clearPop(){dropStage23();quiet();pop.className='';pop.innerHTML='';clearInterval(qTimer);gameQ=null;target=null;selected=0;moveKeys.clear()}
@@ -2194,7 +2195,7 @@ function skillFactor(){return 1+Math.min(1,S.attrs[4]*.015)}
 let combat,earnedFight=0,levelAtStart=1
 function adjustedHit(v){return Math.max(1,Math.round(v*[.3,.63,.86,1,1.2,1.5][combat.tier]))}
 
-function help(){dialog('<div class="tag">西境漫游 · a50</div><h2>出发前</h2>'+panes()+'<p>点城市查看推荐总战力。伙伴 → 战力加点可分配属性点、复习到期条目。若战力不足推荐值一半，怪物会在首回合发动致命攻击。等级超出地图上限 5 级后可复习，无常规奖励。金色箭头是你的位置。点击地标只预览，橙色虚线显示最短路线。步行每次只走到下一张图，途中遇怪后点「出口」继续。伙伴里可用经验兑换风羽、制作飞行服。点远处的开放地点可消耗风羽直飞。小屏可拖动地图或用地名索引。外岛名称与等级均为暂定。点地面或用方向键、WASD 移动，路上会随机遇怪。出口可往返。</p><p>混合图 20 秒起，最低 10 秒。按 1–4 选答案。专项图不限时，盲听保留重音。答对造成伤害，答错或超时会受伤。残血时捕捉更容易，用一次扣一颗球。逃跑收经验，余额不足时从后续经验抵扣。</p><p>限时活动岛：黄金矿谷周一/三/五、丰收牧场周二/四、失落秘境周六/日开放（北京时间），每天次数有限，开战才扣、进岛不扣。失落秘境深处有世界 Boss，按单次最高伤害百分比领奖励，每档每天限领一次。五张通用图设有常驻首领。活动名称与数值均为试行候选。</p><p>本版保留完整 A1，新增 A2 北岛，航程可进入通天塔与错题通缉，难度梯度、生命值、经验、掉落、槽位与技能试算都待确认。三维场景需要 WebGL 2，无法使用时切换至 2.5D。队伍里可进化、派驻伙伴，装备可洗练。航程里可挑战通天塔、查看通缉目标或乘船远征。'+(canStore?'本地自动存档。':'当前环境无法保存进度。')+'</p>'+petToggle50()+' '+btn('musicSwitch()',enabled?'关闭背景音乐':'开启背景音乐','blue')+' '+btn('shut()','继续') )}
+function help(){dialog('<div class="tag">西境漫游 · a51</div><h2>出发前</h2>'+panes()+'<p>点城市查看推荐总战力。伙伴 → 战力加点可分配属性点、复习到期条目。若战力不足推荐值一半，怪物会在首回合发动致命攻击。等级超出地图上限 5 级后可复习，无常规奖励。金色箭头是你的位置。点击地标只预览，橙色虚线显示最短路线。步行每次只走到下一张图，途中遇怪后点「出口」继续。伙伴里可用经验兑换风羽、制作飞行服。点远处的开放地点可消耗风羽直飞。小屏可拖动地图或用地名索引。外岛名称与等级均为暂定。点地面或用方向键、WASD 移动，路上会随机遇怪。出口可往返。</p><p>混合图 20 秒起，最低 10 秒。按 1–4 选答案。专项图不限时，盲听保留重音。答对造成伤害，答错或超时会受伤。残血时捕捉更容易，用一次扣一颗球。逃跑收经验，余额不足时从后续经验抵扣。</p><p>限时活动岛：黄金矿谷周一/三/五、丰收牧场周二/四、失落秘境周六/日开放（北京时间），每天次数有限，开战才扣、进岛不扣。失落秘境深处有世界 Boss，按单次最高伤害百分比领奖励，每档每天限领一次。五张通用图设有常驻首领。活动名称与数值均为试行候选。</p><p>本版保留完整 A1，新增 A2 北岛，航程可进入通天塔与错题通缉，难度梯度、生命值、经验、掉落、槽位与技能试算都待确认。三维场景需要 WebGL 2，无法使用时切换至 2.5D。队伍里可进化、派驻伙伴，装备可洗练。航程里可挑战通天塔、查看通缉目标或乘船远征。'+(canStore?'本地自动存档。':'当前环境无法保存进度。')+'</p>'+petToggle50()+' '+btn('musicSwitch()',enabled?'关闭背景音乐':'开启背景音乐','blue')+' '+btn('shut()','继续') )}
 
 let life,enemyHP,maxhp,maxLife,guard,shield,cd,critical,frozen,elite,rage,doneFight,caught,logReward,rankGap,fightStreak=0,dawnEndure=0,chronoVuln=0,sp=0
 function hp(n,m){return '<div class="bar"><i style="width:'+100*n/m+'%"></i></div><span class="hpnum">'+Math.ceil(n)+' / '+m+'</span>'}
@@ -2292,7 +2293,7 @@ function nextQ(){clear50();if(show23?.until>performance.now()){const a=show23;se
  pop.querySelectorAll('[data-letter]').forEach(b=>{b.onmousedown=e=>e.preventDefault();b.onclick=()=>{let g=$('guess');if(!q.done){g.setRangeText(b.dataset.letter,g.selectionStart,g.selectionEnd,'end');g.focus()}}})
  if(innerWidth>720)$('guess').focus()
  }
- if(q.sound!=null)hear(q.sound);else if(q.voice)speakLocal(q.voice);else if(pol44.autoBefore&&esAudio44)speakEs44(esAudio44,true)
+ if(q.sound!=null)hear(q.sound);else if(q.voice)speakLocal(q.voice);else if(pol44.autoBefore&&esAudio44&&(typeof voiceMode51!=='function'||voiceMode51()!=='manual'))speakEs44(esAudio44,true)
  if(trial23||n<=12||n>15){let lastT=performance.now();qTimer=setInterval(()=>{let now=performance.now();if(!document.hidden&&gameQ===q){if(now>frozen)q.ms-=Math.min(now-lastT,500);$('clock').textContent=Math.max(0,Math.ceil(q.ms/1000))+'s';if(q.ms<=0)answer(-2)}lastT=now},100)}
 }
 
@@ -2358,7 +2359,7 @@ function answer(k){
  if(typeof checkStudyMapMilestone33==='function')checkStudyMapMilestone33();
  bars();save();dockUI()
  const fbCanSp44=q.sound!=null||(typeof extractQuestionEs44==='function'&&!!extractQuestionEs44(q))
- $('feedback').innerHTML='<div class="feedback '+(ok?'good':'bad')+(fbCanSp44?' speakHit44':'')+'"'+(fbCanSp44?' onclick="speakCurrentQ44()" title="点击重听西语完整发音"':'')+'>'+msg+'<br>'+(fbCanSp44?'🔊 ':'')+(q.explain||q.answer)+(q.sound!=null&&!q.blind?'<br>'+clips[q.sound][4]:'')+'</div><p><small>'+q.ref+'</small></p>'+(typeof rescuePromptHtml34==='function'?rescuePromptHtml34():'')+'<div id="more">'+btn('nextQ()','下一题','full blue')+'</div>'
+ $('feedback').innerHTML='<div class="feedback '+(ok?'good':'bad')+(fbCanSp44?' speakHit44':'')+'"'+(fbCanSp44?' onclick="speakCurrentQ44()" title="点击用当前宠物声线重听西语"':'')+'>'+msg+'<br>'+(fbCanSp44?'🔊 ':'')+(q.explain||q.answer)+(q.sound!=null&&!q.blind?'<br>'+clips[q.sound][4]:'')+'</div><p><small>'+q.ref+'</small></p>'+(typeof rescuePromptHtml34==='function'?rescuePromptHtml34():'')+'<div id="more">'+btn('nextQ()','下一题','full blue')+'</div>'
  const foesGone49=typeof allFoesDefeated49==='function'?allFoesDefeated49():!enemyHP;if(foesGone49||!life||rare33?.fled)endFight(foesGone49&&!rare33?.fled)
  else $('actions').innerHTML=actions()
  present50(q,ok,foesGone49&&!rare33?.fled?(boss50?'boss':pack50?'sweep':'slash'):'',pet50)
@@ -4596,7 +4597,7 @@ async function requestClearCache42(){
   location.reload();
 }
 
-function migrate23(){S.petMute50=S.petMute50===true;
+function migrate23(){if(!['fast','all','manual'].includes(S.voiceMode51))S.voiceMode51=S.petMute50===true?'manual':'fast';S.petMute50=S.voiceMode51==='manual';
  S.xpZeroResetV1=1;if(typeof ensureState33==='function')ensureState33();if(typeof ensureState34==='function')ensureState34()
  migrate37();for(const key of ['evo','loyal','runes','homestead','lesson23'])S[key]??={}
  S.mistakes??=[];S.updatedAt??=0
@@ -5322,7 +5323,7 @@ function restore23(d){
  try{
  const next={...S}
  for(const k of Object.keys(v)){
- if(!(Object.hasOwn(old,k)||['port23','previewNorth','mixedWins','testCount','previewEvents','shardShop','skillShards','qSeed44','bossCd41','bossRare41'].includes(k)))continue
+ if(!(Object.hasOwn(old,k)||['port23','previewNorth','mixedWins','testCount','previewEvents','shardShop','skillShards','qSeed44','bossCd41','bossRare41','petMute50','voiceMode51'].includes(k)))continue
  const a=old[k],b=v[k]
  if(a!==null&&a!==undefined&&k!=='walk'&&(typeof a!==typeof b||Array.isArray(a)!==Array.isArray(b)||b===null))return
  next[k]=b
@@ -6793,8 +6794,11 @@ function questionAudioPolicy44(q) {
 function speakCurrentQ44() {
   if (!gameQ) return;
   if (gameQ.sound != null) { hear(gameQ.sound); return; }
-  const txt = extractQuestionEs44(gameQ);
-  if (txt) speakEs44(txt, false);
+  const txt = (gameQ.done && typeof solution50 === 'function' ? solution50(gameQ).es : '') || extractQuestionEs44(gameQ);
+  if (!txt) return;
+  const vm51 = typeof voiceMode51 === 'function' ? voiceMode51() : 'fast';
+  const p51 = (vm51 !== 'manual' && typeof voice50 === 'function' && enabled) ? voice50(S.ally).pitch : 1;
+  speakEs44(txt, false, p51, .88);
 }
 
 // 4. Auto-Hunt / Continuous Study Loop (自动寻怪 = 自动刷题模式!)
@@ -7878,14 +7882,31 @@ function voice50(id){
  const shift=(ids.indexOf(+id)-(ids.length-1)/2)
  return {name,hz:hz*2**(shift/24),end,over,pitch:clamp(pitch+shift*.004,.90,1.12),wave}
 }
+function voiceMode51(){
+ return ['fast','all','manual'].includes(S.voiceMode51)?S.voiceMode51:(S.petMute50===true?'manual':'fast')
+}
 function petToggle50(){
- return '<button type="button" class="petSwitch50" aria-pressed="'+(S.petMute50!==true)+'" title="关闭宠鸣后仍使用标准西语发音" onclick="toggleVoice50()">宠鸣 '+(S.petMute50?'关':'开')+'</button>'
+ const m=voiceMode51()
+ const cfg={
+  fast:['⚡ 速答','速答模式：答对只播短宠鸣不拖读，答错慢读、终结自动读；点喇叭/反馈卡听当前宠物声线朗读','true'],
+  all:['🔊 全读','全读模式：每题答完自动宠物朗读，答错慢读','true'],
+  manual:['🔇 手动','仅手动模式：结算与宠鸣静音，仅点喇叭/反馈卡时读标准西语','false']
+ }[m]
+ return '<button type="button" class="petSwitch50" data-mode="'+m+'" aria-pressed="'+cfg[2]+'" title="'+cfg[1]+'" onclick="toggleVoice50()">'+cfg[0]+'</button>'
 }
 function toggleVoice50(){
- S.petMute50=!S.petMute50
- if(S.petMute50)hush50(cue50)
+ const order=['fast','all','manual'],cur=voiceMode51()
+ S.voiceMode51=order[(order.indexOf(cur)+1)%order.length]
+ S.petMute50=S.voiceMode51==='manual'
+ if(S.petMute50){hush50(cue50);quiet()}
  save()
  document.querySelectorAll('.petSwitch50').forEach(b=>b.outerHTML=petToggle50())
+ const tip={
+  fast:'⚡ 速答模式：答对不拖读，错题/终结自动读，点喇叭听宠声',
+  all:'🔊 全读模式：每题结算自动宠物朗读',
+  manual:'🔇 仅手动模式：结算静音，点喇叭读标准西语'
+ }[S.voiceMode51]
+ if(typeof say==='function'&&tip)say(tip)
 }
 function hush50(c){
  if(!c?.bus)return
@@ -7989,11 +8010,13 @@ function present50(q,ok,kind,id){
  }
  fitBanner50(c)
  c.timer=setTimeout(()=>complete50(c),duration)
- sound50(c,v)
+ const vm51=voiceMode51()
+ if(vm51!=='manual')sound50(c,v)
  const policy=questionAudioPolicy44(q)
- // Reading never autoplays the passage. On an error read only its answer phrase.
- if(policy.autoAfter||!ok||kind&&policy.mode!=='reading'){
- speakEs44(es,true,ok&&!kind&&!S.petMute50&&enabled?v.pitch:1,ok?.88:.8)
+ // 方案 C: fast(默认)普通答对不自动拖读，仅答错慢读(1.00/0.80)与终结技自动读(1.00/0.88)；all全自动；manual结算零自动朗读
+ const wantAuto51=vm51==='manual'?false:vm51==='fast'?(!ok||(!!kind&&policy.mode!=='reading')):(policy.autoAfter||!ok||(!!kind&&policy.mode!=='reading'))
+ if(wantAuto51){
+ speakEs44(es,true,ok&&!kind&&vm51==='all'&&enabled?v.pitch:1,ok?.88:.8)
  }
 }
 addEventListener('resize',()=>{if(cue50)fitBanner50(cue50)})
