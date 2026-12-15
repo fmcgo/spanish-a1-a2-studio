@@ -569,7 +569,8 @@
     const isNativeLocal = location.protocol === 'capacitor:' || location.protocol === 'file:';
     const isLan = isNativeLocal || /^(localhost|127\.|10\.|192\.168\.|172\.)/.test(location.hostname);
     const absUrl = new URL(urlToLoad, location.href);
-    const cleanUrl = absUrl.origin + absUrl.pathname;
+    const verParam = absUrl.searchParams.get('v') || (window.WS_ASSET_VER || '');
+    const cleanUrl = absUrl.origin + absUrl.pathname + (verParam ? ('?v=' + encodeURIComponent(verParam)) : '');
 
     // 1. Native iOS SSD or Local/LAN opens in ~20ms -> load iframe directly
     if (isLan) {

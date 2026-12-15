@@ -1,4 +1,4 @@
-const CACHE_NAME = 'spanish-workstation-a44full-20261215-090034';
+const CACHE_NAME = 'spanish-workstation-a45full-20261215-091709';
 const CRITICAL_PRECACHE = [
   './',
   './index.html',
@@ -50,16 +50,18 @@ self.addEventListener('fetch', (event) => {
 
   const cleanUrl = url.origin + url.pathname;
 
-  // 1. Full 3D original games/xijing_a1.html: Cache-First by normalized pathname, quota-safe put
+  // 1. Full 3D original games/xijing_a1.html: Cache-First keyed by pathname + ?v= so updates NEVER serve stale HTML!
   if (url.pathname.endsWith('/games/xijing_a1.html')) {
+    const vTag = url.searchParams.get('v') || '';
+    const gameCacheKey = cleanUrl + (vTag ? ('?v=' + encodeURIComponent(vTag)) : '');
     event.respondWith(
       caches.open(CACHE_NAME).then((cache) =>
-        cache.match(cleanUrl).then((cached) => {
+        cache.match(gameCacheKey).then((cached) => {
           if (cached) return cached;
           return fetch(req).then((res) => {
             if (res && res.status === 200) {
               const cp = res.clone();
-              cache.put(cleanUrl, cp).catch(() => {});
+              cache.put(gameCacheKey, cp).catch(() => {});
             }
             return res;
           });
