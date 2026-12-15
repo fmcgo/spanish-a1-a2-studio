@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <script>window.WS_ASSET_VER = 'a43full-20261215-072542';</script>
+  <script>window.WS_ASSET_VER = 'a44full-20261215-090034';</script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -11,32 +11,32 @@
   <link rel="manifest" href="manifest.json" />
   <link rel="apple-touch-icon" href="assets/app_icon.png" />
   <title>西语工作站 · A1–C2 五板块课程与闯关</title>
-  <script src="data/v18_ui_theme.js?v=a43full-20261215-072542"></script>
+  <script src="data/v18_ui_theme.js?v=a44full-20261215-090034"></script>
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <link rel="stylesheet" href="assets/ui_v18.css?v=a36" />
-  <script src="data/obsidian_vault_sync.js?v=a43full-20261215-072542"></script>
-  <script src="data/daily_vocab.js?v=a43full-20261215-072542"></script>
-  <script src="data/visual_encyclopedia.js?v=a43full-20261215-072542"></script>
-  <script src="data/grammar_theater.js?v=a43full-20261215-072542"></script>
-  <script src="data/games_pack.js?v=a43full-20261215-072542"></script>
-  <script src="data/arcade_worlds.js?v=a43full-20261215-072542"></script>
-  <script src="data/espamon_gear_108.js?v=a43full-20261215-072542"></script>
-  <script src="data/espamon_world.js?v=a43full-20261215-072542"></script>
-  <script src="data/espamon_dex_1000.js?v=a43full-20261215-072542"></script>
-  <script src="data/v9_engines.js?v=a43full-20261215-072542"></script>
-  <script src="data/v10_rank_and_loop.js?v=a43full-20261215-072542"></script>
-  <script src="data/espamon_sprites.js?v=a43full-20261215-072542"></script>
-  <script src="data/espamon_v2.js?v=a43full-20261215-072542"></script>
-  <script src="data/v14_antiai_timer.js?v=a43full-20261215-072542"></script>
-  <script src="data/v19_aula_curriculum.js?v=a43full-20261215-072542"></script>
-  <script src="data/v19_path_engine.js?v=a43full-20261215-072542"></script>
-  <script src="data/v19_xijing_portal.js?v=a43full-20261215-072542"></script>
-  <script src="data/v20_oral_studio.js?v=a43full-20261215-072542"></script>
-  <script src="data/v20_unified_system.js?v=a43full-20261215-072542"></script>
-  <script src="data/v20_game_hall.js?v=a43full-20261215-072542"></script>
-  <script src="data/v21_unified_atlas.js?v=a43full-20261215-072542"></script>
-  <script src="data/v21_unified_memory.js?v=a43full-20261215-072542"></script>
-  <script src="data/v22_adaptive_placement.js?v=a43full-20261215-072542"></script>
+  <script src="data/obsidian_vault_sync.js?v=a44full-20261215-090034"></script>
+  <script src="data/daily_vocab.js?v=a44full-20261215-090034"></script>
+  <script src="data/visual_encyclopedia.js?v=a44full-20261215-090034"></script>
+  <script src="data/grammar_theater.js?v=a44full-20261215-090034"></script>
+  <script src="data/games_pack.js?v=a44full-20261215-090034"></script>
+  <script src="data/arcade_worlds.js?v=a44full-20261215-090034"></script>
+  <script src="data/espamon_gear_108.js?v=a44full-20261215-090034"></script>
+  <script src="data/espamon_world.js?v=a44full-20261215-090034"></script>
+  <script src="data/espamon_dex_1000.js?v=a44full-20261215-090034"></script>
+  <script src="data/v9_engines.js?v=a44full-20261215-090034"></script>
+  <script src="data/v10_rank_and_loop.js?v=a44full-20261215-090034"></script>
+  <script src="data/espamon_sprites.js?v=a44full-20261215-090034"></script>
+  <script src="data/espamon_v2.js?v=a44full-20261215-090034"></script>
+  <script src="data/v14_antiai_timer.js?v=a44full-20261215-090034"></script>
+  <script src="data/v19_aula_curriculum.js?v=a44full-20261215-090034"></script>
+  <script src="data/v19_path_engine.js?v=a44full-20261215-090034"></script>
+  <script src="data/v19_xijing_portal.js?v=a44full-20261215-090034"></script>
+  <script src="data/v20_oral_studio.js?v=a44full-20261215-090034"></script>
+  <script src="data/v20_unified_system.js?v=a44full-20261215-090034"></script>
+  <script src="data/v20_game_hall.js?v=a44full-20261215-090034"></script>
+  <script src="data/v21_unified_atlas.js?v=a44full-20261215-090034"></script>
+  <script src="data/v21_unified_memory.js?v=a44full-20261215-090034"></script>
+  <script src="data/v22_adaptive_placement.js?v=a44full-20261215-090034"></script>
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
@@ -6988,6 +6988,34 @@
 
 
     // ===================== BIDIRECTIONAL CLOUD SYNC (LAN + 4G/5G PRIVATE GIST + NUTSTORE) =====================
+    const CEFR_RANK_CLIENT = { '': 0, A1: 1, A2: 2, B1: 3, B2: 4, C1: 5, C2: 6 };
+    function xijingRichnessClient(xs) {
+      const p = xs && xs.payload;
+      if (!p || typeof p !== 'object') return -1;
+      const earned = Math.max(Number(p.earned) || 0, Number(p.xp) || 0);
+      const pets = Array.isArray(p.pets) ? p.pets.length : 0;
+      const visited = Array.isArray(p.visited) ? p.visited.length : 0;
+      const won = Array.isArray(p.won) ? p.won.length : 0;
+      const total = Number(p.total) || 0;
+      const made = p.made && typeof p.made === 'object' ? Object.values(p.made).filter(Boolean).length : 0;
+      const skills = p.skills && typeof p.skills === 'object' ? Object.values(p.skills).reduce((s, v) => s + (Number(v) || 0), 0) : 0;
+      return earned + pets * 180 + visited * 60 + won * 90 + total * 10 + made * 150 + skills * 120;
+    }
+    function pickRicherXijingSave(sa, sb) {
+      const ta = Number(sa && sa.updatedAt) || 0;
+      const tb = Number(sb && sb.updatedAt) || 0;
+      const sca = xijingRichnessClient(sa);
+      const scb = xijingRichnessClient(sb);
+      if (sca >= 0 && scb >= 0) {
+        if (sca > scb + 250) return Object.assign({}, sa, { updatedAt: Math.max(ta, tb, Date.now()) });
+        if (scb > sca + 250) return Object.assign({}, sb, { updatedAt: Math.max(ta, tb, Date.now()) });
+        return tb >= ta ? sb : sa;
+      }
+      if (scb >= 0) return sb;
+      if (sca >= 0) return sa;
+      return sb || sa || null;
+    }
+
     function mergeStateClient(a, b) {
       a = a || {}; b = b || {};
       const u = (x, y) => Array.from(new Set([...(x || []), ...(y || [])]));
@@ -7007,12 +7035,21 @@
       });
       const XP_EPOCH = 'START_100_V1';
       const ea = a.xpEpoch === XP_EPOCH, eb = b.xpEpoch === XP_EPOCH;
-      let mergedXp = 100, mergedXpTs = Math.max(Number(a.xpUpdatedAt)||0, Number(b.xpUpdatedAt)||0);
-      if (ea && !eb) { mergedXp = Number(a.xp)||0; mergedXpTs = Number(a.xpUpdatedAt)||Date.now(); }
-      else if (eb && !ea) { mergedXp = Number(b.xp)||0; mergedXpTs = Number(b.xpUpdatedAt)||Date.now(); }
-      else {
-        mergedXp = ((Number(b.xpUpdatedAt)||0) > (Number(a.xpUpdatedAt)||0)) ? (Number(b.xp)||0) : ((Number(a.xpUpdatedAt)||0) > (Number(b.xpUpdatedAt)||0)) ? (Number(a.xp)||0) : Math.max(Number(a.xp)||0, Number(b.xp)||0);
+      const xa = Number(a.xp) || 0, xb = Number(b.xp) || 0;
+      const ta = Number(a.xpUpdatedAt) || 0, tb = Number(b.xpUpdatedAt) || 0;
+      let mergedXp = 100, mergedXpTs = Math.max(ta, tb);
+      if (ea && !eb) { mergedXp = xa; mergedXpTs = ta || Date.now(); }
+      else if (eb && !ea) { mergedXp = xb; mergedXpTs = tb || Date.now(); }
+      else if (Math.max(xa, xb) >= 150 && Math.min(xa, xb) <= 120) {
+        mergedXp = Math.max(xa, xb);
+        mergedXpTs = Math.max(ta, tb, Date.now());
+      } else {
+        mergedXp = (tb > ta) ? xb : (ta > tb) ? xa : Math.max(xa, xb);
       }
+      const pla = String(a.placementLevel || '').toUpperCase();
+      const plb = String(b.placementLevel || '').toUpperCase();
+      const ra = CEFR_RANK_CLIENT[pla] || 0, rb = CEFR_RANK_CLIENT[plb] || 0;
+      const mergedPlacement = ra > rb ? pla : (rb > ra ? plb : (plb || pla));
       return Object.assign({}, defaultState, a, b, {
         xp: mergedXp, xpUpdatedAt: mergedXpTs, xpEpoch: (ea || eb) ? XP_EPOCH : (b.xpEpoch || a.xpEpoch || XP_EPOCH),
         testGrantActive: false, testGrantInitDone: true,
@@ -7023,17 +7060,10 @@
         oralDailyMissions: (String(b.oralDailyDate || '') === String(a.oralDailyDate || ''))
           ? Math.max(Number(a.oralDailyMissions) || 0, Number(b.oralDailyMissions) || 0)
           : ((String(b.oralDailyDate || '') > String(a.oralDailyDate || '')) ? (Number(b.oralDailyMissions) || 0) : (Number(a.oralDailyMissions) || 0)),
-        xijingSave: (() => {
-          const sa = a.xijingSave, sb = b.xijingSave;
-          const ta = Number(sa && sa.updatedAt) || 0;
-          const tb = Number(sb && sb.updatedAt) || 0;
-          if (tb >= ta && sb && sb.payload) return sb;
-          if (sa && sa.payload) return sa;
-          return sb || sa || null;
-        })(),
+        xijingSave: pickRicherXijingSave(a.xijingSave, b.xijingSave),
         xijingClearedKeys: Object.assign({}, a.xijingClearedKeys || {}, b.xijingClearedKeys || {}),
-        placementLevel: ((Number(b.placementUpdatedAt) || 0) >= (Number(a.placementUpdatedAt) || 0) && b.placementUpdatedAt) ? (b.placementLevel || '') : (a.placementLevel || b.placementLevel || ''),
-        placementUpdatedAt: Math.max(Number(a.placementUpdatedAt) || 0, Number(b.placementUpdatedAt) || 0),
+        placementLevel: mergedPlacement,
+        placementUpdatedAt: Math.max(Number(a.placementUpdatedAt) || 0, Number(b.placementUpdatedAt) || 0, mergedPlacement ? Date.now() : 0),
         skippedUnits: u(a.skippedUnits, b.skippedUnits),
         deleExams: (() => {
           const map = {};
@@ -7065,6 +7095,21 @@
       if (!m || typeof m !== 'object') return;
       state = mergeStateClient(state, m);
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      // Also push merged richer Pocket Spanish save directly into its localStorage key so phone/Mac stay 100% synced!
+      try {
+        if (state.xijingSave && state.xijingSave.payload && typeof state.xijingSave.payload === 'object') {
+          const curRaw = localStorage.getItem('espamon.western-atlas.A1.expansion.1');
+          const curParsed = curRaw ? JSON.parse(curRaw) : null;
+          const curWrap = curParsed ? { saveKey: 'espamon.western-atlas.A1.expansion.1', updatedAt: Number(curParsed.updatedAt) || 0, payload: curParsed } : null;
+          const winner = pickRicherXijingSave(curWrap, state.xijingSave);
+          if (winner && winner.payload) {
+            const toStore = Object.assign({}, winner.payload, { updatedAt: Math.max(Number(winner.updatedAt) || 0, Number(winner.payload.updatedAt) || 0, Date.now()) });
+            state.xijingSave = { saveKey: 'espamon.western-atlas.A1.expansion.1', updatedAt: toStore.updatedAt, payload: toStore };
+            localStorage.setItem('espamon.western-atlas.A1.expansion.1', JSON.stringify(toStore));
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          }
+        }
+      } catch (_) {}
       updateTtsRateBtn(); updateAllUI();
       if (activeBTab === 'path') renderPathMap();
     }
@@ -7094,9 +7139,8 @@
         const rawXj = localStorage.getItem('espamon.western-atlas.A1.expansion.1');
         if (rawXj) {
           const parsedXj = JSON.parse(rawXj);
-          const curTs = Number(payload.xijingSave && payload.xijingSave.updatedAt) || 0;
-          const xjTs = Number(parsedXj && parsedXj.updatedAt) || Date.now();
-          payload.xijingSave = { saveKey: 'espamon.western-atlas.A1.expansion.1', updatedAt: Math.max(curTs, xjTs), payload: parsedXj };
+          const localWrap = { saveKey: 'espamon.western-atlas.A1.expansion.1', updatedAt: Number(parsedXj && parsedXj.updatedAt) || Date.now(), payload: parsedXj };
+          payload.xijingSave = pickRicherXijingSave(payload.xijingSave, localWrap);
         }
       } catch (_) {}
       return payload;
@@ -7432,7 +7476,7 @@
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === '127.0.0.1')) {
   const _hadSwCtrl = !!navigator.serviceWorker.controller;
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js?v=a43full-20261215-072542').then(reg => {
+    navigator.serviceWorker.register('./sw.js?v=a44full-20261215-090034').then(reg => {
       if (reg && reg.update) reg.update().catch(() => {});
     }).catch(() => {});
   });

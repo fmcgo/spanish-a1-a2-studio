@@ -129,7 +129,7 @@
   async function ensureA1UnitBank() {
     if (v19A1UnitBank) return v19A1UnitBank;
     try {
-      const r = await fetch('data/v19_a1_unit_bank.json?v=a43full-20261215-072542');
+      const r = await fetch('data/v19_a1_unit_bank.json?v=a44full-20261215-090034');
       if (r.ok) {
         v19A1UnitBank = await r.json();
         if (v19ActiveUnitId && v19ActiveUnitId.startsWith('A1-')) {
@@ -1128,6 +1128,22 @@
       { k: 'judge',      lbl: '④ 判断·找语法错误（挂起）' }
     ];
 
+    const extListRaw = extList;
+    const _shuffleKey = `${u.id}:${v19DrillMode}:${extListRaw ? extListRaw.length : pool.length}`;
+    if (!window._v19DrillOrderMap) window._v19DrillOrderMap = {};
+    const _ensureOrder = (len) => {
+      let ord = window._v19DrillOrderMap[_shuffleKey];
+      if (!Array.isArray(ord) || ord.length !== len) {
+        ord = Array.from({ length: len }, (_, i) => i);
+        for (let i = ord.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [ord[i], ord[j]] = [ord[j], ord[i]];
+        }
+        window._v19DrillOrderMap[_shuffleKey] = ord;
+      }
+      return ord;
+    };
+
     let inner = '';
     if (v19DrillMode === 'judge') {
       inner = `
@@ -1137,31 +1153,38 @@
           <div class="text-[11px] text-[var(--muted-foreground)]">提示：其余三类已提取基础题（单选 / 补全填空 / 听音补全）与本课「听 / 读 / 说 / 对话 / 写」均可完整使用；人名库已严格隔离不出题。</div>
         </div>
       `;
-    } else if (extList && extList.length > 0) {
-      // Directly render verbatim pre-extracted A1 questions from A1逐题清单.csv (ZERO compression, NO game timer/HP!)
-      const q = extList[v19DrillIdx % extList.length];
+    } else if (extListRaw && extListRaw.length > 0) {
+      // Directly render verbatim pre-extracted A1 questions in randomized order (ZERO compression, NO game timer/HP!)
+      const ord = _ensureOrder(extListRaw.length);
+      const q = extListRaw[ord[v19DrillIdx % extListRaw.length]];
       const opts = [q.ans, ...(q.d || []).filter(Boolean)];
       const sorted = opts.map((val, idx) => ({ val, ok: idx === 0 }))
         .sort((a, b) => (a.val + String(q.id)).localeCompare(b.val + String(q.id)));
       const ansIdx = sorted.findIndex(x => x.ok);
       const isAudio = q.type === '听音补全';
       const isCloze = q.type === '补全字母' || isAudio;
+      const isEsFront = !isCloze && /[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]{2,}/.test(q.stem || '') && !/[\u4e00-\u9fff]{3,}/.test(q.stem || '');
+      const esSpeak = q.target || q.stem || q.ans || '';
       inner = `
         <div id="v19-drill-mc" class="p-4 rounded-2xl bg-[var(--content)] border border-[var(--border)] space-y-3 text-xs">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="v19-chip acc">${esc(q.type)} · 已提取原题 #${esc(q.id)}（无游戏计时）</span>
-            <span class="text-[var(--muted-foreground)]">本类第 ${(v19DrillIdx % extList.length) + 1} / ${extList.length} 题（本课共 ${totalBankQ} 道原题无压缩）</span>
+            <span class="v19-chip acc">${esc(q.type)} · 随机原题 #${esc(q.id)}（防剧透智能发音）</span>
+            <span class="text-[var(--muted-foreground)]">随机第 ${(v19DrillIdx % extListRaw.length) + 1} / ${extListRaw.length} 题（本课共 ${totalBankQ} 道原题）</span>
           </div>
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <div class="text-lg font-black g-es">${isAudio ? '🎧 点击右侧播放西语原音后补全：' : ''}${esc(q.stem)}</div>
+            <div ${isEsFront || isAudio ? `onclick="speakES('${escJs(esSpeak)}')" class="cursor-pointer group" title="点击朗读西语"` : ''}>
+              <div class="text-lg font-black g-es ${isEsFront || isAudio ? 'group-hover:text-[var(--primary)] transition' : ''}">${isAudio ? '🎧 点击播放西语原音后补全：' : (isEsFront ? '🔊 ' : '')}${esc(q.stem)}</div>
               ${isCloze && q.zh ? `<div class="text-[var(--muted-foreground)] mt-0.5">🇨🇳 词义提示：${esc(q.zh)}</div>` : ''}
             </div>
-            <button type="button" onclick="speakES('${escJs(q.target || q.stem)}')" class="v19-mic-btn">🔊 播放发音</button>
+            ${isAudio
+              ? `<button type="button" onclick="speakES('${escJs(esSpeak)}')" class="v19-mic-btn">🔊 播放发音</button>`
+              : (isCloze
+                ? `<button type="button" onclick="speakES('${escJs(esSpeak)}')" class="v19-chip cursor-pointer">💡 卡壳听提示</button>`
+                : (isEsFront ? `<button type="button" onclick="speakES('${escJs(esSpeak)}')" class="v19-chip cursor-pointer">🔊 朗读</button>` : ''))}
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
             ${sorted.map((op, oi) => `
-              <button type="button" onclick="window.checkV19DrillMc(${oi}, ${ansIdx}, '${escJs(q.target || q.ans)}', '${escJs((q.zh || '') + (q.sent ? ' ｜ 例句：' + q.sent : ''))}')" class="v19-opt">
+              <button type="button" onclick="window.checkV19DrillMc(${oi}, ${ansIdx}, '${escJs(q.target || q.ans)}', '${escJs((q.zh || '') + (q.sent ? ' ｜ 例句：' + q.sent : ''))}', '${escJs(op.val)}')" class="v19-opt">
                 <strong>${['A','B','C','D'][oi]}.</strong> <span class="g-es">${esc(op.val)}</span>
               </button>
             `).join('')}
@@ -1176,7 +1199,8 @@
     } else if (!pool.length) {
       inner = `<div class="text-xs text-[var(--muted-foreground)] py-4 text-center">本课暂无带中文释义的五板块单词/搭配用于巩固练习。</div>`;
     } else {
-      const item = pool[v19DrillIdx % pool.length];
+      const ordP = _ensureOrder(pool.length);
+      const item = pool[ordP[v19DrillIdx % pool.length]];
       if (v19DrillMode === 'mc') {
         const esToZh = (v19DrillIdx % 2 === 0);
         const distractors = pool.filter(x => x.es !== item.es).slice(0, 12).sort(() => 0.5 - Math.random()).slice(0, 3);
@@ -1186,15 +1210,15 @@
           <div id="v19-drill-mc" class="p-4 rounded-2xl bg-[var(--content)] border border-[var(--border)] space-y-3 text-xs">
             <div class="flex items-center justify-between gap-2">
               <span class="v19-chip acc">${esToZh ? '西译中 · 4选1' : '中译西 · 4选1'} · ${esc(item.kind)}</span>
-              <span class="text-[var(--muted-foreground)]">第 ${(v19DrillIdx % pool.length) + 1} / ${pool.length} 题</span>
+              <span class="text-[var(--muted-foreground)]">随机第 ${(v19DrillIdx % pool.length) + 1} / ${pool.length} 题</span>
             </div>
             <div class="flex items-center justify-between gap-2">
-              <div class="text-lg font-black g-es">${esc(esToZh ? item.es : item.zh)}</div>
-              ${esToZh ? `<button type="button" onclick="speakES('${escJs(item.es)}')" class="v19-chip cursor-pointer">🔊</button>` : ''}
+              <div ${esToZh ? `onclick="speakES('${escJs(item.es)}')" class="text-lg font-black g-es cursor-pointer hover:text-[var(--primary)]" title="点击朗读西语发音"` : 'class="text-lg font-black g-es"'}>${esToZh ? '🔊 ' : ''}${esc(esToZh ? item.es : item.zh)}</div>
+              ${esToZh ? `<button type="button" onclick="speakES('${escJs(item.es)}')" class="v19-chip cursor-pointer">🔊 朗读</button>` : ''}
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
               ${opts.map((op, oi) => `
-                <button type="button" onclick="window.checkV19DrillMc(${oi}, ${ansIdx}, '${escJs(item.es)}', '${escJs(item.zh)}')" class="v19-opt">
+                <button type="button" onclick="window.checkV19DrillMc(${oi}, ${ansIdx}, '${escJs(item.es)}', '${escJs(item.zh)}', '${escJs(esToZh ? item.es : op.es)}')" class="v19-opt">
                   <strong>${['A','B','C','D'][oi]}.</strong> ${esc(esToZh ? op.zh : op.es)}
                 </button>
               `).join('')}
@@ -1248,7 +1272,7 @@
     `;
   }
 
-  window.checkV19DrillMc = function (picked, ans, es, zh) {
+  window.checkV19DrillMc = function (picked, ans, es, zh, clickedEs) {
     const box = document.getElementById('v19-drill-mc');
     if (box) {
       box.querySelectorAll('.v19-opt').forEach((b, i) => {
@@ -1257,13 +1281,15 @@
         else if (i === picked && picked !== ans) b.classList.add('err');
       });
     }
+    const toSpeak = (clickedEs && /[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]{2,}/.test(clickedEs)) ? clickedEs : es;
+    if (toSpeak && typeof speakES === 'function') speakES(toSpeak);
     const fb = document.getElementById('v19-drill-fb');
     if (fb) {
       fb.classList.remove('hidden');
       const ok = picked === ans;
-      fb.innerHTML = ok
-        ? `<strong class="text-green-700">✅ 回答正确！</strong> <span class="g-es font-bold">${esc(es)}</span> = ${esc(zh)}`
-        : `<strong class="text-red-700">❌ 再记一遍：</strong> <span class="g-es font-bold">${esc(es)}</span> = ${esc(zh)}`;
+      fb.innerHTML = (ok
+        ? `<strong class="text-green-700">✅ 回答正确！</strong> <span onclick="speakES('${escJs(es)}')" class="g-es font-bold cursor-pointer underline decoration-dotted">🔊 ${esc(es)}</span> = ${esc(zh)}`
+        : `<strong class="text-red-700">❌ 再记一遍：</strong> <span onclick="speakES('${escJs(es)}')" class="g-es font-bold cursor-pointer underline decoration-dotted">🔊 ${esc(es)}</span> = ${esc(zh)}`);
       if (typeof playSfx === 'function') playSfx(ok ? 'ok' : 'err');
       if (ok && typeof state !== 'undefined') {
         state.xp = (Number(state.xp) || 0) + 5;
@@ -1278,11 +1304,12 @@
     const inp = document.getElementById('v19-cloze-in');
     const fb = document.getElementById('v19-drill-fb');
     if (!inp || !fb) return;
+    if (target && typeof speakES === 'function') speakES(target);
     const ok = normEs(inp.value) === normEs(target);
     fb.classList.remove('hidden');
     fb.innerHTML = ok
-      ? `<strong class="text-green-700">✅ 拼写准确！</strong> 标准写法：<span class="g-es font-bold">${esc(target)}</span>`
-      : `<strong class="text-red-700">❌ 拼写有出入：</strong> 标准写法为 <span class="g-es font-bold">${esc(target)}</span>（注意西语重音符号或字母）`;
+      ? `<strong class="text-green-700">✅ 拼写准确！</strong> 标准写法：<span onclick="speakES('${escJs(target)}')" class="g-es font-bold cursor-pointer underline decoration-dotted">🔊 ${esc(target)}</span>`
+      : `<strong class="text-red-700">❌ 拼写有出入：</strong> 标准写法为 <span onclick="speakES('${escJs(target)}')" class="g-es font-bold cursor-pointer underline decoration-dotted">🔊 ${esc(target)}</span>（注意西语重音符号或字母）`;
     if (typeof playSfx === 'function') playSfx(ok ? 'ok' : 'err');
   };
 
@@ -1328,7 +1355,7 @@
     document.body.appendChild(wrap);
     if (!v19FullDbCache[lvl]) {
       try {
-        const res = await fetch(`data/v19_pillars_${lvl}.json?v=a43full-20261215-072542`);
+        const res = await fetch(`data/v19_pillars_${lvl}.json?v=a44full-20261215-090034`);
         v19FullDbCache[lvl] = await res.json();
       } catch (e) {
         document.getElementById('v19-db-list').textContent = '加载失败：' + e.message;

@@ -351,15 +351,35 @@
     }
   }
 
+  function xijingRichness23(p) {
+    if (!p || typeof p !== 'object') return -1;
+    const earned = Math.max(Number(p.earned) || 0, Number(p.xp) || 0);
+    const pets = Array.isArray(p.pets) ? p.pets.length : 0;
+    const visited = Array.isArray(p.visited) ? p.visited.length : 0;
+    const won = Array.isArray(p.won) ? p.won.length : 0;
+    const total = Number(p.total) || 0;
+    const made = p.made && typeof p.made === 'object' ? Object.values(p.made).filter(Boolean).length : 0;
+    const skills = p.skills && typeof p.skills === 'object' ? Object.values(p.skills).reduce((s, v) => s + (Number(v) || 0), 0) : 0;
+    return earned + pets * 180 + visited * 60 + won * 90 + total * 10 + made * 150 + skills * 120;
+  }
+
   function handleGameSavePush(d) {
     if (!d || d.saveKey !== SAVE_KEY || !Number.isSafeInteger(d.updatedAt)) return;
     if (!d.payload || typeof d.payload !== 'object' || Array.isArray(d.payload)) return;
     if (d.updatedAt > Date.now() + 300000 || typeof state === 'undefined') return;
+    const curPayload = state.xijingSave && state.xijingSave.payload;
+    const curRich = xijingRichness23(curPayload);
+    const incRich = xijingRichness23(d.payload);
+    if (curRich >= 0 && curRich > incRich + 250) {
+      // Never allow an empty/starter iframe save to clobber richer cloud progress! Push richer save back instead.
+      pushSaveRestoreToGame();
+      return;
+    }
     const curTs = Number(state.xijingSave && state.xijingSave.updatedAt) || 0;
-    if (d.updatedAt < curTs) return;
+    if (d.updatedAt < curTs && incRich <= curRich + 120) return;
     state.xijingSave = {
       saveKey: SAVE_KEY,
-      updatedAt: d.updatedAt,
+      updatedAt: Math.max(d.updatedAt, curTs + 1),
       payload: d.payload
     };
     savePushDirty = true;
@@ -801,6 +821,8 @@
       handleGameMistakeCleared(d.items);
     } else if (d.type === 'GAME_SAVE_PUSH') {
       handleGameSavePush(d);
+    } else if (d.type === 'GAME_SPEAK_ES') {
+      if (d.text && typeof window.speakES === 'function') window.speakES(String(d.text));
     } else if (d.type === 'GAME_REQUEST_CLOSE') {
       window.closeXijingPortal();
     } else if (d.type === 'GAME_CLEAR_CACHE') {
