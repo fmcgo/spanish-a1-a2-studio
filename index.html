@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <script>window.WS_ASSET_VER = 'a51full-20261215-104640';</script>
+  <script>window.WS_ASSET_VER = 'a52full-20261215-110041';</script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -11,32 +11,32 @@
   <link rel="manifest" href="manifest.json" />
   <link rel="apple-touch-icon" href="assets/app_icon.png" />
   <title>西语工作站 · A1–C2 五板块课程与闯关</title>
-  <script src="data/v18_ui_theme.js?v=a51full-20261215-104640"></script>
+  <script src="data/v18_ui_theme.js?v=a52full-20261215-110041"></script>
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <link rel="stylesheet" href="assets/ui_v18.css?v=a36" />
-  <script src="data/obsidian_vault_sync.js?v=a51full-20261215-104640"></script>
-  <script src="data/daily_vocab.js?v=a51full-20261215-104640"></script>
-  <script src="data/visual_encyclopedia.js?v=a51full-20261215-104640"></script>
-  <script src="data/grammar_theater.js?v=a51full-20261215-104640"></script>
-  <script src="data/games_pack.js?v=a51full-20261215-104640"></script>
-  <script src="data/arcade_worlds.js?v=a51full-20261215-104640"></script>
-  <script src="data/espamon_gear_108.js?v=a51full-20261215-104640"></script>
-  <script src="data/espamon_world.js?v=a51full-20261215-104640"></script>
-  <script src="data/espamon_dex_1000.js?v=a51full-20261215-104640"></script>
-  <script src="data/v9_engines.js?v=a51full-20261215-104640"></script>
-  <script src="data/v10_rank_and_loop.js?v=a51full-20261215-104640"></script>
-  <script src="data/espamon_sprites.js?v=a51full-20261215-104640"></script>
-  <script src="data/espamon_v2.js?v=a51full-20261215-104640"></script>
-  <script src="data/v14_antiai_timer.js?v=a51full-20261215-104640"></script>
-  <script src="data/v19_aula_curriculum.js?v=a51full-20261215-104640"></script>
-  <script src="data/v19_path_engine.js?v=a51full-20261215-104640"></script>
-  <script src="data/v19_xijing_portal.js?v=a51full-20261215-104640"></script>
-  <script src="data/v20_oral_studio.js?v=a51full-20261215-104640"></script>
-  <script src="data/v20_unified_system.js?v=a51full-20261215-104640"></script>
-  <script src="data/v20_game_hall.js?v=a51full-20261215-104640"></script>
-  <script src="data/v21_unified_atlas.js?v=a51full-20261215-104640"></script>
-  <script src="data/v21_unified_memory.js?v=a51full-20261215-104640"></script>
-  <script src="data/v22_adaptive_placement.js?v=a51full-20261215-104640"></script>
+  <script src="data/obsidian_vault_sync.js?v=a52full-20261215-110041"></script>
+  <script src="data/daily_vocab.js?v=a52full-20261215-110041"></script>
+  <script src="data/visual_encyclopedia.js?v=a52full-20261215-110041"></script>
+  <script src="data/grammar_theater.js?v=a52full-20261215-110041"></script>
+  <script src="data/games_pack.js?v=a52full-20261215-110041"></script>
+  <script src="data/arcade_worlds.js?v=a52full-20261215-110041"></script>
+  <script src="data/espamon_gear_108.js?v=a52full-20261215-110041"></script>
+  <script src="data/espamon_world.js?v=a52full-20261215-110041"></script>
+  <script src="data/espamon_dex_1000.js?v=a52full-20261215-110041"></script>
+  <script src="data/v9_engines.js?v=a52full-20261215-110041"></script>
+  <script src="data/v10_rank_and_loop.js?v=a52full-20261215-110041"></script>
+  <script src="data/espamon_sprites.js?v=a52full-20261215-110041"></script>
+  <script src="data/espamon_v2.js?v=a52full-20261215-110041"></script>
+  <script src="data/v14_antiai_timer.js?v=a52full-20261215-110041"></script>
+  <script src="data/v19_aula_curriculum.js?v=a52full-20261215-110041"></script>
+  <script src="data/v19_path_engine.js?v=a52full-20261215-110041"></script>
+  <script src="data/v19_xijing_portal.js?v=a52full-20261215-110041"></script>
+  <script src="data/v20_oral_studio.js?v=a52full-20261215-110041"></script>
+  <script src="data/v20_unified_system.js?v=a52full-20261215-110041"></script>
+  <script src="data/v20_game_hall.js?v=a52full-20261215-110041"></script>
+  <script src="data/v21_unified_atlas.js?v=a52full-20261215-110041"></script>
+  <script src="data/v21_unified_memory.js?v=a52full-20261215-110041"></script>
+  <script src="data/v22_adaptive_placement.js?v=a52full-20261215-110041"></script>
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
@@ -1363,6 +1363,19 @@
     window._esAudioEl = null;
     window._activeUtter = null;
     window._esSpeakTimer = null;
+    window._macLocalTtsBase = null;
+    (function _probeMacLocalTts() {
+      const isLocal = (location.port === '18423' || location.hostname === '127.0.0.1' || location.hostname === 'localhost' || /^(192\.168\.|10\.|172\.)/.test(location.hostname));
+      if (isLocal) { window._macLocalTtsBase = ''; return; }
+      if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent || '') || location.protocol === 'capacitor:') return;
+      try {
+        const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+        if (ctrl) setTimeout(() => ctrl.abort(), 900);
+        fetch('http://127.0.0.1:18423/api/info', { mode: 'cors', signal: ctrl ? ctrl.signal : undefined })
+          .then(r => { if (r && r.ok) window._macLocalTtsBase = 'http://127.0.0.1:18423'; })
+          .catch(() => {});
+      } catch (e) {}
+    })();
 
     function _pulseSpeakerBtn(on) {
       const btn = document.getElementById('tts-rate-btn');
@@ -1376,26 +1389,29 @@
       try {
         if (window._esAudioEl) { window._esAudioEl.pause(); window._esAudioEl.currentTime = 0; window._esAudioEl = null; }
       } catch (e) {}
+      let cancelled = false;
       try {
         if ('speechSynthesis' in window && (window.speechSynthesis.speaking || window.speechSynthesis.pending)) {
           window.speechSynthesis.cancel();
+          cancelled = true;
         }
       } catch (e) {}
       _pulseSpeakerBtn(false);
+      return cancelled;
     }
     window.stopSpeakES = stopSpeakES;
 
-    function _speakViaWebSpeech(cleanText, rate, pitch) {
+    function _speakViaWebSpeech(cleanText, rate, pitch, wasAlreadyCancelled) {
       if (!('speechSynthesis' in window)) return;
       try {
         const synth = window.speechSynthesis;
-        const wasBusy = synth.speaking || synth.pending;
-        if (wasBusy) synth.cancel();
+        const wasBusy = !!wasAlreadyCancelled || synth.speaking || synth.pending;
+        if (synth.speaking || synth.pending) synth.cancel();
         if (synth.paused) synth.resume();
         clearTimeout(window._esSpeakTimer);
         const safeRate = Math.max(0.5, Math.min(1.35, Number(rate) || 0.85));
         const safePitch = Math.max(0.75, Math.min(1.35, (typeof pitch === 'number' && Number.isFinite(pitch)) ? pitch : 1.0));
-        window._esSpeakTimer = setTimeout(() => {
+        const doSpeak = () => {
           try {
             const u = new SpeechSynthesisUtterance(cleanText);
             u.lang = 'es-ES';
@@ -1409,12 +1425,17 @@
             if (esV) u.voice = esV;
             window._activeUtter = u;
             u.onstart = () => _pulseSpeakerBtn(true);
-            u.onend = () => _pulseSpeakerBtn(false);
-            u.onerror = () => _pulseSpeakerBtn(false);
+            u.onend = () => { if (window._activeUtter === u) window._activeUtter = null; _pulseSpeakerBtn(false); };
+            u.onerror = () => { if (window._activeUtter === u) window._activeUtter = null; _pulseSpeakerBtn(false); };
             if (synth.paused) synth.resume();
             synth.speak(u);
           } catch (e) { _pulseSpeakerBtn(false); }
-        }, wasBusy ? 65 : 0);
+        };
+        if (wasBusy) {
+          window._esSpeakTimer = setTimeout(doSpeak, 75);
+        } else {
+          doSpeak();
+        }
       } catch (e) {}
     }
 
@@ -1429,27 +1450,36 @@
         ? Math.max(0.75, Math.min(1.35, optObj.pitch))
         : 1.0;
 
-      // Always stop any previous audio / speech playback cleanly to avoid dual overlap on rapid question switch!
-      stopSpeakES();
+      // Capture whether speechSynthesis was active BEFORE cancelling so we avoid the 0ms cancel->speak silence bug
+      const wasSpeechCancelled = stopSpeakES();
 
       const wantsCustomPitch = Math.abs(pitch - 1.0) > 0.015;
       const isLocalServer = (location.port === '18423' || location.hostname === '127.0.0.1' || location.hostname === 'localhost' || /^(192\.168\.|10\.|172\.)/.test(location.hostname));
-      if (isLocalServer && !wantsCustomPitch) {
+      const ttsBase = isLocalServer ? '' : (window._macLocalTtsBase || null);
+      if (ttsBase !== null) {
         try {
           _pulseSpeakerBtn(true);
-          const url = `/api/tts?text=${encodeURIComponent(cleanText)}&rate=${rate}`;
+          const url = `${ttsBase}/api/tts?text=${encodeURIComponent(cleanText)}&rate=${rate}`;
           const audio = new Audio(url);
+          if (wantsCustomPitch) {
+            try {
+              audio.preservesPitch = false;
+              audio.mozPreservesPitch = false;
+              audio.webkitPreservesPitch = false;
+              audio.playbackRate = Math.max(0.85, Math.min(1.18, pitch));
+            } catch (_) {}
+          }
           window._esAudioEl = audio;
           audio.onended = () => _pulseSpeakerBtn(false);
-          audio.onerror = () => { _pulseSpeakerBtn(false); _speakViaWebSpeech(cleanText, rate, pitch); };
+          audio.onerror = () => { _pulseSpeakerBtn(false); _speakViaWebSpeech(cleanText, rate, pitch, wasSpeechCancelled); };
           const p = audio.play();
           if (p && typeof p.catch === 'function') {
-            p.catch(() => { _pulseSpeakerBtn(false); _speakViaWebSpeech(cleanText, rate, pitch); });
+            p.catch(() => { _pulseSpeakerBtn(false); _speakViaWebSpeech(cleanText, rate, pitch, wasSpeechCancelled); });
           }
           return;
         } catch (e) {}
       }
-      _speakViaWebSpeech(cleanText, rate, pitch);
+      _speakViaWebSpeech(cleanText, rate, pitch, wasSpeechCancelled);
     }
     document.getElementById('tts-rate-btn').addEventListener('click', () => {
       const i = TTS_RATES.indexOf(state.ttsRate);
@@ -7511,7 +7541,7 @@
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === '127.0.0.1')) {
   const _hadSwCtrl = !!navigator.serviceWorker.controller;
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js?v=a51full-20261215-104640').then(reg => {
+    navigator.serviceWorker.register('./sw.js?v=a52full-20261215-110041').then(reg => {
       if (reg && reg.update) reg.update().catch(() => {});
     }).catch(() => {});
   });

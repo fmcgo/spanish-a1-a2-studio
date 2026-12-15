@@ -1016,7 +1016,7 @@ if(!S.xpZeroResetV1&&S.xp>=50000){S.xp=0;S.earned=0;S.xpFraction=0;S.escapeDebt=
 const WS_EMBED=new URLSearchParams(location.search).get("embed")==="1"||window.self!==window.top;function save(){S.updatedAt=Math.max(Date.now(),(S.updatedAt||0)+1);try{localStorage.setItem(storeKey,JSON.stringify(S))}catch{canStore=false}if(WS_EMBED&&window.parent!==window){posted23();try{window.parent.postMessage({type:"GAME_STAT_SYNC",wonCount:(S.won||[]).length,correct:S.correct||0,total:S.total||0},"*")}catch{}}}
 let field=false,selected=0,showRoads=false,msgT,actor=null,foe=null,target=null,moveKeys=new Set(),last=performance.now(),gameQ=null,qTimer=0,playing=null,runDone=false,manual=false,trail=[],session=0
 function say(t){clearTimeout(msgT);$('toast').textContent=t;msgT=setTimeout(()=>$('toast').textContent='',2700)}
-function quiet(){if(window.speechSynthesis)speechSynthesis.cancel();if(playing){playing.pause();playing=null}if(WS_EMBED&&typeof send23==='function'){try{send23({type:'GAME_STOP_SPEAK'})}catch{}}}
+function quiet(){if(window._spTimer44){clearTimeout(window._spTimer44);window._spTimer44=null}if(window.speechSynthesis&&(speechSynthesis.speaking||speechSynthesis.pending))speechSynthesis.cancel();if(playing){playing.pause();playing=null}if(WS_EMBED&&typeof send23==='function'){try{send23({type:'GAME_STOP_SPEAK'})}catch{}}}
 function hear(i){quiet();playing=new Audio(audio[i]);playing.play().catch(()=>say('音频未能播放，请点重播或换用本地浏览器。'))}
 function dialog(html,classes='',bg=''){if(field&&appears&&!gameQ)return;$('toast').textContent='';moveKeys.clear();pop.className=bg;pop.innerHTML='<section role="dialog" aria-modal="'+(!bg)+'" class="paper '+classes+'">'+closeB+html+'</section>';pop.firstChild.scrollTop=0}
 function clearPop(){dropStage23();quiet();pop.className='';pop.innerHTML='';clearInterval(qTimer);gameQ=null;target=null;selected=0;moveKeys.clear()}
@@ -2195,7 +2195,7 @@ function skillFactor(){return 1+Math.min(1,S.attrs[4]*.015)}
 let combat,earnedFight=0,levelAtStart=1
 function adjustedHit(v){return Math.max(1,Math.round(v*[.3,.63,.86,1,1.2,1.5][combat.tier]))}
 
-function help(){dialog('<div class="tag">西境漫游 · a51</div><h2>出发前</h2>'+panes()+'<p>点城市查看推荐总战力。伙伴 → 战力加点可分配属性点、复习到期条目。若战力不足推荐值一半，怪物会在首回合发动致命攻击。等级超出地图上限 5 级后可复习，无常规奖励。金色箭头是你的位置。点击地标只预览，橙色虚线显示最短路线。步行每次只走到下一张图，途中遇怪后点「出口」继续。伙伴里可用经验兑换风羽、制作飞行服。点远处的开放地点可消耗风羽直飞。小屏可拖动地图或用地名索引。外岛名称与等级均为暂定。点地面或用方向键、WASD 移动，路上会随机遇怪。出口可往返。</p><p>混合图 20 秒起，最低 10 秒。按 1–4 选答案。专项图不限时，盲听保留重音。答对造成伤害，答错或超时会受伤。残血时捕捉更容易，用一次扣一颗球。逃跑收经验，余额不足时从后续经验抵扣。</p><p>限时活动岛：黄金矿谷周一/三/五、丰收牧场周二/四、失落秘境周六/日开放（北京时间），每天次数有限，开战才扣、进岛不扣。失落秘境深处有世界 Boss，按单次最高伤害百分比领奖励，每档每天限领一次。五张通用图设有常驻首领。活动名称与数值均为试行候选。</p><p>本版保留完整 A1，新增 A2 北岛，航程可进入通天塔与错题通缉，难度梯度、生命值、经验、掉落、槽位与技能试算都待确认。三维场景需要 WebGL 2，无法使用时切换至 2.5D。队伍里可进化、派驻伙伴，装备可洗练。航程里可挑战通天塔、查看通缉目标或乘船远征。'+(canStore?'本地自动存档。':'当前环境无法保存进度。')+'</p>'+petToggle50()+' '+btn('musicSwitch()',enabled?'关闭背景音乐':'开启背景音乐','blue')+' '+btn('shut()','继续') )}
+function help(){dialog('<div class="tag">西境漫游 · a52</div><h2>出发前</h2>'+panes()+'<p>点城市查看推荐总战力。伙伴 → 战力加点可分配属性点、复习到期条目。若战力不足推荐值一半，怪物会在首回合发动致命攻击。等级超出地图上限 5 级后可复习，无常规奖励。金色箭头是你的位置。点击地标只预览，橙色虚线显示最短路线。步行每次只走到下一张图，途中遇怪后点「出口」继续。伙伴里可用经验兑换风羽、制作飞行服。点远处的开放地点可消耗风羽直飞。小屏可拖动地图或用地名索引。外岛名称与等级均为暂定。点地面或用方向键、WASD 移动，路上会随机遇怪。出口可往返。</p><p>混合图 20 秒起，最低 10 秒。按 1–4 选答案。专项图不限时，盲听保留重音。答对造成伤害，答错或超时会受伤。残血时捕捉更容易，用一次扣一颗球。逃跑收经验，余额不足时从后续经验抵扣。</p><p>限时活动岛：黄金矿谷周一/三/五、丰收牧场周二/四、失落秘境周六/日开放（北京时间），每天次数有限，开战才扣、进岛不扣。失落秘境深处有世界 Boss，按单次最高伤害百分比领奖励，每档每天限领一次。五张通用图设有常驻首领。活动名称与数值均为试行候选。</p><p>本版保留完整 A1，新增 A2 北岛，航程可进入通天塔与错题通缉，难度梯度、生命值、经验、掉落、槽位与技能试算都待确认。三维场景需要 WebGL 2，无法使用时切换至 2.5D。队伍里可进化、派驻伙伴，装备可洗练。航程里可挑战通天塔、查看通缉目标或乘船远征。'+(canStore?'本地自动存档。':'当前环境无法保存进度。')+'</p>'+petToggle50()+' '+btn('musicSwitch()',enabled?'关闭背景音乐':'开启背景音乐','blue')+' '+btn('shut()','继续') )}
 
 let life,enemyHP,maxhp,maxLife,guard,shield,cd,critical,frozen,elite,rage,doneFight,caught,logReward,rankGap,fightStreak=0,dawnEndure=0,chronoVuln=0,sp=0
 function hp(n,m){return '<div class="bar"><i style="width:'+100*n/m+'%"></i></div><span class="hpnum">'+Math.ceil(n)+' / '+m+'</span>'}
@@ -6726,26 +6726,47 @@ function cleanSpeech44(str) {
 function speakEs44(str, silentFail, pitch=1, rate=.88) {
   const txt = cleanSpeech44(str);
   if (!txt || !looksSpanish44(txt)) return;
-  // If embedded inside Workstation, delegate to Workstation's speakES (uses macOS Mónica / high-quality iOS speech!)
-  if (WS_EMBED && typeof send23 === 'function') {
+  const isIOS52 = /iPhone|iPad|iPod/i.test(navigator.userAgent || '') || location.protocol === 'capacitor:';
+  // Desktop embedded inside Workstation delegates to Workstation speakES (Mac Mónica /api/tts WAV + pet pitch & safe WebSpeech fallback).
+  // On iOS Safari / iOS App, speak DIRECTLY inside iframe so tap user-gesture is preserved!
+  if (WS_EMBED && typeof send23 === 'function' && !isIOS52) {
     try { send23({ type: 'GAME_SPEAK_ES', text: txt, pitch, rate }); return; } catch (_) {}
   }
   if (!window.speechSynthesis) {
+    if (WS_EMBED && typeof send23 === 'function') {
+      try { send23({ type: 'GAME_SPEAK_ES', text: txt, pitch, rate }); return; } catch (_) {}
+    }
     if (!silentFail) say('当前浏览器暂不支持语音朗读');
     return;
   }
   try {
-    speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(txt);
-    u.lang = 'es-ES';
-    u.rate = rate;u.pitch=pitch;
-    const vs = speechSynthesis.getVoices ? speechSynthesis.getVoices() : [];
-    const vo = vs.find(x => /^es[-_](ES|MX|US)/i.test(x.lang) && x.localService)
-      || vs.find(x => /^es/i.test(x.lang))
-      || null;
-    if (vo) u.voice = vo;
-    u.onerror = () => {};
-    speechSynthesis.speak(u);
+    const synth = window.speechSynthesis;
+    if (window._spTimer44) { clearTimeout(window._spTimer44); window._spTimer44 = null; }
+    const wasBusy = !!(synth.speaking || synth.pending);
+    if (wasBusy) synth.cancel();
+    if (synth.paused) synth.resume();
+    const fire = () => {
+      try {
+        const u = new SpeechSynthesisUtterance(txt);
+        u.lang = 'es-ES';
+        u.rate = rate;
+        u.pitch = pitch;
+        u.volume = 1;
+        const vs = synth.getVoices ? synth.getVoices() : [];
+        const vo = vs.find(x => /m[oó]nica|paulina|jorge|marisol/i.test(x.name || '') && /^es/i.test(x.lang || ''))
+          || vs.find(x => /^es[-_](ES|MX|US)/i.test(x.lang) && x.localService)
+          || vs.find(x => /^es/i.test(x.lang))
+          || null;
+        if (vo) u.voice = vo;
+        window._activeUtter44 = u;
+        u.onend = () => { if (window._activeUtter44 === u) window._activeUtter44 = null; };
+        u.onerror = () => { if (window._activeUtter44 === u) window._activeUtter44 = null; };
+        if (synth.paused) synth.resume();
+        synth.speak(u);
+      } catch (_) {}
+    };
+    if (wasBusy) window._spTimer44 = setTimeout(fire, 75);
+    else fire();
   } catch (_) {}
 }
 
@@ -6797,7 +6818,7 @@ function speakCurrentQ44() {
   const txt = (gameQ.done && typeof solution50 === 'function' ? solution50(gameQ).es : '') || extractQuestionEs44(gameQ);
   if (!txt) return;
   const vm51 = typeof voiceMode51 === 'function' ? voiceMode51() : 'fast';
-  const p51 = (vm51 !== 'manual' && typeof voice50 === 'function' && enabled) ? voice50(S.ally).pitch : 1;
+  const p51 = (vm51 !== 'manual' && typeof voice50 === 'function') ? voice50(S.ally).pitch : 1;
   speakEs44(txt, false, p51, .88);
 }
 
@@ -8016,7 +8037,7 @@ function present50(q,ok,kind,id){
  // 方案 C: fast(默认)普通答对不自动拖读，仅答错慢读(1.00/0.80)与终结技自动读(1.00/0.88)；all全自动；manual结算零自动朗读
  const wantAuto51=vm51==='manual'?false:vm51==='fast'?(!ok||(!!kind&&policy.mode!=='reading')):(policy.autoAfter||!ok||(!!kind&&policy.mode!=='reading'))
  if(wantAuto51){
- speakEs44(es,true,ok&&!kind&&vm51==='all'&&enabled?v.pitch:1,ok?.88:.8)
+ speakEs44(es,true,ok&&!kind&&vm51==='all'?v.pitch:1,ok?.88:.8)
  }
 }
 addEventListener('resize',()=>{if(cue50)fitBanner50(cue50)})
