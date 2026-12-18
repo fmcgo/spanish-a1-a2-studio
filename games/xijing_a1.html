@@ -2275,7 +2275,7 @@ function skillFactor(){return 1+Math.min(1,S.attrs[4]*.015)}
 let combat,earnedFight=0,levelAtStart=1
 function adjustedHit(v){return Math.max(1,Math.round(v*[.3,.63,.86,1,1.2,1.5][combat.tier]))}
 
-function help(){dialog('<div class="tag">西境漫游 · a55</div><h2>出发前</h2>'+panes()+'<p>点城市查看推荐总战力。伙伴 → 战力加点可分配属性点、复习到期条目。若战力不足推荐值一半，怪物会在首回合发动致命攻击。等级超出地图上限 5 级后可复习，无常规奖励。金色箭头是你的位置。点击地标只预览，橙色虚线显示最短路线。步行每次只走到下一张图，途中遇怪后点「出口」继续。伙伴里可用经验兑换风羽、制作飞行服。点远处的开放地点可消耗风羽直飞。小屏可拖动地图或用地名索引。外岛名称与等级均为暂定。点地面或用方向键、WASD 移动，路上会随机遇怪。出口可往返。</p><p>混合图 20 秒起，最低 10 秒。按 1–4 选答案。专项图不限时，盲听保留重音。答对造成伤害，答错或超时会受伤。残血时捕捉更容易，用一次扣一颗球。逃跑收经验，余额不足时从后续经验抵扣。</p><p>限时活动岛：黄金矿谷周一/三/五、丰收牧场周二/四、失落秘境周六/日开放（北京时间），每天次数有限，开战才扣、进岛不扣。失落秘境深处有世界 Boss，按单次最高伤害百分比领奖励，每档每天限领一次。五张通用图设有常驻首领。活动名称与数值均为试行候选。</p><p>本版保留完整 A1，新增 A2 北岛，航程可进入通天塔与错题通缉，难度梯度、生命值、经验、掉落、槽位与技能试算都待确认。三维场景需要 WebGL 2，无法使用时切换至 2.5D。队伍里可进化、派驻伙伴，装备可洗练。航程里可挑战通天塔、查看通缉目标或乘船远征。'+(canStore?'本地自动存档。':'当前环境无法保存进度。')+'</p>'+petToggle50()+' '+btn('musicSwitch()',enabled?'关闭背景音乐':'开启背景音乐','blue')+' '+btn('shut()','继续') )}
+function help(){dialog('<div class="tag">西境漫游 · a56</div><h2>出发前</h2>'+panes()+'<p>点城市查看推荐总战力。伙伴 → 战力加点可分配属性点、复习到期条目。若战力不足推荐值一半，怪物会在首回合发动致命攻击。等级超出地图上限 5 级后可复习，无常规奖励。金色箭头是你的位置。点击地标只预览，橙色虚线显示最短路线。步行每次只走到下一张图，途中遇怪后点「出口」继续。伙伴里可用经验兑换风羽、制作飞行服。点远处的开放地点可消耗风羽直飞。小屏可拖动地图或用地名索引。外岛名称与等级均为暂定。点地面或用方向键、WASD 移动，路上会随机遇怪。出口可往返。</p><p>混合图 20 秒起，最低 10 秒。按 1–4 选答案。专项图不限时，盲听保留重音。答对造成伤害，答错或超时会受伤。残血时捕捉更容易，用一次扣一颗球。逃跑收经验，余额不足时从后续经验抵扣。</p><p>限时活动岛：黄金矿谷周一/三/五、丰收牧场周二/四、失落秘境周六/日开放（北京时间），每天次数有限，开战才扣、进岛不扣。失落秘境深处有世界 Boss，按单次最高伤害百分比领奖励，每档每天限领一次。五张通用图设有常驻首领。活动名称与数值均为试行候选。</p><p>本版保留完整 A1，新增 A2 北岛，航程可进入通天塔与错题通缉，难度梯度、生命值、经验、掉落、槽位与技能试算都待确认。三维场景需要 WebGL 2，无法使用时切换至 2.5D。队伍里可进化、派驻伙伴，装备可洗练。航程里可挑战通天塔、查看通缉目标或乘船远征。'+(canStore?'本地自动存档。':'当前环境无法保存进度。')+'</p>'+petToggle50()+' '+btn('musicSwitch()',enabled?'关闭背景音乐':'开启背景音乐','blue')+' '+btn('shut()','继续') )}
 
 let life,enemyHP,maxhp,maxLife,guard,shield,cd,critical,frozen,elite,rage,doneFight,caught,logReward,rankGap,fightStreak=0,dawnEndure=0,chronoVuln=0,sp=0
 function hp(n,m){return '<div class="bar"><i style="width:'+100*n/m+'%"></i></div><span class="hpnum">'+Math.ceil(n)+' / '+m+'</span>'}
@@ -2431,7 +2431,7 @@ function answer(k){
  damage=Math.round(damage*(1-bond23(5,.06,.12)));if(frozen>performance.now()){msg+=' · 时停打断';frozen=0}
  else if(Math.random()<Math.min(.32,S.attrs[3]*.006)){msg+=' · 闪避'}
  else if(guard){guard--;const br=learned(2),stb=learned(9);const pct=(br>=10?1.0:.40+br*.06)+(stb?(.10+stb*.04):0);let back=Math.round(Math.min(damage,520)*skillFactor()*pct);enemyHP=Math.max(0,enemyHP-back);if(stb>=5)rage=Math.max(0,rage-1);msg+=' · 格挡反伤 '+back}
- else {const bl=learned(7),stb=learned(9);if(bl>=5)damage=Math.round(damage*.92);if(stb){const ref=Math.round(Math.min(damage,420)*(.10+stb*.04));enemyHP=Math.max(0,enemyHP-ref);if(stb>=5)rage=Math.max(0,rage-1);msg+=' · 星桥反伤 '+ref}if(hall37&&damage>0)hall37.run.room.damage+=damage;signal23('counter',{damage,color:'crit'});let dmgNote55='';if(typeof applyIncomingDamage55==='function'&&!partyRun34){dmgNote55=applyIncomingDamage55(damage)}else{life=Math.max(0,life-damage);dmgNote55=' · 受到 '+damage+' 伤害'}if(!life&&boon23(4)&&S.tower.spent>0){S.tower.spent--;life=Math.ceil(maxLife*.32);msg+=' · 祝福复活'}else if(!life&&dawnEndure>0){dawnEndure--;life=Math.max(1,Math.round(maxLife*.15));msg+=' · 🌅 晨光不屈保底!'}else{clearPose22();triggerFx('enemy_atk','','');msg+=dmgNote55;if(life<=0&&typeof tryRelaySwap34==='function'){const sw34=tryRelaySwap34();if(sw34)msg+=sw34}}}
+ else {const bl=learned(7),stb=learned(9);if(bl>=5)damage=Math.round(damage*.92);if(stb){const ref=Math.round(Math.min(damage,420)*(.10+stb*.04));enemyHP=Math.max(0,enemyHP-ref);if(stb>=5)rage=Math.max(0,rage-1);msg+=' · 星桥反伤 '+ref}if(hall37&&damage>0)hall37.run.room.damage+=damage;signal23('counter',{damage,color:'crit'});let dmgNote55='';if(typeof applyIncomingDamage55==='function'&&!partyRun34){dmgNote55=applyIncomingDamage55(damage)}else{life=Math.max(0,life-damage);dmgNote55=' · 受到 '+damage+' 伤害'}if(!life&&boon23(4)&&S.tower.spent>0){S.tower.spent--;life=Math.ceil(maxLife*.32);msg+=' · 祝福复活'}else if(!life&&dawnEndure>0){dawnEndure--;life=Math.max(1,Math.round(maxLife*.15));msg+=' · 🌅 晨光不屈保底!'}else{clearPose22();triggerFx('enemy_atk','','');msg+=dmgNote55;if(life<=0){msg+=' · 💀 主角倒下，战斗失败！'}}}
  }
  if(enemyHP>0&&life>0&&typeof stepBossSkill41==='function')msg+=stepBossSkill41(ok,ok&&q.maxMs&&((q.maxMs-q.ms)<=5000));
  if(enemyHP>0&&life>0&&typeof stepPartyAndMinionsTurn34==='function')msg+=stepPartyAndMinionsTurn34();
@@ -2443,7 +2443,7 @@ function answer(k){
  bars();save();dockUI()
  const fbCanSp44=q.sound!=null||(typeof extractQuestionEs44==='function'&&!!extractQuestionEs44(q))
  $('feedback').innerHTML='<div class="feedback '+(ok?'good':'bad')+(fbCanSp44?' speakHit44':'')+'"'+(fbCanSp44?' onclick="speakCurrentQ44()" title="点击用当前宠物声线重听西语"':'')+'>'+msg+'<br>'+(fbCanSp44?'🔊 ':'')+(q.explain||q.answer)+(q.sound!=null&&!q.blind?'<br>'+clips[q.sound][4]:'')+'</div><p><small>'+q.ref+'</small></p>'+(typeof rescuePromptHtml34==='function'?rescuePromptHtml34():'')+'<div id="more">'+btn('nextQ()','下一题','full blue')+'</div>'
- const foesGone49=typeof allFoesDefeated49==='function'?allFoesDefeated49():!enemyHP;if(foesGone49||!life||rare33?.fled)endFight(foesGone49&&!rare33?.fled)
+ const foesGone49=typeof allFoesDefeated49==='function'?allFoesDefeated49():!enemyHP;const allPetsDown56=!partyRun34&&!trial23&&typeof petHp55==='number'&&petHp55<=0;if(foesGone49||life<=0||allPetsDown56||rare33?.fled)endFight(foesGone49&&life>0&&!allPetsDown56&&!rare33?.fled)
  else $('actions').innerHTML=actions()
  present50(q,ok,foesGone49&&!rare33?.fled?(boss50?'boss':pack50?'sweep':'slash'):'',pet50)
  if($('weak23'))$('weak23').textContent=(trial23==='hunt'?'通缉 '+fightStreak+'/3 · ':'')+(shield?'🛡️ 护盾×'+shield+' · ':'◇ 已破盾 · ')+weak23;const pane=pop.querySelector('.console23'),moreEl=$('more');if(pane&&moreEl){const pr=pane.getBoundingClientRect(),mr=moreEl.getBoundingClientRect();if(mr.bottom>pr.bottom-2)pane.scrollTop+=Math.ceil(mr.bottom-pr.bottom+6)}
@@ -4128,7 +4128,8 @@ function arenaExtraUnits35(evolve) {
 
 function arenaExtraKeys35(evolve) {
   const u = arenaExtraUnits35(evolve);
-  return [...u.allies.map(x => x.key), ...u.foes.map(x => x.key)];
+  const benchKeys = (!evolve && Array.isArray(S.squad34)) ? S.squad34.map(pid => evoKey23(pid)) : [];
+  return [...new Set([...u.allies.map(x => x.key), ...u.foes.map(x => x.key), ...benchKeys])];
 }
 
 function soloSquadStripHtml35() {
@@ -4154,8 +4155,12 @@ function swapSoloPet35(pid) {
   maxLife = healthValue();
   life = Math.max(1, Math.min(maxLife, Math.round(maxLife * ratio)));
   if (show23) {
-    show23.hero = evoKey23(pid);
-    gpu(show23.hero).catch(() => {});
+    const nextKey56 = evoKey23(pid);
+    if (GLcache[nextKey56]) {
+      show23.hero = nextKey56;
+    } else {
+      gpu(nextKey56).then(() => { if (show23 && S.ally === pid) show23.hero = nextKey56; }).catch(() => {});
+    }
   }
   if(typeof syncTopHud54!=='function'){const heroTitle = pop.querySelector('.duel .row strong');if (heroTitle) heroTitle.textContent = names[pid] + ((S.evo[pid] || 1) > 1 ? ' · ' + S.evo[pid] + '阶' : '');}
   const heroImg = $('em2-hero-spr');
@@ -5210,7 +5215,7 @@ function paint23(a,now){
  const mainGrab53=!!grab&&grab.minionIdx==null;const focus=!mainGrab53?1:(ageC<.53?1:ageC<.77?1-(ageC-.53)/.24:grab?.won?0:clamp((ageC-1.5)*5,0,1))
  function model(key,foe){
  if(foe&&enemies34?.mainCaptured53&&!(capture&&mainGrab53))return;
- const m=GLcache[key],x=foe?enemyX:heroX,y=ty+(foe&&enemies34?1.57:foe?.29:-.31)
+ const m=GLcache[key];if(!m)return;const x=foe?enemyX:heroX,y=ty+(foe&&enemies34?1.57:foe?.29:-.31)
  const mainMidDown53=foe&&!a.evolve&&!doneFight&&enemies34?.wildPack49&&enemyHP<=0&&!enemies34.mainCaptured53;
  const petMidDown55=!foe&&!a.evolve&&!doneFight&&!partyRun34&&typeof petHp55==='number'&&petHp55<=0;
  const win=!a.evolve&&doneFight&&!caught&&life>0,dead=mainMidDown53||petMidDown55||(doneFight&&!caught&&((foe&&win)||(!foe&&!win))&&elapsed>.2)
@@ -8171,7 +8176,7 @@ function applyIncomingDamage55(damage) {
         note += ' · 💥【' + names[S.ally] + '】倒下！自动召唤【' + names[nextPet] + '】接战！';
         swapSoloPet35(nextPet, true);
       } else {
-        note += ' · 💥【' + names[S.ally] + '】倒下，主角孤身迎战！';
+        note += ' · 💥【' + names[S.ally] + '】倒下，已无可用宠物，本局战败！';
       }
     }
     return note;
@@ -8279,8 +8284,12 @@ swapSoloPet35 = function (pid, silent) {
   petMaxMp55 = calcPetMaxMp55(pid);
   petMp55 = petMpMap55[pid] != null ? Math.min(petMaxMp55, petMpMap55[pid]) : Math.round(petMaxMp55 * 0.60);
   if (show23) {
-    show23.hero = evoKey23(pid);
-    gpu(show23.hero).catch(() => {});
+    const nextKey56 = evoKey23(pid);
+    if (GLcache[nextKey56]) {
+      show23.hero = nextKey56;
+    } else {
+      gpu(nextKey56).then(() => { if (show23 && S.ally === pid) show23.hero = nextKey56; }).catch(() => {});
+    }
   }
   const heroImg = $('em2-hero-spr');
   if (heroImg) heroImg.src = pic23(pid);
